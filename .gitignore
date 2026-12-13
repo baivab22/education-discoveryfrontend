@@ -1,0 +1,155 @@
+# ---------------------------------------------------
+# Logs
+# ---------------------------------------------------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ---------------------------------------------------
+# Diagnostic reports (Node.js)
+# ---------------------------------------------------
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# ---------------------------------------------------
+# Runtime data
+# ---------------------------------------------------
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# ---------------------------------------------------
+# Output from build tools
+# ---------------------------------------------------
+lib-cov/
+build/
+build/Release/
+dist/
+out/
+
+# ---------------------------------------------------
+# Coverage reports
+# ---------------------------------------------------
+coverage/
+*.lcov
+.nyc_output/
+
+# ---------------------------------------------------
+# Dependency directories
+# ---------------------------------------------------
+node_modules/
+bower_components/
+jspm_packages/
+web_modules/
+
+# ---------------------------------------------------
+# Caches
+# ---------------------------------------------------
+.cache/
+.parcel-cache/
+.npm/
+.pnp/
+.pnp.*
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ---------------------------------------------------
+# Yarn v2+
+# ---------------------------------------------------
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ---------------------------------------------------
+# TypeScript
+# ---------------------------------------------------
+*.tsbuildinfo
+
+# ---------------------------------------------------
+# Environment variables
+# (You may uncomment specific ones if you want to commit them)
+# ---------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ---------------------------------------------------
+# REPL & misc history
+# ---------------------------------------------------
+.node_repl_history
+.tern-port
+
+# ---------------------------------------------------
+# Editor & OS specific
+# ---------------------------------------------------
+.DS_Store
+.vscode-test/
+.idea
+
+# ---------------------------------------------------
+# Compiled addons
+# ---------------------------------------------------
+.lock-wscript
+
+# ---------------------------------------------------
+# Packaging
+# ---------------------------------------------------
+*.tgz
+
+# ---------------------------------------------------
+# Next.js
+# ---------------------------------------------------
+.next/
+.vercel/
+
+# ---------------------------------------------------
+# Frameworks / Static Site Generators
+# ---------------------------------------------------
+
+# Nuxt.js
+.nuxt/
+
+# Gatsby
+# public  # Uncomment if using Gatsby instead of Next.js
+
+# VuePress
+.vuepress/dist/
+.temp/
+
+# Docusaurus
+.docusaurus/
+
+# Serverless
+.serverless/
+
+# FuseBox
+.fusebox/
+
+# DynamoDB Local
+.dynamodb/
+
+# ---------------------------------------------------
+# Grunt
+# ---------------------------------------------------
+.grunt/
+
+# ---------------------------------------------------
+# Misc
+# ---------------------------------------------------
+*.pem

@@ -1,0 +1,796 @@
+'use client'
+import dynamic from 'next/dynamic'
+import { useState, useEffect, useMemo } from 'react'
+import { useForm } from 'react-hook-form'
+import { useSelector } from 'react-redux'
+import Table from '@/ui/shadcn/DataTable'
+import { Edit2, Trash2, Eye, Plus, Info, Layers, Settings, ClipboardList, BookOpen, FileText, Check, Loader2, Search } from 'lucide-react'
+import { authFetch } from '@/app/utils/authFetch'
+import { useToast } from '@/hooks/use-toast'
+import ConfirmationDialog from '@/ui/molecules/ConfirmationDialog'
+import { fetchFaculties } from './action'
+import { useDebounce } from 'use-debounce'
+import useAdminPermission from '@/hooks/useAdminPermission'
+import { usePageHeading } from '@/contexts/PageHeadingContext'
+import { Button } from '../../../../ui/shadcn/button'
+import { Input } from '../../../../ui/shadcn/input'
+import { Label } from '../../../../ui/shadcn/label'
+import { Textarea } from '@/ui/shadcn/textarea'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogClose
+} from '@/ui/shadcn/dialog'
+import SearchInput from '@/ui/molecules/SearchInput'
+const TipTapEditor = dynamic(() => import('@/ui/shadcn/tiptap-editor'), { ssr: false })
+
+const SectionHeader = ({ icon: Icon, title, subtitle }) => (
+  <div className="flex items-center gap-3 mb-6">
+    <div className="w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20">
+      <Icon size={20} />
+    </div>
+    <div>
+      <h3 className="text-lg font-bold text-gray-900 leading-tight">{title}</h3>
+      {subtitle && <p className="text-xs text-gray-400 mt-0.5 font-medium">{subtitle}</p>}
+    </div>
+  </div>
+)
+
+export default function CourseForm() {
+  const { toast } = useToast()
+  const { setHeading } = usePageHeading()
+  //for faculties search
+  const [facSearch, setFacSearch] = useState('')
+  const [debouncedFac] = useDebounce(facSearch, 300)
+  const [faculties, setFaculties] = useState([])
+  const [loadFac, setLoadFac] = useState(false)
+  const [showFacDrop, setShowFacDrop] = useState(false)
+  const [hasSelectedFac, setHasSelectedFac] = useState(false)
+
+  const author_id = useSelector((state) => state.user.data?.id)
+  const [isOpen, setIsOpen] = useState(false)
+  const [courses, setCourses] = useState([])
+  const [tableLoading, setTableLoading] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [deleteId, setDeleteId] = useState(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchTimeout, setSearchTimeout] = useState(null)
+  const [viewModalOpen, setViewModalOpen] = useState(false)
+  const [viewCourseData, setViewCourseData] = useState(null)
+  const [loadingView, setLoadingView] = useState(false)
+  const [pagination, setPagination] = useState({
+    currentPage: 1,
+    totalPages: 1,
+    total: 0
+  })
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
+    getValues
+  } = useForm({
+    defaultValues: {
+      title: '',
+      code: '',
+      duration: '',
+      authorId: author_id,
+      description: '',
+      facultyId: '',
+      credits: '',
+      syllabus: [],
+      status: 'published',
+      meta_description: ''
+    }
+  })
+
+  const { requireAdmin } = useAdminPermission()
+
+  const handleDeleteClick = (id) => {
+    requireAdmin(() => {
+      setDeleteId(id)
+      setIsDialogOpen(true)
+    })
+  }
+
+  useEffect(() => {
+    setHeading('Course Management')
+    fetchCourses()
+    fetchFaculties()
+    return () => setHeading(null)
+  }, [setHeading])
+
+  // Handle query parameter to open add form
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search)
+    if (searchParams.get('add') === 'true') {
+      setIsOpen(true)
+      setEditing(false)
+      reset()
+      setFacSearch('')
+      setHasSelectedFac(false)
+    }
+  }, [reset])
+
+  useEffect(() => {
+    return () => {
+      if (searchTimeout) {
+        clearTimeout(searchTimeout)
+      }
+    }
+  }, [searchTimeout])
+
+  const fetchCourses = async (page = 1) => {
+    setTableLoading(true)
+    try {
+      const response = await authFetch(
+        `${process.env.baseUrl}/course?page=${page}`
+      )
+      const data = await response.json()
+      setCourses(data.items)
+      setPagination({
+        currentPage: data.pagination.currentPage,
+        totalPages: data.pagination.totalPages,
+        total: data.pagination.totalCount
+      })
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to fetch courses',
+        variant: 'destructive'
+      })
+    } finally {
+      setTableLoading(false)
+    }
+  }
+
+  //for faculties
+  useEffect(() => {
+    if (hasSelectedFac) return
+
+    const getFaculties = async () => {
+      setLoadFac(true)
+      try {
+        const facultyList = await fetchFaculties(debouncedFac)
+        setFaculties(facultyList)
+        setShowFacDrop(true)
+        setLoadFac(false)
+      } catch (error) {
+        console.error('Error fetching Facultiews:', error)
+      }
+    }
+    if (debouncedFac !== '') {
+      getFaculties()
+    } else {
+      setShowFacDrop(false)
+    }
+  }, [debouncedFac])
+
+  const onSubmit = async (data) => {
+    setSubmitting(true)
+    try {
+      const url = `${process.env.baseUrl}/course`
+      const method = 'POST'
+
+      // Convert syllabus to array if it's a string
+      if (typeof data.syllabus === 'string') {
+        data.syllabus = data.syllabus.split(',').map((item) => item.trim())
+      }
+
+      const response = await authFetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+
+      const result = await response.json()
+
+      toast({
+        title: 'Success',
+        description: editing
+          ? 'Course updated successfully!'
+          : 'Course created successfully!'
+      })
+      setEditing(false)
+      reset()
+      setFacSearch('')
+      setHasSelectedFac(false)
+      fetchCourses()
+      setIsOpen(false)
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to save course',
+        variant: 'destructive'
+      })
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleEdit = async (slug) => {
+    try {
+      setEditing(true)
+      setLoading(true)
+      setIsOpen(true)
+
+      const response = await authFetch(
+        `${process.env.baseUrl}/course/${slug}`
+      )
+      const course = await response.json()
+
+      // Set form values
+      setValue('id', course.id)
+      setValue('title', course.title)
+      setValue('code', course.code)
+      setValue('duration', course.duration)
+      setValue('description', course.description)
+      setValue('facultyId', course.coursefaculty.id)
+      setFacSearch(course.coursefaculty.title)
+
+      if (course.coursefaculty) {
+        const faculty = faculties.find(
+          (f) => f.title === course.coursefaculty.title
+        )
+        if (faculty) {
+          setValue('facultyId', faculty.id)
+        }
+      }
+
+      setValue('credits', course.credits)
+      setValue('syllabus', JSON.parse(course.syllabus))
+    } catch (error) {
+      console.error('Error in handleEdit:', error)
+      toast({
+        title: 'Error',
+        description: 'Failed to fetch course details',
+        variant: 'destructive'
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleModalClose = () => {
+    setIsOpen(false)
+    setEditing(false)
+    reset()
+    setFacSearch('')
+    setHasSelectedFac(false)
+  }
+
+  const handleSearchInput = (value) => {
+    setSearchQuery(value)
+
+    if (searchTimeout) {
+      clearTimeout(searchTimeout)
+    }
+
+    if (value === '') {
+      handleSearch('')
+    } else {
+      const timeoutId = setTimeout(() => {
+        handleSearch(value)
+      }, 300)
+      setSearchTimeout(timeoutId)
+    }
+  }
+
+  const handleDeleteConfirm = async () => {
+    if (!deleteId) return
+
+    try {
+      const response = await authFetch(
+        `${process.env.baseUrl}/course?id=${deleteId}`,
+        {
+          method: 'DELETE'
+        }
+      )
+      await response.json()
+      toast({
+        title: 'Success',
+        description: 'Course deleted successfully'
+      })
+      await fetchCourses()
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to delete course',
+        variant: 'destructive'
+      })
+    } finally {
+      setIsDialogOpen(false)
+      setDeleteId(null)
+    }
+  }
+
+  const handleView = async (slug) => {
+    try {
+      setLoadingView(true)
+      setViewModalOpen(true)
+      const response = await authFetch(
+        `${process.env.baseUrl}/course/${slug}`,
+        { headers: { 'Content-Type': 'application/json' } }
+      )
+      if (!response.ok) {
+        throw new Error('Failed to fetch course details')
+      }
+      const data = await response.json()
+      setViewCourseData(data)
+    } catch (err) {
+      toast({
+        title: 'Error',
+        description: err.message || 'Failed to load course details',
+        variant: 'destructive'
+      })
+      setViewModalOpen(false)
+    } finally {
+      setLoadingView(false)
+    }
+  }
+
+  const handleCloseViewModal = () => {
+    setViewModalOpen(false)
+    setViewCourseData(null)
+  }
+
+  const columns = useMemo(() => [
+    { header: 'Title', accessorKey: 'title', cell: ({ row }) => <span className="font-medium text-gray-900">{row.original.title}</span> },
+    { header: 'Code', accessorKey: 'code', cell: ({ getValue }) => <span className="text-gray-600 text-sm font-mono">{getValue() || '—'}</span> },
+    { header: 'Duration', accessorKey: 'duration', cell: ({ getValue }) => <span className="text-gray-600 text-sm">{getValue() ? `${getValue()} months` : '—'}</span> },
+    { header: 'Credits', accessorKey: 'credits', cell: ({ getValue }) => <span className="text-gray-600 text-sm">{getValue() || '—'}</span> },
+    {
+      header: 'Actions',
+      id: 'actions',
+      cell: ({ row }) => (
+        <div className='flex gap-1'>
+          <Button variant="ghost" size="icon" onClick={() => handleView(row.original.slug)} className='hover:bg-blue-50 text-blue-600' title='View'>
+            <Eye className='w-4 h-4' />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => handleEdit(row.original.slug)} className='hover:bg-amber-50 text-amber-600' title='Edit'>
+            <Edit2 className='w-4 h-4' />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(row.original.id)} className='hover:bg-red-50 text-red-600' title='Delete'>
+            <Trash2 className='w-4 h-4' />
+          </Button>
+        </div>
+      )
+    }
+  ], [requireAdmin])
+
+  const handleSearch = async (query) => {
+    if (!query) {
+      fetchCourses()
+      return
+    }
+
+    try {
+      const response = await authFetch(
+        `${process.env.baseUrl}/course?q=${query}`
+      )
+      if (response.ok) {
+        const data = await response.json()
+        setCourses(data.items)
+
+        if (data.pagination) {
+          setPagination({
+            currentPage: data.pagination.currentPage,
+            totalPages: data.pagination.totalPages,
+            total: data.pagination.totalCount
+          })
+        }
+      } else {
+        console.error('Error fetching results:', response.statusText)
+        setCourses([])
+      }
+    } catch (error) {
+      console.error('Error fetching event search results:', error.message)
+      setCourses([])
+    }
+  }
+
+  return (
+    <div className='w-full'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+        <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
+          <div className='flex items-center gap-3'>
+            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
+              <BookOpen size={17} className='text-[#387cae]' strokeWidth={2} />
+            </div>
+            <div>
+              <p className='text-sm font-bold text-gray-800'>Courses</p>
+              <p className='text-xs text-gray-400 flex items-center gap-1.5'>
+                {tableLoading ? (
+                  <span className='inline-flex items-center gap-1'>
+                    <Loader2 size={10} className='animate-spin' /> Loading…
+                  </span>
+                ) : (
+                  `${pagination.total} total`
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto'>
+            <div className='relative shrink-0 flex-1 sm:flex-initial sm:w-60'>
+              <Search
+                size={13}
+                className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none'
+              />
+              <input
+                type='text'
+                value={searchQuery}
+                onChange={(e) => handleSearchInput(e.target.value)}
+                placeholder='Search courses…'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+              />
+            </div>
+            <Button
+              onClick={() => {
+                setIsOpen(true)
+                setEditing(false)
+                reset()
+                setFacSearch('')
+                setHasSelectedFac(false)
+              }}
+              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+            >
+              <Plus className='w-4 h-4' />
+              Add Course
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="bg-white rounded-md shadow-sm border overflow-hidden">
+        <Table loading={tableLoading} data={courses} columns={columns} pagination={pagination} onPageChange={(p) => fetchCourses(p)} showSearch={false} />
+      </div>
+
+      {/* Form Modal */}
+      <Dialog isOpen={isOpen} onClose={handleModalClose} className='max-w-6xl'>
+        <DialogHeader className="bg-white border-b border-gray-100 p-6">
+          <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <Layers className="text-[#387cae]" size={24} />
+            {editing ? 'Edit Course' : 'Create New Course'}
+          </DialogTitle>
+          <DialogClose onClick={handleModalClose} />
+        </DialogHeader>
+        <DialogContent className="p-0 bg-gray-50/50">
+          <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col max-h-[calc(100vh-120px)]'>
+            <div className='flex-1 p-8 overflow-y-auto custom-scrollbar'>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-6">
+                {/* Left Column (8/12) */}
+                <div className="lg:col-span-8 space-y-8">
+                  {/* Basic Information */}
+                  <div className='bg-white p-8 rounded-2xl shadow-sm border border-gray-100'>
+                    <SectionHeader icon={Info} title="Course Information" subtitle="Basic details about the course" />
+                    <div className='space-y-6'>
+                      <div>
+                        <Label htmlFor='title' required>Course Title</Label>
+                        <Input
+                          id='title'
+                          placeholder='Enter course title...'
+                          {...register('title', {
+                            required: 'Title is required',
+                            minLength: { value: 3, message: 'Title must be at least 3 characters' }
+                          })}
+                          className={errors.title ? 'border-destructive focus-visible:ring-destructive' : ''}
+                        />
+                        {errors.title && <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>{errors.title.message}</p>}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                          <Label htmlFor='code' required>Course Code</Label>
+                          <Input
+                            id='code'
+                            placeholder='e.g., CS101'
+                            {...register('code', { required: 'Code is required' })}
+                            className={errors.code ? 'border-destructive focus-visible:ring-destructive' : ''}
+                          />
+                          {errors.code && <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>{errors.code.message}</p>}
+                        </div>
+
+                        <div>
+                          <Label htmlFor='duration' required>Duration (months)</Label>
+                          <Input
+                            id='duration'
+                            type='number'
+                            placeholder='e.g., 6'
+                            {...register('duration', {
+                              required: 'Duration is required',
+                              min: { value: 1, message: 'Must be at least 1 month' }
+                            })}
+                            className={errors.duration ? 'border-destructive focus-visible:ring-destructive' : ''}
+                          />
+                          {errors.duration && <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>{errors.duration.message}</p>}
+                        </div>
+
+                        <div>
+                          <Label htmlFor='credits'>Credits</Label>
+                          <Input
+                            id='credits'
+                            type='text'
+                            placeholder='e.g., 3.0, 4-5'
+                            {...register('credits', {
+                              required: false,
+                            })}
+                            className={errors.credits ? 'border-destructive focus-visible:ring-destructive' : ''}
+                          />
+                          {errors.credits && <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>{errors.credits.message}</p>}
+                        </div>
+                      </div>
+
+                      {/* Faculty */}
+                      <div className='relative'>
+                        <Label htmlFor='faculty-search'>Faculty</Label>
+                        <div className='relative'>
+                          <Input
+                            id='faculty-search'
+                            type='text'
+                            value={facSearch}
+                            onChange={(e) => {
+                              setFacSearch(e.target.value)
+                              setHasSelectedFac(false)
+                            }}
+                            placeholder='Search and select faculty...'
+                          />
+                          <input type='hidden' {...register('facultyId')} />
+                          {loadFac ? (
+                            <div className='absolute z-10 w-full top-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg p-3'>
+                              <p className='text-muted-foreground text-sm'>Loading...</p>
+                            </div>
+                          ) : showFacDrop ? (
+                            faculties.length > 0 ? (
+                              <ul className='absolute z-10 w-full top-full mt-1 bg-white border border-gray-200 rounded-md max-h-60 overflow-y-auto shadow-lg'>
+                                {faculties.map((fac) => (
+                                  <li
+                                    key={fac.id}
+                                    className='px-3 py-2 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors text-sm'
+                                    onClick={() => {
+                                      setValue('facultyId', Number(fac.id))
+                                      setFacSearch(fac.title)
+                                      setShowFacDrop(false)
+                                      setHasSelectedFac(true)
+                                    }}
+                                  >
+                                    {fac.title}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <div className='absolute z-10 w-full top-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg p-3 text-muted-foreground text-sm'>
+                                No faculty found
+                              </div>
+                            )
+                          ) : null}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <div className='bg-white p-8 rounded-2xl shadow-sm border border-gray-100'>
+                    <SectionHeader icon={BookOpen} title="Course Description" subtitle="Detailed course content" />
+                    <div className='pt-2'>
+                      <Label className="text-gray-700 font-semibold mb-2.5 block text-sm">Content Body</Label>
+                      <TipTapEditor
+                        value={getValues('description')}
+                        onChange={(data) => setValue('description', data)}
+                        placeholder='Enter course description...'
+                        height='300px'
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column (4/12) */}
+                <div className="lg:col-span-4 space-y-8">
+
+                  {/* Syllabus */}
+                  <div className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100'>
+                    <SectionHeader icon={ClipboardList} title="Syllabus" subtitle="Topics covered" />
+                    <div>
+                      <Label htmlFor='syllabus'>Syllabus Topics</Label>
+                      <Textarea
+                        id='syllabus'
+                        {...register('syllabus')}
+                        rows={5}
+                        className='resize-none mt-1.5'
+                        placeholder='Enter topics separated by commas (e.g., Introduction, Fundamentals, Advanced Topics)'
+                      />
+                      <p className='text-[11px] text-gray-400 mt-1.5'>Separate topics with commas</p>
+                    </div>
+                  </div>
+
+                  {/* SEO */}
+                  <div className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100'>
+                    <SectionHeader icon={Settings} title="SEO & Settings" subtitle="Meta information" />
+                    <div className='space-y-4'>
+                      <div className='hidden'>
+                        <input type="hidden" {...register('status')} />
+                      </div>
+                      <div>
+                        <Label htmlFor='meta_description'>Meta Description</Label>
+                        <Textarea
+                          id='meta_description'
+                          {...register('meta_description')}
+                          placeholder='SEO meta description for search engines...'
+                          className='min-h-[80px] text-xs'
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Bar */}
+            <div className='shrink-0 bg-white border-t border-gray-100 p-6 flex justify-end gap-3 z-20'>
+              <Button
+                type='button'
+                variant='outline'
+                onClick={handleModalClose}
+                className='px-8 border-gray-200 text-gray-600 hover:bg-gray-50'
+              >
+                Cancel
+              </Button>
+              <Button
+                type='button'
+                variant='secondary'
+                disabled={submitting}
+                onClick={() => {
+                  setValue('status', 'draft', { shouldDirty: true });
+                  handleSubmit(onSubmit)();
+                }}
+                className='bg-gray-100 hover:bg-gray-200 text-gray-700 border-none px-6'
+              >
+                <FileText className='w-4 h-4 mr-2' />
+                <span>Save as Draft</span>
+              </Button>
+              <Button
+                type='button'
+                onClick={() => {
+                  setValue('status', 'published', { shouldDirty: true });
+                  handleSubmit(onSubmit)();
+                }}
+                disabled={submitting}
+                className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className='h-4 w-4 mr-2 animate-spin' />
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <>
+                    {editing ? <Check className='w-4 h-4 mr-2' /> : <Plus className='w-4 h-4 mr-2' />}
+                    <span>{editing ? 'Update Course' : 'Create Course'}</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Confirmation Dialog */}
+      <ConfirmationDialog
+        open={isDialogOpen}
+        onClose={() => {
+          setIsDialogOpen(false)
+          setDeleteId(null)
+        }}
+        onConfirm={handleDeleteConfirm}
+        title='Confirm Deletion'
+        message='Are you sure you want to delete this course? This action cannot be undone.'
+      />
+
+      {/* View Course Details Modal */}
+      <Dialog isOpen={viewModalOpen} onClose={handleCloseViewModal}>
+        <DialogContent className='max-w-3xl max-h-[90vh] flex flex-col p-0'>
+          <DialogHeader className='px-6 py-4 border-b'>
+            <DialogTitle className="text-lg font-semibold text-gray-900">Course Details</DialogTitle>
+            <DialogClose onClick={handleCloseViewModal} />
+          </DialogHeader>
+          {loadingView ? (
+            <div className='flex justify-center items-center h-48'>
+              <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-[#387cae]' />
+            </div>
+          ) : viewCourseData ? (
+            <div className='flex-1 overflow-y-auto p-6 space-y-5'>
+              <p className="text-2xl font-bold text-gray-900">{viewCourseData.title}</p>
+              <div className='grid grid-cols-2 gap-4'>
+                <div className="p-3 bg-gray-50 rounded-md border border-gray-100">
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-0.5">Code</p>
+                  <p className='text-gray-800 font-mono'>{viewCourseData.code || 'N/A'}</p>
+                </div>
+
+                <div className="p-3 bg-gray-50 rounded-md border border-gray-100">
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-0.5">Duration</p>
+                  <p className='text-gray-800'>{viewCourseData.duration ? `${viewCourseData.duration} months` : 'N/A'}</p>
+                </div>
+
+                <div className="p-3 bg-gray-50 rounded-md border border-gray-100">
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-0.5">Credits</p>
+                  <p className='text-gray-800'>{viewCourseData.credits || 'N/A'}</p>
+                </div>
+
+                {viewCourseData.coursefaculty && (
+                  <div className="p-3 bg-gray-50 rounded-md border border-gray-100">
+                    <p className="text-xs font-semibold uppercase tracking-widest mb-0.5">Faculty</p>
+                    <p className='text-gray-800'>{viewCourseData.coursefaculty.title || 'N/A'}</p>
+                  </div>
+                )}
+              </div>
+
+              {viewCourseData.description && (
+                <div>
+                  <h3 className='text-lg font-semibold mb-2'>Description</h3>
+                  <div
+                    className='text-gray-700 prose max-w-none'
+                    dangerouslySetInnerHTML={{
+                      __html: viewCourseData.description
+                    }}
+                  />
+                </div>
+              )}
+
+              {viewCourseData.syllabus && (
+                <div>
+                  <h3 className='text-lg font-semibold mb-2'>Syllabus Topics</h3>
+                  <div className='text-gray-700'>
+                    {(() => {
+                      try {
+                        const syllabus =
+                          typeof viewCourseData.syllabus === 'string'
+                            ? JSON.parse(viewCourseData.syllabus)
+                            : viewCourseData.syllabus
+                        if (Array.isArray(syllabus) && syllabus.length > 0) {
+                          return (
+                            <ul className='list-disc list-inside space-y-1'>
+                              {syllabus.map((topic, index) => (
+                                <li key={index}>{topic}</li>
+                              ))}
+                            </ul>
+                          )
+                        }
+                        return <p>No syllabus topics available</p>
+                      } catch (error) {
+                        return <p>Unable to parse syllabus</p>
+                      }
+                    })()}
+                  </div>
+                </div>
+              )}
+
+              {viewCourseData.author && (
+                <div>
+                  <h3 className='text-lg font-semibold mb-2'>Author</h3>
+                  <p className='text-gray-700'>
+                    {viewCourseData.author.firstName}{' '}
+                    {viewCourseData.author.middleName}{' '}
+                    {viewCourseData.author.lastName}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className='flex justify-center items-center h-48'>
+              <p className='text-gray-500'>No course data available</p>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}

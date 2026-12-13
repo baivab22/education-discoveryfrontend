@@ -1,0 +1,91 @@
+import { authFetch } from '../utils/authFetch'
+
+export async function getSiteConfig(params = {}) {
+    try {
+        const query = new URLSearchParams(params).toString()
+        const url = `${process.env.baseUrl}/config${query ? `?${query}` : ''}`
+        console.log('Fetching config from URL:', url)
+
+        const response = await fetch(url, {
+            cache: 'no-store'
+        })
+
+        if (!response.ok) {
+            const errorText = await response.text().catch(() => 'No error text')
+            console.error(`Fetch failed: ${response.status} ${response.statusText}`, errorText)
+            throw new Error(`Failed to fetch site configuration: ${response.status}`)
+        }
+
+        return await response.json()
+    } catch (error) {
+        console.error('Error fetching site config:', error)
+        throw error
+    }
+}
+
+export async function updateSiteConfig(data) {
+    try {
+        const token = localStorage.getItem('access_token')
+        if (!token) throw new Error('No authentication token provided')
+
+        const response = await authFetch(`${process.env.baseUrl}/config`, {
+            method: 'POST', // Assuming POST for creating/updating config as getting started
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(data)
+        })
+
+        if (!response.ok) {
+            throw new Error('Failed to update site configuration')
+        }
+
+        return await response.json()
+    } catch (error) {
+        console.error('Error updating site config:', error)
+        throw error
+    }
+}
+
+export async function deleteSiteConfig(type) {
+    try {
+        const token = localStorage.getItem('access_token')
+        if (!token) throw new Error('No authentication token provided')
+
+        const response = await authFetch(`${process.env.baseUrl}/config/${type}`, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        if (!response.ok) {
+            throw new Error('Failed to delete site configuration')
+        }
+
+        return await response.json()
+    } catch (error) {
+        console.error('Error deleting site config:', error)
+        throw error
+    }
+}
+
+export async function getConfigByType(type) {
+    try {
+        const response = await fetch(`${process.env.baseUrl}/config/${type}`, {
+            cache: 'no-store'
+        })
+
+        if (!response.ok) {
+            // If 404, just return null or empty default
+            if (response.status === 404) return null
+            throw new Error(`Failed to fetch config for type: ${type}`)
+        }
+
+        return await response.json() // Expected to return { type, value } or similar object
+    } catch (error) {
+        console.error(`Error fetching config ${type}:`, error)
+        return null // Fail gracefully for public pages
+    }
+}
