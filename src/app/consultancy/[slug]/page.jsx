@@ -7,14 +7,14 @@ export async function generateMetadata({ params }) {
     try {
         const consultancy = await getConsultancyBySlug(slug)
 
-        if (!consultancy) return { title: 'Consultancy | MeroUni' }
+        if (!consultancy) return { title: 'Consultancy' }
 
         const title = consultancy.title || consultancy.name
         const description = stripHtml(consultancy.description || '').substring(0, 160)
         const ogImage = consultancy.logo || consultancy.image
 
         return {
-            title: `${title} | MeroUni`,
+            title: `${title}`,
             description: description,
             openGraph: {
                 title: title,
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/consultancy/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'website',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Consultancy | MeroUni' }
+        return { title: 'Consultancy' }
     }
 }
 

@@ -39,7 +39,7 @@ const MapSection = ({ college }) => {
                             href={college.google_map_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-2.5 bg-[#0A6FA7] text-white rounded-md hover:bg-[#085e8a] transition-all font-medium text-sm shadow-md"
+                            className="px-6 py-2.5 bg-[#1E7167] text-white rounded-md hover:bg-[#175A52] transition-all font-medium text-sm shadow-md"
                         >
                             Open Google Maps
                         </a>

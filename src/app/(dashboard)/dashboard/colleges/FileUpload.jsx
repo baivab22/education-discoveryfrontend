@@ -170,9 +170,9 @@ const FileUpload = ({
         onKeyDown={handleUploadAreaKeyDown}
         className={cn(
           'relative border-2 border-dashed rounded-md p-4 transition-all duration-200 cursor-pointer',
-          'border-input bg-background/50 hover:bg-muted/30 hover:border-[#387cae]/40',
+          'border-input bg-background/50 hover:bg-muted/30 hover:border-[#1E7167]/40',
           isUploading && 'opacity-60 cursor-not-allowed',
-          preview ? 'border-[#387cae]/20 bg-[#387cae]/[0.02]' : 'border-input'
+          preview ? 'border-[#1E7167]/20 bg-[#1E7167]/[0.02]' : 'border-input'
         )}
       >
         <input
@@ -188,7 +188,7 @@ const FileUpload = ({
             <div className='flex flex-col items-center animate-in fade-in zoom-in duration-300'>
               <Upload className='h-8 w-8 text-muted-foreground mb-3 opacity-60' />
               <div className='text-sm text-center'>
-                <span className='text-[#387cae] font-medium'>
+                <span className='text-[#1E7167] font-medium'>
                   Click to upload
                 </span>
                 <span className='text-muted-foreground ml-1'>
@@ -200,7 +200,7 @@ const FileUpload = ({
 
           {isUploading && (
             <div className='flex flex-col items-center animate-in fade-in duration-300'>
-              <Loader2 className='h-8 w-8 text-[#387cae] animate-spin mb-3' />
+              <Loader2 className='h-8 w-8 text-[#1E7167] animate-spin mb-3' />
               <span className='text-sm font-medium text-muted-foreground'>
                 Uploading...
               </span>
@@ -245,7 +245,7 @@ const FileUpload = ({
                         href={defaultPreview}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='text-[11px] text-muted-foreground hover:text-[#387cae] transition-colors'
+                        className='text-[11px] text-muted-foreground hover:text-[#1E7167] transition-colors'
                       >
                         Open External File
                       </a>
@@ -263,7 +263,7 @@ const FileUpload = ({
                       </Label>
                       <textarea
                         id='file-description'
-                        className='w-full min-h-[80px] p-2 text-sm border rounded-md bg-white focus:ring-2 focus:ring-[#387cae]/20 focus:border-[#387cae] outline-none transition-all'
+                        className='w-full min-h-[80px] p-2 text-sm border rounded-md bg-white focus:ring-2 focus:ring-[#1E7167]/20 focus:border-[#1E7167] outline-none transition-all'
                         placeholder='Add some remarks about this document...'
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
@@ -273,7 +273,7 @@ const FileUpload = ({
                   <button
                     type='button'
                     onClick={handleFileUpload}
-                    className='w-full py-2 bg-[#387cae] text-white rounded-md text-sm font-medium hover:bg-[#2d658e] transition-colors shadow-sm'
+                    className='w-full py-2 bg-[#1E7167] text-white rounded-md text-sm font-medium hover:bg-[#2A8C80] transition-colors shadow-sm'
                   >
                     Upload Document
                   </button>

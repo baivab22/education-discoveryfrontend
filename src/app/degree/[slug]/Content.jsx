@@ -32,20 +32,20 @@ const ProgramCard = ({ program }) => {
   return (
     <Link
       href={detailHref}
-      className='group relative h-full p-6 rounded-2xl border border-gray-100 bg-white hover:border-[#30AD8F] hover:shadow-xl transition-all duration-300 block'
+      className='group relative h-full p-6 rounded-2xl border border-gray-100 bg-white hover:border-[#C45A2C] hover:shadow-xl transition-all duration-300 block'
     >
       <div className='flex flex-col h-full'>
         <div className='flex items-center gap-3 mb-4'>
-          <div className='p-2 rounded-xl bg-[#30AD8F]/5 text-[#30AD8F] group-hover:bg-[#30AD8F] group-hover:text-white transition-colors duration-300 flex-shrink-0'>
+          <div className='p-2 rounded-xl bg-[#C45A2C]/5 text-[#C45A2C] group-hover:bg-[#C45A2C] group-hover:text-white transition-colors duration-300 flex-shrink-0'>
             <GraduationCap className='w-5 h-5' />
           </div>
           {universityName && (
-            <p className='text-[10px] font-bold text-[#30AD8F] uppercase tracking-wider line-clamp-1'>
+            <p className='text-[10px] font-bold text-[#C45A2C] uppercase tracking-wider line-clamp-1'>
               {universityName}
             </p>
           )}
         </div>
-        <h3 className='font-bold text-gray-900 leading-snug line-clamp-2 mb-2 group-hover:text-[#30AD8F] transition-colors'>
+        <h3 className='font-bold text-gray-900 leading-snug line-clamp-2 mb-2 group-hover:text-[#C45A2C] transition-colors'>
           {program.title}
         </h3>
         <div className='mt-auto pt-4 border-t border-gray-50 flex items-center justify-between text-[10px] uppercase tracking-wider text-gray-400 font-bold'>
@@ -103,7 +103,7 @@ const DegreeContent = ({ degree, error, slug }) => {
             </div>
             <div className='container mx-auto px-4'>
               <div className='max-w-4xl mx-auto'>
-                {degree.short_name && <p className='text-xs font-bold text-[#30AD8F] uppercase tracking-[0.2em] mb-3'> {degree.short_name} </p>}
+                {degree.short_name && <p className='text-xs font-bold text-[#C45A2C] uppercase tracking-[0.2em] mb-3'> {degree.short_name} </p>}
                 <h1 className='text-3xl md:text-5xl font-bold text-gray-900 mb-6'> {degree.title} </h1>
                 {degree.description && <p className='text-gray-600 text-lg max-w-2xl leading-relaxed italic'> {degree.description} </p>}
               </div>
@@ -113,12 +113,12 @@ const DegreeContent = ({ degree, error, slug }) => {
           <div className='container mx-auto px-4 pt-16'>
             <div className='max-w-4xl mx-auto'>
               <div className='w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-gray-50 flex items-center justify-center mb-16'>
-                <img src={degree.cover_image || degree.featured_image || '/images/logo.png'} alt={degree.title} className={degree.cover_image || degree.featured_image ? 'w-full h-full object-cover' : 'w-1/3 h-auto object-contain opacity-50'} />
+                <img src={degree.cover_image || degree.featured_image || '/images/collegekhoj-mark.png'} alt={degree.title} className={degree.cover_image || degree.featured_image ? 'w-full h-full object-cover' : 'w-1/3 h-auto object-contain opacity-50'} />
               </div>
               {degree.content && ( <div className='mb-20'> <HTMLRenderer html={degree.content} /> </div> )}
               {degree.programs && degree.programs.length > 0 && (
                 <div className='mb-20'>
-                  <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#30AD8F] pl-4'> Available Programs </h2>
+                  <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#C45A2C] pl-4'> Available Programs </h2>
                   <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
                     {degree.programs.map((program) => ( <ProgramCard key={program.id} program={program} /> ))}
                   </div>
@@ -142,7 +142,7 @@ const DegreeContent = ({ degree, error, slug }) => {
           {degree.programs && degree.programs.length > 0 && (
             <div className='container mx-auto px-4 py-20'>
               <div className='max-w-4xl mx-auto'>
-                <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#30AD8F] pl-4'> Available Programs </h2>
+                <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#C45A2C] pl-4'> Available Programs </h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
                   {degree.programs.map((program) => ( <ProgramCard key={program.id} program={program} /> ))}
                 </div>

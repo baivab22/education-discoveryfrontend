@@ -1,8 +1,14 @@
 'use client'
 
-import React, { useEffect, useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight, BadgeCheck } from 'lucide-react'
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
+  MapPin
+} from 'lucide-react'
 import Loader from '@/ui/molecules/Loading'
 
 const RelatedColleges = ({ college }) => {
@@ -11,143 +17,169 @@ const RelatedColleges = ({ college }) => {
   const scrollContainerRef = useRef(null)
 
   useEffect(() => {
-    // Only run on client side
-    if (typeof window === 'undefined') return
-    getRelatedColleges()
-  }, [])
-
-  const getRelatedColleges = async () => {
-    setIsLoading(true)
-    try {
-      // Use direct fetch instead of server action to avoid SSR issues
-      const response = await fetch(
-        `${process.env.baseUrl}/college?page=1&limit=24`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          cache: 'no-store'
-        }
-      )
-
-      if (response.ok) {
-        const data = await response.json()
-        const collegesData =
-          data.items?.map((collegeItem) => ({
-            name: collegeItem.name,
-            location: `${collegeItem.address?.city || ''}, ${collegeItem.address?.district || ''}`,
-            description: collegeItem.description,
-            googleMapUrl: collegeItem.google_map_url,
-            instituteType: collegeItem.institute_type,
-            slug: collegeItem.slug,
-            collegeId: collegeItem.id,
-            collegeImage: collegeItem.featured_img,
-            logo: collegeItem.college_logo,
-            is_verified: collegeItem.is_verified
-          })) || []
-
-        // Filter out the current college
-        const filteredColleges = collegesData.filter(
-          (c) => c.collegeId !== college?.id && c.collegeId !== college?._id
+    const getRelatedColleges = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.baseUrl}/college?page=1&limit=24`,
+          {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' },
+            cache: 'no-store'
+          }
         )
-        setColleges(filteredColleges)
-      } else {
-        console.error('Failed to fetch colleges:', response.statusText)
+
+        if (!response.ok) throw new Error('Failed to load colleges')
+
+        const data = await response.json()
+        const items = (data.items || []).map((item) => {
+          const address = item.collegeAddress || item.address || {}
+          return {
+            id: item.id || item._id,
+            name: item.name,
+            location: [address.city, address.district]
+              .filter(Boolean)
+              .join(', '),
+            slug: item.slug,
+            image: item.featured_img || item.image,
+            logo: item.college_logo,
+            verified: item.is_verified
+          }
+        })
+
+        setColleges(
+          items.filter(
+            (item) => item.id !== college?.id && item.id !== college?._id
+          )
+        )
+      } catch (error) {
+        console.error('Error fetching colleges:', error)
         setColleges([])
+      } finally {
+        setIsLoading(false)
       }
-    } catch (error) {
-      console.error('Error fetching colleges:', error)
-      setColleges([])
-    } finally {
-      setIsLoading(false)
     }
+
+    getRelatedColleges()
+  }, [college?.id, college?._id])
+
+  const scroll = (direction) => {
+    if (!scrollContainerRef.current) return
+    scrollContainerRef.current.scrollBy({
+      left:
+        direction === 'left'
+          ? -scrollContainerRef.current.clientWidth * 0.8
+          : scrollContainerRef.current.clientWidth * 0.8,
+      behavior: 'smooth'
+    })
   }
 
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: -400,
-        behavior: 'smooth'
-      })
-    }
-  }
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: 400,
-        behavior: 'smooth'
-      })
-    }
-  }
+  if (!isLoading && colleges.length === 0) return null
 
   return (
-    <div className='flex flex-col max-w-[1600px] mx-auto mb-10 sm:mb-20 px-4 sm:px-8 md:px-16 lg:px-24'>
-      <h2 className='text-lg font-semibold text-gray-900 m-2 sm:m-4 text-center sm:text-left'>
-        Colleges you may like
-      </h2>
-      <div className='relative'>
-        {/* Left Arrow */}
-        <button
-          onClick={scrollLeft}
-          className='absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block'
-          aria-label='Scroll left'
-        >
-          <ChevronLeft className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
-
-        {/* Scrollable Container */}
-        <div
-          ref={scrollContainerRef}
-          className='flex overflow-x-auto gap-3 sm:gap-4 px-8 sm:px-12 scroll-smooth no-scrollbar'
-        >
-          {isLoading ? (
-            <div className='flex justify-center items-center w-full'>
-              <Loader fullPage={false} />
-            </div>
-          ) : (
-            colleges.map((college, index) => (
-              <Link
-                href={`/colleges/${college.slug}`}
-                key={index}
-                className='flex-shrink-0'
-              >
-                <div className='cursor-pointer p-2 sm:p-4 w-48 sm:w-56 md:w-64'>
-                  <div className='flex justify-center border-2 rounded-2xl sm:rounded-3xl items-center overflow-hidden mb-2 p-2 sm:p-4'>
-                    <img
-                      src={college.logo || '/images/logo.png'}
-                      alt={college.name}
-                      className='w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 object-contain'
-                    />
-                  </div>
-                  <div className='px-2 sm:px-4 pb-2 sm:pb-4 flex flex-col'>
-                    <h3 className='text-sm font-medium text-center line-clamp-2 text-gray-900 flex items-center justify-center gap-1'>
-                      {college.name}
-                      {college.is_verified && (
-                        <BadgeCheck className='w-3.5 h-3.5 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow-sm' />
-                      )}
-                    </h3>
-                    <p className='text-xs text-gray-500 text-center line-clamp-1 mt-1'>
-                      {college.location}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))
-          )}
+    <section className='border-y border-line bg-sand py-10 md:py-14'>
+      <div className='u-container'>
+        <div className='mb-5 flex items-end justify-between gap-4 sm:mb-7'>
+          <div>
+            <p className='eyebrow'>Keep exploring</p>
+            <h2 className='mt-2 font-display text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-3xl'>
+              Colleges to consider
+            </h2>
+            <p className='mt-2 max-w-xl text-sm leading-6 text-muted-foreground'>
+              Explore more institutions and compare the options that feel right
+              for you.
+            </p>
+          </div>
+          <div className='hidden shrink-0 gap-2 sm:flex'>
+            <button
+              type='button'
+              onClick={() => scroll('left')}
+              aria-label='Scroll colleges left'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronLeft className='h-5 w-5' aria-hidden />
+            </button>
+            <button
+              type='button'
+              onClick={() => scroll('right')}
+              aria-label='Scroll colleges right'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronRight className='h-5 w-5' aria-hidden />
+            </button>
+          </div>
         </div>
 
-        {/* Right Arrow */}
-        <button
-          onClick={scrollRight}
-          className='absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block'
-          aria-label='Scroll right'
-        >
-          <ChevronRight className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
+        {isLoading ? (
+          <div className='flex min-h-48 items-center justify-center border border-line bg-card'>
+            <Loader fullPage={false} />
+          </div>
+        ) : (
+          <div
+            ref={scrollContainerRef}
+            className='no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:gap-4'
+          >
+            {colleges.map((item) => (
+              <article
+                key={item.id || item.slug}
+                className='group w-[82vw] max-w-[320px] shrink-0 snap-start overflow-hidden border border-line bg-card transition-colors hover:border-brand/40'
+              >
+                <Link
+                  href={`/colleges/${item.slug}`}
+                  aria-label={`View ${item.name}`}
+                  className='block'
+                >
+                  <div className='relative aspect-[16/10] overflow-hidden bg-sand'>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image || '/images/cover-placeholder.svg'}
+                      alt={`${item.name} campus`}
+                      loading='lazy'
+                      className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]'
+                    />
+                    <span className='absolute bottom-3 left-3 grid h-12 w-12 place-items-center border border-line bg-card p-1.5'>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.logo || '/images/collegekhoj-mark.png'}
+                        alt=''
+                        className='h-full w-full object-contain'
+                        loading='lazy'
+                      />
+                    </span>
+                  </div>
+
+                  <div className='p-4'>
+                    <div className='flex items-start gap-1.5'>
+                      <h3 className='min-w-0 flex-1 line-clamp-2 font-display text-base font-semibold leading-5 text-ink transition-colors group-hover:text-brand'>
+                        {item.name}
+                      </h3>
+                      {item.verified && (
+                        <BadgeCheck
+                          className='mt-0.5 h-4 w-4 shrink-0 fill-brand stroke-card'
+                          aria-label='Verified institution'
+                        />
+                      )}
+                    </div>
+                    {item.location && (
+                      <p className='mt-2 flex items-center gap-1.5 text-sm text-muted-foreground'>
+                        <MapPin
+                          className='h-4 w-4 shrink-0 text-brand'
+                          aria-hidden
+                        />
+                        <span className='truncate'>{item.location}</span>
+                      </p>
+                    )}
+                    <span className='mt-4 inline-flex min-h-9 items-center gap-2 border-t border-line pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand'>
+                      View profile{' '}
+                      <ArrowRight className='h-4 w-4' aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 

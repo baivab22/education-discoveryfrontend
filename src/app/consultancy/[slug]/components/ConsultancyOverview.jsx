@@ -103,7 +103,7 @@ const ConsultancyOverview = ({ consultancy }) => {
       {visibleSections.length > 0 && (
         <aside className='w-full md:w-48 lg:w-56 md:sticky md:top-32 flex-shrink-0'>
           <div className='hidden md:flex items-center gap-2 mb-6'>
-            <div className='w-1 h-5 bg-[#0A6FA7] rounded-full' />
+            <div className='w-1 h-5 bg-[#1E7167] rounded-full' />
             <p className='text-sm font-medium text-gray-900'>Contents</p>
           </div>
           <ul className='flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-y-auto no-scrollbar pb-4 md:pb-0 border-b md:border-b-0 border-gray-100'>
@@ -113,16 +113,16 @@ const ConsultancyOverview = ({ consultancy }) => {
                 onClick={() => handleScroll(index)}
                 className={`text-sm font-medium cursor-pointer whitespace-nowrap px-4 py-2 md:px-0 md:py-2.5 transition-all relative group ${
                   activeSection === index
-                    ? 'text-[#0A6FA7]'
+                    ? 'text-[#1E7167]'
                     : 'text-gray-500 hover:text-gray-800'
                 }`}
               >
                 {section.name}
                 {activeSection === index && (
-                  <span className='absolute bottom-0 left-4 right-4 h-0.5 bg-[#0A6FA7] md:hidden' />
+                  <span className='absolute bottom-0 left-4 right-4 h-0.5 bg-[#1E7167] md:hidden' />
                 )}
                 {activeSection === index && (
-                  <span className='absolute left-[-12px] top-1/2 -translate-y-1/2 w-1 h-4 bg-[#0A6FA7] rounded-full hidden md:block' />
+                  <span className='absolute left-[-12px] top-1/2 -translate-y-1/2 w-1 h-4 bg-[#1E7167] rounded-full hidden md:block' />
                 )}
               </li>
             ))}
@@ -145,7 +145,7 @@ const ConsultancyOverview = ({ consultancy }) => {
               {hasMap && (
                 <div className='mb-6'>
                   <p className='text-sm font-medium text-gray-900 mb-4 flex items-center gap-2'>
-                    <span className='w-1 h-4 bg-[#30AD8F] rounded-full' />
+                    <span className='w-1 h-4 bg-[#C45A2C] rounded-full' />
                     Location Map
                   </p>
                   <div className='w-full h-44 rounded-2xl overflow-hidden border border-white bg-white'>
@@ -156,7 +156,7 @@ const ConsultancyOverview = ({ consultancy }) => {
               {hasAddress && (
                 <div>
                   <p className='text-sm font-medium text-gray-900 mb-4 flex items-center gap-2'>
-                    <span className='w-1 h-4 bg-[#0A6FA7] rounded-full' />
+                    <span className='w-1 h-4 bg-[#1E7167] rounded-full' />
                     Office Address
                   </p>
                   <div className='space-y-3'>
@@ -192,7 +192,7 @@ const ConsultancyOverview = ({ consultancy }) => {
             {hasMap && (
               <div className='mb-8'>
                 <p className='text-sm font-medium text-gray-900 mb-4 flex items-center gap-2'>
-                  <span className='w-1 h-4 bg-[#30AD8F] rounded-full' />
+                  <span className='w-1 h-4 bg-[#C45A2C] rounded-full' />
                   Location Map
                 </p>
                 <div className='w-full h-44 rounded-2xl overflow-hidden border border-white bg-white'>
@@ -203,7 +203,7 @@ const ConsultancyOverview = ({ consultancy }) => {
             {hasAddress && (
               <div>
                 <p className='text-sm font-medium text-gray-900 mb-4 flex items-center gap-2'>
-                  <span className='w-1 h-4 bg-[#0A6FA7] rounded-full' />
+                  <span className='w-1 h-4 bg-[#1E7167] rounded-full' />
                   Office Address
                 </p>
                 <div className='space-y-3'>

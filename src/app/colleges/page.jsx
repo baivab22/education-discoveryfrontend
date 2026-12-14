@@ -5,8 +5,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Body from './components/Body'
 
 export const metadata = {
-  title: 'Find Colleges in Nepal – Explore & Compare Top Institutions',
-  description: 'Discover and compare colleges across Nepal with verified information on courses, admissions, fees, and programs. Find the right college for your career path and make confident academic decisions.'
+  title: 'Colleges in Nepal: Search and Compare',
+  description:
+    'Search colleges across Nepal by name, location, affiliation and program. Review college profiles, available courses and admission information to compare your study options.'
 }
 
 const Page = () => {

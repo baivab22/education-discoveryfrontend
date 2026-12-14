@@ -21,16 +21,16 @@ const ProgramSection = ({ college }) => {
         Offered Programs
       </h2>
 
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6'>
+      <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8'>
         {college.collegeCourses.map((course, index) => (
           <div
             key={index}
-            className='group bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-all duration-300 flex flex-col justify-between'
+            className='group flex flex-col justify-between rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all duration-200 hover:border-[#1E7167]/20 hover:bg-white hover:shadow-md'
           >
             <div>
               <h3
                 onClick={() => handleDegree(course?.program?.title)}
-                className='text-base font-semibold text-gray-800 cursor-pointer group-hover:text-[#0A6FA7] transition-colors leading-snug mb-4'
+                className='text-base font-semibold text-gray-800 cursor-pointer group-hover:text-[#1E7167] transition-colors leading-snug mb-4'
               >
                 {course.program.title}
               </h3>
@@ -38,7 +38,7 @@ const ProgramSection = ({ college }) => {
             <button
               onClick={() => handleApply(course.id)}
               type='button'
-              className='w-full sm:w-max bg-[#0A6FA7] hover:bg-[#085e8a] text-white text-sm font-medium py-2.5 px-6 rounded-md transition-all active:scale-95 shadow-sm'
+              className='w-full sm:w-max bg-[#1E7167] hover:bg-[#175A52] text-white text-sm font-medium py-2.5 px-6 rounded-md transition-all active:scale-95 shadow-sm'
             >
               Apply Now
             </button>

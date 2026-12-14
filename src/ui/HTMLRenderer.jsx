@@ -35,7 +35,7 @@ const HTMLRenderer = ({ html, className, processTables = true }) => {
                 __html: processContent(html)
             }}
             className={cn(
-                'text-gray-600 leading-relaxed text-sm md:text-base selection:bg-[#0A6FA7]/10',
+                'text-gray-600 leading-relaxed text-sm md:text-base selection:bg-[#1E7167]/10',
 
                 // Headings
                 '[&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-gray-900 [&_h1]:mt-10 [&_h1]:mb-6',
@@ -53,7 +53,7 @@ const HTMLRenderer = ({ html, className, processTables = true }) => {
                 '[&_li>ul]:my-2 [&_li>ol]:my-2',
 
                 // Links
-                '[&_a]:text-[#0A6FA7] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#0A6FA7]/30 [&_a]:hover:decoration-[#0A6FA7] [&_a]:transition-all',
+                '[&_a]:text-[#1E7167] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#1E7167]/30 [&_a]:hover:decoration-[#1E7167] [&_a]:transition-all',
 
                 // Images & Media
                 '[&_img]:rounded-2xl [&_img]:shadow-md [&_img]:my-8 [&_img]:max-w-full [&_img]:h-auto',
@@ -68,10 +68,10 @@ const HTMLRenderer = ({ html, className, processTables = true }) => {
                 '[&_tr:hover]:bg-gray-50/50 [&_tr]:transition-colors',
 
                 // Blockquotes
-                '[&_blockquote]:border-l-4 [&_blockquote]:border-[#0A6FA7] [&_blockquote]:pl-6 [&_blockquote]:py-1 [&_blockquote]:my-8 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:bg-blue-50/30 [&_blockquote]:rounded-r-lg',
+                '[&_blockquote]:border-l-4 [&_blockquote]:border-[#1E7167] [&_blockquote]:pl-6 [&_blockquote]:py-1 [&_blockquote]:my-8 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_blockquote]:bg-blue-50/30 [&_blockquote]:rounded-r-lg',
 
                 // Code
-                '[&_code]:bg-gray-100 [&_code]:text-[#0A6FA7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_code]:font-mono',
+                '[&_code]:bg-gray-100 [&_code]:text-[#1E7167] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_code]:font-mono',
 
                 className
             )}

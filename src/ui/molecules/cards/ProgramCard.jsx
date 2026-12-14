@@ -1,72 +1,81 @@
 'use client'
 
 import Link from 'next/link'
-import { Clock, GraduationCap, Building2 } from 'lucide-react'
+import { ArrowUpRight, Building2, Clock } from 'lucide-react'
 
 const ProgramCard = ({ program }) => {
-    const slug = program.slug || program.slug
-    const universityNames = program.universities?.map(u => u.short_name || u.fullname).join(', ')
+  const slug = program.slug
+  const universityNames = program.universities
+    ?.map((university) => university.short_name || university.fullname)
+    .filter(Boolean)
+    .join(', ')
 
-    const detailHref = `/programs/${slug}`
+  return (
+    <Link href={`/programs/${slug}`} className='group block h-full'>
+      <article className='flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift'>
+        <div className='relative aspect-[16/9] overflow-hidden bg-sand'>
+          <img
+            src={
+              program.cover_image ||
+              program.featured_image ||
+              '/images/cover-placeholder.svg'
+            }
+            alt={program.title || 'Program'}
+            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+              program.cover_image || program.featured_image
+                ? ''
+                : 'p-12 opacity-50'
+            }`}
+          />
+          {program.programlevel?.title && (
+            <span className='absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1 text-xs font-semibold text-ink shadow-sm'>
+              {program.programlevel.title}
+            </span>
+          )}
+        </div>
 
-    return (
-        <Link href={detailHref} className='group'>
-            <article className='bg-white rounded-xl border border-gray-100 overflow-hidden flex flex-col hover:border-[#0A6FA7]/30 hover:shadow-xl hover:shadow-[#0A6FA7]/5 transition-all duration-300 h-full'>
-                <div className='aspect-[16/9] w-full bg-gray-50 flex items-center justify-center overflow-hidden relative'>
-                    <img
-                        src={program.cover_image || program.featured_image || '/images/logo.png'}
-                        alt={program.title}
-                        className={
-                            program.cover_image || program.featured_image
-                                ? 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
-                                : 'w-1/2 h-auto object-contain opacity-30 group-hover:scale-110 transition-transform duration-500'
-                        }
-                    />
-                    {program.programlevel?.title && (
-                        <div className='absolute top-3 left-3'>
-                            <span className='px-2 py-1 bg-white/90 backdrop-blur-sm text-[#0A6FA7] text-[10px] font-bold uppercase tracking-wider rounded border border-[#0A6FA7]/10'>
-                                {program.programlevel.title}
-                            </span>
-                        </div>
-                    )}
-                </div>
+        <div className='flex flex-1 flex-col p-5'>
+          {program.degrees?.length > 0 && (
+            <p className='mb-2 text-xs font-semibold text-brand'>
+              {program.degrees
+                .map((degree) => degree.short_name || degree.title)
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
+          <h2 className='line-clamp-2 font-display text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand'>
+            {program.title}
+          </h2>
 
-                <div className='p-5 flex flex-col flex-1'>
-                    <div className='flex-1'>
-                        {program.degrees?.length > 0 && (
-                            <p className='text-[10px] font-bold text-[#0A6FA7] uppercase tracking-widest mb-2 opacity-80'>
-                                {program.degrees.map((d) => d.short_name || d.title).join(' · ')}
-                            </p>
-                        )}
-                        <h2 className='text-lg font-bold text-gray-900 line-clamp-2 mb-3 group-hover:text-[#0A6FA7] transition-colors'>
-                            {program.title}
-                        </h2>
+          <div className='mt-4 space-y-2 text-sm text-muted-foreground'>
+            {universityNames && (
+              <p className='flex items-center gap-2'>
+                <Building2
+                  className='h-4 w-4 shrink-0 text-brand'
+                  aria-hidden
+                />
+                <span className='line-clamp-1'>{universityNames}</span>
+              </p>
+            )}
+            {program.duration && (
+              <p className='flex items-center gap-2'>
+                <Clock className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                <span>{program.duration}</span>
+              </p>
+            )}
+          </div>
 
-                        <div className='space-y-2 mb-5'>
-                            {universityNames && (
-                                <div className='flex items-center gap-2 text-gray-500 text-sm'>
-                                    <Building2 className='w-4 h-4 text-[#0A6FA7]' />
-                                    <span className='line-clamp-1'>{universityNames}</span>
-                                </div>
-                            )}
-                            {program.duration && (
-                                <div className='flex items-center gap-2 text-gray-500 text-sm'>
-                                    <Clock className='w-4 h-4 text-[#0A6FA7]' />
-                                    <span>{program.duration}</span>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className='pt-4 border-t border-gray-50 mt-auto'>
-                        <div className='flex items-center justify-center w-full py-2.5 rounded-lg text-sm font-bold text-[#0A6FA7] bg-[#0A6FA7]/5 group-hover:bg-[#0A6FA7] group-hover:text-white transition-all duration-300'>
-                            View Details
-                        </div>
-                    </div>
-                </div>
-            </article>
-        </Link>
-    )
+          <span className='mt-auto flex items-center justify-between border-t border-line pt-4 text-sm font-semibold text-brand'>
+            Explore program
+            <ArrowUpRight
+              className='h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
+              aria-hidden
+            />
+          </span>
+        </div>
+      </article>
+    </Link>
+  )
 }
 
 export default ProgramCard

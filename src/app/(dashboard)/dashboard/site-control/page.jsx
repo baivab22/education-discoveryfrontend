@@ -164,7 +164,7 @@ export default function SiteControlPage() {
         <div className='w-full'>
 
             {/* Header Section */}
-            <div className='sticky top-0 z-30 bg-[#F7F8FA] py-4'>
+            <div className='sticky top-0 z-30 bg-[#F3F7F6] py-4'>
                 <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-md shadow-sm border'>
                     {/* Search Bar */}
                     <SearchInput
@@ -175,7 +175,7 @@ export default function SiteControlPage() {
                     />
 
                     {/* Button */}
-                    <Button onClick={handleAdd} className="bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2">
+                    <Button onClick={handleAdd} className="bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2">
                         <Plus className="w-4 h-4" />
                         Add Configuration
                     </Button>

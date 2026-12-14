@@ -18,7 +18,7 @@ const CollegeTeach = ({ degree }) => {
           className='flex flex-col items-center md:items-start'
         >
           <h2 className='text-3xl font-bold text-gray-900 mb-8 flex items-center bg-gray-50/50 p-4 rounded-2xl w-full'>
-            <Building2 className='w-8 h-8 text-[#30AD8F] mr-4' />
+            <Building2 className='w-8 h-8 text-[#C45A2C] mr-4' />
             Colleges offering this course
           </h2>
 
@@ -35,7 +35,7 @@ const CollegeTeach = ({ degree }) => {
                 >
                   <Link href={`/colleges/${college.slug || college.slug}`}>
                     <div className='group bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300 flex items-center space-x-5 h-full'>
-                      <div className='w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gray-50 border border-gray-100 group-hover:border-[#30AD8F]/20 transition-colors'>
+                      <div className='w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gray-50 border border-gray-100 group-hover:border-[#C45A2C]/20 transition-colors'>
                         <img
                           src={college.college_logo || college.logo || '/images/collegePhoto.png'}
                           alt={college.name}
@@ -44,7 +44,7 @@ const CollegeTeach = ({ degree }) => {
                       </div>
 
                       <div className='flex-1'>
-                        <h3 className='font-bold text-gray-900 group-hover:text-[#0A70A7] transition-colors line-clamp-1'>
+                        <h3 className='font-bold text-gray-900 group-hover:text-[#1E7167] transition-colors line-clamp-1'>
                           {college.name}
                         </h3>
                       </div>

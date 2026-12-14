@@ -177,7 +177,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
       <div className='w-full max-w-md sm:max-w-lg md:max-w-xl mb-4 text-left'>
         <Link
           href='/'
-          className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0A6FA7] transition-colors font-medium'
+          className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E7167] transition-colors font-medium'
         >
           <FaArrowLeft className='w-3 h-3' />
           <span>Back to homepage</span>
@@ -190,7 +190,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
             {isLogin ? 'Sign In' : 'Sign Up'}
           </h2>
           <p className='mt-2 text-sm text-gray-500 font-medium'>
-            {isLogin ? 'Welcome back to Mero Uni' : 'Join our academic community'}
+            {isLogin ? 'Welcome back to CollegeKhoj' : 'Join our academic community'}
           </p>
         </div>
 
@@ -208,7 +208,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                       value='student'
                       checked={formData.role === 'student'}
                       onChange={handleChange}
-                      className='w-4 h-4 text-[#0A6FA7] border-gray-300 focus:ring-[#0A6FA7]'
+                      className='w-4 h-4 text-[#1E7167] border-gray-300 focus:ring-[#1E7167]'
                     />
                     <span className='text-sm font-medium text-gray-700'>Student</span>
                   </label>
@@ -219,7 +219,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                       value='agent'
                       checked={formData.role === 'agent'}
                       onChange={handleChange}
-                      className='w-4 h-4 text-[#0A6FA7] border-gray-300 focus:ring-[#0A6FA7]'
+                      className='w-4 h-4 text-[#1E7167] border-gray-300 focus:ring-[#1E7167]'
                     />
                     <span className='text-sm font-medium text-gray-700'>Partner</span>
                   </label>
@@ -240,7 +240,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                     value={formData.agent_experience}
                     onChange={handleChange}
                     rows={4}
-                    className={`w-full px-4 py-3 rounded-md border ${errors.agent_experience ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm resize-none`}
+                    className={`w-full px-4 py-3 rounded-md border ${errors.agent_experience ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm resize-none`}
                   />
                   {errors.agent_experience && <p className='text-red-500 text-[10px] ml-1'>{errors.agent_experience}</p>}
                 </div>
@@ -255,7 +255,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                   placeholder='Full Name'
                   value={formData.fullName}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-md border ${errors.fullName ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                  className={`w-full px-4 py-3 rounded-md border ${errors.fullName ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
                 />
                 {errors.fullName && <p className='text-red-500 text-[10px] ml-1'>{errors.fullName}</p>}
               </div>
@@ -271,7 +271,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
               placeholder='Email Address'
               value={formData.email}
               onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-md border ${errors.email ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+              className={`w-full px-4 py-3 rounded-md border ${errors.email ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
             />
             {errors.email && <p className='text-red-500 text-[10px] ml-1'>{errors.email}</p>}
           </div>
@@ -286,7 +286,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                 placeholder='Phone Number'
                 value={formData.phoneNo}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-md border ${errors.phoneNo ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                className={`w-full px-4 py-3 rounded-md border ${errors.phoneNo ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
                 maxLength={10}
               />
               {errors.phoneNo && <p className='text-red-500 text-[10px] ml-1'>{errors.phoneNo}</p>}
@@ -300,7 +300,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
               {isLogin && (
                 <Link
                   href='/forgot-password'
-                  className='text-xs font-bold text-[#0A6FA7] hover:underline'
+                  className='text-xs font-bold text-[#1E7167] hover:underline'
                 >
                   Forgot?
                 </Link>
@@ -313,7 +313,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                 placeholder='Password'
                 value={formData.password}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-md border ${errors.password ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                className={`w-full px-4 py-3 rounded-md border ${errors.password ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
               />
               <button
                 type='button'
@@ -334,7 +334,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                 name='education_level'
                 value={formData.education_level}
                 onChange={handleChange}
-                className='w-full px-4 py-3 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm bg-white'
+                className='w-full px-4 py-3 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm bg-white'
               >
                 <option value=''>Select Education Level</option>
                 <option value='upto_class_10'>Upto Class 10</option>
@@ -356,7 +356,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
                 value={formData.further_education_plan}
                 onChange={handleChange}
                 rows={3}
-                className='w-full px-4 py-3 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm resize-none'
+                className='w-full px-4 py-3 rounded-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm resize-none'
               />
             </div>
           )}
@@ -364,7 +364,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
           <button
             type='submit'
             disabled={signInFormMutation?.isPending}
-            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 mt-4 text-sm'
+            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 mt-4 text-sm'
           >
             {signInFormMutation?.isPending ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
           </button>
@@ -376,7 +376,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
           </span>
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className='text-[#0A6FA7] font-bold hover:underline transition-all'
+            className='text-[#1E7167] font-bold hover:underline transition-all'
           >
             {isLogin ? 'Sign Up' : 'Sign In'}
           </button>

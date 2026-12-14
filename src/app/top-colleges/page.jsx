@@ -8,22 +8,22 @@ import { getAllRankings } from './actions'
 import { Trophy, ChevronRight, GraduationCap, Building2 } from 'lucide-react'
 
 export const metadata = {
-  title: 'Top Colleges in Nepal | Compare Top Colleges',
+  title: 'College Rankings in Nepal',
   description:
-    'Find the Top colleges for Bachelor\u2019s, +2, Diploma & more. Compare courses, fees, rankings and admission process and find the best college for your future.',
+    'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.',
   openGraph: {
-    title: 'Top Colleges in Nepal | Compare Top Colleges',
+    title: 'College Rankings in Nepal',
     description:
-      'Find the Top colleges for Bachelor\u2019s, +2, Diploma & more. Compare courses, fees, rankings and admission process and find the best college for your future.',
+      'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.',
     url: 'https://merouni.com/top-colleges',
     type: 'website',
-    siteName: 'MeroUni'
+    siteName: 'CollegeKhoj'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top Colleges in Nepal | Compare Top Colleges',
+    title: 'College Rankings in Nepal',
     description:
-      'Find the Top colleges for Bachelor\u2019s, +2, Diploma & more. Compare courses, fees, rankings and admission process and find the best college for your future.'
+      'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.'
   }
 }
 
@@ -39,15 +39,16 @@ export default async function CollegeRankingsPage() {
         <div className='container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl'>
           {/* Hero Section */}
           <div className='text-center mb-12 md:mb-16'>
-            <div className='inline-flex items-center justify-center p-3 rounded-2xl bg-[#0A6FA7]/10 text-[#0A6FA7] mb-6'>
+            <div className='inline-flex items-center justify-center p-3 rounded-2xl bg-[#1E7167]/10 text-[#1E7167] mb-6'>
               <Trophy className='w-8 h-8' />
             </div>
             <h1 className='text-3xl md:text-5xl font-black text-gray-900 mb-4'>
-              College <span className='text-[#0A6FA7]'>Rankings</span>
+              College <span className='text-[#1E7167]'>Rankings</span>
             </h1>
             <p className='text-lg text-gray-600 max-w-2xl mx-auto'>
-              Compare top colleges in Nepal categorized by academic programs.
-              Find the best institution for your future career.
+              Browse college rankings in Nepal by academic program. Open a
+              ranking to view listed institutions, then explore college profiles
+              for available program and location details.
             </p>
           </div>
 
@@ -61,14 +62,14 @@ export default async function CollegeRankingsPage() {
                 return (
                   <div
                     key={degree.id}
-                    className='group bg-white rounded-3xl border border-gray-100 p-6 hover:border-[#0A6FA7] hover:shadow-2xl hover:shadow-[#0A6FA7]/10 transition-all duration-300'
+                    className='group bg-white rounded-3xl border border-gray-100 p-6 hover:border-[#1E7167] hover:shadow-2xl hover:shadow-[#1E7167]/10 transition-all duration-300'
                   >
                     <div className='flex items-start justify-between mb-6'>
                       <div className='flex items-center gap-3'>
-                        <div className='p-2 rounded-xl bg-gray-50 group-hover:bg-[#0A6FA7]/10 transition-colors'>
-                          <GraduationCap className='w-5 h-5 text-[#0A6FA7]' />
+                        <div className='p-2 rounded-xl bg-gray-50 group-hover:bg-[#1E7167]/10 transition-colors'>
+                          <GraduationCap className='w-5 h-5 text-[#1E7167]' />
                         </div>
-                        <h2 className='text-xl font-bold text-gray-900 group-hover:text-[#0A6FA7] transition-colors line-clamp-3 min-h-[4.5rem]'>
+                        <h2 className='text-xl font-bold text-gray-900 group-hover:text-[#1E7167] transition-colors line-clamp-3 min-h-[4.5rem]'>
                           {degree.title}
                         </h2>
                       </div>
@@ -89,7 +90,7 @@ export default async function CollegeRankingsPage() {
 
                     <Link
                       href={`/top-colleges/${group.slug || degree.slug || ''}`}
-                      className='inline-flex items-center justify-center w-full py-3 px-6 rounded-2xl bg-gray-50 text-[#0A6FA7] font-bold text-sm group-hover:bg-[#0A6FA7] group-hover:text-white transition-all duration-300'
+                      className='inline-flex items-center justify-center w-full py-3 px-6 rounded-2xl bg-gray-50 text-[#1E7167] font-bold text-sm group-hover:bg-[#1E7167] group-hover:text-white transition-all duration-300'
                     >
                       View All Rankings
                       <ChevronRight className='w-4 h-4 ml-2' />

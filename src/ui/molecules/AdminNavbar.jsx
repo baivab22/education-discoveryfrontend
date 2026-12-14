@@ -195,7 +195,7 @@ const AdminNavbar = ({ onMenuClick, searchQuery, setSearchQuery }) => {
   }
 
   return (
-    <div className='sticky top-0 z-40 bg-[#F7F8FA] flex items-center justify-between p-4 border-b border-gray-200'>
+    <div className='sticky top-0 z-40 bg-[#F3F7F6] flex items-center justify-between p-4 border-b border-gray-200'>
       {/* HEADING & MOBILE TOGGLE */}
       <div className='flex items-center gap-3'>
         <button

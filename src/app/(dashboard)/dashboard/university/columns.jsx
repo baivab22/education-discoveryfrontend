@@ -52,7 +52,7 @@ export const createColumns = ({
         const location = [data.city, data.state, data.country].filter(Boolean).join(', ')
         return (
           <div className='flex items-center gap-2 text-gray-500'>
-            <MapPin size={14} className="text-[#387cae]" />
+            <MapPin size={14} className="text-[#1E7167]" />
             <span className='text-sm font-medium'>{location || 'N/A'}</span>
           </div>
         )

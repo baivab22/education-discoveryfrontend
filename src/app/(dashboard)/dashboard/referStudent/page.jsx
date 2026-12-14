@@ -301,7 +301,7 @@ const ReferStudentPage = () => {
           <Button
             onClick={handleSubmit}
             disabled={loading}
-            className="bg-[#387cae] hover:bg-[#387cae]/90 text-white min-w-[140px] h-11"
+            className="bg-[#1E7167] hover:bg-[#1E7167]/90 text-white min-w-[140px] h-11"
           >
             {loading ? 'Submitting...' : <><Send size={16} className="mr-2" /> Submit All</>}
           </Button>
@@ -438,7 +438,7 @@ const ReferStudentPage = () => {
       <style jsx>{`
         .custom-scrollbar::-webkit-scrollbar { width: 5px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #D5E3E0; border-radius: 10px; }
       `}</style>
     </div>
   )

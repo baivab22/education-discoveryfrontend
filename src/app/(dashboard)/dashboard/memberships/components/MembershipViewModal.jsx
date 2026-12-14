@@ -27,7 +27,7 @@ import { CheckCircle2 } from 'lucide-react'
 
 const MEMBERSHIP_META = {
   PLUS2: { icon: Shield, label: '+2 / Grade 12', color: 'text-gray-600', bg: 'bg-gray-100' },
-  BACHELORS: { icon: Crown, label: "Bachelor's", color: 'text-[#387cae]', bg: 'bg-[#387cae]/10' },
+  BACHELORS: { icon: Crown, label: "Bachelor's", color: 'text-[#1E7167]', bg: 'bg-[#1E7167]/10' },
   GRADUATE: { icon: Gem, label: 'Graduate', color: 'text-purple-600', bg: 'bg-purple-50' }
 }
 
@@ -91,7 +91,7 @@ const MembershipViewModal = ({ isOpen, onClose, membership, optionLabels = {} })
     <Dialog isOpen={isOpen} onClose={onClose} className='max-w-2xl'>
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-xl font-bold text-gray-900 flex items-center gap-2'>
-          <BadgeCheck className='text-[#387cae]' size={22} />
+          <BadgeCheck className='text-[#1E7167]' size={22} />
           Membership Application
         </DialogTitle>
         <DialogClose onClick={onClose} />
@@ -115,7 +115,7 @@ const MembershipViewModal = ({ isOpen, onClose, membership, optionLabels = {} })
                   <p className='text-xs text-gray-400'>
                     Application #{membership.id}
                     {membership.reference_id && (
-                      <span className='ml-2 font-mono font-semibold text-[#387cae]'>
+                      <span className='ml-2 font-mono font-semibold text-[#1E7167]'>
                         {membership.reference_id}
                       </span>
                     )}
@@ -273,7 +273,7 @@ const MembershipViewModal = ({ isOpen, onClose, membership, optionLabels = {} })
                 href={membership.payment_proof_url}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex items-center gap-2 text-sm font-semibold text-[#387cae] hover:underline'
+                className='inline-flex items-center gap-2 text-sm font-semibold text-[#1E7167] hover:underline'
               >
                 <CheckCircle2 size={16} />
                 View uploaded proof

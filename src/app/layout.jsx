@@ -1,4 +1,4 @@
-import { Poppins } from 'next/font/google'
+import { DM_Sans, Bricolage_Grotesque } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { Toaster } from '@/ui/shadcn/toaster'
@@ -7,53 +7,117 @@ import ReactQueryContainer from '@/container/HOC/ReactQueryContainer'
 import BProgressProvider from '../ui/molecules/BProgressProvider'
 import StickyBottomAd from '@/components/Frontpage/StickyBottomAd'
 
-const poppins = Poppins({
-  variable: '--font-poppins',
+const dmSans = DM_Sans({
+  variable: '--font-dm-sans',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700']
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800']
 })
 
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-display',
+  subsets: ['latin'],
+  display: 'swap'
+})
+
+export const viewport = {
+  themeColor: '#0d4f48',
+  width: 'device-width',
+  initialScale: 1
+}
+
 export const metadata = {
+  metadataBase: new URL('https://merouni.com'),
   title: {
-    default: 'MeroUni | Your Education Path',
-    template: '%s | MeroUni'
+    default: 'Colleges, Courses & Scholarships in Nepal',
+    template: '%s | CollegeKhoj'
   },
-  description: 'MeroUni is Nepal\'s leading education platform to search, compare, and choose colleges, courses, and scholarships.',
+  applicationName: 'CollegeKhoj',
+  description:
+    'Search colleges, universities, schools, courses, scholarships and admissions in Nepal. Compare study options by location, program and institution with CollegeKhoj.',
+  keywords: [
+    'CollegeKhoj',
+    'colleges in Nepal',
+    'courses in Nepal',
+    'scholarships in Nepal',
+    'college admissions Nepal'
+  ],
   openGraph: {
-    title: 'MeroUni | Search, Compare and Choose Your Best Education Path',
-    description: 'Explore Nepal’s colleges, courses, scholarships and education opportunities on Merouni.',
+    title: 'Search Colleges, Courses and Scholarships in Nepal',
+    description:
+      'Find colleges, universities, schools, degree programs, scholarships and admission information across Nepal.',
     url: 'https://merouni.com',
-    siteName: 'MeroUni',
+    siteName: 'CollegeKhoj',
     images: [
       {
-        url: 'https://merouni.com/images/logo.png',
+        url: 'https://merouni.com/images/og-collegekhoj.png',
         width: 1200,
         height: 630,
-        alt: 'MeroUni Logo',
-      },
+        alt: 'CollegeKhoj — Find the college that fits the life you want'
+      }
     ],
     locale: 'en_US',
-    type: 'website',
+    type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MeroUni | Your Education Path',
-    description: 'Explore Nepal’s colleges, courses, scholarships and education opportunities on Merouni.',
-    images: ['https://merouni.com/images/logo.png'],
+    title: 'Education Directory for Nepal',
+    description:
+      'Search colleges, courses, scholarships and education opportunities across Nepal with CollegeKhoj.',
+    images: ['https://merouni.com/images/og-collegekhoj.png']
   },
   icons: {
-    icon: '/faviconnew.png',
-  },
+    icon: '/faviconnew.png'
+  }
 }
 
 export default function RootLayout({ children }) {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://merouni.com/#organization',
+        name: 'CollegeKhoj',
+        url: 'https://merouni.com',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://merouni.com/images/collegekhoj-logo.svg'
+        },
+        description:
+          'Explore colleges, courses, scholarships and education opportunities across Nepal.'
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://merouni.com/#website',
+        name: 'CollegeKhoj',
+        url: 'https://merouni.com',
+        publisher: { '@id': 'https://merouni.com/#organization' },
+        inLanguage: 'en'
+      }
+    ]
+  }
+
   return (
     <html lang='en'>
-      <body className={`${poppins.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body
+        className={`${dmSans.variable} ${bricolage.variable} font-sans antialiased`}
+        suppressHydrationWarning
+      >
+        <a
+          href='#page-content'
+          className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-card focus:px-4 focus:py-3 focus:text-ink focus:shadow-panel focus:ring-2 focus:ring-brand'
+        >
+          Skip to content
+        </a>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ReduxProvider>
           <ReactQueryContainer>
             <BProgressProvider>
-              <main>{children}</main>
+              <div id='page-content'>{children}</div>
             </BProgressProvider>
             <Toaster />
             <StickyBottomAd />

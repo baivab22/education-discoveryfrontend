@@ -34,12 +34,12 @@ const CategoryGrid = ({ categories, onCategoryClick, loading }) => {
       {/* Unlisted/Others Card for materials without category */}
       <div
         onClick={() => onCategoryClick({ id: 'unlisted', name: 'Unlisted' })}
-        className='group relative bg-white border-2 border-dashed border-gray-200 hover:border-[#0A70A7] hover:bg-blue-50/30 rounded-2xl overflow-hidden transition-all p-6 flex flex-col items-center text-center cursor-pointer'
+        className='group relative bg-white border-2 border-dashed border-gray-200 hover:border-[#1E7167] hover:bg-blue-50/30 rounded-2xl overflow-hidden transition-all p-6 flex flex-col items-center text-center cursor-pointer'
       >
-        <div className='w-20 h-20 mb-6 bg-gray-100 group-hover:bg-[#0A70A7] group-hover:rotate-6 rounded-3xl flex items-center justify-center transition-all duration-300'>
+        <div className='w-20 h-20 mb-6 bg-gray-100 group-hover:bg-[#1E7167] group-hover:rotate-6 rounded-3xl flex items-center justify-center transition-all duration-300'>
           <Plus className='w-8 h-8 text-gray-400 group-hover:text-white' />
         </div>
-        <h2 className='text-xl font-bold text-gray-800 mb-2 group-hover:text-[#0A70A7]'>
+        <h2 className='text-xl font-bold text-gray-800 mb-2 group-hover:text-[#1E7167]'>
           Other Materials
         </h2>
         <p className='text-sm text-gray-500'>

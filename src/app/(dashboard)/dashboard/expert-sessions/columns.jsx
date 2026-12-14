@@ -15,7 +15,7 @@ export const createColumns = ({ handleView, handleDelete, handleStatusUpdate }) 
         accessorKey: 'phone',
         cell: ({ getValue }) => (
             <span className="inline-flex items-center gap-1.5 text-gray-700">
-                <Phone className="w-3.5 h-3.5 text-[#0A6FA7]" />
+                <Phone className="w-3.5 h-3.5 text-[#1E7167]" />
                 {getValue() || '-'}
             </span>
         )
@@ -25,8 +25,8 @@ export const createColumns = ({ handleView, handleDelete, handleStatusUpdate }) 
         accessorKey: 'desired_course',
         cell: ({ getValue }) => (
             <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-[#30AD8F]" />
-                <span className="font-semibold text-[#0A6FA7]">{getValue() || '-'}</span>
+                <GraduationCap className="w-3.5 h-3.5 text-[#C45A2C]" />
+                <span className="font-semibold text-[#1E7167]">{getValue() || '-'}</span>
             </span>
         )
     },

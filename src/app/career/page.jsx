@@ -56,11 +56,11 @@ const FilterSection = React.memo(function FilterSection({
           value={localSearch}
           onChange={handleInputChange}
           placeholder={`Search ${title.toLowerCase()}...`}
-          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#0A70A7] focus:border-[#0A70A7] transition-all'
+          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#1E7167] focus:border-[#1E7167] transition-all'
         />
         {isLoading && (
           <div className='absolute right-3'>
-            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#0A70A7]'></div>
+            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#1E7167]'></div>
           </div>
         )}
       </div>
@@ -79,7 +79,7 @@ const FilterSection = React.memo(function FilterSection({
                 type='checkbox'
                 checked={selectedValues.includes(opt.id?.toString())}
                 onChange={() => onCheckboxChange(opt.id?.toString())}
-                className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+                className='w-4 h-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167] transition-all cursor-pointer'
               />
               <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
                 {opt.title}
@@ -236,15 +236,15 @@ const CareerPage = () => {
           <div className='flex-1 space-y-6 w-full'>
             <div className='flex items-center gap-4 mb-2'>
               <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
-                Explore Careers
+                Career opportunities in Nepal
               </h1>
-              <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
+              <span className='bg-blue-50 text-[#1E7167] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
                 {pagination.totalCount || '0'} Results
               </span>
             </div>
 
-            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative w-full group'>
-              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
+            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 relative w-full group'>
+              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
               <input
                 type='text'
                 value={searchTerm}
@@ -254,7 +254,7 @@ const CareerPage = () => {
               />
               <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
                 {isSearching && (
-                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]'></div>
                 )}
                 {searchTerm && (
                   <button
@@ -305,8 +305,8 @@ const CareerPage = () => {
             {!loading && (
               <div className='mb-8 px-2'>
                 <p className='text-sm text-gray-500 font-semibold'>
-                  Showing <span className='text-gray-900'>{careers.length}</span>{' '}
-                  of{' '}
+                  Showing{' '}
+                  <span className='text-gray-900'>{careers.length}</span> of{' '}
                   <span className='text-gray-900'>{pagination.totalCount}</span>{' '}
                   results
                 </p>
@@ -356,13 +356,13 @@ const CareerPage = () => {
                         />
                         <div className='absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500' />
                         <div className='absolute bottom-4 left-4'>
-                          <span className='bg-white/90 backdrop-blur-md text-[#0A70A7] px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider'>
+                          <span className='bg-white/90 backdrop-blur-md text-[#1E7167] px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider'>
                             {career.category?.title || 'Open Role'}
                           </span>
                         </div>
                       </div>
                       <div className='p-8 flex flex-col h-[240px]'>
-                        <h2 className='text-xl font-bold text-gray-900 mb-3 group-hover:text-[#0A6FA7] transition-all line-clamp-2 leading-tight'>
+                        <h2 className='text-xl font-bold text-gray-900 mb-3 group-hover:text-[#1E7167] transition-all line-clamp-2 leading-tight'>
                           {career.title}
                         </h2>
                         <p className='text-gray-500 text-sm mb-6 line-clamp-3 leading-relaxed font-medium'>
@@ -370,7 +370,7 @@ const CareerPage = () => {
                         </p>
 
                         <div className='mt-auto flex items-center justify-between pt-6 border-t border-gray-50'>
-                           <div className='flex flex-col'>
+                          <div className='flex flex-col'>
                             <span className='text-[10px] uppercase tracking-widest font-bold text-gray-400'>
                               Posted
                             </span>
@@ -389,16 +389,16 @@ const CareerPage = () => {
                                 Applied
                               </span>
                             ) : (
-                                <button 
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    setSelectedCareer(career);
-                                    setApplyModalOpen(true);
-                                  }}
-                                  className='px-5 py-1.5 bg-[#0A70A7] text-white rounded-full text-[11px] font-bold hover:bg-[#0A70A7]/90 transition-all uppercase tracking-wider'
-                                >
-                                  Apply
-                                </button>
+                              <button
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  setSelectedCareer(career)
+                                  setApplyModalOpen(true)
+                                }}
+                                className='px-5 py-1.5 bg-[#1E7167] text-white rounded-full text-[11px] font-bold hover:bg-[#1E7167]/90 transition-all uppercase tracking-wider'
+                              >
+                                Apply
+                              </button>
                             )}
                           </div>
                         </div>
@@ -407,15 +407,15 @@ const CareerPage = () => {
                   ))}
                 </div>
 
-                  <div className='mt-20 flex justify-center'>
-                    <div className='bg-white px-8 py-4 rounded-[24px] shadow-sm border border-gray-100'>
-                      <Pagination
-                        currentPage={pagination.currentPage}
-                        totalPages={pagination.totalPages}
-                        onPageChange={handlePageChange}
-                      />
-                    </div>
+                <div className='mt-20 flex justify-center'>
+                  <div className='bg-white px-8 py-4 rounded-[24px] shadow-sm border border-gray-100'>
+                    <Pagination
+                      currentPage={pagination.currentPage}
+                      totalPages={pagination.totalPages}
+                      onPageChange={handlePageChange}
+                    />
                   </div>
+                </div>
               </>
             )}
           </div>

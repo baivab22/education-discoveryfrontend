@@ -376,12 +376,12 @@ export default function UsersManager() {
 
   return (
     <div className='w-full'>
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3'>
           <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3'>
             <div className='flex items-center gap-3 shrink-0'>
-              <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                <UserCircle size={17} className='text-[#387cae]' strokeWidth={2} />
+              <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                <UserCircle size={17} className='text-[#1E7167]' strokeWidth={2} />
               </div>
               <div>
                 <p className='text-sm font-bold text-gray-800'>Users</p>
@@ -408,7 +408,7 @@ export default function UsersManager() {
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
                   placeholder='Search users…'
-                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                 />
               </div>
               <div className='shrink-0 w-full sm:w-auto'>
@@ -433,7 +433,7 @@ export default function UsersManager() {
               </Button>
               <Button
                 onClick={handleAddClick}
-                className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 w-full sm:w-auto'
+                className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 w-full sm:w-auto'
               >
                 <Plus className='w-4 h-4' />
                 Add User
@@ -443,7 +443,7 @@ export default function UsersManager() {
         </div>
 
         <div className='mt-2 flex items-center gap-2 px-1'>
-          <div className='w-1 h-1 rounded-full bg-[#387cae]' />
+          <div className='w-1 h-1 rounded-full bg-[#1E7167]' />
           <p className='text-[11px] font-medium text-slate-500 italic'>
             Note: Manage School/College and consultancy edits from their own
             respective pages.
@@ -592,7 +592,7 @@ export default function UsersManager() {
                   <select
                     value={getSelectedRole()}
                     onChange={(e) => handleRoleChange(e.target.value)}
-                    className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#387cae] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
+                    className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E7167] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
                     required
                   >
                     <option value='student'>Student</option>
@@ -625,7 +625,7 @@ export default function UsersManager() {
               type='submit'
               form='user-form'
               disabled={isSubmitting}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white min-w-[120px]'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white min-w-[120px]'
             >
               {isSubmitting ? (
                 <span className='flex items-center gap-2'>

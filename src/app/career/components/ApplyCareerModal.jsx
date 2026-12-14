@@ -114,7 +114,7 @@ export default function ApplyCareerModal({ isOpen, onClose, careerId, careerTitl
                             <Button type="button" variant="outline" className="mr-3" onClick={onClose}>
                                 Cancel
                             </Button>
-                            <Button type="submit" disabled={loading} className="bg-[#0A6FA7] hover:bg-[#0A6FA7]/90 text-white">
+                            <Button type="submit" disabled={loading} className="bg-[#1E7167] hover:bg-[#1E7167]/90 text-white">
                                 {loading ? 'Submitting...' : 'Submit Application'}
                             </Button>
                         </div>

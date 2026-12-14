@@ -26,7 +26,7 @@ const ImageSection = ({ college, loading }) => {
               />
             )}
           </div>
-          <div className='flex flex-row bg-[#30AD8F] bg-opacity-5 h-[110px] justify-center items-center p-0 mt-4 sm:mt-0'>
+          <div className='flex flex-row bg-[#C45A2C] bg-opacity-5 h-[110px] justify-center items-center p-0 mt-4 sm:mt-0'>
             {/* <div className='w-[100px] h-[100px] md:h-[150px] md:w-[150px] bg-slate-400 rounded-full flex justify-center items-center overflow-hidden'>
                        {loading ? (
                          <div
@@ -61,7 +61,7 @@ const ImageSection = ({ college, loading }) => {
 
         {/* college all details */}
         <div className='sm:px-24 px-12 mt-8  w-full'>
-          <div className='bg-[#30AD8F] bg-opacity-10 text-black rounded-md flex items-center justify-center md:flex-wrap flex-col md:flex-row sm:justify-between md:justify-around md:gap-10 mb-8  items-left w-full l:w-[80%] gap-6 lg:gap-6 p-7 '>
+          <div className='bg-[#C45A2C] bg-opacity-10 text-black rounded-md flex items-center justify-center md:flex-wrap flex-col md:flex-row sm:justify-between md:justify-around md:gap-10 mb-8  items-left w-full l:w-[80%] gap-6 lg:gap-6 p-7 '>
             <div className='flex flex-col items-center gap-2 text-center '>
               <FaUniversity size={30} />
               <p className='md:max-w-36 sm:text-base text-xs font-semibold'>
@@ -114,7 +114,7 @@ const ImageSection = ({ college, loading }) => {
           </div>
         </div>
 
-        <div className='space-y-4 text-[#b0b2c3] fixed left-8 top-[30%] md:-translate-y-1 bg-white p-2 rounded-md flex items-center flex-col'>
+        <div className='space-y-4 text-[#8FA7A2] fixed left-8 top-[30%] md:-translate-y-1 bg-white p-2 rounded-md flex items-center flex-col'>
           <div className='text-black font-bold text-sm'>Share</div>
           <img src='/images/fb.png' alt='Facebook' className='w-6' />
           <img src='/images/insta.png' alt='Instagram' className='w-6' />

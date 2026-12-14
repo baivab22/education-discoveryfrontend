@@ -1,13 +1,12 @@
-
-
 import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 import Header from '../../components/Frontpage/Header'
 import Body from './components/Body'
 
 export const metadata = {
-  title: 'Find Schools in Nepal – Search & Compare Schools | MeroUni',
-  description: 'Explore verified schools across Nepal with details on programs, locations, admissions, and more. Search and compare top schools to make informed choices for your child’s education.'
+  title: 'Schools in Nepal: Search by Location and Level',
+  description:
+    'Find schools across Nepal and narrow your search by location, school level and other available profile details. Compare school information to shortlist options for your family.'
 }
 
 const page = () => {

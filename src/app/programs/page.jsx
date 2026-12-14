@@ -5,19 +5,20 @@ import Footer from '@/components/Frontpage/Footer'
 import Body from './components/Body'
 
 export const metadata = {
-    title: 'Explore Courses in Nepal – Search & Compare Programs | MeroUni',
-    description: 'Discover a wide range of course programs in Nepal with details on subjects, eligibility, fees, and college options. Find the right academic pathway for your future at MeroUni.'
+  title: 'Courses and Degree Programs in Nepal',
+  description:
+    'Search academic programs offered in Nepal by subject, degree and discipline. Review course details and discover colleges or universities associated with each program.'
 }
 
 const ProgramsPage = () => {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            <Body />
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      <Body />
+      <Footer />
+    </>
+  )
 }
 
 export default ProgramsPage

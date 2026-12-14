@@ -28,7 +28,7 @@ const TipTapEditor = dynamic(() => import('@/ui/shadcn/tiptap-editor'), { ssr: f
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className="flex items-center gap-3 mb-6">
-    <div className="w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20">
+    <div className="w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20">
       <Icon size={20} />
     </div>
     <div>
@@ -399,11 +399,11 @@ export default function CourseForm() {
 
   return (
     <div className='w-full'>
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-              <BookOpen size={17} className='text-[#387cae]' strokeWidth={2} />
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+              <BookOpen size={17} className='text-[#1E7167]' strokeWidth={2} />
             </div>
             <div>
               <p className='text-sm font-bold text-gray-800'>Courses</p>
@@ -430,7 +430,7 @@ export default function CourseForm() {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search courses…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <Button
@@ -441,7 +441,7 @@ export default function CourseForm() {
                 setFacSearch('')
                 setHasSelectedFac(false)
               }}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
             >
               <Plus className='w-4 h-4' />
               Add Course
@@ -459,7 +459,7 @@ export default function CourseForm() {
       <Dialog isOpen={isOpen} onClose={handleModalClose} className='max-w-6xl'>
         <DialogHeader className="bg-white border-b border-gray-100 p-6">
           <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <Layers className="text-[#387cae]" size={24} />
+            <Layers className="text-[#1E7167]" size={24} />
             {editing ? 'Edit Course' : 'Create New Course'}
           </DialogTitle>
           <DialogClose onClick={handleModalClose} />
@@ -664,7 +664,7 @@ export default function CourseForm() {
                   handleSubmit(onSubmit)();
                 }}
                 disabled={submitting}
-                className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+                className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
               >
                 {submitting ? (
                   <>
@@ -704,7 +704,7 @@ export default function CourseForm() {
           </DialogHeader>
           {loadingView ? (
             <div className='flex justify-center items-center h-48'>
-              <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-[#387cae]' />
+              <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-[#1E7167]' />
             </div>
           ) : viewCourseData ? (
             <div className='flex-1 overflow-y-auto p-6 space-y-5'>

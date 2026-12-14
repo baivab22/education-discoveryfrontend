@@ -23,7 +23,7 @@ const GoogleMap = ({ mapUrl }) => {
       href={mapUrl}
       target='_blank'
       rel='noopener noreferrer'
-      className='inline-flex items-center gap-2 px-4 py-2.5 bg-[#0A6FA7] hover:bg-[#085e8a] text-white text-sm font-medium rounded-xl transition-all shadow-sm active:scale-95'
+      className='inline-flex items-center gap-2 px-4 py-2.5 bg-[#1E7167] hover:bg-[#175A52] text-white text-sm font-medium rounded-xl transition-all shadow-sm active:scale-95'
     >
       <MapPin className='w-4 h-4' />
       View on Map

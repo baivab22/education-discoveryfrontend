@@ -43,7 +43,7 @@ const FilterSection = React.memo(function FilterSection({
               type='checkbox'
               checked={selectedValues.includes(opt.id)}
               onChange={() => onCheckboxChange(opt.id)}
-              className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+              className='w-4 h-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167] transition-all cursor-pointer'
             />
             <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
               {opt.label}
@@ -167,14 +167,14 @@ const SkillCoursesPage = () => {
                 <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
                   Short-Term Courses
                 </h1>
-                <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
+                <span className='bg-blue-50 text-[#1E7167] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
                   {pagination.totalCount || courses.length} Results
                 </span>
               </div>
 
               <div className='flex items-stretch gap-3 w-full'>
-                <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative group'>
-                  <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
+                <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 relative group'>
+                  <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
                   <input
                     type='text'
                     value={searchTerm}
@@ -184,7 +184,7 @@ const SkillCoursesPage = () => {
                   />
                   <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
                     {isSearching && (
-                      <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+                      <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]'></div>
                     )}
                     {searchTerm && (
                       <button
@@ -199,7 +199,7 @@ const SkillCoursesPage = () => {
 
                 <button
                   onClick={() => setShowMobileFilters(true)}
-                  className='lg:hidden px-4 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#0A70A7] hover:border-[#0A70A7] transition-all flex items-center justify-center shrink-0'
+                  className='lg:hidden px-4 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#1E7167] hover:border-[#1E7167] transition-all flex items-center justify-center shrink-0'
                   aria-label='Open Filters'
                 >
                   <SlidersHorizontal className='w-5 h-5' />
@@ -311,7 +311,7 @@ const SkillCoursesPage = () => {
               </div>
               <div className='flex items-center gap-4'>
                 <button
-                  className='text-[#0A70A7] font-bold text-xs uppercase tracking-wider'
+                  className='text-[#1E7167] font-bold text-xs uppercase tracking-wider'
                   onClick={() => {
                     clearFilters()
                     setShowMobileFilters(false)

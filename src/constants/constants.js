@@ -1,5 +1,5 @@
-export const THEME_BLUE = '#387cae';
-export const THEME_GREEN = '#31AD8F';
+export const THEME_BLUE = '#1E7167';
+export const THEME_GREEN = '#C45A2C';
 
 export const APP_ROLES = {
   admin: 'admin',

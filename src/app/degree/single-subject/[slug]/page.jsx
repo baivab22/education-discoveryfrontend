@@ -6,9 +6,9 @@ export async function generateMetadata({ params }) {
     const { slug } = await params
     try {
         const course = await getCourseBySlug(slug)
-        if (!course) return { title: 'Degree Subject | MeroUni' }
+        if (!course) return { title: 'Degree Subject' }
 
-        const title = `${course.title} (${course.code || ''}) | MeroUni`
+        const title = `${course.title} (${course.code || ''})`
         const description = stripHtml(course.description || '').substring(0, 160)
 
         return {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
                 description: description,
                 url: `https://merouni.com/degree/single-subject/${slug}`,
                 type: 'website',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary',
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Degree Subject | MeroUni' }
+        return { title: 'Degree Subject' }
     }
 }
 

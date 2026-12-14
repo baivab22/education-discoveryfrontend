@@ -386,7 +386,7 @@ export default function SiteControlEditModal({
                                 type='button'
                                 variant='outline'
                                 onClick={addFaq}
-                                className='w-full border-dashed border-2 hover:border-[#387cae] hover:text-[#387cae] flex items-center justify-center gap-2'
+                                className='w-full border-dashed border-2 hover:border-[#1E7167] hover:text-[#1E7167] flex items-center justify-center gap-2'
                               >
                                 <Plus size={16} />
                                 Add FAQ Item
@@ -426,7 +426,7 @@ export default function SiteControlEditModal({
             type='submit'
             form='site-control-edit-form'
             disabled={saving}
-            className='bg-[#387cae] hover:bg-[#387cae]/90 text-white min-w-[120px]'
+            className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white min-w-[120px]'
           >
             {saving ? 'Processing...' : 'Save Configuration'}
           </Button>

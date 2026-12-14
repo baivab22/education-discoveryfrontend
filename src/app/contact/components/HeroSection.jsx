@@ -11,11 +11,12 @@ export default function ContactHeroSection() {
           className='max-w-3xl'
         >
           <h1 className='text-4xl md:text-5xl font-bold text-gray-900 mb-6'>
-            Let's start a <span className='text-[#387cae]'>conversation</span>
+            Contact <span className='text-[#1E7167]'>CollegeKhoj</span>
           </h1>
           <p className='text-gray-600 text-lg md:text-xl leading-relaxed max-w-2xl'>
-            We're here to help and answer any questions you may have.
-            Whether you have a question about features, pricing, or anything else, our team is ready to answer all your questions.
+            Send an enquiry about college listings, education resources,
+            partnerships or website support. Use the contact details and form
+            below to reach the CollegeKhoj team.
           </p>
         </motion.div>
       </div>

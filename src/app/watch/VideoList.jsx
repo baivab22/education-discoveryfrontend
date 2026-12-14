@@ -54,11 +54,11 @@ const FilterSection = React.memo(function FilterSection({
           value={localSearch}
           onChange={handleInputChange}
           placeholder={`Search ${title.toLowerCase()}...`}
-          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#0A70A7] focus:border-[#0A70A7] transition-all'
+          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#1E7167] focus:border-[#1E7167] transition-all'
         />
         {isLoading && (
           <div className='absolute right-3'>
-            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#0A70A7]'></div>
+            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#1E7167]'></div>
           </div>
         )}
       </div>
@@ -77,7 +77,7 @@ const FilterSection = React.memo(function FilterSection({
                 type='checkbox'
                 checked={selectedValues.includes(opt.id?.toString())}
                 onChange={() => onCheckboxChange(opt.id?.toString())}
-                className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+                className='w-4 h-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167] transition-all cursor-pointer'
               />
               <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
                 {opt.title}
@@ -232,13 +232,13 @@ export default function VideoList({ initialData }) {
               <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
                 Watch Videos
               </h1>
-              <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
+              <span className='bg-blue-50 text-[#1E7167] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
                 {pagination.totalCount || '0'} Results
               </span>
             </div>
 
-            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative w-full group'>
-              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
+            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 relative w-full group'>
+              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
               <input
                 type='text'
                 value={searchTerm}
@@ -248,7 +248,7 @@ export default function VideoList({ initialData }) {
               />
               <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
                 {isSearching && (
-                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]'></div>
                 )}
                 {searchTerm && (
                   <button
@@ -365,13 +365,13 @@ export default function VideoList({ initialData }) {
                           </div>
                         </div>
                         <div className='absolute bottom-4 left-4'>
-                          <span className='bg-[#0A70A7] text-white px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider backdrop-blur-md bg-opacity-80'>
+                          <span className='bg-[#1E7167] text-white px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider backdrop-blur-md bg-opacity-80'>
                             {video.category?.title || 'Video'}
                           </span>
                         </div>
                       </div>
                       <div className='p-6'>
-                        <h2 className='text-lg font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-[#0A70A7] transition-all leading-tight'>
+                        <h2 className='text-lg font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-[#1E7167] transition-all leading-tight'>
                           {video.title}
                         </h2>
                         {video.description && (

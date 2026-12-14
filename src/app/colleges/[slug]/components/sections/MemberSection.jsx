@@ -30,99 +30,111 @@ const MemberSection = ({ validMembers }) => {
 
   return (
     <>
-      <div className='bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm'>
-        <div className='flex items-center gap-3 mb-8'>
-          <div className='w-1.5 h-8 bg-[#30AD8F] rounded-full' />
-          <h2 className='text-2xl font-bold text-gray-900'>Our Team</h2>
-        </div>
+      <section className='border border-line bg-card p-5 sm:p-7'>
+        <p className='eyebrow'>People</p>
+        <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+          College team
+        </h2>
 
-        <div className='flex overflow-x-auto md:grid md:grid-cols-2 gap-4 md:gap-6 no-scrollbar pb-4 -mx-2 px-2 md:mx-0 md:px-0'>
+        <div className='mt-5 grid gap-3 sm:grid-cols-2'>
           {validMembers.map((member, index) => (
             <div
               key={index}
-              className='flex-shrink-0 w-[85vw] md:w-auto group bg-gray-50 border border-gray-100 rounded-2xl p-6 hover:shadow-xl transition-all duration-500 hover:border-[#30AD8F]/30 h-auto'
+              className='group min-w-0 border border-line bg-paper p-4 transition-colors hover:border-brand/50 sm:p-5'
             >
               {/* Member Name */}
-              {
-                member.image_url ? (
-                  <div className='flex items-center gap-4 mb-6 pb-4 border-b border-gray-200'>
-                    <div
-                      className='flex-shrink-0 w-20 h-20 rounded-xl bg-white flex items-center justify-center p-2 group-hover:bg-[#30AD8F]/10 transition-colors border border-gray-100 shadow-sm cursor-pointer hover:scale-105'
-                      onClick={() => setSelectedImage({ src: member.image_url, alt: member.name })}
-                    >
-                      <img src={member.image_url} alt={member.name} className='w-full h-full object-cover rounded-2xl' width={80} height={80} />
+              {member.image_url ? (
+                <div className='mb-4 flex items-center gap-4 border-b border-line pb-4'>
+                  <button
+                    type='button'
+                    aria-label={`View ${member.name || 'team member'} photo`}
+                    className='h-16 w-16 shrink-0 border border-line bg-card p-1 transition-colors hover:border-brand'
+                    onClick={() =>
+                      setSelectedImage({
+                        src: member.image_url,
+                        alt: member.name
+                      })
+                    }
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={member.image_url}
+                      alt=''
+                      className='h-full w-full object-cover'
+                      width={64}
+                      height={64}
+                    />
+                  </button>
+                  {member.name?.trim() && (
+                    <h3 className='text-base font-semibold leading-snug text-ink'>
+                      {member.name}
+                    </h3>
+                  )}
+                </div>
+              ) : (
+                <div className='mb-4 flex items-center gap-4 border-b border-line pb-4'>
+                  <div className='grid h-16 w-16 shrink-0 place-items-center border border-line bg-card text-brand'>
+                    <FaUser className='h-6 w-6' aria-hidden />
+                  </div>
+                  {member.name?.trim() && (
+                    <h3 className='text-base font-semibold leading-snug text-ink'>
+                      {member.name}
+                    </h3>
+                  )}
+                </div>
+              )}
+
+              <div className='space-y-4'>
+                {/* Role */}
+                {member.role?.trim() && (
+                  <div className='flex items-start gap-4'>
+                    <div className='mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-line bg-card text-muted-foreground'>
+                      <FaBriefcase className='h-3.5 w-3.5' aria-hidden />
                     </div>
-                    {member.name?.trim() && (
-                      <h3 className='text-lg font-bold text-gray-900 leading-tight'>
-                        {member.name}
-                      </h3>
-                    )}
-                  </div>
-                ) : (
-                  <div className='flex items-center gap-4 mb-6 pb-4 border-b border-gray-200'>
-                    <div className='flex-shrink-0 w-20 h-20 rounded-xl bg-white flex items-center justify-center p-2 group-hover:bg-[#30AD8F]/10 transition-colors border border-gray-100 shadow-sm'>
-                      <FaUser className='w-8 h-8 text-[#30AD8F]' />
+                    <div>
+                      <p className='text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+                        Role
+                      </p>
+                      <p className='text-sm font-medium text-ink'>
+                        {member.role}
+                      </p>
                     </div>
-                    {member.name?.trim() && (
-                      <h3 className='text-lg font-bold text-gray-900 leading-tight'>
-                        {member.name}
-                      </h3>
-                    )}
                   </div>
-                )
-              }
+                )}
 
-            <div className='space-y-4'>
-              {/* Role */}
-              {member.role?.trim() && (
-                <div className='flex items-start gap-4'>
-                  <div className='flex-shrink-0 w-8 h-8 rounded-lg bg-white flex items-center justify-center mt-0.5 border border-gray-100'>
-                    <FaBriefcase className='w-3.5 h-3.5 text-gray-400' />
+                {/* Contact Number */}
+                {member.contact_number?.trim() && (
+                  <div className='flex items-start gap-4'>
+                    <div className='mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-line bg-card text-brand'>
+                      <FaPhoneAlt className='h-3.5 w-3.5' aria-hidden />
+                    </div>
+                    <div>
+                      <p className='text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+                        Contact
+                      </p>
+                      <a
+                        href={`tel:${member.contact_number}`}
+                        className='text-sm font-semibold text-brand underline-offset-4 hover:underline'
+                      >
+                        {member.contact_number}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <p className='text-[10px] text-gray-500 uppercase tracking-widest font-bold'>
-                      Role
-                    </p>
-                    <p className='text-sm text-gray-700 font-medium'>
-                      {member.role}
-                    </p>
-                  </div>
-                </div>
-              )}
+                )}
 
-              {/* Contact Number */}
-              {member.contact_number?.trim() && (
-                <div className='flex items-start gap-4'>
-                  <div className='flex-shrink-0 w-8 h-8 rounded-lg bg-white flex items-center justify-center mt-0.5 border border-gray-100'>
-                    <FaPhoneAlt className='w-3.5 h-3.5 text-[#0A6FA7]' />
-                  </div>
-                  <div>
-                    <p className='text-[10px] text-gray-500 uppercase tracking-widest font-bold'>
-                      Contact
+                {/* Description */}
+                {member.description?.trim() && (
+                  <div className='mt-2 border-t border-line pt-4'>
+                    <p className='text-sm leading-relaxed text-muted-foreground'>
+                      "{member.description}"
                     </p>
-                    <a
-                      href={`tel:${member.contact_number}`}
-                      className='text-sm text-[#0A6FA7] font-semibold hover:underline transition-all'
-                    >
-                      {member.contact_number}
-                    </a>
                   </div>
-                </div>
-              )}
-
-              {/* Description */}
-              {member.description?.trim() && (
-                <div className='pt-4 mt-2 border-t border-gray-100'>
-                  <p className='text-sm text-gray-500 leading-relaxed italic opacity-80'>
-                    "{member.description}"
-                  </p>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
+          ))}
+        </div>
+      </section>
 
       {/* Full-Screen Image Viewer */}
       {selectedImage && (

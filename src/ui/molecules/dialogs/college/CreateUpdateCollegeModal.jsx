@@ -60,7 +60,7 @@ const universitySelectionKey = (ids) =>
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -797,7 +797,7 @@ const CreateUpdateCollegeModal = ({
     >
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-2xl font-bold text-gray-900 flex items-center gap-2'>
-          <Layers className='text-[#387cae]' size={24} />
+          <Layers className='text-[#1E7167]' size={24} />
           {editSlug ? 'Edit College' : 'Add New College'}
         </DialogTitle>
         <DialogClose onClick={handleCloseAttempt} />
@@ -811,9 +811,9 @@ const CreateUpdateCollegeModal = ({
             <div className='absolute inset-0 z-50 bg-white/60 backdrop-blur-[2px] flex items-center justify-center rounded-b-3xl'>
               <div className='bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center gap-4 border border-gray-100 animate-in fade-in zoom-in duration-300'>
                 <div className='relative'>
-                  <div className='w-12 h-12 rounded-full border-4 border-gray-100 border-t-[#387cae] animate-spin'></div>
+                  <div className='w-12 h-12 rounded-full border-4 border-gray-100 border-t-[#1E7167] animate-spin'></div>
                   <div className='absolute inset-0 flex items-center justify-center'>
-                    <Info size={16} className='text-[#387cae] animate-pulse' />
+                    <Info size={16} className='text-[#1E7167] animate-pulse' />
                   </div>
                 </div>
                 <div className='text-center'>
@@ -865,7 +865,7 @@ const CreateUpdateCollegeModal = ({
                         <select
                           id='institute_type'
                           {...register('institute_type')}
-                          className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                          className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                         >
                           <option value='Private'>Private</option>
                           <option value='Public'>Public</option>
@@ -910,7 +910,7 @@ const CreateUpdateCollegeModal = ({
                         {...register('description', {
                           required: 'Short description is required'
                         })}
-                        className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all resize-none'
+                        className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all resize-none'
                       />
                       {errors.description && (
                         <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>
@@ -1006,8 +1006,8 @@ const CreateUpdateCollegeModal = ({
                                 className='w-7 h-7 rounded-full object-cover border border-gray-200 shrink-0'
                               />
                             ) : (
-                              <div className='w-7 h-7 rounded-full bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                                <span className='text-xs font-bold text-[#387cae]'>
+                              <div className='w-7 h-7 rounded-full bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                                <span className='text-xs font-bold text-[#1E7167]'>
                                   {item.fullname?.charAt(0)?.toUpperCase() ||
                                     'C'}
                                 </span>
@@ -1027,8 +1027,8 @@ const CreateUpdateCollegeModal = ({
                                 className='w-7 h-7 rounded-full object-cover border border-gray-200 shrink-0'
                               />
                             ) : (
-                              <div className='w-7 h-7 rounded-full bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                                <span className='text-xs font-bold text-[#387cae]'>
+                              <div className='w-7 h-7 rounded-full bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                                <span className='text-xs font-bold text-[#1E7167]'>
                                   {item.fullname?.charAt(0)?.toUpperCase() ||
                                     'C'}
                                 </span>
@@ -1115,7 +1115,7 @@ const CreateUpdateCollegeModal = ({
 
                     <div className='mt-6 space-y-4'>
                       <div className='flex items-center gap-2 mb-3'>
-                        <div className='w-1.5 h-4 bg-gradient-to-b from-[#387cae] to-[#30AD8F] rounded-full' />
+                        <div className='w-1.5 h-4 bg-gradient-to-b from-[#1E7167] to-[#C45A2C] rounded-full' />
                         <Label className='text-sm font-bold text-gray-700'>
                           College Overview
                         </Label>
@@ -1160,7 +1160,7 @@ const CreateUpdateCollegeModal = ({
                     {programsWatched.length > 0 && (
                       <div className='mt-6 space-y-4'>
                         <div className='flex items-center gap-2 mb-3'>
-                          <div className='w-1.5 h-4 bg-gradient-to-b from-[#387cae] to-[#30AD8F] rounded-full' />
+                          <div className='w-1.5 h-4 bg-gradient-to-b from-[#1E7167] to-[#C45A2C] rounded-full' />
                           <Label className='text-sm font-bold text-gray-700'>
                             Program Details (Optional)
                           </Label>
@@ -1180,7 +1180,7 @@ const CreateUpdateCollegeModal = ({
                               className='bg-gray-50/80 rounded-xl border border-gray-200 p-4 space-y-3'
                             >
                               <p className='text-xs font-bold text-gray-700 flex items-center gap-2'>
-                                <GraduationCap size={14} className='text-[#387cae]' />
+                                <GraduationCap size={14} className='text-[#1E7167]' />
                                 {progTitle}
                               </p>
                               <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
@@ -1366,7 +1366,7 @@ const CreateUpdateCollegeModal = ({
                           <select
                             id='map_type'
                             {...register('map_type')}
-                            className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                            className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                           >
                             <option value=''>Select Map Type</option>
                             <option value='google_map_url'>
@@ -1382,11 +1382,11 @@ const CreateUpdateCollegeModal = ({
                             htmlFor='google_map_url'
                             className='flex items-center gap-2 mb-3'
                           >
-                            <Map size={14} className='text-[#387cae]' />
+                            <Map size={14} className='text-[#1E7167]' />
                             Map Link / URL
                           </Label>
                           <div className='relative group'>
-                            <div className='absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#387cae] transition-colors'>
+                            <div className='absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E7167] transition-colors'>
                               <MapPin size={18} />
                             </div>
                             <Input
@@ -1397,7 +1397,7 @@ const CreateUpdateCollegeModal = ({
                                   ? 'Paste iframe src...'
                                   : 'Paste Google Maps share link...'
                               }
-                              className='h-11 pl-12 rounded-md bg-gray-50/30 border-gray-200 transition-all focus:ring-4 focus:ring-[#387cae]/5 focus:bg-white'
+                              className='h-11 pl-12 rounded-md bg-gray-50/30 border-gray-200 transition-all focus:ring-4 focus:ring-[#1E7167]/5 focus:bg-white'
                             />
                           </div>
                         </div>
@@ -1414,10 +1414,10 @@ const CreateUpdateCollegeModal = ({
                       <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                         {[0, 1].map((index) => (
                           <div key={index} className='relative group'>
-                            <Activity className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-[#387cae] transition-colors' />
+                            <Activity className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-[#1E7167] transition-colors' />
                             <Input
                               placeholder={`Phone Number ${index + 1}`}
-                              className='h-11 pl-10 rounded-md border-gray-200 transition-all focus:ring-4 focus:ring-[#387cae]/5'
+                              className='h-11 pl-10 rounded-md border-gray-200 transition-all focus:ring-4 focus:ring-[#1E7167]/5'
                               {...register(`contacts[${index}]`)}
                             />
                           </div>
@@ -1442,7 +1442,7 @@ const CreateUpdateCollegeModal = ({
                       type='button'
                       variant='outline'
                       size='sm'
-                      className='rounded-md border-[#387cae]/20 text-[#387cae] hover:bg-[#387cae]/5'
+                      className='rounded-md border-[#1E7167]/20 text-[#1E7167] hover:bg-[#1E7167]/5'
                       onClick={() =>
                         appendFacility({ title: '', description: '', icon: '' })
                       }
@@ -1455,7 +1455,7 @@ const CreateUpdateCollegeModal = ({
                     {facilityFields.map((field, index) => (
                       <div
                         key={field.id}
-                        className='group relative p-5 bg-white border border-gray-100 rounded-md transition-all hover:shadow-xl hover:shadow-[#387cae]/5 hover:border-[#387cae]/20'
+                        className='group relative p-5 bg-white border border-gray-100 rounded-md transition-all hover:shadow-xl hover:shadow-[#1E7167]/5 hover:border-[#1E7167]/20'
                       >
                         <div className='space-y-4 pr-8'>
                           <div className='grid grid-cols-2 gap-3'>
@@ -1581,7 +1581,7 @@ const CreateUpdateCollegeModal = ({
                       type='button'
                       variant='outline'
                       size='sm'
-                      className='rounded-md border-[#387cae]/20 text-[#387cae] hover:bg-[#387cae]/5'
+                      className='rounded-md border-[#1E7167]/20 text-[#1E7167] hover:bg-[#1E7167]/5'
                       onClick={() =>
                         appendMember({
                           id: null,
@@ -1608,7 +1608,7 @@ const CreateUpdateCollegeModal = ({
                       {memberFields.map((field, index) => (
                         <div
                           key={field.id}
-                          className='group relative p-6 bg-white border border-gray-100 rounded-3xl transition-all hover:shadow-xl hover:shadow-[#387cae]/5 hover:border-[#387cae]/20'
+                          className='group relative p-6 bg-white border border-gray-100 rounded-3xl transition-all hover:shadow-xl hover:shadow-[#1E7167]/5 hover:border-[#1E7167]/20'
                         >
                           <div className='flex flex-col md:flex-row gap-6 pr-10'>
                             <div className='w-24 shrink-0'>
@@ -1732,7 +1732,7 @@ const CreateUpdateCollegeModal = ({
                       type='button'
                       variant='outline'
                       size='sm'
-                      className='rounded-md border-[#387cae]/20 text-[#387cae] hover:bg-[#387cae]/5'
+                      className='rounded-md border-[#1E7167]/20 text-[#1E7167] hover:bg-[#1E7167]/5'
                       onClick={() => appendFaq({ question: '', answer: '' })}
                     >
                       <Plus className='w-4 h-4 mr-2' />
@@ -1750,7 +1750,7 @@ const CreateUpdateCollegeModal = ({
                       {faqFields.map((field, index) => (
                         <div
                           key={field.id}
-                          className='group relative p-6 bg-white border border-gray-100 rounded-2xl transition-all hover:shadow-lg hover:shadow-[#387cae]/5 hover:border-[#387cae]/20'
+                          className='group relative p-6 bg-white border border-gray-100 rounded-2xl transition-all hover:shadow-lg hover:shadow-[#1E7167]/5 hover:border-[#1E7167]/20'
                         >
                           <div className='space-y-4 pr-10'>
                             <div>
@@ -1824,10 +1824,10 @@ const CreateUpdateCollegeModal = ({
                     subtitle='Identity visuals'
                   />
                   <div className='space-y-6'>
-                    <div className='p-3 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#387cae]/30 transition-all group'>
+                    <div className='p-3 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#1E7167]/30 transition-all group'>
                       <Label
                         required={true}
-                        className='text-[11px] font-black tracking-[0.1em] mb-4 block  group-hover:text-[#387cae]'
+                        className='text-[11px] font-black tracking-[0.1em] mb-4 block  group-hover:text-[#1E7167]'
                       >
                         College Logo
                       </Label>
@@ -1868,10 +1868,10 @@ const CreateUpdateCollegeModal = ({
                       />
                     </div>
 
-                    <div className='p-3 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#387cae]/30 transition-all group'>
+                    <div className='p-3 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#1E7167]/30 transition-all group'>
                       <Label
                         required={true}
-                        className='text-[11px] font-black mb-3 block group-hover:text-[#387cae]'
+                        className='text-[11px] font-black mb-3 block group-hover:text-[#1E7167]'
                       >
                         Cover Image
                       </Label>
@@ -2041,7 +2041,7 @@ const CreateUpdateCollegeModal = ({
                 handleSubmit((data) => onSubmit(data))()
               }}
               disabled={submitting || submittingDraft}
-              className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+              className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
             >
               {submitting ? (
                 <>

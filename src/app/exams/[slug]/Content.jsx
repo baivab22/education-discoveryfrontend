@@ -24,7 +24,7 @@ const InfoRow = ({ label, value }) =>
     </div>
   ) : null
 
-const SectionCard = ({ icon: Icon, title, children, accent = '#0A6FA7' }) => (
+const SectionCard = ({ icon: Icon, title, children, accent = '#1E7167' }) => (
   <div className='bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden'>
     <div className='flex items-center gap-3 px-6 py-4 border-b border-gray-100'>
       <div className='p-2 rounded-lg' style={{ backgroundColor: `${accent}15` }}>
@@ -69,9 +69,9 @@ export default function ExamDetailContent({ exam: initialExam }) {
         <div className='mb-8'>
           <Link
             href='/exams'
-            className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#0A6FA7] transition-all'
+            className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#1E7167] transition-all'
           >
-            <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#0A6FA7] group-hover:text-white transition-all'>
+            <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#1E7167] group-hover:text-white transition-all'>
               <FaArrowLeft className='w-3 h-3' />
             </div>
             <span>Back to Exams</span>
@@ -82,7 +82,7 @@ export default function ExamDetailContent({ exam: initialExam }) {
         <div className='bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 mb-6'>
           <div className='flex items-start gap-4 mb-6'>
             <div className='p-3.5 bg-blue-50 rounded-xl shrink-0'>
-              <ClipboardCheck className='w-6 h-6 text-[#0A6FA7]' />
+              <ClipboardCheck className='w-6 h-6 text-[#1E7167]' />
             </div>
             <div className='flex-1 min-w-0'>
               
@@ -108,8 +108,8 @@ export default function ExamDetailContent({ exam: initialExam }) {
             {[
               { label: 'Application Opens', value: formatDate(exam.opening_date), icon: CalendarDays, color: '#10b981' },
               { label: 'Application Closes', value: formatDate(exam.closing_date), icon: CalendarDays, color: '#ef4444' },
-              { label: 'Exam Date', value: formatDate(exam.exam_date), icon: BookOpen, color: '#0A6FA7' },
-              { label: 'Normal Fee', value: exam.normal_fee ? `Rs. ${exam.normal_fee}` : null, icon: FileText, color: '#f59e0b' },
+              { label: 'Exam Date', value: formatDate(exam.exam_date), icon: BookOpen, color: '#1E7167' },
+              { label: 'Normal Fee', value: exam.normal_fee ? `Rs. ${exam.normal_fee}` : null, icon: FileText, color: '#E09A2A' },
             ].filter(d => d.value).map(({ label, value, icon: Icon, color }) => (
               <div key={label} className='bg-gray-50 rounded-xl p-3.5 flex flex-col gap-1 border border-gray-100'>
                 <Icon className='w-4 h-4 mb-0.5' style={{ color }} />
@@ -224,9 +224,9 @@ export default function ExamDetailContent({ exam: initialExam }) {
                       href={link}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='flex items-center gap-3 w-full p-3 bg-gray-50 hover:bg-white border border-gray-100 hover:border-[#0A6FA7]/30 text-gray-700 hover:text-[#0A6FA7] text-sm font-bold rounded-xl transition-all hover:shadow-md'
+                      className='flex items-center gap-3 w-full p-3 bg-gray-50 hover:bg-white border border-gray-100 hover:border-[#1E7167]/30 text-gray-700 hover:text-[#1E7167] text-sm font-bold rounded-xl transition-all hover:shadow-md'
                     >
-                      <div className='w-8 h-8 rounded-lg bg-[#0A6FA7]/10 flex items-center justify-center text-[#0A6FA7] text-[10px]'>
+                      <div className='w-8 h-8 rounded-lg bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] text-[10px]'>
                          {link.toLowerCase().includes('.pdf') ? 'PDF' : 'DOC'}
                       </div>
                       <span className='flex-1 truncate'>Document {idx + 1}</span>

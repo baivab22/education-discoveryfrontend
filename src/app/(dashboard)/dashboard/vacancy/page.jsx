@@ -367,7 +367,7 @@ const VacancyManager = () => {
               href={slug ? `/vacancies/${slug}` : '#'}
               target='_blank'
               rel='noopener noreferrer'
-              className='font-medium text-gray-900 hover:text-[#387cae] hover:underline'
+              className='font-medium text-gray-900 hover:text-[#1E7167] hover:underline'
             >
               {title}
             </Link>
@@ -442,11 +442,11 @@ const VacancyManager = () => {
   return (
     <div className='w-full'>
       {/* Header card — aligned with consultancy dashboard */}
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-              <Briefcase size={17} className='text-[#387cae]' strokeWidth={2} />
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+              <Briefcase size={17} className='text-[#1E7167]' strokeWidth={2} />
             </div>
             <div>
               <p className='text-sm font-bold text-gray-800'>Vacancies</p>
@@ -474,13 +474,13 @@ const VacancyManager = () => {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search vacancies…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition sm:w-[140px]'
+              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition sm:w-[140px]'
               aria-label='Filter by status'
             >
               <option value='all'>All status</option>
@@ -489,7 +489,7 @@ const VacancyManager = () => {
             </select>
             <Button
               onClick={handleAddClick}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
             >
               <Plus className='w-4 h-4' />
               Add Vacancy
@@ -538,7 +538,7 @@ const VacancyManager = () => {
                   {/* Basic Information */}
                   <section className='bg-white p-8 rounded-2xl shadow-sm border border-gray-100 space-y-6'>
                     <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                      <Briefcase size={18} className='text-[#387cae]' />
+                      <Briefcase size={18} className='text-[#1E7167]' />
                       Vacancy Information
                     </h3>
 
@@ -581,7 +581,7 @@ const VacancyManager = () => {
                   {/* Content */}
                   <section className='bg-white p-8 rounded-2xl shadow-sm border border-gray-100 space-y-6'>
                     <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                      <FileText size={18} className='text-[#387cae]' />
+                      <FileText size={18} className='text-[#1E7167]' />
                       Detailed Content
                     </h3>
                     <div className='space-y-2'>
@@ -606,7 +606,7 @@ const VacancyManager = () => {
                   {/* Media */}
                   <section className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4'>
                     <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                      <Plus size={18} className='text-[#387cae]' />
+                      <Plus size={18} className='text-[#1E7167]' />
                       Media & Attachments
                     </h3>
                     <div className='space-y-6'>
@@ -646,7 +646,7 @@ const VacancyManager = () => {
                   {/* SEO Settings */}
                   <section className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4'>
                     <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                      <Settings size={18} className='text-[#387cae]' />
+                      <Settings size={18} className='text-[#1E7167]' />
                       SEO Settings
                     </h3>
                     <div className='space-y-4'>
@@ -712,7 +712,7 @@ const VacancyManager = () => {
                 type='button'
                 disabled={submitting || submittingDraft || loading}
                 onClick={() => handleSubmit(onSubmit)()}
-                className='bg-[#387cae] hover:bg-[#2d658d] text-white gap-2'
+                className='bg-[#1E7167] hover:bg-[#2A8C80] text-white gap-2'
               >
                 {submitting ? (
                   <>
@@ -831,7 +831,7 @@ const VacancyManager = () => {
                       href={viewVacancyData.pdf_file}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='text-sm font-medium text-[#387cae] hover:underline'
+                      className='text-sm font-medium text-[#1E7167] hover:underline'
                     >
                       View PDF
                     </a>

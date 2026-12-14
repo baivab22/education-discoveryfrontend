@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
         const data = await getVacancy(slug)
         const vacancy = data.item
 
-        if (!vacancy) return { title: 'Vacancy | MeroUni' }
+        if (!vacancy) return { title: 'Vacancy' }
 
         const title = vacancy.title
         
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
         const ogImage = vacancy.image
 
         return {
-            title: `${title} | MeroUni`,
+            title: `${title}`,
             description: description,
             openGraph: {
                 title: title,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/vacancies/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'article',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Vacancy | MeroUni' }
+        return { title: 'Vacancy' }
     }
 }
 

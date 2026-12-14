@@ -41,7 +41,7 @@ const InfoSection = ({ college }) => {
               <div className='flex-shrink-0 w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center group-hover:bg-orange-100 transition-colors'>
                 <FaPhoneAlt className='w-4 h-4 text-orange-500' />
               </div>
-              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#0A6FA7] transition-colors'>
+              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#1E7167] transition-colors'>
                 Contact Info
               </h3>
             </div>
@@ -54,9 +54,9 @@ const InfoSection = ({ college }) => {
                     <a
                       key={index}
                       href={`tel:${contact.contact_number}`}
-                      className='group flex items-center gap-3 text-gray-500 hover:text-[#0A6FA7] transition-all'
+                      className='group flex items-center gap-3 text-gray-500 hover:text-[#1E7167] transition-all'
                     >
-                      <div className='w-1.5 h-1.5 rounded-full bg-gray-200 group-hover:bg-[#0A6FA7] transition-colors'></div>
+                      <div className='w-1.5 h-1.5 rounded-full bg-gray-200 group-hover:bg-[#1E7167] transition-colors'></div>
                       <span className='text-sm text-gray-700'>
                         {contact.contact_number}
                       </span>
@@ -71,9 +71,9 @@ const InfoSection = ({ college }) => {
                   href={college.website_url}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='group flex items-center gap-3 text-gray-500 hover:text-[#0A6FA7] transition-all pt-3 border-t border-gray-50'
+                  className='group flex items-center gap-3 text-gray-500 hover:text-[#1E7167] transition-all pt-3 border-t border-gray-50'
                 >
-                  <BsGlobe2 className='w-4 h-4 text-sky-400 group-hover:text-[#0A6FA7]' />
+                  <BsGlobe2 className='w-4 h-4 text-sky-400 group-hover:text-[#1E7167]' />
                   <span className='text-sm text-gray-700 truncate break-all'>
                     {college.website_url.replace(/^https?:\/\//, '')}
                   </span>
@@ -87,10 +87,10 @@ const InfoSection = ({ college }) => {
         {hasAddress && (
           <div className='bg-white border border-gray-100 rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-6 sm:p-8 flex flex-col group hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all duration-300'>
             <div className='flex items-center gap-3 mb-6'>
-              <div className='flex-shrink-0 w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center group-hover:bg-[#30AD8F]/10 transition-colors'>
-                <FaMapMarkerAlt className='w-4 h-4 text-[#30AD8F]' />
+              <div className='flex-shrink-0 w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center group-hover:bg-[#C45A2C]/10 transition-colors'>
+                <FaMapMarkerAlt className='w-4 h-4 text-[#C45A2C]' />
               </div>
-              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#30AD8F] transition-colors'>
+              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#C45A2C] transition-colors'>
                 Location
               </h3>
             </div>

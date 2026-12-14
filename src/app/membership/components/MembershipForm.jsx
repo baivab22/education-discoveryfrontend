@@ -25,8 +25,8 @@ import {
   Sparkles
 } from 'lucide-react'
 
-const BLUE_DEEP = '#2d658e'
-const PAY_BTN = '#0a6fa7'
+const BLUE_DEEP = '#2A8C80'
+const PAY_BTN = '#1E7167'
 
 // Payment reference the member quotes when paying offline. The application row
 // does not exist until the form is submitted, so the browser mints the
@@ -148,17 +148,17 @@ const MAX_STEP = STEPS.length
 const fieldCardClass = (active) =>
   cn(
     'group relative flex w-full flex-col rounded-2xl border-2 p-5 text-left transition-all duration-200',
-    'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#387cae] focus-visible:ring-offset-2',
+    'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E7167] focus-visible:ring-offset-2',
     active
-      ? 'border-[#387cae] bg-[#387cae]/[0.06] shadow-lg shadow-[#387cae]/10'
-      : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-[#387cae]/45 hover:shadow-md'
+      ? 'border-[#1E7167] bg-[#1E7167]/[0.06] shadow-lg shadow-[#1E7167]/10'
+      : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-[#1E7167]/45 hover:shadow-md'
   )
 
 const Dot = ({ active }) => (
   <span
     className={cn(
       'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-      active ? 'border-[#387cae] bg-[#387cae]' : 'border-slate-300 bg-white'
+      active ? 'border-[#1E7167] bg-[#1E7167]' : 'border-slate-300 bg-white'
     )}
   >
     {active ? (
@@ -173,7 +173,7 @@ const Eyebrow = ({ children, tone = 'green' }) => (
   <p
     className={cn(
       'text-xs font-semibold uppercase tracking-[0.18em]',
-      tone === 'blue' ? 'text-[#387cae]' : 'text-[#1F6F5C]'
+      tone === 'blue' ? 'text-[#1E7167]' : 'text-[#175A52]'
     )}
   >
     {children}
@@ -203,26 +203,26 @@ const ReferenceBlock = ({ reference, onCopied }) => {
   }
 
   return (
-    <div className='mx-auto w-full max-w-xl rounded-2xl border-2 border-dashed border-[#387cae]/40 bg-[#387cae]/[0.04] p-5 text-left'>
+    <div className='mx-auto w-full max-w-xl rounded-2xl border-2 border-dashed border-[#1E7167]/40 bg-[#1E7167]/[0.04] p-5 text-left'>
       <div className='flex items-start gap-3'>
-        <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#387cae] text-white'>
+        <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E7167] text-white'>
           <Hash size={17} strokeWidth={2.5} />
         </span>
         <div className='min-w-0 flex-1'>
-          <p className='text-xs font-semibold uppercase tracking-[0.14em] text-[#387cae]'>
+          <p className='text-xs font-semibold uppercase tracking-[0.14em] text-[#1E7167]'>
             Your payment reference
           </p>
           <div className='mt-1.5 flex flex-wrap items-center gap-2'>
             <code
               data-testid='membership-reference'
-              className='select-all break-all rounded-lg border border-[#387cae]/25 bg-white px-3 py-1.5 font-mono text-lg font-bold tracking-[0.08em] text-slate-900'
+              className='select-all break-all rounded-lg border border-[#1E7167]/25 bg-white px-3 py-1.5 font-mono text-lg font-bold tracking-[0.08em] text-slate-900'
             >
               {reference}
             </code>
             <button
               type='button'
               onClick={copy}
-              className='inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-[#387cae]/40 hover:text-[#387cae]'
+              className='inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-[#1E7167]/40 hover:text-[#1E7167]'
             >
               <Copy size={13} />
               Copy
@@ -244,13 +244,13 @@ const Note = ({ children, icon: Icon = Sparkles, tone = 'blue' }) => (
     className={cn(
       'flex items-start gap-2.5 rounded-2xl border px-4 py-3.5 text-[13px] leading-relaxed',
       tone === 'blue'
-        ? 'border-[#387cae]/20 bg-[#387cae]/[0.05] text-slate-600'
-        : 'border-[#1F6F5C]/20 bg-[#1F6F5C]/[0.05] text-slate-600'
+        ? 'border-[#1E7167]/20 bg-[#1E7167]/[0.05] text-slate-600'
+        : 'border-[#175A52]/20 bg-[#175A52]/[0.05] text-slate-600'
     )}
   >
     <Icon
       size={15}
-      className={cn('mt-0.5 shrink-0', tone === 'blue' ? 'text-[#387cae]' : 'text-[#1F6F5C]')}
+      className={cn('mt-0.5 shrink-0', tone === 'blue' ? 'text-[#1E7167]' : 'text-[#175A52]')}
     />
     <span>{children}</span>
   </div>
@@ -283,10 +283,10 @@ const CopyValue = ({ value, mono = false }) => {
         type='button'
         onClick={copy}
         aria-label='Copy'
-        className='inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-[#387cae]/40 hover:text-[#387cae]'
+        className='inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-[#1E7167]/40 hover:text-[#1E7167]'
       >
         {copied ? (
-          <Check size={13} strokeWidth={3} className='text-[#1F6F5C]' />
+          <Check size={13} strokeWidth={3} className='text-[#175A52]' />
         ) : (
           <Copy size={13} />
         )}
@@ -318,7 +318,7 @@ const PaymentStepList = ({ steps }) => (
   <ol className='mt-4 space-y-3'>
     {steps.map((step, index) => (
       <li key={index} className='flex items-start gap-3'>
-        <span className='mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#387cae] text-[10px] font-bold text-white'>
+        <span className='mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E7167] text-[10px] font-bold text-white'>
           {index + 1}
         </span>
         <span className='text-[13px] leading-relaxed text-slate-600'>
@@ -414,7 +414,7 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
           </p>
         </div>
         {amount && String(amount).trim() && (
-          <span className='shrink-0 rounded-full border border-[#387cae]/20 bg-[#387cae]/10 px-3 py-1 text-sm font-bold text-[#2d658e]'>
+          <span className='shrink-0 rounded-full border border-[#1E7167]/20 bg-[#1E7167]/10 px-3 py-1 text-sm font-bold text-[#2A8C80]'>
             {amount}
           </span>
         )}
@@ -433,15 +433,15 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
               className={cn(
                 'flex items-start gap-3 rounded-xl border-2 p-3 text-left transition-colors',
                 activeTab === 'qr'
-                  ? 'border-[#387cae] bg-[#387cae]/[0.06]'
-                  : 'border-slate-200 bg-white hover:border-[#387cae]/40'
+                  ? 'border-[#1E7167] bg-[#1E7167]/[0.06]'
+                  : 'border-slate-200 bg-white hover:border-[#1E7167]/40'
               )}
             >
               <QrCode
                 size={18}
                 className={cn(
                   'mt-0.5 shrink-0',
-                  activeTab === 'qr' ? 'text-[#387cae]' : 'text-slate-400'
+                  activeTab === 'qr' ? 'text-[#1E7167]' : 'text-slate-400'
                 )}
               />
               <span>
@@ -460,15 +460,15 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
               className={cn(
                 'flex items-start gap-3 rounded-xl border-2 p-3 text-left transition-colors',
                 activeTab === 'account'
-                  ? 'border-[#387cae] bg-[#387cae]/[0.06]'
-                  : 'border-slate-200 bg-white hover:border-[#387cae]/40'
+                  ? 'border-[#1E7167] bg-[#1E7167]/[0.06]'
+                  : 'border-slate-200 bg-white hover:border-[#1E7167]/40'
               )}
             >
               <Landmark
                 size={18}
                 className={cn(
                   'mt-0.5 shrink-0',
-                  activeTab === 'account' ? 'text-[#387cae]' : 'text-slate-400'
+                  activeTab === 'account' ? 'text-[#1E7167]' : 'text-slate-400'
                 )}
               />
               <span>
@@ -502,7 +502,7 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
         <div className='mt-4'>
           <PaymentStepList steps={accountSteps} />
 
-          <div className='mt-4 rounded-xl border border-[#387cae]/20 bg-[#387cae]/[0.04] p-4'>
+          <div className='mt-4 rounded-xl border border-[#1E7167]/20 bg-[#1E7167]/[0.04] p-4'>
             {hasStructuredAccount && (
               <>
                 <PaymentDetailRow label='Account name' value={method.accountName} />
@@ -522,7 +522,7 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
                 className={cn(
                   'whitespace-pre-wrap text-sm font-medium text-slate-800',
                   hasStructuredAccount &&
-                    'mt-3 border-t border-[#387cae]/15 pt-3'
+                    'mt-3 border-t border-[#1E7167]/15 pt-3'
                 )}
               >
                 {method.accountDetails}
@@ -530,7 +530,7 @@ const PaymentDetailsPanel = ({ method, referenceId, amount }) => {
             )}
 
             {method.accountInstructions && (
-              <p className='mt-3 whitespace-pre-wrap border-t border-[#387cae]/15 pt-3 text-[13px] leading-relaxed text-slate-600'>
+              <p className='mt-3 whitespace-pre-wrap border-t border-[#1E7167]/15 pt-3 text-[13px] leading-relaxed text-slate-600'>
                 {method.accountInstructions}
               </p>
             )}
@@ -911,8 +911,8 @@ const MembershipForm = () => {
                 <span
                   className={cn(
                     'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300',
-                    done && 'bg-[#7fd1b8] text-[#0f3b30]',
-                    current && 'bg-[#eaf2f8] text-[#2d658e]',
+                    done && 'bg-[#DCEFEB] text-[#175A52]',
+                    current && 'bg-[#EDF5F3] text-[#2A8C80]',
                     !done && !current && 'border border-white/30 text-white/70'
                   )}
                 >
@@ -923,7 +923,7 @@ const MembershipForm = () => {
                     className={cn(
                       'block text-[13px] font-semibold leading-tight transition-colors duration-300 sm:text-sm',
                       current
-                        ? 'text-[#2d658e]'
+                        ? 'text-[#2A8C80]'
                         : done
                           ? 'text-white'
                           : 'text-white/70'
@@ -945,7 +945,7 @@ const MembershipForm = () => {
                     aria-hidden='true'
                     className={cn(
                       'absolute -right-2.5 top-1/2 hidden h-px w-2.5 -translate-y-1/2 rounded-full transition-colors duration-300 sm:block',
-                      done ? 'bg-[#7fd1b8]' : 'bg-white/25'
+                      done ? 'bg-[#DCEFEB]' : 'bg-white/25'
                     )}
                   />
                 )}
@@ -982,7 +982,7 @@ const MembershipForm = () => {
         type='button'
         disabled={!canProceed(step) || isSubmitting}
         onClick={handle}
-        className='h-12 rounded-xl px-7 text-[15px] font-semibold text-white shadow-lg shadow-[#387cae]/25 transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none'
+        className='h-12 rounded-xl px-7 text-[15px] font-semibold text-white shadow-lg shadow-[#1E7167]/25 transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none'
         style={{
           backgroundColor: nextLabel === 'Pay & join' ? PAY_BTN : THEME_BLUE
         }}
@@ -1005,7 +1005,7 @@ const MembershipForm = () => {
             <CheckCircle2 className='h-9 w-9 text-emerald-600' />
           </div>
           <h2 className='mb-3 font-poppins text-2xl font-bold tracking-tight text-slate-900 md:text-3xl'>
-            Welcome to MeroUni Membership
+            Welcome to CollegeKhoj Membership
           </h2>
           <p className='mb-7 max-w-lg text-[15px] leading-relaxed text-slate-500'>
             {selectedLevel?.name} membership request and payment proof
@@ -1105,11 +1105,11 @@ const MembershipForm = () => {
       <div
         className='relative overflow-hidden px-6 py-7 text-white sm:px-10 sm:py-9'
         style={{
-          background: `linear-gradient(125deg, ${THEME_BLUE} 0%, #2c7a9a 52%, ${BLUE_DEEP} 100%)`
+          background: `linear-gradient(125deg, ${THEME_BLUE} 0%, #2A8C80 52%, ${BLUE_DEEP} 100%)`
         }}
       >
         <div className='pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-white/10 blur-3xl' />
-        <div className='pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#ffd27a]/10 blur-3xl' />
+        <div className='pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#E6A52E]/10 blur-3xl' />
         <div
           className='pointer-events-none absolute inset-0 opacity-[0.07]'
           style={{
@@ -1122,11 +1122,11 @@ const MembershipForm = () => {
         <div className='relative z-10'>
           <div className='flex flex-wrap items-center justify-between gap-3'>
             <span className='inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white'>
-              <Sparkles size={13} className='text-[#ffd27a]' />
-              MeroUni Membership
+              <Sparkles size={13} className='text-[#E6A52E]' />
+              CollegeKhoj Membership
             </span>
             <span className='inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white/90'>
-              <Clock size={13} className='text-[#ffd27a]' />
+              <Clock size={13} className='text-[#E6A52E]' />
               Takes about 2 minutes
             </span>
           </div>
@@ -1181,7 +1181,7 @@ const MembershipForm = () => {
                   <p className='mt-1.5 text-[13px] leading-relaxed text-slate-500'>
                     {level.tagline}
                   </p>
-                  <p className='mt-4 text-base font-bold text-[#1F6F5C]'>
+                  <p className='mt-4 text-base font-bold text-[#175A52]'>
                     {level.fee}
                   </p>
                   <span className='absolute bottom-4 right-4'>
@@ -1344,7 +1344,7 @@ const MembershipForm = () => {
                     {field.partner}
                   </p>
                   <div className='mt-4 flex items-center justify-between gap-3'>
-                    <span className='rounded-full bg-[#1F6F5C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#1F6F5C]'>
+                    <span className='rounded-full bg-[#175A52]/10 px-2.5 py-1 text-[11px] font-semibold text-[#175A52]'>
                       {field.trainings.length} training{field.trainings.length === 1 ? '' : 's'}
                     </span>
                     <Dot active={active} />
@@ -1410,8 +1410,8 @@ const MembershipForm = () => {
                       className={cn(
                         'flex cursor-pointer items-start gap-3.5 rounded-2xl border-2 px-4 py-4 transition-all duration-150',
                         checked
-                          ? 'border-[#387cae] bg-[#387cae]/[0.06] shadow-sm'
-                          : 'border-slate-200 hover:border-[#387cae]/45 hover:shadow-sm'
+                          ? 'border-[#1E7167] bg-[#1E7167]/[0.06] shadow-sm'
+                          : 'border-slate-200 hover:border-[#1E7167]/45 hover:shadow-sm'
                       )}
                     >
                       <input
@@ -1423,9 +1423,9 @@ const MembershipForm = () => {
                       <span
                         className={cn(
                           'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors',
-                          'peer-focus-visible:ring-2 peer-focus-visible:ring-[#387cae] peer-focus-visible:ring-offset-2',
+                          'peer-focus-visible:ring-2 peer-focus-visible:ring-[#1E7167] peer-focus-visible:ring-offset-2',
                           checked
-                            ? 'border-[#387cae] bg-[#387cae]'
+                            ? 'border-[#1E7167] bg-[#1E7167]'
                             : 'border-slate-300 bg-white'
                         )}
                       >
@@ -1648,7 +1648,7 @@ const MembershipForm = () => {
                         <Check
                           size={14}
                           strokeWidth={3}
-                          className='mt-0.5 shrink-0 text-[#1F6F5C]'
+                          className='mt-0.5 shrink-0 text-[#175A52]'
                         />
                         {t}
                       </li>

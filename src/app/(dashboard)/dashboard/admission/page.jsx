@@ -98,7 +98,7 @@ const SortableCard = ({ admission, onView, onEdit, onDelete }) => {
       className={cn(
         'bg-white border rounded-xl transition-all duration-200 overflow-hidden',
         isDragging
-          ? 'border-[#387cae]/40 shadow-xl ring-2 ring-[#387cae]/20'
+          ? 'border-[#1E7167]/40 shadow-xl ring-2 ring-[#1E7167]/20'
           : 'border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300'
       )}
     >
@@ -180,11 +180,11 @@ const OverlayCard = ({ admission }) => {
   const programTitle = admission.program?.title || 'N/A'
 
   return (
-    <div className='bg-white border-2 border-[#387cae]/40 rounded-xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
+    <div className='bg-white border-2 border-[#1E7167]/40 rounded-xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
       <div className='flex items-center gap-4 p-4'>
         <GripVertical
           size={20}
-          className='text-[#387cae]/50 cursor-grabbing shrink-0'
+          className='text-[#1E7167]/50 cursor-grabbing shrink-0'
         />
         <div className='w-16 h-16 rounded-lg bg-gray-50 border border-gray-100 overflow-hidden shrink-0'>
           {collegeLogo ? (
@@ -236,7 +236,7 @@ const CardSkeleton = ({ i = 0 }) => (
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -583,13 +583,13 @@ export default function AdmissionManager() {
 
   return (
     <div className='w-full'>
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
               <GraduationCap
                 size={17}
-                className='text-[#387cae]'
+                className='text-[#1E7167]'
                 strokeWidth={2}
               />
             </div>
@@ -605,7 +605,7 @@ export default function AdmissionManager() {
                   `${admissions.length} total`
                 )}
                 {saving && (
-                  <span className='inline-flex items-center gap-1 text-[#387cae]'>
+                  <span className='inline-flex items-center gap-1 text-[#1E7167]'>
                     · <Loader2 size={10} className='animate-spin' />
                     Saving order…
                   </span>
@@ -625,13 +625,13 @@ export default function AdmissionManager() {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search admissions…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition sm:w-[140px]'
+              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition sm:w-[140px]'
               aria-label='Filter by status'
             >
               <option value='all'>All status</option>
@@ -640,7 +640,7 @@ export default function AdmissionManager() {
             </select>
             <Button
               onClick={handleAdd}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
             >
               <Plus className='w-4 h-4' />
               Add Admission
@@ -671,7 +671,7 @@ export default function AdmissionManager() {
               <GripVertical size={11} className='text-gray-300' />
               Drag the grip handle to reorder · Changes save automatically
               {saving && (
-                <span className='text-[#387cae] ml-2 animate-pulse'>
+                <span className='text-[#1E7167] ml-2 animate-pulse'>
                   Saving order...
                 </span>
               )}
@@ -726,7 +726,7 @@ export default function AdmissionManager() {
       >
         <DialogHeader className='bg-white border-b border-gray-100 p-6'>
           <DialogTitle className='text-2xl font-bold text-gray-900 flex items-center gap-3'>
-            <GraduationCap className='text-[#387cae]' size={28} />
+            <GraduationCap className='text-[#1E7167]' size={28} />
             {editing ? 'Edit Admission Detail' : 'Create Admission Record'}
           </DialogTitle>
           <DialogClose onClick={handleCloseModal} />
@@ -788,8 +788,8 @@ export default function AdmissionManager() {
                                   className='w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0'
                                 />
                               ) : (
-                                <div className='w-8 h-8 rounded-full bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                                  <span className='text-xs font-bold text-[#387cae]'>
+                                <div className='w-8 h-8 rounded-full bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                                  <span className='text-xs font-bold text-[#1E7167]'>
                                     {item.name?.charAt(0)?.toUpperCase() || 'C'}
                                   </span>
                                 </div>
@@ -808,8 +808,8 @@ export default function AdmissionManager() {
                                   className='w-7 h-7 rounded-full object-cover border border-gray-200 shrink-0'
                                 />
                               ) : (
-                                <div className='w-7 h-7 rounded-full bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                                  <span className='text-xs font-bold text-[#387cae]'>
+                                <div className='w-7 h-7 rounded-full bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                                  <span className='text-xs font-bold text-[#1E7167]'>
                                     {item.name?.charAt(0)?.toUpperCase() || 'C'}
                                   </span>
                                 </div>
@@ -895,7 +895,7 @@ export default function AdmissionManager() {
                         </Label>
                         <Textarea
                           {...register('eligibility_criteria')}
-                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                           placeholder='Describe who is eligible for this course...'
                         />
                       </div>
@@ -906,7 +906,7 @@ export default function AdmissionManager() {
                         </Label>
                         <Textarea
                           {...register('admission_process')}
-                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                           placeholder='Detail the step-by-step application and selection process...'
                         />
                       </div>
@@ -917,7 +917,7 @@ export default function AdmissionManager() {
                         </Label>
                         <Textarea
                           {...register('fee_details')}
-                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                          className='flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                           placeholder='Provide specific fee breakdown or important financial notes...'
                         />
                       </div>
@@ -1031,7 +1031,7 @@ export default function AdmissionManager() {
                 type='button'
                 disabled={submitting || submittingDraft}
                 onClick={() => handleSubmit(onSubmit)()}
-                className='bg-[#387cae] hover:bg-[#2d658d] text-white min-w-[140px] gap-2'
+                className='bg-[#1E7167] hover:bg-[#2A8C80] text-white min-w-[140px] gap-2'
               >
                 {submitting ? (
                   <>

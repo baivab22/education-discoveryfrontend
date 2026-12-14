@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Contact MeroUni – Get in Touch for Support & Inquiries',
-    description: 'Have questions or need assistance? Contact the MeroUni team for support, academic inquiries, partnership opportunities, or feedback. We’re here to help you.'
+  title: 'Contact: Support and Partnerships',
+  description:
+    'Contact CollegeKhoj with questions about college listings, education resources, partnerships or website support. Use the contact details and enquiry form on this page.'
 }
 
 export default function ContactLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

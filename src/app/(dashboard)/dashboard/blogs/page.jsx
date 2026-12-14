@@ -115,7 +115,7 @@ export default function BlogsManager() {
                   href={slug ? `/blogs/${slug}` : '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className='truncate font-semibold text-slate-900 hover:text-[#387cae] hover:underline block'
+                  className='truncate font-semibold text-slate-900 hover:text-[#1E7167] hover:underline block'
                 >
                   {title}
                 </Link>
@@ -509,11 +509,11 @@ export default function BlogsManager() {
 
   return (
     <div className='w-full'>
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-              <BookOpen size={17} className='text-[#387cae]' strokeWidth={2} />
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+              <BookOpen size={17} className='text-[#1E7167]' strokeWidth={2} />
             </div>
             <div>
               <p className='text-sm font-bold text-gray-800'>Blogs</p>
@@ -541,13 +541,13 @@ export default function BlogsManager() {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search blogs…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition sm:w-[150px]'
+              className='h-9 shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition sm:w-[150px]'
               aria-label='Filter by status'
             >
               <option value='all'>All status</option>
@@ -557,7 +557,7 @@ export default function BlogsManager() {
             </select>
             <Button
               onClick={handleAddBlog}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 whitespace-nowrap'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 whitespace-nowrap'
             >
               <Plus className='w-4 h-4' />
               Add Blog

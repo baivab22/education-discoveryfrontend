@@ -163,7 +163,7 @@ export default function DatabaseExportPage() {
                 const item = row.original;
                 return (
                     <div className="flex gap-3">
-                        <div className="shrink-0 w-9 h-9 rounded-md bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-[#387cae] group-hover:border-blue-100 transition-all">
+                        <div className="shrink-0 w-9 h-9 rounded-md bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-[#1E7167] group-hover:border-blue-100 transition-all">
                             <FileText size={16} />
                         </div>
                         <div className="flex flex-col justify-center">
@@ -171,7 +171,7 @@ export default function DatabaseExportPage() {
                                 {item.fileName}
                             </p>
                             <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-bold text-[#387cae] uppercase tracking-wider bg-blue-50 px-1.5 py-0.5 rounded leading-none border border-blue-100/50">
+                                <span className="text-[10px] font-bold text-[#1E7167] uppercase tracking-wider bg-blue-50 px-1.5 py-0.5 rounded leading-none border border-blue-100/50">
                                     {item.downloadType || 'SQL'}
                                 </span>
                                 <span className="text-[10px] font-medium text-slate-400">Production Backup</span>
@@ -204,7 +204,7 @@ export default function DatabaseExportPage() {
             
             {/* Backup Configuration Card */}
             <div className="bg-white p-6 rounded-md border shadow-sm space-y-4">
-                <div className="flex items-center gap-2 text-[#387cae]">
+                <div className="flex items-center gap-2 text-[#1E7167]">
                     <Clock size={20} />
                     <h3 className="text-base font-bold text-slate-800 tracking-tight">Backend Backup Strategy</h3>
                 </div>
@@ -236,14 +236,14 @@ export default function DatabaseExportPage() {
                                 value={backupInterval}
                                 onChange={(e) => handleSaveConfig(e.target.value)}
                                 disabled={isSavingConfig}
-                                className="w-full h-10 px-3 bg-gray-50 border border-gray-200 rounded-md text-sm font-bold text-slate-700 focus:ring-2 focus:ring-[#387cae] focus:border-[#387cae] outline-none transition-all disabled:opacity-50"
+                                className="w-full h-10 px-3 bg-gray-50 border border-gray-200 rounded-md text-sm font-bold text-slate-700 focus:ring-2 focus:ring-[#1E7167] focus:border-[#1E7167] outline-none transition-all disabled:opacity-50"
                             >
                                 <option value="Daily">Daily (at midnight)</option>
                                 <option value="Weekly">Weekly (every Sunday)</option>
                                 <option value="Monthly">Monthly (1st of month)</option>
                             </select>
                             {isSavingConfig && (
-                                <RefreshCw className="w-4 h-4 animate-spin text-[#387cae] absolute right-8" />
+                                <RefreshCw className="w-4 h-4 animate-spin text-[#1E7167] absolute right-8" />
                             )}
                         </div>
                     </div>

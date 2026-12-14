@@ -113,7 +113,7 @@ const FormSection = ({ consultancy }) => {
       <div
         className='p-8 text-white relative overflow-hidden'
         style={{
-          background: `linear-gradient(to right, ${THEME_BLUE}, #2c7a9a)`
+          background: `linear-gradient(to right, ${THEME_BLUE}, #2A8C80)`
         }}
       >
         <div className='relative z-10 text-left'>

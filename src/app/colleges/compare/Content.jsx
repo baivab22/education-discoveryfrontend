@@ -263,17 +263,17 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
     const val = getCollegeField(c, field)
     if (field === 'website') {
       return val
-        ? <a href={val} target='_blank' rel='noopener noreferrer' className='text-[#0A6FA7] hover:underline break-all line-clamp-2' title={val}>{val.replace(/^https?:\/\/(www\.)?/, '')}</a>
+        ? <a href={val} target='_blank' rel='noopener noreferrer' className='text-[#1E7167] hover:underline break-all line-clamp-2' title={val}>{val.replace(/^https?:\/\/(www\.)?/, '')}</a>
         : <span className='text-gray-300'>—</span>
     }
     if (field === 'email') {
       return val
-        ? <a href={`mailto:${val}`} className='text-[#0A6FA7] hover:underline break-all line-clamp-2' title={val}>{val}</a>
+        ? <a href={`mailto:${val}`} className='text-[#1E7167] hover:underline break-all line-clamp-2' title={val}>{val}</a>
         : <span className='text-gray-300'>—</span>
     }
     if (field === 'contact') {
       return val
-        ? <a href={`tel:${val}`} className='text-[#0A6FA7] hover:underline'>{val}</a>
+        ? <a href={`tel:${val}`} className='text-[#1E7167] hover:underline'>{val}</a>
         : <span className='text-gray-300'>—</span>
     }
     if (val && (field === 'fee' || field === 'scholarship' || field === 'placement')) {
@@ -288,7 +288,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
           {isLong && (
             <button
               onClick={() => toggleCellExpand(cellKey)}
-              className='mt-1 text-[13px] font-semibold text-[#0A6FA7] hover:text-[#085a8a] underline transition-colors cursor-pointer'
+              className='mt-1 text-[13px] font-semibold text-[#1E7167] hover:text-[#2A8C80] underline transition-colors cursor-pointer'
             >
               {isExpanded ? 'See Less' : 'See More'}
             </button>
@@ -303,7 +303,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
   }, [getCollegeField, expandedCells, toggleCellExpand])
 
   return (
-    <div className='min-h-screen bg-[#F8FAFC]'>
+    <div className='min-h-screen bg-[#F8FAFA]'>
       <Header />
       <Navbar />
 
@@ -321,7 +321,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
 
         {/* ── Picker Bar ── */}
         <div className='mt-5 mb-6 sm:mb-8 bg-white rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-start sm:items-center shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.03)]'>
-          <p className='hidden sm:block w-full text-[11px] font-bold uppercase tracking-widest text-[#0A6FA7] font-mono mb-0.5'>
+          <p className='hidden sm:block w-full text-[11px] font-bold uppercase tracking-widest text-[#1E7167] font-mono mb-0.5'>
             Programs being compared
           </p>
 
@@ -334,14 +334,14 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className='flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 bg-[#F8FAFC] rounded-lg py-1.5 pl-1.5 pr-1.5 border border-gray-100'
+                  className='flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 bg-[#F8FAFA] rounded-lg py-1.5 pl-1.5 pr-1.5 border border-gray-100'
                 >
                   <div className='flex items-center gap-2'>
                     <div className='w-6 h-6 rounded-md bg-gray-100 overflow-hidden flex-shrink-0'>
                       {c.college_logo ? (
                         <img src={c.college_logo} alt={c.name} className='w-full h-full object-contain p-0.5' />
                       ) : (
-                        <div className='w-full h-full flex items-center justify-center text-[9px] font-bold bg-[#0A6FA7]/10 text-[#0A6FA7]'>
+                        <div className='w-full h-full flex items-center justify-center text-[9px] font-bold bg-[#1E7167]/10 text-[#1E7167]'>
                           {c.name?.charAt(0) || '?'}
                         </div>
                       )}
@@ -378,7 +378,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
             <button
               onClick={() => setSearchOpen(true)}
               disabled={colleges.length >= MAX_COMPARE}
-              className='border border-dashed border-[#0A6FA7]/40 bg-transparent text-[#0A6FA7] rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-[#0A6FA7]/5 disabled:opacity-35 disabled:cursor-not-allowed transition-colors'
+              className='border border-dashed border-[#1E7167]/40 bg-transparent text-[#1E7167] rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer hover:bg-[#1E7167]/5 disabled:opacity-35 disabled:cursor-not-allowed transition-colors'
             >
               + Add
             </button>
@@ -416,11 +416,11 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
                     className='w-full flex items-center justify-between gap-3 bg-white rounded-xl py-3 px-3.5 sm:px-5 cursor-pointer select-none hover:bg-gray-50 transition-colors shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.03)]'
                   >
                     <div className='flex items-center gap-3'>
-                      <div className='w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#0A6FA7]/10 flex items-center justify-center flex-shrink-0'>
-                        <span className='text-xs font-bold text-[#0A6FA7]'>{li + 1}</span>
+                      <div className='w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#1E7167]/10 flex items-center justify-center flex-shrink-0'>
+                        <span className='text-xs font-bold text-[#1E7167]'>{li + 1}</span>
                       </div>
                       <div className='flex flex-col items-start gap-0'>
-                        <span className='text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[#0A6FA7]/60 font-mono'>
+                        <span className='text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[#1E7167]/60 font-mono'>
                           {layer.tag}
                         </span>
                         <span className='text-sm sm:text-base font-bold text-gray-900 text-left'>
@@ -429,7 +429,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#0A6FA7] transition-transform duration-200 shrink-0 ${
+                      className={`w-4 h-4 text-[#1E7167] transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -454,16 +454,16 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
                               </colgroup>
                               <thead>
                                 <tr>
-                                  <th className='text-left px-4 py-3.5 text-[13px] uppercase tracking-wider text-gray-400 font-bold bg-[#0A6FA7]/[0.03]'>
+                                  <th className='text-left px-4 py-3.5 text-[13px] uppercase tracking-wider text-gray-400 font-bold bg-[#1E7167]/[0.03]'>
                                   </th>
                                   {colleges.map((c) => (
-                                    <th key={c.slug} className='text-center px-4 py-3.5 bg-[#0A6FA7]/[0.03]'>
+                                    <th key={c.slug} className='text-center px-4 py-3.5 bg-[#1E7167]/[0.03]'>
                                       <div className='flex flex-col items-center gap-1.5'>
                                         <div className='w-9 h-9 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0 shadow-sm'>
                                           {c.college_logo ? (
                                             <img src={c.college_logo} alt={c.name} className='w-full h-full object-contain p-0.5' />
                                           ) : (
-                                            <div className='w-full h-full flex items-center justify-center text-xs font-bold bg-[#0A6FA7]/10 text-[#0A6FA7]'>
+                                            <div className='w-full h-full flex items-center justify-center text-xs font-bold bg-[#1E7167]/10 text-[#1E7167]'>
                                               {c.name?.charAt(0) || '?'}
                                             </div>
                                           )}
@@ -508,7 +508,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
                               </thead>
                               <tbody>
                                 {layer.rows.map((row) => (
-                                  <tr key={row.key} className='last:border-0 hover:bg-[#0A6FA7]/[0.01] transition-colors'>
+                                  <tr key={row.key} className='last:border-0 hover:bg-[#1E7167]/[0.01] transition-colors'>
                                     <td className='px-4 py-3 text-[14px] font-extrabold text-gray-700 uppercase tracking-wider bg-gray-50/40'>
                                       {row.label}
                                     </td>
@@ -557,7 +557,7 @@ const CompareContent = ({ initialColleges = [], initialSlugs = [], programSlug =
         )}
 
         {/* ── Note ── */}
-        <div className='mt-6 sm:mt-8 p-3 sm:p-4 rounded-xl bg-[#0A6FA7]/[0.03] text-[11px] sm:text-xs text-gray-500 leading-relaxed shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+        <div className='mt-6 sm:mt-8 p-3 sm:p-4 rounded-xl bg-[#1E7167]/[0.03] text-[11px] sm:text-xs text-gray-500 leading-relaxed shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
           <strong className='text-gray-700'>Data sourced from college submissions</strong> — fees, placements, and scholarship details may vary. Verify directly with the college before making decisions.
         </div>
       </div>

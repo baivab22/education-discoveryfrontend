@@ -183,7 +183,7 @@ export default function CreateUpdateDiscipline({
                         type='submit'
                         form="discipline-form"
                         disabled={isSubmitting}
-                        className='bg-[#387cae] hover:bg-[#387cae]/90 text-white'
+                        className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white'
                     >
                         {isSubmitting ? 'Processing…' : initialData ? 'Update Discipline' : 'Create Discipline'}
                     </Button>

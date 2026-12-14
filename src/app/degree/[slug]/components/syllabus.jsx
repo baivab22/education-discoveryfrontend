@@ -23,7 +23,7 @@ const Syllabus = ({ degree }) => {
   return (
     <section className='bg-white pt-10 mt-12 overflow-hidden'>
       <div className='max-w-4xl mx-auto'>
-        <h2 className='text-2xl font-bold text-gray-900 mb-10 border-l-4 border-[#30AD8F] pl-4'>
+        <h2 className='text-2xl font-bold text-gray-900 mb-10 border-l-4 border-[#C45A2C] pl-4'>
           Syllabus
         </h2>
 
@@ -36,7 +36,7 @@ const Syllabus = ({ degree }) => {
                 className='mb-12 pb-8 border-b border-gray-300 last:border-none'
               >
                 {/* Year heading */}
-                <p className='text-xl font-bold text-center text-[#0A6FA7] mb-8'>
+                <p className='text-xl font-bold text-center text-[#1E7167] mb-8'>
                   Year {year}
                 </p>
 
@@ -87,7 +87,7 @@ const CourseCard = ({ course }) => {
     <Link href={`/degree/single-subject/${course?.programCourse.slug}`}>
       <div className='bg-white p-5 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group'>
         {/* Title */}
-        <h2 className='text-lg font-semibold text-gray-800 mb-1 group-hover:text-[#0A6FA7] transition'>
+        <h2 className='text-lg font-semibold text-gray-800 mb-1 group-hover:text-[#1E7167] transition'>
           {course?.programCourse?.title}
         </h2>
         <p className='text-sm text-gray-600 mb-3'>

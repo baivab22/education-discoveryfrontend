@@ -9,7 +9,7 @@ const Description = ({ news }) => {
       {/* News Thumbnail Image */}
       {featuredImage && (
         <div className="w-full mb-10 group">
-          <div className='overflow-hidden rounded-2xl md:rounded-[2rem] shadow-2xl shadow-[#0A6FA7]/10 transition-transform duration-700 hover:scale-[1.01] border border-gray-100'>
+          <div className='overflow-hidden rounded-2xl md:rounded-[2rem] shadow-2xl shadow-[#1E7167]/10 transition-transform duration-700 hover:scale-[1.01] border border-gray-100'>
             <img
               src={featuredImage}
               alt={news?.title || 'News featured image'}

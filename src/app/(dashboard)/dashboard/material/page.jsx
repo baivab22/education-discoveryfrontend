@@ -714,7 +714,7 @@ export default function MaterialDashboard() {
     // --- RENDERING ---
 
     return (
-        <div className="flex flex-col h-[calc(100vh-100px)] font-sans text-gray-800 overflow-hidden bg-gradient-to-br from-[#f0f4f8] to-[#e8eef5]">
+        <div className="flex flex-col h-[calc(100vh-100px)] font-sans text-gray-800 overflow-hidden bg-gradient-to-br from-[#F1F6F5] to-[#EDF5F3]">
 
             {/* Breadcrumb / Top Bar */}
             <div className="flex items-center justify-between px-6 py-4">
@@ -749,11 +749,11 @@ export default function MaterialDashboard() {
                 <div className="flex-1 flex gap-4 px-6 pb-6 overflow-hidden">
 
                     {/* Column 1 — Classes */}
-                    <div className="flex-1 flex flex-col min-w-[300px] bg-[#f8fafc] rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div className="flex-1 flex flex-col min-w-[300px] bg-[#F8FAFA] rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <div className="p-4 border-b border-gray-100">
                             <div className="flex items-center justify-between mb-1">
-                                <h3 className="text-[#387cae] font-extrabold text-sm uppercase tracking-wider">Classes</h3>
-                                <span className="px-2 py-0.5 rounded-full bg-[#387cae]/10 text-[#387cae] text-[10px] font-bold">
+                                <h3 className="text-[#1E7167] font-extrabold text-sm uppercase tracking-wider">Classes</h3>
+                                <span className="px-2 py-0.5 rounded-full bg-[#1E7167]/10 text-[#1E7167] text-[10px] font-bold">
                                     {l1List.length}
                                 </span>
                             </div>
@@ -780,7 +780,7 @@ export default function MaterialDashboard() {
                                             onClick={handleL1Click}
                                             onEdit={(i) => handleEdit(i, 'L1')}
                                             onDelete={(id) => { setDeleteId(id); setDeleteType('L1'); }}
-                                            accentColor="#387cae"
+                                            accentColor="#1E7167"
                                         />
                                     ))}
                                 </SortableContext>
@@ -816,7 +816,7 @@ export default function MaterialDashboard() {
                     </div>
 
                     {/* Column 2 — Subjects */}
-                    <div className={`flex-1 flex flex-col min-w-[300px] bg-[#f8fafc] rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-300 ${!selectedL1 ? 'opacity-50 grayscale pointer-events-none' : 'opacity-100'}`}>
+                    <div className={`flex-1 flex flex-col min-w-[300px] bg-[#F8FAFA] rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-300 ${!selectedL1 ? 'opacity-50 grayscale pointer-events-none' : 'opacity-100'}`}>
                         <div className="p-4 border-b border-gray-100">
                             <div className="flex items-center justify-between mb-1">
                                 <h3 className="text-[#7c6ab5] font-extrabold text-sm uppercase tracking-wider">Subjects</h3>
@@ -889,7 +889,7 @@ export default function MaterialDashboard() {
                     <div className={`flex-[1.5] flex flex-col min-w-[350px] bg-white rounded-2xl border border-gray-100 shadow-md overflow-hidden transition-all duration-300 ${!selectedL2 ? 'opacity-50 grayscale pointer-events-none filter blur-[1px]' : 'opacity-100'}`}>
                         <div className="p-6 border-b border-gray-50 flex items-center justify-between bg-white sticky top-0 z-10">
                             <div>
-                                <h3 className="text-[#387cae] font-extrabold text-lg tracking-tight leading-none mb-1">{selectedL2?.title || 'Materials'}</h3>
+                                <h3 className="text-[#1E7167] font-extrabold text-lg tracking-tight leading-none mb-1">{selectedL2?.title || 'Materials'}</h3>
                                 <p className="text-xs text-gray-400 font-medium">{materialsBySubject[selectedL2?.id]?.length || 0} files available</p>
                             </div>
                             <button
@@ -898,7 +898,7 @@ export default function MaterialDashboard() {
                                     setEditingItem(null)
                                     reset({ title: '', file_url: '', description: '', is_premium: false })
                                 }}
-                                className="flex items-center gap-2 bg-[#387cae] text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-[#2d648c] transition-all shadow-lg shadow-blue-500/10 active:scale-95"
+                                className="flex items-center gap-2 bg-[#1E7167] text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-[#2A8C80] transition-all shadow-lg shadow-blue-500/10 active:scale-95"
                             >
                                 <Plus size={16} /> Add Material
                             </button>
@@ -983,7 +983,7 @@ export default function MaterialDashboard() {
                                             <button
                                                 type="submit"
                                                 disabled={isSubmitting}
-                                                className="flex items-center gap-2 px-6 py-2 bg-[#387cae] text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 hover:bg-[#2d648c] disabled:opacity-50"
+                                                className="flex items-center gap-2 px-6 py-2 bg-[#1E7167] text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 hover:bg-[#2A8C80] disabled:opacity-50"
                                             >
                                                 {isSubmitting && <Loader2 size={16} className="animate-spin" />}
                                                 {editingItem ? 'Save Changes' : 'Publish Material'}
@@ -1008,7 +1008,7 @@ export default function MaterialDashboard() {
                                             isMaterial={true}
                                             onEdit={(i) => handleEdit(i, 'L3')}
                                             onDelete={(id) => { setDeleteId(id); setDeleteType('L3'); }}
-                                            accentColor="#387cae"
+                                            accentColor="#1E7167"
                                         />
                                     ))}
                                 </SortableContext>
@@ -1042,7 +1042,7 @@ export default function MaterialDashboard() {
                                 type={activeType}
                                 isSelected={false}
                                 isMaterial={activeType === 'L3'}
-                                accentColor={activeType === 'L2' ? "#7c6ab5" : "#387cae"}
+                                accentColor={activeType === 'L2' ? "#7c6ab5" : "#1E7167"}
                             />
                         </div>
                     ) : null}
@@ -1069,11 +1069,11 @@ export default function MaterialDashboard() {
           background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #e2e8f0;
+          background: #D5E3E0;
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #cbd5e1;
+          background: #C4D6D2;
         }
       `}</style>
         </div>

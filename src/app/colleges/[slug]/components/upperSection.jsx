@@ -1,13 +1,18 @@
 'use client'
 
-import React from 'react'
-import { useRouter } from 'next/navigation'
-import { IoIosGlobe } from 'react-icons/io'
-import { FaUniversity, FaPhoneAlt, FaMapMarkerAlt, FaArrowLeft } from 'react-icons/fa'
-import { BsGlobe2 } from 'react-icons/bs'
-import { Eye, GitCompareArrows, BadgeCheck } from 'lucide-react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BadgeCheck,
+  Building2,
+  Download,
+  GitCompareArrows,
+  Globe2,
+  MapPin,
+  Phone
+} from 'lucide-react'
 import { ThemeSelect } from '@/ui/shadcn/ThemeSelect'
 import UniversityRankings from '@/components/UniversityRankings'
 
@@ -17,7 +22,14 @@ const ImageSection = ({
   collegeRankingDegreeSlug = null
 }) => {
   const router = useRouter()
-  const programs = Array.isArray(college?.collegePrograms) ? college.collegePrograms : []
+  const programs = Array.isArray(college?.collegePrograms)
+    ? college.collegePrograms
+    : []
+  const address = college?.collegeAddress || {}
+  const contacts = college?.collegeContacts || []
+  const location = [address.city, address.district, address.country]
+    .filter(Boolean)
+    .join(', ')
   const backHref = collegeRankingDegreeSlug
     ? `/top-colleges/${encodeURIComponent(collegeRankingDegreeSlug)}`
     : fromCollegeRankings
@@ -25,252 +37,178 @@ const ImageSection = ({
       : '/colleges'
   const backLabel =
     collegeRankingDegreeSlug || fromCollegeRankings
-      ? 'Back to College Ranking'
-      : 'Back to Colleges'
-  const hasAddress =
-    college?.collegeAddress?.street || college?.collegeAddress?.city
-  const hasContacts =
-    college?.collegeContacts && college.collegeContacts.length > 0
-  const hasWebsite = !!college?.website_url
-  const hasUniversity = college?.universities && college.universities.length > 0
+      ? 'College rankings'
+      : 'All colleges'
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
+  const facts = [
+    college?.universities?.length > 0 && {
+      label: 'Affiliated with',
+      value: college.universities
+        .map((university) => university.fullname || university.name)
+        .filter(Boolean)
+        .join(', '),
+      icon: Building2
+    },
+    location && { label: 'Campus location', value: location, icon: MapPin },
+    contacts[0]?.contact_number && {
+      label: 'Contact',
+      value: contacts[0].contact_number,
+      href: `tel:${contacts[0].contact_number}`,
+      icon: Phone
+    },
+    college?.website_url && {
+      label: 'Official website',
+      value: college.website_url.replace(/^https?:\/\/(www\.)?/i, ''),
+      href: /^https?:\/\//i.test(college.website_url)
+        ? college.website_url
+        : `https://${college.website_url}`,
+      external: true,
+      icon: Globe2
     }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut'
-      }
-    }
-  }
+  ].filter(Boolean)
 
   return (
-    <motion.div
-      initial='hidden'
-      animate='visible'
-      variants={containerVariants}
-      className='flex flex-col items-center relative gap-4 md:gap-6 lg:gap-8'
-    >
-      {/* Hero Section */}
-      <div className='w-full'>
-        <div className='w-full relative'>
-          <div className='absolute top-6 left-6 md:left-24 z-20'>
-            <Link
-              href={backHref}
-              className='inline-flex items-center gap-2 px-4 py-2 bg-black/30 hover:bg-black/50 backdrop-blur-md text-white rounded-full text-sm font-medium transition-all shadow-lg border border-white/20 group/back'
-            >
-              <FaArrowLeft className='w-3 h-3 group-hover/back:-translate-x-1 transition-transform' />
-              <span>{backLabel}</span>
-            </Link>
+    <section className='u-container w-full pb-8 pt-5 md:pb-10 md:pt-7'>
+      <Link
+        href={backHref}
+        className='mb-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-brand'
+      >
+        <ArrowLeft className='h-4 w-4' aria-hidden />
+        {backLabel}
+      </Link>
+
+      <div className='relative h-[210px] overflow-hidden bg-ink sm:h-[280px] lg:h-[360px]'>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={college?.featured_img || '/images/degreeHero.webp'}
+          alt={`${college?.name || 'College'} campus`}
+          className='h-full w-full object-cover'
+          onError={(event) => {
+            event.currentTarget.src = '/images/degreeHero.webp'
+          }}
+        />
+        <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/10 to-transparent' />
+        <p className='absolute bottom-5 left-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 sm:bottom-7 sm:left-8'>
+          College profile
+        </p>
+      </div>
+
+      <div className='relative z-10 mx-3 -mt-4 border border-line bg-card p-4 sm:mx-6 sm:-mt-8 sm:p-6 lg:mx-10 lg:flex lg:items-center lg:gap-6 lg:px-8 lg:py-7'>
+        <div className='flex min-w-0 flex-1 items-center gap-4 sm:gap-5'>
+          <div className='relative grid h-[72px] w-[72px] shrink-0 place-items-center border border-line bg-card p-2 sm:h-24 sm:w-24'>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={college?.college_logo || '/images/collegekhoj-mark.png'}
+              alt={`${college?.name || 'College'} logo`}
+              className='h-full w-full object-contain'
+            />
           </div>
-          <motion.img
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            src={college?.featured_img || '/images/degreeHero.webp'}
-            alt='College Photo'
-            className='w-full h-auto max-h-[456px] max-xl:max-h-[380px] max-sm:max-h-[300px] object-contain rounded-md block'
-          />
-          <div className='absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-md pointer-events-none' />
+
+          <div className='min-w-0'>
+            <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+              <h1 className='font-display text-xl font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-2xl lg:text-3xl'>
+                {college?.name}
+              </h1>
+              {college?.is_verified && (
+                <span className='inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand'>
+                  <BadgeCheck className='h-3.5 w-3.5' aria-hidden />
+                  Verified
+                </span>
+              )}
+            </div>
+            {college?.universities?.length > 0 && (
+              <UniversityRankings
+                universities={college.universities}
+                className='mt-1.5'
+              />
+            )}
+            {location && (
+              <p className='mt-2 flex items-center gap-1.5 text-sm text-muted-foreground'>
+                <MapPin className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                <span className='truncate'>{location}</span>
+              </p>
+            )}
+          </div>
         </div>
 
-        {/* Info Bar with Popping Logo */}
-        <motion.div 
-          variants={itemVariants}
-          className='flex flex-row flex-wrap md:flex-nowrap min-h-[80px] md:h-[100px] bg-white items-center p-4 px-4 sm:px-8 md:px-14 lg:px-24 gap-x-4 sm:gap-x-6 shadow-sm relative z-10'
-        >
-          {/* Popping Logo */}
-          <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className='flex items-center justify-center rounded-2xl bg-white -translate-y-10 sm:-translate-y-12 md:-translate-y-16 overflow-hidden w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 flex-shrink-0 shadow-xl border-4 border-white transition-transform duration-300'
+        <div className='mt-5 flex flex-wrap gap-2.5 lg:mt-0 lg:shrink-0'>
+          <Link
+            href={`/colleges/apply/${college?.slug || ''}`}
+            className='btn btn-primary min-h-11 flex-1 px-4 sm:flex-none'
           >
-            {college?.college_logo ? (
-              <img
-                src={college.college_logo}
-                alt='College Logo'
-                className='object-cover w-full h-full rounded-md aspect-square'
-                onError={(e) => {
-                  e.target.style.display = 'none'
-                  e.target.nextSibling.style.display = 'flex'
+            Enquire now <ArrowUpRight className='h-4 w-4' aria-hidden />
+          </Link>
+
+          {college?.college_broucher && (
+            <a
+              href={college.college_broucher}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='btn btn-outline min-h-11 flex-1 px-4 sm:flex-none'
+            >
+              <Download className='h-4 w-4' aria-hidden />
+              Brochure
+            </a>
+          )}
+
+          {programs.length > 0 && (
+            <div className='w-full sm:w-auto'>
+              <ThemeSelect
+                icon={GitCompareArrows}
+                placeholder='Compare a program'
+                triggerClassName='!h-11 !rounded-none !border !border-line !bg-card !font-semibold !text-ink !shadow-none hover:!border-brand hover:!shadow-none'
+                dropdownClassName='left-0 right-0 w-full min-w-0 sm:min-w-[220px] sm:left-auto sm:right-0 sm:w-auto'
+                options={programs.map((item) => ({
+                  value: item?.program?.slug || '',
+                  label: item?.program?.title || 'Program'
+                }))}
+                onChange={(slug) => {
+                  if (slug) {
+                    router.push(
+                      `/colleges/compare?slugs=${encodeURIComponent(college?.slug || '')}&program=${encodeURIComponent(slug)}`
+                    )
+                  }
                 }}
               />
-            ) : null}
-            <div
-              className={`${college?.college_logo ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-4xl sm:text-5xl md:text-6xl font-bold bg-[#387cae]/10 text-[#387cae]`}
-            >
-              {college?.name?.charAt(0) || '?'}
             </div>
-          </motion.div>
-
-          {/* Name & Basic Info */}
-          <div className='flex-1 min-w-0 -mt-2'>
-            <h1 className='font-bold text-xl md:text-3xl text-gray-900 truncate leading-tight flex items-center gap-2'>
-              {college?.name}
-              {college?.is_verified && (
-                <BadgeCheck className='w-5 h-5 md:w-7 md:h-7 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow' />
-              )}
-            </h1>
-            <UniversityRankings
-              universities={college?.universities}
-              className='mt-1.5'
-            />
-            {hasAddress && (
-              <div className='flex flex-row items-center gap-1.5 mt-1 text-gray-600'>
-                <span className='flex-shrink-0'>
-                  <IoIosGlobe className='w-4 h-4 sm:w-5 sm:h-5 text-[#30AD8F]' />
-                </span>
-                <p className='text-sm md:text-base text-gray-600 truncate font-medium'>
-                  {college?.collegeAddress?.street}
-                  {college?.collegeAddress?.street && college?.collegeAddress?.city ? ', ' : ''}
-                  {college?.collegeAddress?.city}
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Action Buttons */}
-          <div className='flex flex-row flex-wrap items-center gap-x-3 w-full sm:w-auto sm:justify-end'>
-            {/* View Brochure Button */}
-            {college?.college_broucher && (
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className='flex-shrink-0'
-              >
-                <a
-                  href={college.college_broucher}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='bg-[#0A6FA7] hover:bg-[#085e8a] text-white px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-md hover:shadow-lg text-sm font-bold active:scale-95'
-                >
-                  <Eye className='w-4 h-4' />
-                  <span className='hidden sm:inline'>View Brochure</span>
-                  <span className='sm:hidden'>Brochure</span>
-                </a>
-              </motion.div>
-            )}
-
-            {/* Compare Program Select */}
-            {programs.length > 0 && (
-              <div className='flex-shrink-0 basis-full md:basis-auto mt-2 md:mt-0'>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <ThemeSelect
-                    icon={GitCompareArrows}
-                    placeholder='Compare Program'
-                    dropdownClassName='left-0 right-0 w-full min-w-0 md:min-w-[200px] md:left-auto md:right-0 md:w-auto'
-                    options={programs.map((item) => ({
-                      value: item?.program?.slug || '',
-                      label: item?.program?.title || 'N/A'
-                    }))}
-                    onChange={(slug) => {
-                      if (slug) {
-                        router.push(`/colleges/compare?slugs=${college?.slug}&program=${slug}`)
-                      }
-                    }}
-                  />
-                </motion.div>
-              </div>
-            )}
-          </div>
-        </motion.div>
+          )}
+        </div>
       </div>
 
-      {/* Info Cards Section */}
-      <div className='px-4 sm:px-8 md:px-12 lg:px-24 w-full mt-4 md:mt-6'>
-        <motion.div 
-          variants={containerVariants}
-          className='grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5'
-        >
-          {/* Affiliation */}
-          {hasUniversity && (
-            <motion.div 
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
-            >
-              <div className='bg-blue-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#0A6FA7]/10 transition-colors duration-300'>
-                <FaUniversity className='w-4 h-4 sm:w-6 sm:h-6 text-[#0A6FA7]' />
-              </div>
-              <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>Affiliation</p>
-              <p className='text-xs sm:text-sm text-gray-700 line-clamp-1 font-bold'>
-                {college.universities.map(u => u.fullname).join(', ')}
-              </p>
-            </motion.div>
-          )}
+      {facts.length > 0 && (
+        <dl className='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+          {facts.map((fact) => {
+            const Icon = fact.icon
 
-          {/* Contact */}
-          {hasContacts && (
-            <motion.div 
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
-            >
-              <div className='bg-orange-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-orange-100 transition-colors duration-300'>
-                <FaPhoneAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-orange-500' />
-              </div>
-              <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>Contact</p>
-              <a
-                href={`tel:${college.collegeContacts[0]?.contact_number}`}
-                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#0A6FA7] transition-colors'
+            return (
+              <div
+                key={fact.label}
+                className='min-w-0 border border-line bg-card p-4 sm:p-5'
               >
-                {college.collegeContacts[0]?.contact_number}
-              </a>
-            </motion.div>
-          )}
-
-          {/* Website */}
-          {hasWebsite && (
-            <motion.div 
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
-            >
-              <div className='bg-sky-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-sky-100 transition-colors duration-300'>
-                <BsGlobe2 className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-sky-500' />
+                <dt className='flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+                  <Icon className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                  {fact.label}
+                </dt>
+                <dd className='mt-2 break-words text-sm font-medium leading-5 text-ink'>
+                  {fact.href ? (
+                    <a
+                      href={fact.href}
+                      target={fact.external ? '_blank' : undefined}
+                      rel={fact.external ? 'noopener noreferrer' : undefined}
+                      className='transition-colors hover:text-brand'
+                    >
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
               </div>
-              <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>Website</p>
-              <a
-                href={college.website_url}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#0A6FA7] transition-colors line-clamp-1 break-all'
-              >
-                {college.website_url.replace(/^https?:\/\/(www\.)?/, '')}
-              </a>
-            </motion.div>
-          )}
-
-          {/* Address */}
-          {hasAddress && (
-            <motion.div 
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
-            >
-              <div className='bg-emerald-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#30AD8F]/10 transition-colors duration-300'>
-                <FaMapMarkerAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#30AD8F]' />
-              </div>
-              <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>Location</p>
-              <p className='text-xs sm:text-sm text-gray-700 line-clamp-1 font-bold'>
-                {college?.collegeAddress?.city}, {college?.collegeAddress?.country}
-              </p>
-            </motion.div>
-          )}
-        </motion.div>
-      </div>
-    </motion.div>
+            )
+          })}
+        </dl>
+      )}
+    </section>
   )
 }
 

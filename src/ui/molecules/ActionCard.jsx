@@ -67,7 +67,7 @@ const ActionCard = ({
             <div
                 className={cn('p-8 text-white relative overflow-hidden mb-6', headerClassName)}
                 style={{
-                    background: `linear-gradient(to right, ${THEME_BLUE}, #2c7a9a)`
+                    background: `linear-gradient(to right, ${THEME_BLUE}, #2A8C80)`
                 }}
             >
                 <div className='relative z-10'>

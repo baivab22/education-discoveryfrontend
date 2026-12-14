@@ -31,7 +31,7 @@ import { Textarea } from '@/ui/shadcn/textarea'
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -387,11 +387,11 @@ export default function VideoManager() {
   return (
     <div className='w-full'>
 
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3'>
           <div className='flex items-center gap-3 shrink-0'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-              <Video size={17} className='text-[#387cae]' strokeWidth={2} />
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+              <Video size={17} className='text-[#1E7167]' strokeWidth={2} />
             </div>
             <div>
               <p className='text-sm font-bold text-gray-800'>Videos</p>
@@ -418,7 +418,7 @@ export default function VideoManager() {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search videos…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <Button
@@ -429,7 +429,7 @@ export default function VideoManager() {
                 reset()
                 setUploadedFiles({ featured_image: '' })
               }}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
             >
               <Plus className='w-4 h-4' />
               Add Video

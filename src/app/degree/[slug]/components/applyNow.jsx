@@ -25,7 +25,7 @@ const ApplyNow = ({ degree }) => {
             href={'#'}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className='inline-flex items-center space-x-3 bg-[#30AD8F] text-white px-10 py-4 rounded-md font-bold text-lg hover:bg-[#28967b] transition-all'
+            className='inline-flex items-center space-x-3 bg-[#C45A2C] text-white px-10 py-4 rounded-md font-bold text-lg hover:bg-[#A44924] transition-all'
           >
             <span>Apply Now</span>
             <ArrowRight className='w-5 h-5' />
@@ -39,7 +39,7 @@ const ApplyNow = ({ degree }) => {
         </div>
 
         {/* Very subtle background element */}
-        <div className='absolute top-0 right-0 w-64 h-64 bg-[#30AD8F]/5 rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl' />
+        <div className='absolute top-0 right-0 w-64 h-64 bg-[#C45A2C]/5 rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl' />
       </motion.div>
     </div>
   )

@@ -47,7 +47,7 @@ export default function DashboardLayout({ children }) {
 
   return (
     <PageHeadingProvider>
-      <div className='min-h-screen bg-[#F7F8FA] flex text-black font-sans'>
+      <div className='min-h-screen bg-[#F3F7F6] flex text-black font-sans'>
         {/* BACKDROP for Mobile */}
         <div
           className={`fixed inset-0 bg-black/50 z-40 transition-opacity md:hidden ${
@@ -79,10 +79,14 @@ export default function DashboardLayout({ children }) {
                 }`}
               >
                 <Image
-                  src='/images/logo.png'
-                  alt='logo'
-                  width={isCollapsed ? 50 : 200}
-                  height={isCollapsed ? 50 : 80}
+                  src={
+                    isCollapsed
+                      ? '/images/collegekhoj-mark.png'
+                      : '/images/logo.png'
+                  }
+                  alt='CollegeKhoj'
+                  width={isCollapsed ? 44 : 200}
+                  height={isCollapsed ? 44 : 80}
                   className='object-contain transition-all duration-300 scale-110'
                   priority
                 />
@@ -94,7 +98,7 @@ export default function DashboardLayout({ children }) {
                 className={`
                     absolute -right-3 top-6 
                     hidden md:flex 
-                    bg-white border border-gray-200 text-gray-500 hover:text-[#0A6FA7] hover:border-[#0A6FA7]
+                    bg-white border border-gray-200 text-gray-500 hover:text-[#1E7167] hover:border-[#1E7167]
                     rounded-full p-1.5 shadow-sm z-[100] transition-all duration-200
                   `}
                 aria-label='Toggle sidebar'

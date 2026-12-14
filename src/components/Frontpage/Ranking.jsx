@@ -63,7 +63,7 @@ const Ranking = () => {
               src={'/images/ranking.png'}
               width={100}
               height={100}
-              alt='Mero UNI logo'
+              alt='CollegeKhoj logo'
             />
             <div className='font-extrabold text-2xl'>Rankings</div>
           </div>

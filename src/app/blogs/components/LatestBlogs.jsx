@@ -32,7 +32,7 @@ const LatestBlogs = ({ image, title, date, description }) => {
 
         {/* Button */}
         <div className='pt-2'>
-          <span className='text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all text-[#387CAE]'>
+          <span className='text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all text-[#1E7167]'>
             Read Article <span className='text-lg'>→</span>
           </span>
         </div>

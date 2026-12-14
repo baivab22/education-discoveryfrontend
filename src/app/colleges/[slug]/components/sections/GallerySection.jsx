@@ -4,13 +4,15 @@ import { X, PlayCircle } from 'lucide-react'
 const GallerySection = ({ college }) => {
   const [selectedImage, setSelectedImage] = useState(null)
 
-  const images = college?.collegeGallery?.filter((item) => {
-    return item.file_type == 'image'
-  }) || []
+  const images =
+    college?.collegeGallery?.filter((item) => {
+      return item.file_type == 'image'
+    }) || []
 
-  const videos = college?.collegeGallery?.filter((item) => {
-    return item.file_type == 'video'
-  }) || []
+  const videos =
+    college?.collegeGallery?.filter((item) => {
+      return item.file_type == 'video'
+    }) || []
 
   // Lock body scroll when lightbox is open
   useEffect(() => {
@@ -40,31 +42,39 @@ const GallerySection = ({ college }) => {
   }
 
   return (
-    <div className='bg-white rounded-md border p-6'>
-      <h2 className='text-xl font-bold text-gray-900 mb-6'>Gallery</h2>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Campus life</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Gallery
+      </h2>
 
       {/* Images Grid */}
       {images.length > 0 && (
         <div className='mb-8'>
-          <h3 className='text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider'>Photos</h3>
-          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
+          <h3 className='mb-3 mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+            Photos
+          </h3>
+          <div className='grid grid-cols-2 gap-2 sm:grid-cols-3'>
             {images.map((photo, index) => (
-              <div
-                className='group relative aspect-square rounded-md overflow-hidden cursor-pointer bg-gray-100'
+              <button
+                type='button'
+                aria-label={`View college photo ${index + 1}`}
+                className='group relative aspect-[4/3] cursor-pointer overflow-hidden bg-sand focus-visible:outline-brand'
                 onClick={() => setSelectedImage(photo.file_url)}
                 key={index}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   alt={college?.name || 'College Photo'}
                   src={
                     photo.file_url ||
                     'https://img.freepik.com/premium-vector/default-image-icon-vector-missing-picture-page-website-design-mobile-app-no-photo-available_87543-11093.jpg?w=996'
                   }
-                  className='w-full h-full object-cover transition-transform duration-500 group-hover:scale-110'
-                  loading="lazy"
+                  className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]'
+                  loading='lazy'
                 />
-                <div className='absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300' />
-              </div>
+                <span className='absolute inset-0 border border-ink/0 transition-colors group-hover:border-ink/30' />
+              </button>
             ))}
           </div>
         </div>
@@ -73,10 +83,15 @@ const GallerySection = ({ college }) => {
       {/* Videos Grid */}
       {videos.length > 0 && (
         <div>
-          <h3 className='text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider'>Videos</h3>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+          <h3 className='mb-3 mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+            Videos
+          </h3>
+          <div className='grid gap-3 md:grid-cols-2'>
             {videos.map((item, index) => (
-              <div key={index} className='rounded-md overflow-hidden bg-gray-100 border'>
+              <div
+                key={index}
+                className='overflow-hidden border border-line bg-sand'
+              >
                 <div className='relative w-full pt-[56.25%]'>
                   <iframe
                     src={item.file_url}
@@ -118,7 +133,7 @@ const GallerySection = ({ college }) => {
           </div>
         </div>
       )}
-    </div>
+    </section>
   )
 }
 

@@ -71,19 +71,19 @@ const StudentMembershipPricing = () => {
       <Navbar />
       <div className='min-h-screen bg-white'>
         <div className='max-w-6xl mx-auto px-6 py-16 lg:py-24 text-center'>
-          <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#1F6F5C] mb-4 flex items-center justify-center gap-2'>
-            <span className='w-6 h-px bg-[#1F6F5C]' />
-            MeroUni Membership
-            <span className='w-6 h-px bg-[#1F6F5C]' />
+          <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#175A52] mb-4 flex items-center justify-center gap-2'>
+            <span className='w-6 h-px bg-[#175A52]' />
+            CollegeKhoj Membership
+            <span className='w-6 h-px bg-[#175A52]' />
           </p>
           <h1 className='text-3xl lg:text-5xl font-black text-gray-900 mb-4 font-poppins tracking-tight'>
             One membership. Every step from{' '}
-            <em className='not-italic text-[#0a6fa7]'>board exams</em> to your{' '}
-            <em className='not-italic text-[#0a6fa7]'>first job</em>.
+            <em className='not-italic text-[#1E7167]'>board exams</em> to your{' '}
+            <em className='not-italic text-[#1E7167]'>first job</em>.
           </h1>
           <p className='text-gray-500 text-lg max-w-2xl mx-auto mb-14'>
             Free Grade 12 exam preparation for every member, then hands-on
-            professional training in your chosen field — delivered by MeroUni's
+            professional training in your chosen field — delivered by CollegeKhoj's
             partner colleges, at zero training cost to you.
           </p>
 
@@ -96,7 +96,7 @@ const StudentMembershipPricing = () => {
                   key={level.id}
                   className={`relative rounded-2xl border p-8 text-left transition-all duration-200 ${
                     level.highlighted
-                      ? 'border-[#387cae] shadow-2xl scale-[1.03] bg-gradient-to-b from-[#387cae]/5 to-white'
+                      ? 'border-[#1E7167] shadow-2xl scale-[1.03] bg-gradient-to-b from-[#1E7167]/5 to-white'
                       : 'border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-0.5'
                   }`}
                 >
@@ -104,7 +104,7 @@ const StudentMembershipPricing = () => {
                     {level.code}
                   </span>
                   {level.highlighted && (
-                    <span className='absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-wider bg-[#0a6fa7] text-white px-3 py-1 rounded-full shadow-md'>
+                    <span className='absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-wider bg-[#1E7167] text-white px-3 py-1 rounded-full shadow-md'>
                       {level.note}
                     </span>
                   )}
@@ -112,7 +112,7 @@ const StudentMembershipPricing = () => {
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center ${
                         level.highlighted
-                          ? 'bg-[#387cae] text-white'
+                          ? 'bg-[#1E7167] text-white'
                           : 'bg-gray-100 text-gray-600'
                       }`}
                     >
@@ -141,7 +141,7 @@ const StudentMembershipPricing = () => {
                       >
                         <Check
                           size={16}
-                          className='shrink-0 mt-0.5 text-[#387cae]'
+                          className='shrink-0 mt-0.5 text-[#1E7167]'
                         />
                         {feature}
                       </li>
@@ -154,8 +154,8 @@ const StudentMembershipPricing = () => {
                     }}
                     className={`block w-full text-center py-3 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5 ${
                       level.highlighted
-                        ? 'bg-[#387cae] text-white shadow-lg hover:bg-[#2d658e]'
-                        : 'border-2 border-[#387cae] text-[#387cae] hover:bg-[#387cae]/5'
+                        ? 'bg-[#1E7167] text-white shadow-lg hover:bg-[#2A8C80]'
+                        : 'border-2 border-[#1E7167] text-[#1E7167] hover:bg-[#1E7167]/5'
                     }`}
                     style={
                       level.highlighted

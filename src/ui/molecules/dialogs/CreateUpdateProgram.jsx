@@ -34,7 +34,7 @@ import TipTapEditor from '@/ui/shadcn/tiptap-editor'
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -573,7 +573,7 @@ const CreateUpdateProgram = ({
         {loading ? (
           <div className='flex flex-1 items-center justify-center py-20'>
             <div className='flex flex-col items-center gap-3'>
-              <div className='animate-spin rounded-full h-10 w-10 border-b-2 border-[#387cae]' />
+              <div className='animate-spin rounded-full h-10 w-10 border-b-2 border-[#1E7167]' />
               <p className='text-sm text-gray-500'>
                 Loading program details...
               </p>
@@ -804,8 +804,8 @@ const CreateUpdateProgram = ({
                                 className={`w-full py-1.5 px-2 rounded-md text-xs font-medium transition-all ${
                                   currentYear === year &&
                                   currentSemester === sem
-                                    ? 'bg-[#387cae] text-white shadow-sm'
-                                    : 'bg-white border border-gray-200 hover:border-[#387cae]/50 hover:text-[#387cae] text-gray-600'
+                                    ? 'bg-[#1E7167] text-white shadow-sm'
+                                    : 'bg-white border border-gray-200 hover:border-[#1E7167]/50 hover:text-[#1E7167] text-gray-600'
                                 }`}
                               >
                                 {sem === 0 ? 'Yearly' : `Sem ${sem}`}
@@ -815,9 +815,9 @@ const CreateUpdateProgram = ({
                         ))}
                       </div>
 
-                      <div className='flex items-center gap-2 px-4 py-2.5 bg-[#387cae]/5 border border-[#387cae]/20 rounded-md'>
-                        <div className='w-2 h-2 rounded-full bg-[#387cae]' />
-                        <p className='text-sm font-medium text-[#387cae]'>
+                      <div className='flex items-center gap-2 px-4 py-2.5 bg-[#1E7167]/5 border border-[#1E7167]/20 rounded-md'>
+                        <div className='w-2 h-2 rounded-full bg-[#1E7167]' />
+                        <p className='text-sm font-medium text-[#1E7167]'>
                           {currentSemester === 0
                             ? `Year ${currentYear} — Full Year`
                             : `Year ${currentYear} — Semester ${currentSemester}`}
@@ -852,7 +852,7 @@ const CreateUpdateProgram = ({
                           type='button'
                           onClick={handleAddCourse}
                           disabled={!currentCourse.id}
-                          className='bg-[#387cae] hover:bg-[#387cae]/90 text-white'
+                          className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white'
                         >
                           <Plus className='w-4 h-4 mr-2' /> Add
                         </Button>
@@ -920,7 +920,7 @@ const CreateUpdateProgram = ({
                                               e.target.checked
                                             )
                                           }
-                                          className='h-4 w-4 accent-[#387cae] rounded'
+                                          className='h-4 w-4 accent-[#1E7167] rounded'
                                         />
                                       </td>
                                       <td className='p-3 text-right'>
@@ -968,7 +968,7 @@ const CreateUpdateProgram = ({
                         <Label>Delivery Type</Label>
                         <select
                           {...register('delivery_type')}
-                          className='w-full h-10 px-3 rounded-md border border-gray-200 text-sm focus:ring-2 focus:ring-[#387cae] focus:outline-none bg-white mt-1'
+                          className='w-full h-10 px-3 rounded-md border border-gray-200 text-sm focus:ring-2 focus:ring-[#1E7167] focus:outline-none bg-white mt-1'
                         >
                           <option value='Full-time'>Full-time</option>
                           <option value='Part-time'>Part-time</option>
@@ -980,7 +980,7 @@ const CreateUpdateProgram = ({
                         <Label>Delivery Mode</Label>
                         <select
                           {...register('delivery_mode')}
-                          className='w-full h-10 px-3 rounded-md border border-gray-200 text-sm focus:ring-2 focus:ring-[#387cae] focus:outline-none bg-white mt-1'
+                          className='w-full h-10 px-3 rounded-md border border-gray-200 text-sm focus:ring-2 focus:ring-[#1E7167] focus:outline-none bg-white mt-1'
                         >
                           <option value='On-campus'>On-campus</option>
                           <option value='Remote'>Remote</option>
@@ -1145,7 +1145,7 @@ const CreateUpdateProgram = ({
                   handleSubmit(onSubmit)()
                 }}
                 disabled={submitting || submittingDraft}
-                className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+                className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
               >
                 {submitting ? (
                   <>

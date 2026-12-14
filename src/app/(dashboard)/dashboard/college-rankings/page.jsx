@@ -382,7 +382,7 @@ export default function CollegeRankingsPage() {
         <div className='flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-gray-100'>
           <div className='relative w-full md:w-96 group'>
             <Search
-              className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#387cae] transition-colors'
+              className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E7167] transition-colors'
               size={18}
             />
             <Input
@@ -422,7 +422,7 @@ export default function CollegeRankingsPage() {
             {/* Card Header */}
             <div className='p-5 border-b border-gray-100 flex items-center justify-between bg-white rounded-t-2xl'>
               <div className='flex items-center gap-3 overflow-hidden'>
-                <div className='cursor-grab active:cursor-grabbing p-1 text-gray-400 hover:text-[#387cae] transition-colors'>
+                <div className='cursor-grab active:cursor-grabbing p-1 text-gray-400 hover:text-[#1E7167] transition-colors'>
                   <GripVertical size={20} />
                 </div>
                 <div className='flex flex-col overflow-hidden'>
@@ -459,7 +459,7 @@ export default function CollegeRankingsPage() {
                     setContent('')
                     setIsEditModalOpen(true)
                   }}
-                  className='p-2 text-[#387cae] hover:bg-[#387cae]/5 rounded-md transition-colors'
+                  className='p-2 text-[#1E7167] hover:bg-[#1E7167]/5 rounded-md transition-colors'
                   title='Add more colleges'
                 >
                   <Plus size={18} />
@@ -497,9 +497,9 @@ export default function CollegeRankingsPage() {
                     onDrop={(e) =>
                       handleDrop(e, ranking, degreeGroup.degree?.id)
                     }
-                    className='group/item flex items-center gap-3 p-3 bg-white border border-gray-100 rounded-md hover:border-[#387cae]/30 hover:shadow-lg hover:shadow-[#387cae]/5 transition-all duration-200 cursor-grab active:cursor-grabbing'
+                    className='group/item flex items-center gap-3 p-3 bg-white border border-gray-100 rounded-md hover:border-[#1E7167]/30 hover:shadow-lg hover:shadow-[#1E7167]/5 transition-all duration-200 cursor-grab active:cursor-grabbing'
                   >
-                    <div className='text-gray-300 group-hover/item:text-[#387cae] transition-colors'>
+                    <div className='text-gray-300 group-hover/item:text-[#1E7167] transition-colors'>
                       <GripVertical size={18} />
                     </div>
 
@@ -609,7 +609,7 @@ export default function CollegeRankingsPage() {
         <DialogContent className='max-w-xl p-0 overflow-visible bg-white'>
           <DialogHeader className='p-6 border-b border-gray-100'>
             <DialogTitle className='text-xl font-bold text-gray-900 flex items-center gap-2'>
-              <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae]'>
+              <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167]'>
                 <Plus size={20} />
               </div>
               {selectedDegree ? 'Rank more Colleges' : 'Add New Ranking'}
@@ -654,7 +654,7 @@ export default function CollegeRankingsPage() {
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder='e.g., top-it-colleges-nepal'
-                  className='w-full px-4 h-11 text-sm border-gray-200 rounded-xl focus:ring-[#387cae]/20 focus:border-[#387cae] bg-gray-50/50 focus:bg-white transition-all shadow-inner'
+                  className='w-full px-4 h-11 text-sm border-gray-200 rounded-xl focus:ring-[#1E7167]/20 focus:border-[#1E7167] bg-gray-50/50 focus:bg-white transition-all shadow-inner'
                 />
               </div>
             )}
@@ -671,7 +671,7 @@ export default function CollegeRankingsPage() {
                   Select College
                 </Label>
                 {selectedDegree && (
-                  <span className='text-[10px] text-[#387cae] bg-[#387cae]/5 px-2 py-0.5 rounded-full font-bold uppercase tracking-tight'>
+                  <span className='text-[10px] text-[#1E7167] bg-[#1E7167]/5 px-2 py-0.5 rounded-full font-bold uppercase tracking-tight'>
                     For {selectedDegree.title}
                   </span>
                 )}
@@ -705,7 +705,7 @@ export default function CollegeRankingsPage() {
             <Button
               onClick={handleAddRanking}
               disabled={!selectedDegree || !selectedCollege || submitting}
-              className='h-11 px-8 rounded-md bg-[#387cae] hover:bg-[#387cae]/90 text-white font-bold shadow-lg shadow-[#387cae]/20 min-w-[140px]'
+              className='h-11 px-8 rounded-md bg-[#1E7167] hover:bg-[#1E7167]/90 text-white font-bold shadow-lg shadow-[#1E7167]/20 min-w-[140px]'
             >
               {submitting ? (
                 <>
@@ -735,7 +735,7 @@ export default function CollegeRankingsPage() {
         <DialogContent className='max-w-xl p-0 overflow-visible bg-white'>
           <DialogHeader className='p-6 border-b border-gray-100'>
             <DialogTitle className='text-xl font-bold text-gray-900 flex items-center gap-2'>
-              <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae]'>
+              <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167]'>
                 <Edit2 size={20} />
               </div>
               Edit Category Description
@@ -755,7 +755,7 @@ export default function CollegeRankingsPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder='Enter a short description for this ranking category...'
-                className='w-full min-h-[80px] px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#387cae]/20 focus:border-[#387cae] bg-gray-50/50 focus:bg-white transition-all resize-y shadow-inner'
+                className='w-full min-h-[80px] px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E7167]/20 focus:border-[#1E7167] bg-gray-50/50 focus:bg-white transition-all resize-y shadow-inner'
                 rows={3}
               />
             </div>
@@ -768,7 +768,7 @@ export default function CollegeRankingsPage() {
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder='e.g., top-it-colleges-nepal'
-                className='w-full px-4 h-11 text-sm border-gray-200 rounded-xl focus:ring-[#387cae]/20 focus:border-[#387cae] bg-gray-50/50 focus:bg-white transition-all shadow-inner'
+                className='w-full px-4 h-11 text-sm border-gray-200 rounded-xl focus:ring-[#1E7167]/20 focus:border-[#1E7167] bg-gray-50/50 focus:bg-white transition-all shadow-inner'
               />
             </div>
 
@@ -799,7 +799,7 @@ export default function CollegeRankingsPage() {
             <Button
               onClick={handleUpdateDescription}
               disabled={submitting}
-              className='h-11 px-8 rounded-md bg-[#387cae] hover:bg-[#387cae]/90 text-white font-bold shadow-lg shadow-[#387cae]/20 min-w-[140px]'
+              className='h-11 px-8 rounded-md bg-[#1E7167] hover:bg-[#1E7167]/90 text-white font-bold shadow-lg shadow-[#1E7167]/20 min-w-[140px]'
             >
               {submitting ? (
                 <>

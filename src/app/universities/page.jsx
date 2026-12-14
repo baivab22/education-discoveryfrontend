@@ -7,8 +7,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Body from './components/Body'
 
 export const metadata = {
-  title: 'Search & Compare Universities in Nepal – MeroUni',
-  description: 'Explore a wide range of programs and courses offered by universities in Nepal. Compare fees, admission criteria, and campus facilities to find your perfect fit.'
+  title: 'Universities in Nepal: Programs and Profiles',
+  description:
+    'Explore universities in Nepal and review their profiles, affiliated colleges and available study programs. Search by university name to find information relevant to your education plans.'
 }
 
 const UniversityPage = () => {

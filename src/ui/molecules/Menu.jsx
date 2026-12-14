@@ -24,8 +24,8 @@ const MenuItem = ({ item, isCollapsed, isActive, onClick }) => {
         rounded-md transition-all duration-200 ease-in-out
         group overflow-hidden
         ${isActive
-          ? 'bg-[#0A6FA7]/10 text-[#0A6FA7] font-semibold'
-          : 'text-gray-600 hover:bg-gray-50 hover:text-[#0A6FA7]'
+          ? 'bg-[#1E7167]/10 text-[#1E7167] font-semibold'
+          : 'text-gray-600 hover:bg-gray-50 hover:text-[#1E7167]'
         }
         ${isCollapsed ? 'justify-center' : ''}
       `}
@@ -34,7 +34,7 @@ const MenuItem = ({ item, isCollapsed, isActive, onClick }) => {
         className={`
         flex items-center justify-center transition-colors duration-200
         ${isCollapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'}
-        ${isActive ? 'text-[#0A6FA7]' : 'text-gray-400 group-hover:text-[#0A6FA7]'}
+        ${isActive ? 'text-[#1E7167]' : 'text-gray-400 group-hover:text-[#1E7167]'}
       `}
       >
         {item.icon}
@@ -48,7 +48,7 @@ const MenuItem = ({ item, isCollapsed, isActive, onClick }) => {
 
       {/* Active Indicator Bar (Optional aesthetic touch) */}
       {isActive && !isCollapsed && (
-        <div className='absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#0A6FA7] rounded-r-full' />
+        <div className='absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#1E7167] rounded-r-full' />
       )}
     </Link>
   )
@@ -78,7 +78,7 @@ const SubMenu = ({
         item.label === 'Colleges/Schools' ||
         item.label === 'University' ||
         item.label === 'Consultancy' ||
-        item.label === 'MeroUni') &&
+        item.label === 'CollegeKhoj') &&
       !isExpanded &&
       firstSubmenu
 
@@ -95,7 +95,7 @@ const SubMenu = ({
       item.label !== 'Colleges/Schools' &&
       item.label !== 'University' &&
       item.label !== 'Consultancy' &&
-      item.label !== 'MeroUni'
+      item.label !== 'CollegeKhoj'
     ) {
       // Preserve previous behavior for other menus when collapsed
       router.push(firstSubmenu.href)
@@ -107,8 +107,8 @@ const SubMenu = ({
     rounded-md transition-all duration-200 ease-in-out
     group cursor-pointer select-none
     ${isActive || isExpanded
-      ? 'text-[#0A6FA7] font-semibold'
-      : 'text-gray-600 hover:bg-gray-50 hover:text-[#0A6FA7]'
+      ? 'text-[#1E7167] font-semibold'
+      : 'text-gray-600 hover:bg-gray-50 hover:text-[#1E7167]'
     }
     ${isCollapsed ? 'justify-center' : ''}
   `
@@ -124,7 +124,7 @@ const SubMenu = ({
           className={`
           flex items-center justify-center transition-colors duration-200
           ${isCollapsed ? 'w-6 h-6' : 'w-5 h-5 mr-3'}
-          ${isActive || isExpanded ? 'text-[#0A6FA7]' : 'text-gray-400 group-hover:text-[#0A6FA7]'}
+          ${isActive || isExpanded ? 'text-[#1E7167]' : 'text-gray-400 group-hover:text-[#1E7167]'}
         `}
         >
           {item.icon}
@@ -135,7 +135,7 @@ const SubMenu = ({
             <span className='text-sm flex-1 text-left whitespace-nowrap overflow-hidden text-ellipsis'>
               {item.label}
             </span>
-            {item.label === 'MeroUni' && unreadCount > 0 && (
+            {item.label === 'CollegeKhoj' && unreadCount > 0 && (
               <span className='mr-2 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold text-white bg-red-500 rounded-full animate-in zoom-in'>
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
@@ -164,13 +164,13 @@ const SubMenu = ({
                 className={`
                   flex items-center w-full py-2 px-3 text-sm rounded-md transition-colors
                   ${isSubActive
-                    ? 'bg-[#0A6FA7]/5 text-[#0A6FA7] font-medium'
-                    : 'text-gray-500 hover:text-[#0A6FA7] hover:bg-gray-50'
+                    ? 'bg-[#1E7167]/5 text-[#1E7167] font-medium'
+                    : 'text-gray-500 hover:text-[#1E7167] hover:bg-gray-50'
                   }
                 `}
               >
                 {/* Optional: Small dot or icon for submenu items */}
-                {/* <span className={`w-1.5 h-1.5 rounded-full mr-2 ${isSubActive ? 'bg-[#0A6FA7]' : 'bg-gray-300'}`} /> */}
+                {/* <span className={`w-1.5 h-1.5 rounded-full mr-2 ${isSubActive ? 'bg-[#1E7167]' : 'bg-gray-300'}`} /> */}
 
                 <span className='truncate'>{submenu.label}</span>
                 {submenu.label === 'Messages' && unreadCount > 0 && (

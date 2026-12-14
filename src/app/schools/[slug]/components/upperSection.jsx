@@ -104,7 +104,7 @@ const ImageSection = ({ college }) => {
               />
             ) : null}
             <div
-              className={`${college?.college_logo ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-4xl sm:text-5xl md:text-6xl font-bold bg-[#387cae]/10 text-[#387cae]`}
+              className={`${college?.college_logo ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-4xl sm:text-5xl md:text-6xl font-bold bg-[#1E7167]/10 text-[#1E7167]`}
             >
               {college?.name?.charAt(0) || '?'}
             </div>
@@ -114,13 +114,13 @@ const ImageSection = ({ college }) => {
             <h1 className='font-bold text-xl md:text-3xl text-gray-900 truncate leading-tight flex items-center gap-2'>
               {college?.name}
               {college?.is_verified && (
-                <BadgeCheck className='w-5 h-5 md:w-7 md:h-7 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow' />
+                <BadgeCheck className='w-5 h-5 md:w-7 md:h-7 text-[#1E7167] fill-[#1E7167] stroke-white flex-shrink-0 drop-shadow' />
               )}
             </h1>
             {hasAddress && (
               <div className='flex flex-row items-center gap-1.5 mt-1 text-gray-600'>
                 <span className='flex-shrink-0'>
-                  <IoIosGlobe className='w-4 h-4 sm:w-5 sm:h-5 text-[#30AD8F]' />
+                  <IoIosGlobe className='w-4 h-4 sm:w-5 sm:h-5 text-[#C45A2C]' />
                 </span>
                 <p className='text-sm md:text-base text-gray-600 truncate font-medium'>
                   {college?.collegeAddress?.street}
@@ -140,7 +140,7 @@ const ImageSection = ({ college }) => {
                 href={college.college_broucher}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='bg-[#0A6FA7] hover:bg-[#085e8a] text-white px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-md hover:shadow-lg text-sm font-bold active:scale-95'
+                className='bg-[#1E7167] hover:bg-[#175A52] text-white px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-md hover:shadow-lg text-sm font-bold active:scale-95'
               >
                 <Eye className='w-4 h-4' />
                 <span className='hidden sm:inline'>View Brochure</span>
@@ -157,10 +157,10 @@ const ImageSection = ({ college }) => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
+            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#C45A2C]/20 group'
           >
-            <div className='bg-blue-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#0A6FA7]/10 transition-colors duration-300'>
-              <FaUniversity className='w-4 h-4 sm:w-6 sm:h-6 text-[#0A6FA7]' />
+            <div className='bg-blue-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#1E7167]/10 transition-colors duration-300'>
+              <FaUniversity className='w-4 h-4 sm:w-6 sm:h-6 text-[#1E7167]' />
             </div>
             <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>
               Board
@@ -173,7 +173,7 @@ const ImageSection = ({ college }) => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
+            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#C45A2C]/20 group'
           >
             <div className='bg-orange-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-orange-100 transition-colors duration-300'>
               <FaPhoneAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-orange-500' />
@@ -184,7 +184,7 @@ const ImageSection = ({ college }) => {
             {contactNumber ? (
               <a
                 href={`tel:${contactNumber}`}
-                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#0A6FA7] transition-colors'
+                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#1E7167] transition-colors'
               >
                 {contactNumber}
               </a>
@@ -196,7 +196,7 @@ const ImageSection = ({ college }) => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
+            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#C45A2C]/20 group'
           >
             <div className='bg-sky-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-sky-100 transition-colors duration-300'>
               <BsGlobe2 className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-sky-500' />
@@ -209,7 +209,7 @@ const ImageSection = ({ college }) => {
                 href={websiteHref}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#0A6FA7] transition-colors line-clamp-2 break-all'
+                className='text-xs sm:text-sm text-gray-700 font-bold hover:text-[#1E7167] transition-colors line-clamp-2 break-all'
               >
                 {websiteDisplay}
               </a>
@@ -221,10 +221,10 @@ const ImageSection = ({ college }) => {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5 }}
-            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#30AD8F]/20 group'
+            className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-4 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-50 hover:border-[#C45A2C]/20 group'
           >
-            <div className='bg-emerald-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#30AD8F]/10 transition-colors duration-300'>
-              <FaMapMarkerAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#30AD8F]' />
+            <div className='bg-emerald-50 p-2 sm:p-3 rounded-xl mb-3 group-hover:bg-[#C45A2C]/10 transition-colors duration-300'>
+              <FaMapMarkerAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#C45A2C]' />
             </div>
             <p className='text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1'>
               Location

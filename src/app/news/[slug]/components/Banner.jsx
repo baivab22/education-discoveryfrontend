@@ -54,7 +54,7 @@ const Banner = () => {
                             >
                                 <img
                                     src={banner.banner_image}
-                                    onError={(e) => { e.target.src = '/images/meroUniLarge.gif' }}
+                                    onError={(e) => { e.target.src = '/images/collegekhoj-banner.gif' }}
                                     alt={`Banner ${banner.title}`}
                                     className='w-full h-[45px] md:h-[60px] lg:h-[75px] object-cover transition-opacity hover:opacity-90'
                                 />
@@ -63,7 +63,7 @@ const Banner = () => {
                             <div className='block h-full'>
                                 <img
                                     src={banner.banner_image}
-                                    onError={(e) => { e.target.src = '/images/meroUniLarge.gif' }}
+                                    onError={(e) => { e.target.src = '/images/collegekhoj-banner.gif' }}
                                     alt={`Banner ${banner.title}`}
                                     className='w-full h-[45px] md:h-[60px] lg:h-[75px] object-cover transition-opacity hover:opacity-90'
                                 />

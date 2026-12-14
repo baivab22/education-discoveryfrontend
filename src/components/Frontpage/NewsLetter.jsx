@@ -40,7 +40,7 @@ const Newsletter = () => {
   return (
     <div className='relative bg-cover bg-center py-20 h-auto flex items-center px-4'>
       {/* Overlay for better readability */}
-      <div className='absolute inset-0 bg-[#E0E0E0] bg-opacity-50'></div>
+      <div className='absolute inset-0 bg-[#DCEAE8] bg-opacity-50'></div>
 
       <div className='relative container mx-auto flex flex-col md:flex-row items-center md:justify-between gap-4 md:gap-48 text-center md:text-left'>
         {/* Left Section */}
@@ -58,7 +58,7 @@ const Newsletter = () => {
         {/* Right Section - Input and Button */}
         <form
           onSubmit={handleSubmit}
-          className='mt-2 flex flex-row items-center bg-[#eaf4f3] rounded-md shadow-md w-full md:w-1/2'
+          className='mt-2 flex flex-row items-center bg-[#EDF5F3] rounded-md shadow-md w-full md:w-1/2'
         >
           <input
             type='email'
@@ -69,7 +69,7 @@ const Newsletter = () => {
           />
           <button
             type='submit'
-            className='bg-[#30AD8F] bg-opacity-20 py-6 px-6 rounded-r-xl flex items-center justify-center hover:bg-[#288c74] transition-colors'
+            className='bg-[#C45A2C] bg-opacity-20 py-6 px-6 rounded-r-xl flex items-center justify-center hover:bg-[#A44924] transition-colors'
           >
             Send
             <span className='ml-2'>

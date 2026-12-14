@@ -1,15 +1,34 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FaFacebook, FaInstagram } from 'react-icons/fa6'
 import { TiSocialLinkedinCircular } from 'react-icons/ti'
 import { PiXLogoLight } from 'react-icons/pi'
-import { MapPin, Mail, Phone } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+  Send
+} from 'lucide-react'
 
 import { getSiteConfig } from '@/app/actions/siteConfigActions'
-import { THEME_BLUE } from '@/constants/constants'
-import FooterMobileAccordion from './FooterMobileAccordion'
+import {
+  footerCompany,
+  footerDiscover,
+  footerExplore,
+  footerUpdates
+} from '@/components/layout/nav-config'
+
+const columns = [
+  { title: 'Explore', links: footerExplore },
+  { title: 'Discover', links: footerDiscover },
+  { title: 'Updates', links: footerUpdates },
+  { title: 'Company', links: footerCompany }
+]
 
 const Footer = () => {
   const [socialLinks, setSocialLinks] = useState({})
@@ -22,10 +41,13 @@ const Footer = () => {
   useEffect(() => {
     const fetchConfigs = async () => {
       try {
-        const socialRes = await getSiteConfig({ types: 'social_facebook,social_instagram,social_linkedin,social_twitter' })
+        const socialRes = await getSiteConfig({
+          types:
+            'social_facebook,social_instagram,social_linkedin,social_twitter'
+        })
         if (socialRes?.items && Array.isArray(socialRes.items)) {
           const links = {}
-          socialRes.items.forEach(item => {
+          socialRes.items.forEach((item) => {
             links[item.type] = item.value
           })
           setSocialLinks(links)
@@ -35,10 +57,12 @@ const Footer = () => {
       }
 
       try {
-        const contactRes = await getSiteConfig({ types: 'contact_phone,contact_email,contact_address' })
+        const contactRes = await getSiteConfig({
+          types: 'contact_phone,contact_email,contact_address'
+        })
         if (contactRes?.items) {
           const info = { phone: '', email: '', address: '' }
-          contactRes.items.forEach(item => {
+          contactRes.items.forEach((item) => {
             if (item.type === 'contact_phone') info.phone = item.value
             if (item.type === 'contact_email') info.email = item.value
             if (item.type === 'contact_address') info.address = item.value
@@ -49,175 +73,215 @@ const Footer = () => {
         console.error('Footer: Error fetching contact info:', e)
       }
     }
-    
+
     fetchConfigs()
   }, [])
 
-  const sections = {
-    Info: {
-      header: 'Info',
-      list: [
-        { title: 'FAQs', href: '/faqs' },
-        { title: 'About Us', href: '/about-us' },
-        { title: 'Service Pricing', href: '/service-pricing' },
-        { title: 'Membership Pricing', href: '/membership-pricing' },
-        { title: 'Promote Your College and School', href: '/promote-college-school' },
-        { title: 'Advertising Policy', href: '/advertising-policy' }
-      ]
+  const socials = [
+    {
+      key: 'social_facebook',
+      label: 'Facebook',
+      icon: <FaFacebook className='h-4 w-4' />
     },
-    Materials: {
-      header: 'Materials',
-      list: [
-        { title: 'Class 11 Notes', href: '/materials?q=Class+11+Notes' },
-        { title: 'Class 12 Notes', href: '/materials?q=Class+12+Notes' },
-        { title: 'IOE Preparation', href: '/materials?q=IOE+Preparation' },
-        { title: 'CEE Preparation', href: '/materials?q=CEE+Preparation' }
-      ]
+    {
+      key: 'social_instagram',
+      label: 'Instagram',
+      icon: <FaInstagram className='h-4 w-4' />
     },
-    UsefulLinks: {
-      header: 'Useful Links',
-      list: [
-        { title: 'Short-Term Courses', href: '/short-term-courses' },
-        { title: 'Vacancies', href: '/vacancies' },
-        { title: 'Careers at MeroUni', href: '/career' }
-      ]
+    {
+      key: 'social_linkedin',
+      label: 'LinkedIn',
+      icon: <TiSocialLinkedinCircular className='h-5 w-5' />
+    },
+    {
+      key: 'social_twitter',
+      label: 'X',
+      icon: <PiXLogoLight className='h-4 w-4' />
     }
-  }
+  ]
 
-  const linkClass = 'text-sm text-gray-600 hover:text-[#387cae] transition-colors'
-  const headingClass = 'text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4'
+  const linkClass =
+    'text-[14px] leading-7 text-muted-foreground transition-colors hover:text-brand'
 
   return (
-    <footer className='bg-gray-50 border-t border-gray-200/80'>
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-10 md:py-12'>
-        {/* Links grid - desktop */}
-        <div className='hidden md:grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-10 border-b border-gray-200/80'>
-          {Object.entries(sections).map(([key, section]) => (
-            <div key={key}>
-              <h3 className={headingClass}>{section.header}</h3>
-              <ul className='space-y-2.5'>
-                {section.list.map((item, i) => (
-                  <li key={i}>
-                    <Link href={item.href || '#'} className={linkClass}>
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          {/* Contact Us Column */}
+    <footer className='relative overflow-hidden border-t border-line bg-sand/40 pb-16 lg:pb-0'>
+      <div className='u-container pt-14 md:pt-20'>
+        <div className='grid gap-12 lg:grid-cols-[1.15fr_1.85fr] lg:gap-16'>
+          {/* Brand + newsletter */}
           <div>
-            <h3 className={headingClass}>Contact Us</h3>
-            <ul className='space-y-4'>
-              <li className='flex items-start gap-3'>
-                <MapPin className='w-5 h-5 shrink-0 mt-0.5' style={{ color: THEME_BLUE }} />
-                <span className='text-sm text-gray-600'>
-                  {contactInfo.address || 'Putalisadak, Kathmandu'}
+            <Link href='/' className='inline-flex' aria-label='CollegeKhoj home'>
+              <Image
+                src='/images/logo.png'
+                width={180}
+                height={64}
+                alt='CollegeKhoj'
+                className='h-11 w-auto object-contain'
+              />
+            </Link>
+            <p className='mt-5 max-w-sm text-[15px] leading-7 text-muted-foreground'>
+              Nepal&apos;s education directory — built to help students find the
+              right college, compare programs, and move forward with confidence.
+            </p>
+
+            <div className='mt-6 rounded-2xl border border-line bg-card p-4 shadow-card'>
+              <p className='font-display text-[17px] font-semibold text-ink'>
+                Get the weekly brief
+              </p>
+              <p className='mt-1 text-[13px] leading-6 text-muted-foreground'>
+                Admission dates, scholarships, and exam notices in one email.
+              </p>
+              <form className='mt-3 flex items-center gap-2 rounded-xl border border-line bg-background p-1 focus-within:border-brand/50'>
+                <label htmlFor='footer-email' className='sr-only'>
+                  Email address
+                </label>
+                <input
+                  id='footer-email'
+                  type='email'
+                  placeholder='you@example.com'
+                  className='min-w-0 flex-1 bg-transparent px-2.5 py-2 text-sm text-ink outline-none placeholder:text-muted-foreground'
+                />
+                <button
+                  type='submit'
+                  className='inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 text-[13px] font-semibold text-primary-foreground transition-colors hover:bg-brand-dark'
+                >
+                  Join
+                  <Send className='h-3.5 w-3.5' aria-hidden />
+                </button>
+              </form>
+            </div>
+
+            <div className='mt-5 flex items-center gap-2'>
+              {socials.map((social) =>
+                socialLinks[social.key] ? (
+                  <a
+                    key={social.key}
+                    href={socialLinks[social.key]}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink/70 transition-colors hover:border-brand/35 hover:text-brand'
+                    aria-label={social.label}
+                  >
+                    {social.icon}
+                  </a>
+                ) : null
+              )}
+            </div>
+          </div>
+
+          {/* Link columns */}
+          <div>
+            <div className='hidden grid-cols-2 gap-8 sm:grid sm:grid-cols-4'>
+              {columns.map((column) => (
+                <div key={column.title}>
+                  <h3 className='text-[11px] font-bold uppercase tracking-[0.14em] text-ink'>
+                    {column.title}
+                  </h3>
+                  <ul className='mt-4 space-y-2'>
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className={linkClass}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile accordion */}
+            <div className='divide-y divide-line border-y border-line sm:hidden'>
+              {columns.map((column) => (
+                <details key={column.title} className='group py-1'>
+                  <summary className='flex cursor-pointer list-none items-center justify-between py-3.5 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden'>
+                    {column.title}
+                    <ArrowRight className='h-4 w-4 text-muted-foreground transition-transform group-open:rotate-90' />
+                  </summary>
+                  <ul className='space-y-1.5 pb-3'>
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className={linkClass}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+
+            <div className='mt-8 grid gap-4 rounded-2xl border border-line bg-card p-5 shadow-card sm:grid-cols-3'>
+              <div className='flex items-start gap-3'>
+                <span className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sand text-brand'>
+                  <MapPin className='h-4 w-4' aria-hidden />
                 </span>
-              </li>
-              <li className='flex items-center gap-3'>
-                <Phone className='w-5 h-5 shrink-0' style={{ color: THEME_BLUE }} />
-                <a href={`tel:${contactInfo.phone || '+9779840747576'}`} className={linkClass}>
-                  {contactInfo.phone || '+977 9840747576'}
-                </a>
-              </li>
-              <li className='flex items-center gap-3'>
-                <Mail className='w-5 h-5 shrink-0' style={{ color: THEME_BLUE }} />
-                <a href={`mailto:${contactInfo.email || 'info@merouni.com'}`} className={linkClass}>
-                  {contactInfo.email || 'info@merouni.com'}
-                </a>
-              </li>
-            </ul>
+                <div>
+                  <p className='text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground'>
+                    Visit
+                  </p>
+                  <p className='mt-1 text-[13.5px] leading-6 text-ink/80'>
+                    {contactInfo.address || 'Putalisadak, Kathmandu'}
+                  </p>
+                </div>
+              </div>
+              <div className='flex items-start gap-3'>
+                <span className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sand text-brand'>
+                  <Phone className='h-4 w-4' aria-hidden />
+                </span>
+                <div>
+                  <p className='text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground'>
+                    Call
+                  </p>
+                  <a
+                    href={`tel:${contactInfo.phone || '+9779840747576'}`}
+                    className='mt-1 block text-[13.5px] leading-6 text-ink/80 transition-colors hover:text-brand'
+                  >
+                    {contactInfo.phone || '+977 9840747576'}
+                  </a>
+                </div>
+              </div>
+              <div className='flex items-start gap-3'>
+                <span className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sand text-brand'>
+                  <Mail className='h-4 w-4' aria-hidden />
+                </span>
+                <div>
+                  <p className='text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground'>
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${contactInfo.email || 'info@merouni.com'}`}
+                    className='mt-1 block text-[13.5px] leading-6 text-ink/80 transition-colors hover:text-brand'
+                  >
+                    {contactInfo.email || 'info@merouni.com'}
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Links accordion - mobile (Client Component) */}
-        <FooterMobileAccordion 
-          sections={sections} 
-          contactInfo={contactInfo} 
-          linkClass={linkClass} 
-          headingClass={headingClass} 
-        />
-
-        {/* Bottom: logo, socials, legal, copyright */}
-        <div className='pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6'>
-          <div className='flex flex-col sm:flex-row items-center gap-6'>
-            <Link href='/' className='shrink-0'>
-              <Image
-                src='/images/logo.png'
-                width={140}
-                height={52}
-                alt='MeroUni'
-                className='object-contain h-10 w-auto'
-              />
+        <div className='mt-12 flex flex-col gap-4 border-t border-line py-6 text-[13px] text-muted-foreground md:flex-row md:items-center md:justify-between'>
+          <p>
+            © {new Date().getFullYear()} CollegeKhoj · merouni.com. All rights
+            reserved.
+          </p>
+          <div className='flex flex-wrap items-center gap-x-6 gap-y-2'>
+            <Link href='/disclaimer' className='transition-colors hover:text-brand'>
+              Disclaimer
             </Link>
-            <div className='flex items-center gap-4'>
-              {socialLinks.social_facebook && (
-                <a
-                  href={socialLinks.social_facebook}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='text-gray-500 hover:text-[#0A6FA7] transition-colors p-1'
-                  aria-label='Facebook'
-                >
-                  <FaFacebook className='w-5 h-5' />
-                </a>
-              )}
-              {socialLinks.social_instagram && (
-                <a
-                  href={socialLinks.social_instagram}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='text-gray-500 hover:text-[#0A6FA7] transition-colors p-1'
-                  aria-label='Instagram'
-                >
-                  <FaInstagram className='w-5 h-5' />
-                </a>
-              )}
-              {socialLinks.social_linkedin && (
-                <a
-                  href={socialLinks.social_linkedin}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='text-gray-500 hover:text-[#0A6FA7] transition-colors p-1'
-                  aria-label='LinkedIn'
-                >
-                  <TiSocialLinkedinCircular className='w-6 h-6' />
-                </a>
-              )}
-              {socialLinks.social_twitter && (
-                <a
-                  href={socialLinks.social_twitter}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='text-gray-500 hover:text-[#0A6FA7] transition-colors p-1'
-                  aria-label='X'
-                >
-                  <PiXLogoLight className='w-5 h-5' />
-                </a>
-              )}
-            </div>
-          </div>
-          <div className='flex flex-col sm:flex-row items-center gap-4 text-sm text-gray-500'>
-            <div className='flex items-center gap-6'>
-              <Link
-                href='/disclaimer'
-                className='hover:text-gray-900 transition-colors'
-              >
-                Disclaimer
-              </Link>
-              <Link
-                href='/privacy-policy'
-                className='hover:text-gray-900 transition-colors'
-              >
-                Privacy Policy
-              </Link>
-            </div>
-            <span className='text-gray-400'>
-              &copy; {new Date().getFullYear()} MeroUni. All rights reserved.
-            </span>
+            <Link
+              href='/privacy-policy'
+              className='transition-colors hover:text-brand'
+            >
+              Privacy
+            </Link>
+            <Link
+              href='/contact'
+              className='inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-brand'
+            >
+              Talk to us
+              <ArrowUpRight className='h-3.5 w-3.5' aria-hidden />
+            </Link>
           </div>
         </div>
       </div>

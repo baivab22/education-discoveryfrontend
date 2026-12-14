@@ -1,14 +1,20 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Heart, Info, GraduationCap, MapPin, BadgeCheck } from 'lucide-react'
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Building2,
+  GraduationCap,
+  Heart,
+  MapPin
+} from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import { useSelector } from 'react-redux'
 import { authFetch } from '@/app/utils/authFetch'
-import { useRouter } from '@bprogress/next/app'
 import Link from 'next/link'
-
 import Image from 'next/image'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const CollegeCard = ({
   college: collegeProp,
@@ -26,11 +32,11 @@ const CollegeCard = ({
   onWishlistUpdate
 }) => {
   const { toast } = useToast()
-  const router = useRouter()
   const user = useSelector((state) => state.user.data)
+  const prefersReducedMotion = useReducedMotion()
 
   const name = collegeProp?.name ?? nameProp
-  const slug = collegeProp?.slug ?? collegeProp?.slug ?? slugProp
+  const slug = collegeProp?.slug ?? slugProp
   const collegeId = collegeProp?.id ?? collegeIdProp
   const collegeImage =
     collegeProp?.featured_img ?? collegeProp?.featuredImg ?? collegeImageProp
@@ -39,14 +45,14 @@ const CollegeCard = ({
     collegeProp?.institute_type ??
     collegeProp?.instituteType
   const universityName =
+    universityNameProp ??
     collegeProp?.university?.fullname ??
-    collegeProp?.university?.name ??
-    universityNameProp
+    collegeProp?.university?.name
   const logo =
     logoProp ??
     collegeProp?.college_logo ??
     collegeProp?.logo ??
-    '/images/logo.png'
+    '/images/collegekhoj-mark.png'
   const degrees = degreesProp ?? collegeProp?.degrees ?? []
   const isVerified = isVerifiedProp ?? collegeProp?.is_verified
 
@@ -97,8 +103,8 @@ const CollegeCard = ({
     e.stopPropagation()
     if (!user) {
       toast({
-        title: 'Sign in Required',
-        description: 'Please sign in to manage your wishlist',
+        title: 'Sign in required',
+        description: 'Create an account to save colleges to your shortlist.',
         variant: 'destructive'
       })
       return
@@ -124,17 +130,18 @@ const CollegeCard = ({
       }
 
       toast({
-        title: 'Success',
+        title:
+          method === 'DELETE' ? 'Removed from shortlist' : 'Saved to shortlist',
         description:
           method === 'DELETE'
-            ? 'Successfully removed from wishlist'
-            : 'Successfully added to wishlist'
+            ? 'The college has been removed from your saved list.'
+            : 'You can find this college in your saved list.'
       })
     } catch (err) {
       console.error('Wishlist update error:', err)
       toast({
-        title: 'Error',
-        description: 'Failed to update wishlist. Please try again.',
+        title: 'Something went wrong',
+        description: 'Could not update your shortlist. Please try again.',
         variant: 'destructive'
       })
     } finally {
@@ -142,143 +149,160 @@ const CollegeCard = ({
     }
   }
 
-  const handleCardClick = () => {
-    if (slug) {
-      router.push(`/colleges/${slug}`)
+  const canSave = (() => {
+    if (!user) return false
+    try {
+      const roles =
+        typeof user.role === 'string' ? JSON.parse(user.role) : user.role
+      return !(roles?.admin || roles?.editor)
+    } catch {
+      return true
     }
-  }
+  })()
 
   return (
-    <div
-      role='button'
-      tabIndex={0}
-      onClick={handleCardClick}
-      onKeyDown={(e) => e.key === 'Enter' && handleCardClick()}
-      className='group bg-white rounded-xl border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col h-full'
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className='card card-hover group relative flex h-full flex-col overflow-hidden rounded-[1.5rem]'
     >
-      {/* Banner / Featured Image */}
-      <div className='relative w-full aspect-[16/9] overflow-hidden bg-gray-100'>
+      <div className='relative aspect-[16/10] w-full overflow-hidden bg-sand'>
         <Image
-          src={collegeImage || '/images/logo.png'}
+          src={collegeImage || '/images/cover-placeholder.svg'}
           alt={name || 'College'}
           fill
-          sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-          className='object-cover group-hover:scale-[1.03] transition-transform duration-500'
+          sizes='(max-width: 767px) 100vw, (max-width: 1280px) 40vw, 32vw'
+          className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
         />
-        <div className='absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60' />
+        <div className='absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent' />
 
-        <div className='absolute top-3 left-3 flex gap-2 z-10'>
-          <span className='bg-white/95 px-2.5 py-1 rounded-md text-[10px] font-bold text-[#0A70A7] uppercase tracking-wider shadow-sm backdrop-blur-sm'>
+        <div className='absolute left-4 top-4 z-10 flex flex-wrap gap-2'>
+          <span className='inline-flex min-h-7 items-center rounded-full border border-white/60 bg-white/92 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm backdrop-blur'>
             {instituteType || 'College'}
           </span>
-        </div>
-
-        <div className='absolute top-3 right-3 z-10'>
-          {(() => {
-            if (!user) return null
-            try {
-              const roles =
-                typeof user.role === 'string'
-                  ? JSON.parse(user.role)
-                  : user.role
-              if (roles?.admin || roles?.editor) return null
-            } catch (err) {
-              console.error('Error parsing user roles:', err)
-            }
-            return (
-              <button
-                type='button'
-                onClick={handleWishlistToggle}
-                disabled={isLoading}
-                className='p-2 bg-white/80 hover:bg-white rounded-full transition-all shadow-sm'
-              >
-                <Heart
-                  className={`w-4 h-4 transition-all ${
-                    isInWishlist ? 'fill-red-500 text-red-500' : 'text-gray-600'
-                  } ${isLoading ? 'opacity-50' : ''}`}
-                />
-              </button>
-            )
-          })()}
-        </div>
-      </div>
-
-      {/* Content Section */}
-      <div className='p-3 md:p-5 flex flex-col flex-1 min-w-0'>
-        {/* Logo and Title Header */}
-        <div className='flex items-start gap-3 mb-4'>
-          {logo && (
-            <div className='hidden md:block md:relative w-8 h-8 md:w-10 md:h-10 flex-shrink-0 rounded-md bg-gray-50 border border-gray-100 overflow-hidden shadow-sm'>
-              <img
-                src={logo}
-                alt=''
-                className='w-full h-full object-contain p-1'
-              />
-            </div>
+          {isVerified && (
+            <span className='inline-flex min-h-7 items-center gap-1 rounded-full border border-white/30 bg-brand/90 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm backdrop-blur'>
+              <BadgeCheck className='h-3 w-3' aria-hidden />
+              Verified
+            </span>
           )}
-          <div className='flex-1 min-w-0'>
-            <h3 className='text-sm md:text-base font-bold text-gray-900 line-clamp-2 leading-snug group-hover:text-[#0A70A7] transition-colors mb-2 flex items-center gap-1.5'>
-              {name}
-              {isVerified && (
-                <BadgeCheck className='w-4 h-4 md:w-5 md:h-5 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow-sm' />
-              )}
-            </h3>
-            {location && (
-              <div className='flex items-center gap-1 text-[10px] md:text-[11px] font-medium text-gray-500'>
-                <MapPin className='w-3 h-3 text-[#0A70A7] flex-shrink-0' />
-                <span className='truncate'>{location}</span>
-              </div>
-            )}
-          </div>
         </div>
 
-        {degrees?.length > 0 && (
-          <div className='flex flex-wrap gap-1 md:gap-1.5 mb-4 md:mb-5'>
-            {degrees.slice(0, 4).map((prog) => {
-              const abbreviation =
-                prog.short_name ||
-                prog.shortName ||
-                prog.title.match(/\(([^)]+)\)/)?.[1] ||
-                prog.title
-              return (
-                <Link
-                  key={prog.id}
-                  href={`/degree/${prog.slug || prog.slug}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className='text-[9px] md:text-[10px] bg-[#0A70A7]/5 text-[#0A70A7] px-1.5 md:px-2 py-0.5 rounded-md border border-[#0A70A7]/10 font-bold whitespace-nowrap hover:bg-[#0A70A7] hover:text-white transition-colors'
-                >
-                  {abbreviation}
-                </Link>
-              )
-            })}
-            {degrees.length > 4 && (
-              <span className='text-[9px] md:text-[10px] text-gray-400 font-medium self-center ml-0.5'>
-                +{degrees.length - 4} more
-              </span>
-            )}
+        {canSave && (
+          <div className='absolute right-4 top-4 z-10'>
+            <button
+              type='button'
+              onClick={handleWishlistToggle}
+              disabled={isLoading}
+              aria-label={
+                isInWishlist ? 'Remove from shortlist' : 'Save to shortlist'
+              }
+              aria-pressed={isInWishlist}
+              className='inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/92 text-ink shadow-sm backdrop-blur transition-colors hover:border-brand/30 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50'
+            >
+              <Heart
+                className={`h-4 w-4 transition-colors ${
+                  isInWishlist
+                    ? 'fill-destructive text-destructive'
+                    : 'text-ink/70'
+                }`}
+                aria-hidden
+              />
+            </button>
           </div>
         )}
 
-        <div className='mt-auto pt-3 md:pt-4 flex items-center gap-1.5 md:gap-2 border-t border-gray-100'>
+        <span className='absolute -bottom-6 left-5 z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-card p-2 shadow-card'>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt='' className='h-full w-full object-contain' />
+        </span>
+      </div>
+
+      <div className='flex min-w-0 flex-1 flex-col p-5 pt-9 sm:p-6 sm:pt-10'>
+        <div className='min-w-0 flex-1'>
+          <h3 className='font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-ink md:text-[1.3rem]'>
+            <Link
+              href={slug ? `/colleges/${slug}` : '/colleges'}
+              className='line-clamp-2 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+            >
+              {name}
+            </Link>
+          </h3>
+
+          <div className='mt-3 space-y-2'>
+            {universityName && (
+              <p className='flex items-center gap-2 text-[13px] font-medium text-ink/70'>
+                <Building2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                <span className='truncate'>{universityName}</span>
+              </p>
+            )}
+            {location && (
+              <p className='flex items-center gap-2 text-[13px] text-muted-foreground'>
+                <MapPin className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                <span className='truncate'>{location}</span>
+              </p>
+            )}
+          </div>
+
+          {degrees?.length > 0 && (
+            <div className='mt-4'>
+              <p className='mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground'>
+                <GraduationCap className='h-3.5 w-3.5 text-brand' aria-hidden />
+                Programs
+              </p>
+              <div className='flex flex-wrap gap-1.5'>
+                {degrees.slice(0, 3).map((prog) => {
+                  const abbreviation =
+                    prog.short_name ||
+                    prog.shortName ||
+                    prog.title?.match(/\(([^)]+)\)/)?.[1] ||
+                    prog.title
+                  return prog.slug ? (
+                    <Link
+                      key={prog.id || abbreviation}
+                      href={`/degree/${prog.slug || ''}`}
+                      className='max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75 transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand'
+                    >
+                      {abbreviation}
+                    </Link>
+                  ) : (
+                    <span
+                      key={prog.id || abbreviation}
+                      className='max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75'
+                    >
+                      {abbreviation}
+                    </span>
+                  )
+                })}
+                {degrees.length > 3 && (
+                  <span className='inline-flex items-center px-1 text-[11.5px] font-medium text-muted-foreground'>
+                    +{degrees.length - 3}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className='mt-5 flex items-center gap-2 border-t border-line pt-4'>
           <Link
-            href={slug ? `/colleges/apply/${slug}` : '#'}
-            onClick={(e) => e.stopPropagation()}
-            className='flex-1 py-1.5 md:py-2 px-2 md:px-3 bg-[#0A70A7] text-white rounded-lg hover:bg-[#085a86] transition-all text-[9px] md:text-[10px] font-bold flex items-center justify-center gap-1 md:gap-1.5 shadow-sm uppercase tracking-wider'
+            href={slug ? `/colleges/${slug}` : '/colleges'}
+            className='inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/8 px-3 text-[13px] font-semibold text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
           >
-            <GraduationCap className='w-3 md:w-3.5 h-3 md:h-3.5' />
-            Apply
+            View college
+            <ArrowUpRight className='h-4 w-4' aria-hidden />
           </Link>
           <Link
-            href={slug ? `/colleges/${slug}` : '#'}
-            onClick={(e) => e.stopPropagation()}
-            className='flex-1 py-1.5 md:py-2 px-2 md:px-3 bg-gray-50 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors text-[9px] md:text-[10px] font-bold flex items-center justify-center gap-1 md:gap-1.5 uppercase tracking-wider border border-gray-200/50'
+            href={slug ? `/colleges/apply/${slug}` : '/colleges'}
+            className='inline-flex min-h-10 items-center justify-center rounded-xl px-3 text-[13px] font-semibold text-ink/70 transition-colors hover:bg-sand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
           >
-            <Info className='w-3 md:w-3.5 h-3 md:h-3.5' />
-            Details
+            Apply
           </Link>
         </div>
       </div>
-    </div>
+    </motion.article>
   )
 }
 

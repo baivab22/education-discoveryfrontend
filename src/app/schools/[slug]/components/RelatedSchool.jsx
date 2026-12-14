@@ -41,8 +41,8 @@ const RelatedSchools = ({ school }) => {
             instituteType: schoolItem.institute_type,
             slug: schoolItem.slug,
             schoolId: schoolItem.id,
-            schoolImage: schoolItem.featured_img || "/images/logo.png",
-            logo: schoolItem.college_logo || "/images/logo.png"
+            schoolImage: schoolItem.featured_img || '/images/cover-placeholder.svg',
+            logo: schoolItem.college_logo || '/images/collegekhoj-mark.png'
           })) || []
 
         // Filter out the current school
@@ -115,7 +115,7 @@ const RelatedSchools = ({ school }) => {
                   <div className='flex justify-center border-2 rounded-2xl sm:rounded-3xl items-center overflow-hidden mb-2 p-2 sm:p-4 bg-gray-50/50 aspect-square'>
                     {schoolItem.logo ? (
                       <img
-                        src={schoolItem.logo || "/images/logo.png"}
+                        src={schoolItem.logo || '/images/collegekhoj-mark.png'}
                         alt={schoolItem.name}
                         className='w-full h-full object-contain'
                         onError={(e) => {
@@ -125,7 +125,7 @@ const RelatedSchools = ({ school }) => {
                       />
                     ) : null}
                     <div
-                      className={`${schoolItem.logo ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-4xl sm:text-5xl font-bold bg-[#387cae]/10 text-[#387cae]`}
+                      className={`${schoolItem.logo ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-4xl sm:text-5xl font-bold bg-[#1E7167]/10 text-[#1E7167]`}
                     >
                       {schoolItem.name?.charAt(0) || '?'}
                     </div>

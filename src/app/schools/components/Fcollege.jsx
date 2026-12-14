@@ -21,7 +21,7 @@ const Fcollege = ({ name, description, image, slug }) => {
           </div>
           <Link
             href={`/schools/apply/${slug}`}
-            className='mt-auto px-4 py-2 bg-[#387CAE] text-white rounded-md inline-block text-center transition duration-200 w-1/2'
+            className='mt-auto px-4 py-2 bg-[#1E7167] text-white rounded-md inline-block text-center transition duration-200 w-1/2'
           >
             Apply
           </Link>

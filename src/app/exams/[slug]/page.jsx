@@ -6,9 +6,9 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   try {
     const exam = await getExamBySlug(slug)
-    if (!exam) return { title: 'Exam | MeroUni' }
+    if (!exam) return { title: 'Exam' }
     return {
-      title: `${exam.title} | MeroUni`,
+      title: `${exam.title}`,
       description: exam.description
         ? exam.description.replace(/<[^>]+>/g, '').substring(0, 160)
         : `Details for ${exam.title}`,
@@ -19,11 +19,11 @@ export async function generateMetadata({ params }) {
           : '',
         url: `https://merouni.com/exams/${slug}`,
         type: 'article',
-        siteName: 'MeroUni',
+        siteName: 'CollegeKhoj',
       },
     }
   } catch {
-    return { title: 'Exam | MeroUni' }
+    return { title: 'Exam' }
   }
 }
 

@@ -14,7 +14,7 @@ const ImageSection = () => {
           alt='Course Affiliation photo'
         />
 
-        <div className='flex flex-row bg-[#30AD8F] bg-opacity-5 h-[110px] mb-20 items-center p-0 md:pl-32'>
+        <div className='flex flex-row bg-[#C45A2C] bg-opacity-5 h-[110px] mb-20 items-center p-0 md:pl-32'>
           <div className='bg-white w-40 h-40 rounded-full -translate-y-10 items-center flex flex-col justify-center'>
             <img
               src={'/images/tu.png'}
@@ -39,7 +39,7 @@ const ImageSection = () => {
         </div>
       </div>
 
-      <div className='  bg-[#30AD8F] bg-opacity-10 text-black rounded-md flex flex-row  mb-8  items-center justify-center w-[1150px] h-[150px] p-8'>
+      <div className='  bg-[#C45A2C] bg-opacity-10 text-black rounded-md flex flex-row  mb-8  items-center justify-center w-[1150px] h-[150px] p-8'>
         <div className=' flex flex-col items-center pr-14'>
           {/* <p className="text-sm font-bold">Starts</p> */}
           <img src='/images/course_year.png' alt='year' className='w-8' />
@@ -123,7 +123,7 @@ export default ImageSection
 //             height={600}
 //             alt="College Photo"
 //           />
-//           <div className="flex flex-row bg-[#30AD8F] bg-opacity-5 h-[110px] mb-20 items-center p-0 md:pl-32">
+//           <div className="flex flex-row bg-[#C45A2C] bg-opacity-5 h-[110px] mb-20 items-center p-0 md:pl-32">
 //             <div>
 //               <Image
 //                 src={"/images/texas_logo.png"}
@@ -150,7 +150,7 @@ export default ImageSection
 //           </div>
 //         </div>
 
-//         <div className="  bg-[#30AD8F] bg-opacity-10 text-black rounded-md flex flex-row  mb-8  items-center justify-between w-[1150px] h-[150px] p-8">
+//         <div className="  bg-[#C45A2C] bg-opacity-10 text-black rounded-md flex flex-row  mb-8  items-center justify-between w-[1150px] h-[150px] p-8">
 //           <div className=" flex flex-col items-center">
 //             <FaUniversity size={30} />
 //             <p className="whitespace-nowrap">
@@ -197,7 +197,7 @@ export default ImageSection
 //           </div>
 //         </div>
 
-//         <div className="space-y-4 text-[#b0b2c3] fixed left-8 top-[30%] md:-translate-y-1 bg-white p-2 rounded-md flex items-center flex-col">
+//         <div className="space-y-4 text-[#8FA7A2] fixed left-8 top-[30%] md:-translate-y-1 bg-white p-2 rounded-md flex items-center flex-col">
 //           <div className="text-black font-bold text-sm">Share</div>
 //           <img src="/images/fb.png" alt="Facebook" className="w-6" />
 //           <img src="/images/insta.png" alt="Instagram" className="w-6" />

@@ -19,7 +19,7 @@ const FacilityIcon = ({ icon, title }) => {
       </div>
     );
   }
-  return <div className="text-[#30AD8F]">{icon}</div>;
+  return <div className="text-[#C45A2C]">{icon}</div>;
 };
 
 const FacilitySection = ({ college }) => {
@@ -30,7 +30,7 @@ const FacilitySection = ({ college }) => {
   return (
     <div className='bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm overflow-hidden'>
       <div className='flex items-center gap-3 mb-8'>
-        <div className='w-1.5 h-8 bg-[#30AD8F] rounded-full' />
+        <div className='w-1.5 h-8 bg-[#C45A2C] rounded-full' />
         <h2 className='text-2xl font-bold text-gray-900'>School Facilities</h2>
       </div>
 
@@ -49,7 +49,7 @@ const FacilityCard = ({ item }) => {
       <motion.div
         initial="initial"
         whileHover="hover"
-        className='group relative bg-gray-50 border border-gray-100 rounded-2xl p-6 h-full overflow-hidden transition-all duration-500 hover:border-[#30AD8F]/30 hover:shadow-xl'
+        className='group relative bg-gray-50 border border-gray-100 rounded-2xl p-6 h-full overflow-hidden transition-all duration-500 hover:border-[#C45A2C]/30 hover:shadow-xl'
       >
         {/* Mobile Layout (Static) */}
         <div className='lg:hidden flex flex-col gap-3'>
@@ -77,7 +77,7 @@ const FacilityCard = ({ item }) => {
             <div className='w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center p-4 shadow-sm group-hover:scale-110 transition-transform flex-shrink-0'>
               <FacilityIcon icon={item?.icon} title={item?.title} />
             </div>
-            <h3 className='text-lg font-bold text-gray-800 group-hover:text-[#30AD8F] transition-colors leading-tight break-words'>
+            <h3 className='text-lg font-bold text-gray-800 group-hover:text-[#C45A2C] transition-colors leading-tight break-words'>
               {item?.title}
             </h3>
           </motion.div>
@@ -91,8 +91,8 @@ const FacilityCard = ({ item }) => {
             transition={{ duration: 0.4, ease: "easeOut" }}
           >
             <div className='flex items-center gap-3 mb-4 flex-shrink-0 min-w-0'>
-              <div className='w-1.5 h-4 bg-[#30AD8F] rounded-full flex-shrink-0' />
-              <span className='text-xs uppercase tracking-[0.2em] font-black text-[#30AD8F] break-words overflow-hidden'>
+              <div className='w-1.5 h-4 bg-[#C45A2C] rounded-full flex-shrink-0' />
+              <span className='text-xs uppercase tracking-[0.2em] font-black text-[#C45A2C] break-words overflow-hidden'>
                 {item?.title}
               </span>
             </div>

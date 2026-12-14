@@ -45,7 +45,7 @@ const MemberSection = ({ university }) => {
               {member?.phone && (
                 <div className='flex items-center gap-2'>
                   <FaPhoneAlt className='text-pink-400 w-3.5 h-3.5' />
-                  <a href={`tel:${member.phone}`} className='hover:text-[#0A6FA7] transition-colors'>
+                  <a href={`tel:${member.phone}`} className='hover:text-[#1E7167] transition-colors'>
                     {member.phone}
                   </a>
                 </div>
@@ -53,7 +53,7 @@ const MemberSection = ({ university }) => {
               {member?.email && (
                 <div className='flex items-center gap-2'>
                   <MdEmail className='text-pink-400 w-4 h-4' />
-                  <a href={`mailto:${member.email}`} className='hover:text-[#0A6FA7] transition-colors break-all'>
+                  <a href={`mailto:${member.email}`} className='hover:text-[#1E7167] transition-colors break-all'>
                     {member.email}
                   </a>
                 </div>

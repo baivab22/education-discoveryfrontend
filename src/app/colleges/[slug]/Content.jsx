@@ -7,7 +7,6 @@ import ImageSection from './components/upperSection'
 import CollegeOverview from './components/NewCollegeOverview'
 import RelatedColleges from './components/RelatedColleges'
 import ShareSection from '@/ui/organisms/common/ShareSection'
-import MobileCategoryPills from './components/MobileCategoryPills'
 
 const CollegeContent = ({
   college,
@@ -40,16 +39,14 @@ const CollegeContent = ({
   }, [])
 
   return (
-    <div className='relative min-h-screen bg-[#F8FAFC]'>
+    <div className='relative min-h-screen bg-paper'>
       <Header />
       <Navbar />
-      <MobileCategoryPills college={college} />
       <ImageSection
         college={college}
         fromCollegeRankings={fromCollegeRankings}
         collegeRankingDegreeSlug={collegeRankingDegreeSlug}
       />
-      <div className='h-4 md:h-6' />
       <CollegeOverview college={college} />
 
       <div ref={relatedRef}>

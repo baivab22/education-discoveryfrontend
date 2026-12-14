@@ -1,0 +1,9 @@
+export const metadata = {
+  title: 'About the Nepal Education Directory',
+  description:
+    'Learn about CollegeKhoj, an education directory for finding colleges, schools, universities, courses and scholarships across Nepal.'
+}
+
+export default function AboutLayout({ children }) {
+  return children
+}

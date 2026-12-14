@@ -20,33 +20,34 @@ const COURSES = ['BIT', 'BCA', 'BScCSIT', 'BBA', 'BHM', 'BITM', 'BE']
 const benefits = [
   {
     icon: Award,
-    title: 'Expert Counselors',
-    text: 'Get advice from experienced education professionals.'
+    title: 'Discuss study options',
+    text: 'Share your interests and ask about relevant courses and study paths.'
   },
   {
     icon: ShieldCheck,
-    title: '100% Free & Honest',
-    text: 'Unbiased guidance with no hidden charges, ever.'
+    title: 'Course selection support',
+    text: 'Use the form to request a conversation about your education plans.'
   },
   {
     icon: Clock,
-    title: 'Quick Call Back',
-    text: 'Our team reaches out within 24 hours of your request.'
+    title: 'Follow-up request',
+    text: 'Provide your phone number and preferred course so the team can respond.'
   }
 ]
 
 export default function CareerGuidanceForm({ initialCourse = '' }) {
   const { toast } = useToast()
-  const isInitialOther =
-    !!initialCourse && !COURSES.includes(initialCourse)
+  const isInitialOther = !!initialCourse && !COURSES.includes(initialCourse)
   const [formData, setFormData] = useState({
     fullname: '',
     phone: '',
-    desired_course: isInitialOther ? '' : (initialCourse || '')
+    desired_course: isInitialOther ? '' : initialCourse || ''
   })
   const [isOtherCourse, setIsOtherCourse] = useState(isInitialOther)
   const [otherCourse, setOtherCourse] = useState(
-    initialCourse && initialCourse !== 'Other' && !COURSES.includes(initialCourse)
+    initialCourse &&
+      initialCourse !== 'Other' &&
+      !COURSES.includes(initialCourse)
       ? initialCourse
       : ''
   )
@@ -113,10 +114,10 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
   }
 
   return (
-    <main className='min-h-screen bg-[#f6f9fc]'>
+    <main className='min-h-screen bg-[#F8FAFA]'>
       {/* Hero */}
-      <section className='relative overflow-hidden bg-gradient-to-br from-[#0A6FA7] via-[#1d5585] to-[#123c61] py-14 md:py-20'>
-        <div className='pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#30AD8F]/30 blur-3xl' />
+      <section className='relative overflow-hidden bg-gradient-to-br from-[#1E7167] via-[#175A52] to-[#124842] py-14 md:py-20'>
+        <div className='pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#C45A2C]/30 blur-3xl' />
         <div className='pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#60a5fa]/20 blur-3xl' />
 
         <div className='relative container mx-auto px-4 text-center'>
@@ -126,9 +127,9 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className='mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-[44px]'
           >
-            Looking for the Best
-            <span className='block bg-gradient-to-r from-[#4fe0bb] to-[#7dd3fc] bg-clip-text text-transparent'>
-              Career Guidance?
+            Career and course
+            <span className='block bg-gradient-to-r from-[#E6A52E] to-[#F5E6C8] bg-clip-text text-transparent'>
+              guidance in Nepal
             </span>
           </motion.h1>
 
@@ -138,8 +139,9 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className='mx-auto mt-4 max-w-xl text-base text-blue-100/90 md:text-lg'
           >
-            Our expert counselors know exactly what you need! Share your details
-            and we&apos;ll help you pick the perfect course for your future.
+            Request a conversation about course options and your study plans.
+            Share your contact details and preferred course so the team can
+            follow up.
           </motion.p>
         </div>
       </section>
@@ -156,11 +158,11 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
           >
             <div className='lg:pt-20'>
               <h2 className='text-2xl font-bold text-gray-900 md:text-3xl'>
-                Why choose MeroUni guidance?
+                Why choose CollegeKhoj guidance?
               </h2>
               <p className='mt-3 text-gray-500'>
-                Choosing a course decides your career path. Let us help you make
-                an informed, confident decision.
+                Explore course options that relate to your interests and
+                education goals.
               </p>
 
               <div className='mt-8 space-y-5'>
@@ -169,12 +171,16 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                     key={benefit.title}
                     className='flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition-shadow hover:shadow-md'
                   >
-                    <div className='flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A6FA7]/10 to-[#30AD8F]/10 ring-1 ring-[#0A6FA7]/10'>
-                      <benefit.icon className='h-5 w-5 text-[#0A6FA7]' />
+                    <div className='flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E7167]/10 to-[#C45A2C]/10 ring-1 ring-[#1E7167]/10'>
+                      <benefit.icon className='h-5 w-5 text-[#1E7167]' />
                     </div>
                     <div>
-                      <h3 className='font-bold text-gray-900'>{benefit.title}</h3>
-                      <p className='mt-0.5 text-sm text-gray-500'>{benefit.text}</p>
+                      <h3 className='font-bold text-gray-900'>
+                        {benefit.title}
+                      </h3>
+                      <p className='mt-0.5 text-sm text-gray-500'>
+                        {benefit.text}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -189,7 +195,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
             transition={{ duration: 0.6, delay: 0.15 }}
             className='order-1 lg:order-2 lg:col-span-3'
           >
-            <div className='relative overflow-hidden rounded-3xl bg-white shadow-xl shadow-[#0A6FA7]/10 ring-1 ring-gray-100'>
+            <div className='relative overflow-hidden rounded-3xl bg-white shadow-xl shadow-[#1E7167]/10 ring-1 ring-gray-100'>
               <AnimatePresence mode='wait'>
                 {isSuccess ? (
                   <motion.div
@@ -200,8 +206,8 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                     className='flex flex-col items-center justify-center px-6 py-20 text-center md:py-28'
                   >
                     <div className='relative mb-6'>
-                      <span className='absolute inset-0 animate-ping rounded-full bg-[#30AD8F]/30' />
-                      <div className='relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#30AD8F] to-[#0A6FA7] shadow-lg shadow-[#30AD8F]/30'>
+                      <span className='absolute inset-0 animate-ping rounded-full bg-[#C45A2C]/30' />
+                      <div className='relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#C45A2C] to-[#1E7167] shadow-lg shadow-[#C45A2C]/30'>
                         <CheckCircle2 className='h-10 w-10 text-white' />
                       </div>
                     </div>
@@ -231,7 +237,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                     className='px-6 py-8 md:px-10 md:py-10'
                   >
                     <div className='mb-8 flex items-center gap-3'>
-                      <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0A6FA7] to-[#387cae] shadow-md shadow-[#0A6FA7]/25'>
+                      <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1E7167] to-[#1E7167] shadow-md shadow-[#1E7167]/25'>
                         <CalendarCheck className='h-6 w-6 text-white' />
                       </div>
                       <div>
@@ -258,7 +264,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                               value={formData.fullname}
                               onChange={handleChange}
                               placeholder='e.g. Baivab Bidari'
-                              className='w-full rounded-xl border border-gray-200 bg-[#f8fafc] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#0A6FA7] focus:bg-white focus:ring-4 focus:ring-[#0A6FA7]/10'
+                              className='w-full rounded-xl border border-gray-200 bg-[#F8FAFA] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#1E7167] focus:bg-white focus:ring-4 focus:ring-[#1E7167]/10'
                               required
                             />
                           </div>
@@ -276,7 +282,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                               value={formData.phone}
                               onChange={handleChange}
                               placeholder='98XXXXXXXX'
-                              className='w-full rounded-xl border border-gray-200 bg-[#f8fafc] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#0A6FA7] focus:bg-white focus:ring-4 focus:ring-[#0A6FA7]/10'
+                              className='w-full rounded-xl border border-gray-200 bg-[#F8FAFA] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#1E7167] focus:bg-white focus:ring-4 focus:ring-[#1E7167]/10'
                               required
                             />
                           </div>
@@ -293,7 +299,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                             name='desired_course'
                             value={formData.desired_course}
                             onChange={handleCourseChange}
-                            className={`w-full appearance-none rounded-xl border border-gray-200 bg-[#f8fafc] py-3.5 pl-11 pr-10 text-gray-800 outline-none transition-all focus:border-[#0A6FA7] focus:bg-white focus:ring-4 focus:ring-[#0A6FA7]/10 ${
+                            className={`w-full appearance-none rounded-xl border border-gray-200 bg-[#F8FAFA] py-3.5 pl-11 pr-10 text-gray-800 outline-none transition-all focus:border-[#1E7167] focus:bg-white focus:ring-4 focus:ring-[#1E7167]/10 ${
                               formData.desired_course ? '' : 'text-gray-400'
                             }`}
                             required
@@ -343,7 +349,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                                 value={otherCourse}
                                 onChange={handleOtherCourseChange}
                                 placeholder='e.g. BSc Nursing, LLB...'
-                                className='w-full rounded-xl border border-gray-200 bg-[#f8fafc] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#0A6FA7] focus:bg-white focus:ring-4 focus:ring-[#0A6FA7]/10'
+                                className='w-full rounded-xl border border-gray-200 bg-[#F8FAFA] py-3.5 pl-11 pr-4 text-gray-800 outline-none transition-all focus:border-[#1E7167] focus:bg-white focus:ring-4 focus:ring-[#1E7167]/10'
                                 required={isOtherCourse}
                               />
                             </div>
@@ -354,7 +360,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
                       <button
                         type='submit'
                         disabled={loading}
-                        className='group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0A6FA7] to-[#387cae] px-6 py-4 text-base font-bold text-white shadow-lg shadow-[#0A6FA7]/25 transition-all hover:shadow-xl hover:shadow-[#0A6FA7]/35 disabled:opacity-70 active:scale-[0.99]'
+                        className='group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1E7167] to-[#1E7167] px-6 py-4 text-base font-bold text-white shadow-lg shadow-[#1E7167]/25 transition-all hover:shadow-xl hover:shadow-[#1E7167]/35 disabled:opacity-70 active:scale-[0.99]'
                       >
                         {loading ? (
                           <div className='flex items-center gap-2'>
@@ -384,7 +390,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
 
       {/* Floating WhatsApp */}
       <a
-        href='https://wa.me/9779810212223?text=Hi%20MeroUni%2C%20I%20would%20like%20to%20get%20connected%20regarding%20career%20guidance.'
+        href='https://wa.me/9779810212223?text=Hi%20CollegeKhoj%2C%20I%20would%20like%20to%20get%20connected%20regarding%20career%20guidance.'
         target='_blank'
         rel='noopener noreferrer'
         aria-label='Chat with us on WhatsApp'

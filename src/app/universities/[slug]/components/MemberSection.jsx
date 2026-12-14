@@ -31,8 +31,8 @@ const MembersSection = ({ university }) => {
               {/* Avatar + Name */}
               <div className="flex items-center gap-4 mb-4">
                 <div
-                  className="w-14 h-14 rounded-full bg-[#30AD8F]/20 flex items-center justify-center
-                             text-[#30AD8F] font-bold text-base group-hover:scale-105 transition"
+                  className="w-14 h-14 rounded-full bg-[#C45A2C]/20 flex items-center justify-center
+                             text-[#C45A2C] font-bold text-base group-hover:scale-105 transition"
                   aria-label="Member avatar"
                 >
                   <FaBriefcase size={24} />
@@ -45,7 +45,7 @@ const MembersSection = ({ university }) => {
 
                   {member?.role && (
                     <span className="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full
-                                     bg-[#30AD8F]/15 text-[#30AD8F] capitalize">
+                                     bg-[#C45A2C]/15 text-[#C45A2C] capitalize">
                       {member.role}
                     </span>
                   )}
@@ -56,7 +56,7 @@ const MembersSection = ({ university }) => {
               <div className="space-y-2 text-sm text-gray-700">
                 {member?.phone && (
                   <div className="flex items-center gap-2">
-                    <FaPhoneAlt className="text-[#30AD8F]" />
+                    <FaPhoneAlt className="text-[#C45A2C]" />
                     <a
                       href={`tel:${member.phone}`}
                       className="hover:underline"
@@ -69,7 +69,7 @@ const MembersSection = ({ university }) => {
 
                 {member?.email && (
                   <div className="flex items-center gap-2">
-                    <MdEmail className="text-[#30AD8F]" />
+                    <MdEmail className="text-[#C45A2C]" />
                     <a
                       href={`mailto:${member.email}`}
                       className="hover:underline break-all"

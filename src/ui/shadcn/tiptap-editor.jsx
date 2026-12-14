@@ -132,7 +132,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive('bold') ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={cn('h-8 w-8 p-0', editor.isActive('bold') && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive('bold') && 'bg-[#1E7167] text-white')}
         >
           <Bold className='h-4 w-4' />
         </Button>
@@ -141,7 +141,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive('italic') ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={cn('h-8 w-8 p-0', editor.isActive('italic') && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive('italic') && 'bg-[#1E7167] text-white')}
         >
           <Italic className='h-4 w-4' />
         </Button>
@@ -150,7 +150,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive('underline') ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().toggleUnderline().run()}
-          className={cn('h-8 w-8 p-0', editor.isActive('underline') && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive('underline') && 'bg-[#1E7167] text-white')}
         >
           <UnderlineIcon className='h-4 w-4' />
         </Button>
@@ -173,7 +173,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
               size='sm'
               variant={editor.isActive('heading', { level }) ? 'default' : 'ghost'}
               onClick={() => editor.chain().focus().toggleHeading({ level }).run()}
-              className={cn('h-8 w-8 p-0', editor.isActive('heading', { level }) && 'bg-[#387cae] text-white')}
+              className={cn('h-8 w-8 p-0', editor.isActive('heading', { level }) && 'bg-[#1E7167] text-white')}
               title={`Heading ${level}`}
             >
               <Icon className='h-4 w-4' />
@@ -188,7 +188,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive('bulletList') ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={cn('h-8 w-8 p-0', editor.isActive('bulletList') && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive('bulletList') && 'bg-[#1E7167] text-white')}
         >
           <List className='h-4 w-4' />
         </Button>
@@ -197,7 +197,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive('orderedList') ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={cn('h-8 w-8 p-0', editor.isActive('orderedList') && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive('orderedList') && 'bg-[#1E7167] text-white')}
         >
           <ListOrdered className='h-4 w-4' />
         </Button>
@@ -209,7 +209,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive({ textAlign: 'left' }) ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().setTextAlign('left').run()}
-          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'left' }) && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'left' }) && 'bg-[#1E7167] text-white')}
         >
           <AlignLeft className='h-4 w-4' />
         </Button>
@@ -218,7 +218,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive({ textAlign: 'center' }) ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().setTextAlign('center').run()}
-          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'center' }) && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'center' }) && 'bg-[#1E7167] text-white')}
         >
           <AlignCenter className='h-4 w-4' />
         </Button>
@@ -227,7 +227,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant={editor.isActive({ textAlign: 'right' }) ? 'default' : 'ghost'}
           onClick={() => editor.chain().focus().setTextAlign('right').run()}
-          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'right' }) && 'bg-[#387cae] text-white')}
+          className={cn('h-8 w-8 p-0', editor.isActive({ textAlign: 'right' }) && 'bg-[#1E7167] text-white')}
         >
           <AlignRight className='h-4 w-4' />
         </Button>
@@ -246,14 +246,14 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
               }
               setIsLinkMenuOpen(!isLinkMenuOpen);
             }}
-            className={cn('h-8 w-8 p-0', editor.isActive('link') && 'bg-[#387cae] text-white')}
+            className={cn('h-8 w-8 p-0', editor.isActive('link') && 'bg-[#1E7167] text-white')}
             title='Add Link'
           >
             <LinkIcon className='h-4 w-4' />
           </Button>
 
           {isLinkMenuOpen && (
-            <div className="absolute left-0 mt-2 w-72 bg-white border border-gray-100 rounded-md shadow-2xl z-50 p-4 animate-in fade-in zoom-in duration-200 shadow-[#387cae]/5">
+            <div className="absolute left-0 mt-2 w-72 bg-white border border-gray-100 rounded-md shadow-2xl z-50 p-4 animate-in fade-in zoom-in duration-200 shadow-[#1E7167]/5">
               <div className="space-y-3">
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Link URL</label>
@@ -276,7 +276,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
                       type="button"
                       size="sm"
                       onClick={handleLinkSubmit}
-                      className="h-9 px-3 bg-[#387cae] hover:bg-[#387cae]/90"
+                      className="h-9 px-3 bg-[#1E7167] hover:bg-[#1E7167]/90"
                       disabled={!linkUrl}
                     >
                       <Check className="h-4 w-4" />
@@ -307,7 +307,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
           size='sm'
           variant='ghost'
           onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
-          className='h-8 w-8 p-0 hover:text-[#387cae] hover:bg-[#387cae]/5'
+          className='h-8 w-8 p-0 hover:text-[#1E7167] hover:bg-[#1E7167]/5'
           title='Insert Table'
         >
           <TableIcon className='h-4 w-4' />
@@ -323,7 +323,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className={cn(
               'h-8 px-3 flex items-center gap-2 transition-all',
-              isMenuOpen ? 'border-[#387cae] bg-[#387cae]/5' : 'border-[#387cae]/20 hover:border-[#387cae] hover:bg-[#387cae]/5'
+              isMenuOpen ? 'border-[#1E7167] bg-[#1E7167]/5' : 'border-[#1E7167]/20 hover:border-[#1E7167] hover:bg-[#1E7167]/5'
             )}
             title='Insert Image'
             disabled={isUploading}
@@ -332,15 +332,15 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
               <Loader2 className='h-4 w-4 animate-spin' />
             ) : (
               <>
-                <ImageIcon className='h-4 w-4 text-[#387cae]' />
-                <span className='text-xs font-bold text-[#387cae]'>Image</span>
-                <ChevronDown className={cn("h-3 w-3 text-[#387cae]/50 transition-transform", isMenuOpen && "rotate-180")} />
+                <ImageIcon className='h-4 w-4 text-[#1E7167]' />
+                <span className='text-xs font-bold text-[#1E7167]'>Image</span>
+                <ChevronDown className={cn("h-3 w-3 text-[#1E7167]/50 transition-transform", isMenuOpen && "rotate-180")} />
               </>
             )}
           </Button>
 
           {isMenuOpen && (
-            <div className="absolute left-0 mt-2 w-72 bg-white border border-gray-100 rounded-md shadow-2xl z-50 p-4 animate-in fade-in zoom-in duration-200 shadow-[#387cae]/5">
+            <div className="absolute left-0 mt-2 w-72 bg-white border border-gray-100 rounded-md shadow-2xl z-50 p-4 animate-in fade-in zoom-in duration-200 shadow-[#1E7167]/5">
               <div className="space-y-4">
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Upload from computer</label>
@@ -349,7 +349,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
                     variant="ghost"
                     size="sm"
                     onClick={handleImageUpload}
-                    className="w-full justify-start gap-2 h-10 border border-dashed border-gray-200 hover:border-[#387cae] hover:bg-[#387cae]/5 text-gray-600 hover:text-[#387cae]"
+                    className="w-full justify-start gap-2 h-10 border border-dashed border-gray-200 hover:border-[#1E7167] hover:bg-[#1E7167]/5 text-gray-600 hover:text-[#1E7167]"
                   >
                     <Upload className="h-4 w-4" />
                     <span className="text-xs font-semibold">Select Files</span>
@@ -388,7 +388,7 @@ const MenuBar = ({ editor, onMediaUpload, showImageUpload = false }) => {
                       type="button"
                       size="sm"
                       onClick={handleImageUrlSubmit}
-                      className="h-9 px-3 bg-[#387cae] hover:bg-[#387cae]/90"
+                      className="h-9 px-3 bg-[#1E7167] hover:bg-[#1E7167]/90"
                       disabled={!imageUrl}
                     >
                       <Plus className="h-4 w-4" />
@@ -419,7 +419,7 @@ export default function TipTapEditor({ value, onChange, onMediaUpload, placehold
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: 'text-[#387cae] underline cursor-pointer',
+          class: 'text-[#1E7167] underline cursor-pointer',
         },
       }),
       ImageResize.configure({
@@ -446,7 +446,7 @@ export default function TipTapEditor({ value, onChange, onMediaUpload, placehold
 
   return (
     <div className='border border-gray-200 rounded-md bg-white flex flex-col
-focus-within:border-[#387cae]
+focus-within:border-[#1E7167]
 focus-within:ring-0
 transition-colors duration-200 shadow-sm'>
       <div className='flex flex-wrap items-center gap-2 p-2 border-b border-gray-100 bg-gray-50/50 rounded-md'>
@@ -459,7 +459,7 @@ transition-colors duration-200 shadow-sm'>
       >
         <EditorContent
           editor={editor}
-          className='[&_.ProseMirror]:p-6 [&_.ProseMirror]:min-h-full [&_.ProseMirror]:text-gray-800 [&_.ProseMirror]:text-base [&_.ProseMirror]:leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror>*]:mb-4 [&_.ProseMirror>*:last-child]:mb-0 [&_.ProseMirror_h1]:text-4xl [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mt-8 [&_.ProseMirror_h1]:text-gray-900 [&_.ProseMirror_h2]:text-3xl [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:text-gray-900 [&_.ProseMirror_h3]:text-2xl [&_.ProseMirror_h3]:font-bold [&_.ProseMirror_h3]:mt-4 [&_.ProseMirror_h3]:text-gray-900 [&_.ProseMirror_h4]:text-xl [&_.ProseMirror_h4]:font-bold [&_.ProseMirror_h4]:mt-4 [&_.ProseMirror_h4]:text-gray-900 [&_.ProseMirror_h5]:text-lg [&_.ProseMirror_h5]:font-bold [&_.ProseMirror_h5]:mt-4 [&_.ProseMirror_h5]:text-gray-900 [&_.ProseMirror_h6]:text-base [&_.ProseMirror_h6]:font-bold [&_.ProseMirror_h6]:mt-4 [&_.ProseMirror_h6]:text-gray-900 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-6 [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:table-auto [&_.ProseMirror_table]:w-full [&_.ProseMirror_table]:my-6 [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-gray-200 [&_.ProseMirror_td]:p-3 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-gray-200 [&_.ProseMirror_th]:p-3 [&_.ProseMirror_th]:bg-gray-50 [&_.ProseMirror_th]:font-bold [&_.ProseMirror_a]:text-[#387cae] [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:my-6 [&_.ProseMirror_img]:rounded-md [&_.ProseMirror_img]:shadow-lg [&_.ProseMirror_p.is-editor-empty:first-child::before]:content-[attr(data-placeholder)] [&_.ProseMirror_p.is-editor-empty:first-child::before]:text-gray-400 [&_.ProseMirror_p.is-editor-empty:first-child::before]:float-left [&_.ProseMirror_p.is-editor-empty:first-child::before]:pointer-events-none [&_.ProseMirror_p.is-editor-empty:first-child::before]:h-0'
+          className='[&_.ProseMirror]:p-6 [&_.ProseMirror]:min-h-full [&_.ProseMirror]:text-gray-800 [&_.ProseMirror]:text-base [&_.ProseMirror]:leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror>*]:mb-4 [&_.ProseMirror>*:last-child]:mb-0 [&_.ProseMirror_h1]:text-4xl [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mt-8 [&_.ProseMirror_h1]:text-gray-900 [&_.ProseMirror_h2]:text-3xl [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:text-gray-900 [&_.ProseMirror_h3]:text-2xl [&_.ProseMirror_h3]:font-bold [&_.ProseMirror_h3]:mt-4 [&_.ProseMirror_h3]:text-gray-900 [&_.ProseMirror_h4]:text-xl [&_.ProseMirror_h4]:font-bold [&_.ProseMirror_h4]:mt-4 [&_.ProseMirror_h4]:text-gray-900 [&_.ProseMirror_h5]:text-lg [&_.ProseMirror_h5]:font-bold [&_.ProseMirror_h5]:mt-4 [&_.ProseMirror_h5]:text-gray-900 [&_.ProseMirror_h6]:text-base [&_.ProseMirror_h6]:font-bold [&_.ProseMirror_h6]:mt-4 [&_.ProseMirror_h6]:text-gray-900 [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:pl-6 [&_.ProseMirror_table]:border-collapse [&_.ProseMirror_table]:table-auto [&_.ProseMirror_table]:w-full [&_.ProseMirror_table]:my-6 [&_.ProseMirror_td]:border [&_.ProseMirror_td]:border-gray-200 [&_.ProseMirror_td]:p-3 [&_.ProseMirror_th]:border [&_.ProseMirror_th]:border-gray-200 [&_.ProseMirror_th]:p-3 [&_.ProseMirror_th]:bg-gray-50 [&_.ProseMirror_th]:font-bold [&_.ProseMirror_a]:text-[#1E7167] [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:my-6 [&_.ProseMirror_img]:rounded-md [&_.ProseMirror_img]:shadow-lg [&_.ProseMirror_p.is-editor-empty:first-child::before]:content-[attr(data-placeholder)] [&_.ProseMirror_p.is-editor-empty:first-child::before]:text-gray-400 [&_.ProseMirror_p.is-editor-empty:first-child::before]:float-left [&_.ProseMirror_p.is-editor-empty:first-child::before]:pointer-events-none [&_.ProseMirror_p.is-editor-empty:first-child::before]:h-0'
         />
       </div>
     </div>

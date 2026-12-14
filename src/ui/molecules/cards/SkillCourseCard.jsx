@@ -36,7 +36,7 @@ const SkillCourseCard = ({ course }) => {
                     <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none' />
 
                     <div className='absolute top-3 left-3 flex gap-2 z-10'>
-                        <span className='bg-white px-2.5 py-1 rounded-md text-[10px] font-bold text-[#0A70A7] uppercase tracking-wider shadow-sm'>
+                        <span className='bg-white px-2.5 py-1 rounded-md text-[10px] font-bold text-[#1E7167] uppercase tracking-wider shadow-sm'>
                             {course.course_type || 'Skill Certification'}
                         </span>
                         {course.is_featured && (
@@ -65,14 +65,14 @@ const SkillCourseCard = ({ course }) => {
                                 <span className='line-clamp-1'>{location}</span>
                             </div>
                         )}
-                        <div className='bg-[#0A70A7] px-3 py-1 rounded-md text-[10px] font-bold text-white uppercase tracking-wider shadow-sm'>
+                        <div className='bg-[#1E7167] px-3 py-1 rounded-md text-[10px] font-bold text-white uppercase tracking-wider shadow-sm'>
                             {price ? `Rs. ${parseFloat(price).toLocaleString()}` : 'Free'}
                         </div>
                     </div>
                 </div>
 
                 <div className='p-6 flex flex-col flex-1'>
-                    <h3 className='font-semibold text-base text-gray-800 mb-2 group-hover:text-[#0A70A7] transition-colors leading-tight line-clamp-2 min-h-[2.5rem]'>
+                    <h3 className='font-semibold text-base text-gray-800 mb-2 group-hover:text-[#1E7167] transition-colors leading-tight line-clamp-2 min-h-[2.5rem]'>
                         {name}
                     </h3>
 

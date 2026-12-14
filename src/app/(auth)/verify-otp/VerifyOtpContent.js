@@ -152,7 +152,7 @@ const VerifyOtpContent = () => {
       <div className='w-full max-w-md mb-4 text-left font-medium'>
         <Link
           href='/sign-in'
-          className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#0A6FA7] transition-colors'
+          className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#1E7167] transition-colors'
         >
           <FaArrowLeft className='w-3 h-3' />
           <span>Back to Login</span>
@@ -181,7 +181,7 @@ const VerifyOtpContent = () => {
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 onPaste={handlePaste}
-                className='w-11 h-14 text-center text-xl font-bold border rounded-md focus:border-[#0A6FA7] focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all'
+                className='w-11 h-14 text-center text-xl font-bold border rounded-md focus:border-[#1E7167] focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all'
                 required
               />
             ))}
@@ -190,7 +190,7 @@ const VerifyOtpContent = () => {
           <button
             type='submit'
             disabled={loading}
-            className='w-full py-4 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm tracking-wide'
+            className='w-full py-4 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm tracking-wide'
           >
             {loading ? 'Verifying...' : 'Verify Email'}
           </button>
@@ -201,7 +201,7 @@ const VerifyOtpContent = () => {
             Didn't receive the code?{' '}
             <button
               onClick={handleResendOtp}
-              className='font-bold text-[#0A6FA7] hover:underline focus:outline-none'
+              className='font-bold text-[#1E7167] hover:underline focus:outline-none'
             >
               Resend OTP
             </button>

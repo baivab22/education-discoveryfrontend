@@ -51,7 +51,7 @@ const OverviewSection = ({ college }) => {
           {shouldTruncate && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className='md:hidden mt-4 text-[#0A6FA7] hover:text-[#085e8a] font-medium text-sm flex items-center gap-1'
+              className='md:hidden mt-4 text-[#1E7167] hover:text-[#175A52] font-medium text-sm flex items-center gap-1'
             >
               {isExpanded ? 'Read less ↑' : 'Read more ↓'}
             </button>
@@ -126,7 +126,7 @@ const OverviewSection = ({ college }) => {
              [&_ul]:my-6
              [&_ul]:space-y-3
              [&_li]:pl-2
-             [&_a]:text-[#0A6FA7] [&_a]:underline [&_a]:underline-offset-2 [&_a]:decoration-2 [&_a]:hover:text-[#085e8a] [&_a]:transition-colors
+             [&_a]:text-[#1E7167] [&_a]:underline [&_a]:underline-offset-2 [&_a]:decoration-2 [&_a]:hover:text-[#175A52] [&_a]:transition-colors
              max-lg:[&_ol]:text-sm
              max-lg:[&_ul]:text-sm'
         />

@@ -285,12 +285,12 @@ export default function ProgramForm() {
 
   return (
     <div className='w-full'>
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3'>
           <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3'>
             <div className='flex items-center gap-3 shrink-0'>
-              <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                <Layers size={17} className='text-[#387cae]' strokeWidth={2} />
+              <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                <Layers size={17} className='text-[#1E7167]' strokeWidth={2} />
               </div>
               <div>
                 <p className='text-sm font-bold text-gray-800'>Programs</p>
@@ -317,7 +317,7 @@ export default function ProgramForm() {
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
                   placeholder='Search programs…'
-                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                 />
               </div>
               <div className='min-w-[180px] flex-1 sm:flex-initial sm:w-[220px] lg:max-w-xs'>
@@ -350,7 +350,7 @@ export default function ProgramForm() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className='h-9 w-full rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                  className='h-9 w-full rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                   aria-label='Filter by status'
                 >
                   <option value='all'>All status</option>
@@ -360,7 +360,7 @@ export default function ProgramForm() {
               </div>
               <Button
                 onClick={handleCreate}
-                className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 w-full sm:w-auto'
+                className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0 w-full sm:w-auto'
               >
                 <Plus className='w-4 h-4' />
                 Add Program

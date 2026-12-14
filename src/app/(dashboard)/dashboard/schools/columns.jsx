@@ -57,7 +57,7 @@ export const createColumns = ({
                 href={`/schools/${slug}`}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='font-semibold text-slate-900 hover:text-[#387cae] hover:underline'
+                className='font-semibold text-slate-900 hover:text-[#1E7167] hover:underline'
               >
                 {name}
               </Link>
@@ -80,7 +80,7 @@ export const createColumns = ({
                   href={mapUrl}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='text-[#387cae] hover:underline'
+                  className='text-[#1E7167] hover:underline'
                 >
                   (Map)
                 </a>
@@ -155,7 +155,7 @@ export const createColumns = ({
             type='checkbox'
             checked={!!isReferable}
             onChange={(e) => handleReferable(id, e.target.checked)}
-            className='w-4 h-4 accent-[#387cae] cursor-pointer'
+            className='w-4 h-4 accent-[#1E7167] cursor-pointer'
             title={isReferable ? 'Referrable' : 'Not Referrable'}
           />
         </div>

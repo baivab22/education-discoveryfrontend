@@ -159,12 +159,12 @@ export default function ContactUsManager() {
     return (
         <div className='w-full'>
 
-            <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+            <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
                 <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3'>
                     <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3'>
                         <div className='flex items-center gap-3 shrink-0'>
-                            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                                <MessageSquare size={17} className='text-[#387cae]' strokeWidth={2} />
+                            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                                <MessageSquare size={17} className='text-[#1E7167]' strokeWidth={2} />
                             </div>
                             <div>
                                 <p className='text-sm font-bold text-gray-800'>Messages</p>
@@ -191,7 +191,7 @@ export default function ContactUsManager() {
                                     value={searchQuery}
                                     onChange={(e) => handleSearchInput(e.target.value)}
                                     placeholder='Search messages…'
-                                    className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                                    className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                                 />
                             </div>
                             <select
@@ -200,7 +200,7 @@ export default function ContactUsManager() {
                                     setStatusFilter(e.target.value)
                                     setPagination(prev => ({ ...prev, currentPage: 1 }))
                                 }}
-                                className='h-9 w-full sm:w-auto sm:min-w-[200px] shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition cursor-pointer'
+                                className='h-9 w-full sm:w-auto sm:min-w-[200px] shrink-0 rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition cursor-pointer'
                                 aria-label='Filter by message status'
                             >
                                 <option value='all'>All statuses</option>
@@ -257,7 +257,7 @@ export default function ContactUsManager() {
                             <select
                                 value={newStatus}
                                 onChange={(e) => setNewStatus(e.target.value)}
-                                className='w-full h-9 px-3 rounded-md border border-gray-200 bg-gray-50 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40'
+                                className='w-full h-9 px-3 rounded-md border border-gray-200 bg-gray-50 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40'
                             >
                                 <option value='new'>New</option>
                                 <option value='unread'>Unread</option>

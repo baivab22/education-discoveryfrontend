@@ -17,7 +17,7 @@ import {
 const ROLE_COLORS = {
   student: '#6366f1',      // indigo-500
   institution: '#14b8a6',  // teal-500
-  agent: '#f59e0b',        // amber-500
+  agent: '#E09A2A',        // amber-500
   consultancy: '#ec4899',  // pink-500
 }
 
@@ -205,24 +205,24 @@ const StudentEnrollmentGrowthChart = ({
             <CartesianGrid
               strokeDasharray='4 4'
               vertical={false}
-              stroke='#f1f5f9'
+              stroke='#E8F0EE'
             />
             <XAxis
               dataKey='name'
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#94a3b8', fontSize: 11, fontWeight: 700 }}
+              tick={{ fill: '#6A8580', fontSize: 11, fontWeight: 700 }}
               dy={12}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#94a3b8', fontSize: 11, fontWeight: 700 }}
+              tick={{ fill: '#6A8580', fontSize: 11, fontWeight: 700 }}
               width={80}
             />
             <Tooltip 
               content={<CustomTooltip />} 
-              cursor={{ fill: '#f8fafc', radius: [8, 8, 0, 0] }} 
+              cursor={{ fill: '#F8FAFA', radius: [8, 8, 0, 0] }} 
             />
             <Legend content={<CustomLegend />} />
             {renderBars()}

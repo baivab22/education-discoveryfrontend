@@ -23,8 +23,8 @@ const RankingBadge = ({ label, rank }) => {
         <span className={cn(
             'px-3 py-1 text-[11px] font-bold rounded-md uppercase tracking-wider border',
             isQS
-                ? 'bg-[#387cae]/10 text-[#1c5a83] border-[#387cae]/20'
-                : 'bg-[#c2410c]/10 text-[#9a3412] border-[#c2410c]/20'
+                ? 'bg-[#1E7167]/10 text-[#175A52] border-[#1E7167]/20'
+                : 'bg-[#C45A2C]/10 text-[#A44924] border-[#C45A2C]/20'
         )}>
             {label} #{rank}
         </span>
@@ -35,7 +35,7 @@ const InfoRow = ({ icon: Icon, label, value }) => {
     if (!value) return null
     return (
         <div className="flex items-start gap-4 p-4 rounded-md bg-gray-50/50 border border-gray-100/50">
-            <div className="w-9 h-9 rounded-md bg-white shadow-sm border border-gray-100 flex items-center justify-center text-[#387cae] shrink-0">
+            <div className="w-9 h-9 rounded-md bg-white shadow-sm border border-gray-100 flex items-center justify-center text-[#1E7167] shrink-0">
                 <Icon size={18} />
             </div>
             <div className="flex flex-col">
@@ -55,7 +55,7 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
         >
             <DialogHeader className="bg-white border-b border-gray-100 p-6">
                 <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <GraduationCap className="text-[#387cae]" size={24} />
+                    <GraduationCap className="text-[#1E7167]" size={24} />
                     University Details
                 </DialogTitle>
                 <DialogClose onClick={onClose} />
@@ -64,7 +64,7 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
                 <div className='max-h-[calc(100vh-200px)] overflow-y-auto'>
                     {loading ? (
                         <div className='flex flex-col items-center justify-center py-20 gap-4'>
-                            <div className="w-10 h-10 border-4 border-[#387cae]/10 border-t-[#387cae] rounded-full animate-spin"></div>
+                            <div className="w-10 h-10 border-4 border-[#1E7167]/10 border-t-[#1E7167] rounded-full animate-spin"></div>
                             <p className="text-sm font-medium text-gray-500">Loading university details...</p>
                         </div>
                     ) : data ? (
@@ -118,7 +118,7 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
                                     {data.description && (
                                         <div className="space-y-3">
                                             <div className="flex items-center gap-2 text-gray-900 font-bold">
-                                                <FileText size={18} className="text-[#387cae]" />
+                                                <FileText size={18} className="text-[#1E7167]" />
                                                 <h3>About University</h3>
                                             </div>
                                             <div
@@ -134,14 +134,14 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
                                     {data.programs && data.programs.length > 0 && (
                                         <div className="space-y-3">
                                             <div className="flex items-center gap-2 text-gray-900 font-bold">
-                                                <Activity size={18} className="text-[#387cae]" />
+                                                <Activity size={18} className="text-[#1E7167]" />
                                                 <h3>Available Programs</h3>
                                             </div>
                                             <div className='flex flex-wrap gap-2'>
                                                 {data.programs.map((program, index) => (
                                                     <span
                                                         key={index}
-                                                        className='px-3 py-1.5 bg-[#387cae]/5 text-[#387cae] rounded-md text-xs font-bold border border-[#387cae]/10'
+                                                        className='px-3 py-1.5 bg-[#1E7167]/5 text-[#1E7167] rounded-md text-xs font-bold border border-[#1E7167]/10'
                                                     >
                                                         {typeof program === 'string'
                                                             ? program
@@ -159,14 +159,14 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
                                     {data.contact && (
                                         <div className="space-y-4">
                                             <div className="flex items-center gap-2 text-gray-900 font-bold">
-                                                <Phone size={18} className="text-[#387cae]" />
+                                                <Phone size={18} className="text-[#1E7167]" />
                                                 <h3>Contact Details</h3>
                                             </div>
                                             <div className="grid grid-cols-1 gap-3">
                                                 <InfoRow icon={Mail} label="Email Address" value={data.contact.email} />
                                                 <InfoRow icon={Phone} label="Phone Number" value={data.contact.phone_number} />
                                                 <InfoRow icon={Link} label="Website" value={data.contact.website_url ? (
-                                                    <a href={data.contact.website_url} target="_blank" rel="noopener noreferrer" className="text-[#387cae] hover:underline">
+                                                    <a href={data.contact.website_url} target="_blank" rel="noopener noreferrer" className="text-[#1E7167] hover:underline">
                                                         {data.contact.website_url}
                                                     </a>
                                                 ) : null} />
@@ -179,14 +179,14 @@ const UniversityViewModal = ({ isOpen, onClose, data, loading }) => {
                                     {data.members && data.members.length > 0 && (
                                         <div className="space-y-4">
                                             <div className="flex items-center gap-2 text-gray-900 font-bold">
-                                                <Users size={18} className="text-[#387cae]" />
+                                                <Users size={18} className="text-[#1E7167]" />
                                                 <h3>Key Leadership</h3>
                                             </div>
                                             <div className='space-y-3'>
                                                 {data.members.map((member, index) => (
                                                     <div key={index} className="p-4 rounded-md bg-gray-50 border border-gray-100 flex items-center justify-between">
                                                         <div>
-                                                            <p className="text-xs font-bold text-[#387cae] uppercase tracking-wider">{member.role}</p>
+                                                            <p className="text-xs font-bold text-[#1E7167] uppercase tracking-wider">{member.role}</p>
                                                             <p className="text-sm font-bold text-gray-800">{member.salutation} {member.name}</p>
                                                             <div className="flex items-center gap-3 mt-1 text-[11px] text-gray-500 font-medium">
                                                                 {member.email && <span className="flex items-center gap-1"><Mail size={10} /> {member.email}</span>}

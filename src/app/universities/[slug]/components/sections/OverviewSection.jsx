@@ -21,7 +21,7 @@ const OverviewSection = ({ university }) => {
   return (
     <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
       <div className='flex items-center gap-3 mb-6'>
-        <div className='w-1.5 h-6 bg-[#0A6FA7] rounded-full' />
+        <div className='w-1.5 h-6 bg-[#1E7167] rounded-full' />
         <h2 className='text-xl font-bold text-gray-900'>About {university?.fullname}</h2>
       </div>
 
@@ -34,7 +34,7 @@ const OverviewSection = ({ university }) => {
           {shouldTruncate && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className='mt-3 text-[#0A6FA7] hover:text-[#085e8a] font-bold text-sm flex items-center gap-1 transition-colors'
+              className='mt-3 text-[#1E7167] hover:text-[#175A52] font-bold text-sm flex items-center gap-1 transition-colors'
             >
               {isExpanded ? 'Read less ↑' : 'Read more ↓'}
             </button>

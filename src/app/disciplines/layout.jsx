@@ -3,8 +3,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-  title: 'Explore Academic Disciplines in Nepal – Arts, Science, Management & More | MeroUni',
-  description: 'Discover academic disciplines available in Nepal. Explore fields like Management, Science, Arts, Engineering and more. Find degrees and programs by discipline on MeroUni.'
+  title: 'Study Fields and Academic Disciplines in Nepal',
+  description:
+    'Browse academic disciplines available in Nepal, including management, science, arts and engineering. Explore related degree programs and find institutions offering courses in each field.'
 }
 
 export default function DisciplinesLayout({ children }) {

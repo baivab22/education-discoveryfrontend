@@ -45,7 +45,7 @@ const Event = async () => {
         <h2 className='text-lg md:text-xl font-bold text-gray-900'>
           Events
         </h2>
-        <Link href='/events' className='text-sm font-semibold text-[#387cae] hover:underline'>
+        <Link href='/events' className='text-sm font-semibold text-[#1E7167] hover:underline'>
           View All
         </Link>
       </div>
@@ -61,7 +61,7 @@ const Event = async () => {
               {/* Event Image */}
               <div className='relative w-full h-48 md:h-56 overflow-hidden bg-gray-100'>
                 <Image
-                  src={event.image || '/images/logo.png'}
+                  src={event.image || '/images/cover-placeholder.svg'}
                   alt={event.title || 'Event Image'}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

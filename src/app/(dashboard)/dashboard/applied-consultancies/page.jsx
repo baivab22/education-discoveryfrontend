@@ -265,7 +265,7 @@ const AppliedConsultanciesPage = () => {
             />
             <div className='mt-6 text-center'>
               <Link href='/consultancy'>
-                <Button className='bg-[#0A6FA7] hover:bg-[#085e8a]'>
+                <Button className='bg-[#1E7167] hover:bg-[#175A52]'>
                   Explore Consultancies
                 </Button>
               </Link>

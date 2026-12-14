@@ -3,7 +3,6 @@
 import {
   BookOpen,
   Calendar,
-  ChevronRight,
   GraduationCap,
   Search,
   X,
@@ -13,75 +12,150 @@ import {
   PlayCircle,
   Briefcase,
   Scroll,
-  PenTool
+  PenTool,
+  ArrowUpRight
 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { THEME_BLUE } from '@/constants/constants'
 
-const SearchBox = ({ onClose }) => {
+const EMPTY_RESULTS = {
+  events: [],
+  blogs: [],
+  colleges: [],
+  scholarships: [],
+  consultancies: [],
+  skills: [],
+  videos: [],
+  degrees: [],
+  exams: [],
+  materials: [],
+  university: []
+}
+
+const quickLinks = [
+  { href: '/colleges', label: 'Colleges' },
+  { href: '/degree', label: 'Degrees' },
+  { href: '/scholarship', label: 'Scholarships' },
+  { href: '/exams', label: 'Entrance exams' },
+  { href: '/events', label: 'Events' },
+  { href: '/blogs', label: 'Journal' }
+]
+
+const resolveImage = (image) => {
+  if (!image) return null
+  if (image.startsWith('http')) return encodeURI(image)
+  return `${process.env.mediaUrl}/${image}`
+}
+
+const ResultSection = ({ title, items, icon: Icon, path, onClose }) => {
+  const [showAll, setShowAll] = useState(false)
+
+  if (!Array.isArray(items) || items.length === 0) return null
+
+  const visibleItems = showAll ? items : items.slice(0, 4)
+
+  return (
+    <section className='border-t border-line pt-4 first:border-t-0 first:pt-0'>
+      <div className='mb-3 flex items-center justify-between gap-4'>
+        <h2 className='flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink'>
+          <Icon className='h-4 w-4 text-brand' aria-hidden />
+          {title}
+          <span className='font-normal text-muted-foreground'>
+            ({items.length})
+          </span>
+        </h2>
+        {items.length > 4 && (
+          <button
+            type='button'
+            onClick={() => setShowAll((value) => !value)}
+            className='text-[12px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-brand'
+          >
+            {showAll ? 'Show less' : 'Show all'}
+          </button>
+        )}
+      </div>
+
+      <ul className='grid gap-x-6 gap-y-1 sm:grid-cols-2'>
+        {visibleItems.map((item) => {
+          const image = resolveImage(item.image)
+          const name = item.name || item.title
+          return (
+            <li key={item.id || item.slug || name}>
+              <Link
+                href={`/${path}/${item.slug || ''}`}
+                onClick={onClose}
+                className='group flex items-center gap-3 border-b border-line/60 py-2.5 transition-colors hover:bg-sand/60'
+              >
+                <span className='relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border border-line bg-sand'>
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt=''
+                      fill
+                      sizes='40px'
+                      className='object-cover'
+                    />
+                  ) : (
+                    <Icon
+                      className='h-4 w-4 text-muted-foreground'
+                      aria-hidden
+                    />
+                  )}
+                </span>
+                <span className='min-w-0 flex-1 truncate text-[13px] font-medium text-ink/90 transition-colors group-hover:text-brand'>
+                  {name}
+                </span>
+                <ArrowUpRight
+                  className='h-3.5 w-3.5 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-brand'
+                  aria-hidden
+                />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+const SearchBox = ({ onClose, initialQuery = '' }) => {
   const [popularSearches, setPopularSearches] = useState([])
-
-  const [searchTag, setSearchTag] = useState('')
-  const [searchResults, setSearchResults] = useState({
-    events: [],
-    blogs: [],
-    colleges: [],
-    scholarships: [],
-    consultancies: [],
-    skills: [],
-    videos: [],
-    degrees: [],
-    exams: [],
-    materials: [],
-    university: []
-  })
+  const [searchTag, setSearchTag] = useState(initialQuery)
+  const [searchResults, setSearchResults] = useState(EMPTY_RESULTS)
   const [isLoading, setIsLoading] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
-  // Detect if the screen is mobile
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-
+    const handleResize = () => setIsMobile(window.innerWidth < 768)
     handleResize()
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // Close search overlay when Esc is pressed
   useEffect(() => {
     const handleEsc = (event) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
+      if (event.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', handleEsc)
     return () => window.removeEventListener('keydown', handleEsc)
   }, [onClose])
 
-  // Fetch popular searches
   useEffect(() => {
     const fetchPopularSearches = async () => {
       try {
         const response = await fetch(`${process.env.baseUrl}/popular-searches`)
         if (response.ok) {
           const data = await response.json()
-          if (Array.isArray(data.data)) {
-            setPopularSearches(data.data)
-          }
+          if (Array.isArray(data.data)) setPopularSearches(data.data)
         }
       } catch (error) {
         console.error('Error fetching popular searches:', error)
       }
     }
-
     fetchPopularSearches()
   }, [])
 
-  // Fetch search results based on input
   const fetchSearchResults = async (query) => {
     setIsLoading(true)
     try {
@@ -94,8 +168,12 @@ const SearchBox = ({ onClose }) => {
           blogs: Array.isArray(data.blogs) ? data.blogs : [],
           events: Array.isArray(data.events) ? data.events : [],
           colleges: Array.isArray(data.colleges) ? data.colleges : [],
-          scholarships: Array.isArray(data.scholarships) ? data.scholarships : [],
-          consultancies: Array.isArray(data.consultancies) ? data.consultancies : [],
+          scholarships: Array.isArray(data.scholarships)
+            ? data.scholarships
+            : [],
+          consultancies: Array.isArray(data.consultancies)
+            ? data.consultancies
+            : [],
           skills: Array.isArray(data.skills) ? data.skills : [],
           videos: Array.isArray(data.videos) ? data.videos : [],
           degrees: Array.isArray(data.degrees) ? data.degrees : [],
@@ -113,317 +191,250 @@ const SearchBox = ({ onClose }) => {
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
-      if (searchTag.trim() !== '') {
-        fetchSearchResults(searchTag)
-      } else {
-        setSearchResults({
-          blogs: [],
-          events: [],
-          colleges: [],
-          scholarships: [],
-          consultancies: [],
-          skills: [],
-          videos: [],
-          degrees: [],
-          exams: [],
-          materials: [],
-          university: []
-        })
-      }
-    }, 500)
-
+      if (searchTag.trim() !== '') fetchSearchResults(searchTag)
+      else setSearchResults(EMPTY_RESULTS)
+    }, 450)
     return () => clearTimeout(delayDebounceFn)
   }, [searchTag])
 
-  const handleInputChange = (e) => {
-    setSearchTag(e.target.value)
-  }
-
-  const handleItemClick = (value) => {
-    setSearchTag(value)
-  }
-
-  //the sections for showing the result of the search
-  const ResultSection = ({ title, items, icon: Icon, path }) => {
-    const [slice, setSlice] = useState(3)
-    const [toggleView, setToggleView] = useState(true)
-
-    if (!Array.isArray(items) || items.length === 0) return null
-
-    const viewClick = () => {
-      setSlice(items.length)
-      setToggleView(false)
-    }
-
-    const viewLess = () => {
-      setSlice(3)
-      setToggleView(true)
-    }
-
-    return (
-      <div className='mb-12'>
-        <div className='flex justify-between items-center mb-6 px-2'>
-          <div className='flex items-center gap-3'>
-            <div
-              className='p-2 rounded-md text-white'
-              style={{ backgroundColor: `${THEME_BLUE}1a` }}
-            >
-              <Icon className='w-5 h-5' style={{ color: THEME_BLUE }} />
-            </div>
-            <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
-              {title}
-            </h2>
-          </div>
-          {items.length > 3 && (
-            <button
-              className='text-sm font-semibold transition flex items-center gap-1 hover:opacity-80'
-              style={{ color: THEME_BLUE }}
-              onClick={toggleView ? viewClick : viewLess}
-            >
-              {toggleView ? 'View All' : 'View Less'}
-              <ChevronRight
-                className={`w-4 h-4 transition-transform ${!toggleView ? 'rotate-90' : ''}`}
-              />
-            </button>
-          )}
-        </div>
-
-        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
-          {items.slice(0, slice).map((item, index) => {
-            const imageUrl = item.image
-            return (
-              <Link
-                href={`/${path}/${item.slug}`}
-                key={index}
-                onClick={onClose}
-              >
-                <div
-                  className='group cursor-pointer bg-white border border-gray-100 rounded-[24px] shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col'
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = `${THEME_BLUE}33`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = '';
-                  }}
-                >
-                  {/* Full-bleed image banner */}
-                  <div className='w-full h-36 overflow-hidden rounded-t-[22px] shrink-0 bg-gray-50 relative'>
-                    <Image
-                      src={imageUrl ? (imageUrl.startsWith('http') ? encodeURI(imageUrl) : `${process.env.mediaUrl}/${imageUrl}`) : '/images/logo.png'}
-                      alt={item.name || item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className={`transition-transform duration-500 group-hover:scale-105 ${imageUrl ? 'object-cover' : 'object-contain p-4'}`}
-                    />
-                  </div>
-
-                  {/* Name */}
-                  <div className='px-4 py-3 text-center'>
-                    <h3
-                      className='text-sm font-semibold text-gray-800 leading-snug line-clamp-2 transition-colors'
-                      onMouseEnter={(e) => { e.currentTarget.style.color = THEME_BLUE }}
-                      onMouseLeave={(e) => { e.currentTarget.style.color = '' }}
-                    >
-                      {item.name || item.title}
-                    </h3>
-                  </div>
-                </div>
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-    )
-  }
+  const hasResults = Object.values(searchResults).some(
+    (items) => items.length > 0
+  )
 
   return (
     <div
-      className='fixed inset-0 flex flex-col bg-white/95 backdrop-blur-xl transition-all duration-300 z-[100] font-sans h-screen min-h-screen overflow-auto shadow-lg'
-      onClick={(e) => e.stopPropagation()}
+      role='dialog'
+      aria-modal='true'
+      aria-label='Search CollegeKhoj'
+      className='flex h-[100dvh] flex-col overflow-hidden bg-background sm:h-auto sm:max-h-[82vh] sm:rounded-[1.75rem] sm:border sm:border-line sm:shadow-panel'
     >
-      <div className='max-w-5xl mx-auto w-full px-6 flex flex-col pt-10'>
-        {/* Close Button */}
+      <div className='flex items-center gap-3 border-b border-line bg-card/70 px-4 sm:px-6'>
+        <span className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sand text-brand'>
+          <Search className='h-[18px] w-[18px]' aria-hidden />
+        </span>
+        <input
+          type='text'
+          placeholder={
+            isMobile
+              ? 'Search colleges, courses...'
+              : 'Search colleges, degrees, scholarships, exams...'
+          }
+          value={searchTag}
+          onChange={(event) => setSearchTag(event.target.value)}
+          className='h-16 w-full bg-transparent text-[15px] text-ink placeholder:text-muted-foreground focus:outline-none sm:h-[72px] sm:text-base'
+          autoFocus
+          aria-label='Search query'
+        />
+        {isLoading && (
+          <span
+            className='h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-line border-t-brand'
+            aria-label='Searching'
+          />
+        )}
+        {searchTag.trim() && !isLoading && (
+          <button
+            type='button'
+            onClick={() => setSearchTag('')}
+            className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sand hover:text-ink'
+            aria-label='Clear search'
+          >
+            <X className='h-4 w-4' />
+          </button>
+        )}
+        <span className='hidden h-7 w-px bg-line sm:block' aria-hidden />
         <button
+          type='button'
           onClick={onClose}
-          className='self-end p-2 px-3 text-red-500 hover:text-red-600 transition flex items-center gap-1 mb-4'
+          className='hidden h-9 items-center rounded-lg border border-line bg-card px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:border-brand/30 hover:text-brand sm:inline-flex'
         >
-          <X className='w-4 h-4' />
-          <span className='text-[10px] font-semibold uppercase tracking-[0.2em]'>
-            Close
-          </span>
+          Esc
         </button>
+        <button
+          type='button'
+          onClick={onClose}
+          className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink sm:hidden'
+          aria-label='Close search'
+        >
+          <X className='h-5 w-5' />
+        </button>
+      </div>
 
-        {/* 🔹 Search Input Container */}
-        <div className='relative w-full mb-16 max-w-4xl mx-auto'>
-          <div className='relative group flex items-end'>
-            <div
-              className='absolute left-0 bottom-6 opacity-60 group-focus-within:opacity-100 transition-opacity duration-300'
-              style={{ color: THEME_BLUE }}
-            >
-              <Search size={28} strokeWidth={1.5} />
-            </div>
-            <input
-              type='text'
-              placeholder={
-                isMobile
-                  ? 'Start typing...'
-                  : 'Search Universities, Colleges, Events & more...'
-              }
-              value={searchTag}
-              className='w-full pb-5 pl-12 bg-transparent border-b border-gray-200 transition-all duration-500 focus:outline-none placeholder-gray-400 text-2xl md:text-4xl font-light text-gray-900 pr-12 tracking-tight'
-              style={{ borderColor: searchTag.trim() ? THEME_BLUE : undefined }}
-              onFocus={(e) => e.target.style.borderColor = THEME_BLUE}
-              onBlur={(e) => e.target.style.borderColor = ''}
-              onChange={handleInputChange}
-              autoFocus
-            />
-            <div className='absolute right-0 bottom-6 flex items-center gap-4'>
-              {isLoading && (
-                <div
-                  className='w-6 h-6 border-2 rounded-full animate-spin'
-                  style={{ borderTopColor: THEME_BLUE, borderLeftColor: `${THEME_BLUE}33` }}
-                ></div>
-              )}
-              {searchTag.trim() && !isLoading && (
-                <button
-                  onClick={() => setSearchTag('')}
-                  className='p-1 text-gray-400 hover:text-red-500 transition-colors'
-                  aria-label="Clear search"
-                >
-                  <X size={24} strokeWidth={1.5} />
-                </button>
-              )}
-            </div>
-          </div>
-          {/* Subtle Focus Line Animation */}
-          <div
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] transition-all duration-500 group-focus-within:w-full"
-            style={{ backgroundColor: THEME_BLUE, width: searchTag.trim() ? '100%' : '0' }}
-          ></div>
-        </div>
-
-        {/* 🔹 Content Area */}
-        <div className='flex-1 pb-20'>
-          {/* Popular Searches */}
-          {!searchTag.trim() && (
-            <div className='animate-in fade-in duration-500'>
-              <h3 className='text-[10px] uppercase tracking-[0.2em] font-semibold mb-6'>
-                Popular Searches
-              </h3>
+      <div className='flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6'>
+        {!searchTag.trim() ? (
+          <div className='grid gap-8 md:grid-cols-[1fr_240px]'>
+            <div>
+              <p className='eyebrow mb-4'>Popular searches</p>
               <div className='flex flex-wrap gap-2'>
-                {popularSearches.map((search, index) => (
+                {popularSearches.map((search) => (
                   <button
-                    key={index}
-                    className='px-5 py-2.5 rounded-2xl bg-gray-50 text-sm font-medium text-gray-600 transition-all border border-transparent'
-                    style={{ '--theme-blue': THEME_BLUE }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = `${THEME_BLUE}10`;
-                      e.currentTarget.style.color = THEME_BLUE;
-                      e.currentTarget.style.borderColor = `${THEME_BLUE}33`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = '';
-                      e.currentTarget.style.color = '';
-                      e.currentTarget.style.borderColor = '';
-                    }}
-                    onClick={() => handleItemClick(search)}
+                    key={search}
+                    type='button'
+                    onClick={() => setSearchTag(search)}
+                    className='border border-line bg-card px-3 py-1.5 text-[12px] font-medium text-ink/80 transition-colors hover:border-brand hover:text-brand'
                   >
                     {search}
                   </button>
                 ))}
+                {popularSearches.length === 0 && (
+                  <p className='text-[13px] text-muted-foreground'>
+                    Start typing to see results across every section.
+                  </p>
+                )}
+              </div>
+
+              <div className='mt-8 md:hidden'>
+                <p className='eyebrow mb-4'>Browse</p>
+                <div className='grid grid-cols-2 gap-x-4'>
+                  {quickLinks.map(({ href, label }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={onClose}
+                      className='flex items-center justify-between border-b border-line py-2.5 text-[13px] font-medium text-ink'
+                    >
+                      {label}
+                      <ArrowUpRight
+                        className='h-3.5 w-3.5 text-muted-foreground'
+                        aria-hidden
+                      />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
-          )}
 
-          {/* Search Results */}
-          {searchTag.trim() && (
-            <div className='animate-in fade-in duration-300'>
-              {!isLoading &&
-                Object.values(searchResults).every((arr) => arr.length === 0) ? (
-                <div className='py-20 text-center'>
-                  <div className='w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300'>
-                    <Search size={32} />
-                  </div>
-                  <h3 className='text-xl font-semibold text-gray-900 mb-1'>
-                    No results found
-                  </h3>
-                  <p className='text-gray-500 text-sm font-medium'>
-                    We couldn't find anything matching "{searchTag}"
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <ResultSection
-                    title='Colleges'
-                    items={searchResults.colleges}
-                    icon={GraduationCap}
-                    path='colleges'
-                  />
-                  <ResultSection
-                    title='Universities'
-                    items={searchResults.university}
-                    icon={Landmark}
-                    path='universities'
-                  />
-                  <ResultSection
-                    title='Degrees'
-                    items={searchResults.degrees}
-                    icon={Scroll}
-                    path='degree'
-                  />
-                  <ResultSection
-                    title='Events'
-                    items={searchResults.events}
-                    icon={Calendar}
-                    path='events'
-                  />
-                  <ResultSection
-                    title='Scholarships'
-                    items={searchResults.scholarships}
-                    icon={GraduationCap}
-                    path='scholarship'
-                  />
-                  <ResultSection
-                    title='Consultancies'
-                    items={searchResults.consultancies}
-                    icon={Briefcase}
-                    path='consultancy'
-                  />
-                  <ResultSection
-                    title='Skills'
-                    items={searchResults.skills}
-                    icon={Lightbulb}
-                    path='short-term-courses'
-                  />
-                  <ResultSection
-                    title='Videos'
-                    items={searchResults.videos}
-                    icon={PlayCircle}
-                    path='watch'
-                  />
-                  <ResultSection
-                    title='Exams'
-                    items={searchResults.exams}
-                    icon={PenTool}
-                    path='exams'
-                  />
-                  <ResultSection
-                    title='Materials'
-                    items={searchResults.materials}
-                    icon={FileText}
-                    path='materials'
-                  />
-                  <ResultSection
-                    title='Blogs'
-                    items={searchResults.blogs}
-                    icon={BookOpen}
-                    path='blogs'
-                  />
-                </>
-              )}
+            <div className='hidden border-l border-line pl-6 md:block'>
+              <p className='eyebrow mb-4'>Browse</p>
+              <ul>
+                {quickLinks.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      onClick={onClose}
+                      className='group flex items-center justify-between border-b border-line/70 py-2.5 text-[13px] font-medium text-ink/80 transition-colors hover:text-brand'
+                    >
+                      {label}
+                      <ArrowUpRight
+                        className='h-3.5 w-3.5 text-muted-foreground/60 transition-colors group-hover:text-brand'
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className='mt-6 text-[11px] leading-relaxed text-muted-foreground'>
+                Tip: search by institution, course, location or exam name.
+              </p>
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className='space-y-5'>
+            {!isLoading && !hasResults ? (
+              <div className='py-16 text-center'>
+                <div className='mx-auto mb-4 flex h-12 w-12 items-center justify-center border border-line bg-card'>
+                  <Search
+                    className='h-5 w-5 text-muted-foreground'
+                    aria-hidden
+                  />
+                </div>
+                <h3 className='font-serif text-2xl text-ink'>
+                  No matches found
+                </h3>
+                <p className='mt-1 text-[13px] text-muted-foreground'>
+                  Nothing matched “{searchTag}”. Try a shorter or different
+                  term.
+                </p>
+                <button
+                  type='button'
+                  onClick={() => setSearchTag('')}
+                  className='btn btn-outline mt-5'
+                >
+                  Clear search
+                </button>
+              </div>
+            ) : (
+              <>
+                <ResultSection
+                  title='Colleges'
+                  items={searchResults.colleges}
+                  icon={GraduationCap}
+                  path='colleges'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Universities'
+                  items={searchResults.university}
+                  icon={Landmark}
+                  path='universities'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Degrees'
+                  items={searchResults.degrees}
+                  icon={Scroll}
+                  path='degree'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Scholarships'
+                  items={searchResults.scholarships}
+                  icon={GraduationCap}
+                  path='scholarship'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Entrance exams'
+                  items={searchResults.exams}
+                  icon={PenTool}
+                  path='exams'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Events'
+                  items={searchResults.events}
+                  icon={Calendar}
+                  path='events'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Consultancies'
+                  items={searchResults.consultancies}
+                  icon={Briefcase}
+                  path='consultancy'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Short-term courses'
+                  items={searchResults.skills}
+                  icon={Lightbulb}
+                  path='short-term-courses'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Videos'
+                  items={searchResults.videos}
+                  icon={PlayCircle}
+                  path='watch'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Materials'
+                  items={searchResults.materials}
+                  icon={FileText}
+                  path='materials'
+                  onClose={onClose}
+                />
+                <ResultSection
+                  title='Journal'
+                  items={searchResults.blogs}
+                  icon={BookOpen}
+                  path='blogs'
+                  onClose={onClose}
+                />
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

@@ -112,7 +112,7 @@ const FileUploadWithPreview = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center text-[#387cae]">
+              <div className="flex flex-col items-center justify-center text-[#1E7167]">
                 <FileText size={24} />
                 <span className="text-[8px] font-bold mt-1 uppercase">Doc</span>
               </div>

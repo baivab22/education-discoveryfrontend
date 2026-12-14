@@ -3,9 +3,18 @@ import React from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
+const Pagination = ({
+  currentPage: currentPageProp,
+  totalPages: totalPagesProp,
+  pagination,
+  onPageChange
+}) => {
   const router = useRouter()
   const searchParams = useSearchParams()
+
+  // Support both the flat prop API and the legacy `pagination` object API.
+  const currentPage = currentPageProp ?? pagination?.currentPage ?? 1
+  const totalPages = totalPagesProp ?? pagination?.totalPages ?? 1
 
   const handlePageChange = (page) => {
     if (onPageChange) {
@@ -20,17 +29,17 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   const getPageNumbers = () => {
     const pages = []
     const showMax = 5
-    
+
     if (totalPages <= showMax) {
       for (let i = 1; i <= totalPages; i++) pages.push(i)
     } else {
       let start = Math.max(1, currentPage - 2)
       let end = Math.min(totalPages, start + showMax - 1)
-      
+
       if (end === totalPages) {
         start = Math.max(1, end - showMax + 1)
       }
-      
+
       for (let i = start; i <= end; i++) pages.push(i)
     }
     return pages
@@ -40,27 +49,34 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
 
   const pages = getPageNumbers()
 
+  const navButton =
+    'inline-flex h-9 w-9 items-center justify-center border border-line text-ink/70 transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-35'
+  const numberButton =
+    'inline-flex h-9 min-w-9 items-center justify-center border px-2 text-[12px] font-semibold transition-colors'
+
   return (
-    <div className='flex items-center gap-2'>
+    <nav className='flex items-center gap-2' aria-label='Pagination'>
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#0A70A7] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
+        className={navButton}
         aria-label='Previous page'
       >
-        <ChevronLeft className='w-5 h-5' />
+        <ChevronLeft className='h-4 w-4' />
       </button>
 
-      <div className='flex items-center gap-1.5 mx-2'>
+      <div className='mx-1 flex items-center gap-1.5'>
         {pages[0] > 1 && (
           <>
             <button
               onClick={() => handlePageChange(1)}
-              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7] transition-all'
+              className={`${numberButton} border-line text-ink/70 hover:border-ink hover:text-ink`}
             >
               1
             </button>
-            {pages[0] > 2 && <span className='text-gray-400 px-1'>...</span>}
+            {pages[0] > 2 && (
+              <span className='px-1 text-[12px] text-muted-foreground'>…</span>
+            )}
           </>
         )}
 
@@ -68,10 +84,11 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
           <button
             key={pg}
             onClick={() => handlePageChange(pg)}
-            className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold transition-all ${
+            aria-current={currentPage === pg ? 'page' : undefined}
+            className={`${numberButton} ${
               currentPage === pg
-                ? 'bg-[#0A70A7] text-white shadow-lg shadow-blue-100'
-                : 'text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-line text-ink/70 hover:border-ink hover:text-ink'
             }`}
           >
             {pg}
@@ -81,11 +98,11 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         {pages[pages.length - 1] < totalPages && (
           <>
             {pages[pages.length - 1] < totalPages - 1 && (
-              <span className='text-gray-400 px-1'>...</span>
+              <span className='px-1 text-[12px] text-muted-foreground'>…</span>
             )}
             <button
               onClick={() => handlePageChange(totalPages)}
-              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7] transition-all'
+              className={`${numberButton} border-line text-ink/70 hover:border-ink hover:text-ink`}
             >
               {totalPages}
             </button>
@@ -96,12 +113,12 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#0A70A7] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
+        className={navButton}
         aria-label='Next page'
       >
-        <ChevronRight className='w-5 h-5' />
+        <ChevronRight className='h-4 w-4' />
       </button>
-    </div>
+    </nav>
   )
 }
 

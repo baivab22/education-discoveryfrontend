@@ -38,7 +38,7 @@ const MapSection = ({ university, className }) => {
                 </div>
                 <div className='p-4 pt-3'>
                     <div className='flex items-center gap-2 mb-1'>
-                        <div className='w-1.5 h-1.5 rounded-full bg-[#30AD8F]' />
+                        <div className='w-1.5 h-1.5 rounded-full bg-[#C45A2C]' />
                         <h3 className='text-xs font-bold text-slate-800 uppercase tracking-tight'>Campus Location</h3>
                     </div>
                     <p className='text-[10px] text-slate-500 leading-relaxed line-clamp-2'>

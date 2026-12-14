@@ -148,14 +148,14 @@ export default function CreateConsultencyUser({
       <DialogContent className='max-w-md flex flex-col p-0'>
         <DialogHeader className='px-6 py-4 border-b bg-gray-50/50'>
           <div className='flex items-center gap-3'>
-            <div className='p-2 bg-[#387cae]/10 rounded-md'>
-              <ShieldCheck className='w-5 h-5 text-[#387cae]' />
+            <div className='p-2 bg-[#1E7167]/10 rounded-md'>
+              <ShieldCheck className='w-5 h-5 text-[#1E7167]' />
             </div>
             <DialogTitle className='text-lg font-bold text-gray-900 leading-tight'>
               Consultancy Access
               <span className='block text-xs font-medium text-gray-500 mt-0.5'>
                 {hasExistingAccount ? 'Update' : 'Create'} login credentials for{' '}
-                <span className='text-[#387cae] font-semibold'>
+                <span className='text-[#1E7167] font-semibold'>
                   {selectedConsultancy?.title}
                 </span>
               </span>
@@ -328,7 +328,7 @@ export default function CreateConsultencyUser({
             <Button
               type='submit'
               disabled={isSubmitting}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 font-semibold'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 font-semibold'
             >
               {isSubmitting
                 ? hasExistingAccount

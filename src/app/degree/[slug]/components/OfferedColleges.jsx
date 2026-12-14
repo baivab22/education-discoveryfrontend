@@ -55,7 +55,7 @@ const OfferedColleges = ({ colleges }) => {
                                 .filter(Boolean)
                                 .join(', ')
                             : ''
-                        const logo = college.college_logo || college.logo || '/images/logo.png'
+                        const logo = college.college_logo || college.logo || '/images/collegekhoj-mark.png'
 
                         return (
                             <Link

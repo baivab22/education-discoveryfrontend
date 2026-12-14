@@ -3,8 +3,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-  title: 'Career Guidance – Get Free Expert Counseling | MeroUni',
-  description: 'Not sure which course to pick? Our expert counselors guide you for free. Request a call back and get the right career guidance today.'
+  title: 'Career and Course Guidance for Students in Nepal',
+  description:
+    'Request guidance on choosing a course, degree or career path. Share your study interests and contact details to ask the CollegeKhoj team about available counseling.'
 }
 
 export default function CareerGuidanceLayout({ children }) {

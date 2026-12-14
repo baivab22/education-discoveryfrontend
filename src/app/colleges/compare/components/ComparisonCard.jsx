@@ -47,7 +47,7 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ delay: index * 0.1, duration: 0.4 }}
-      className='relative bg-gradient-to-b from-[#F0F9FF] to-white rounded-2xl border border-[#0A6FA7]/10 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden w-full sm:min-w-[280px] sm:max-w-[340px] sm:flex-shrink-0 flex flex-col snap-center'
+      className='relative bg-gradient-to-b from-[#F1F6F5] to-white rounded-2xl border border-[#1E7167]/10 shadow-[0_2px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden w-full sm:min-w-[280px] sm:max-w-[340px] sm:flex-shrink-0 flex flex-col snap-center'
     >
       <button
         onClick={() => onRemove(college.slug)}
@@ -56,7 +56,7 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
         <X className='w-3.5 h-3.5 text-gray-400 group-hover:text-red-500 transition-colors' />
       </button>
 
-      <div className='relative h-32 sm:h-36 bg-gradient-to-br from-[#0A6FA7]/5 to-[#30AD8F]/5 flex items-center justify-center overflow-hidden'>
+      <div className='relative h-32 sm:h-36 bg-gradient-to-br from-[#1E7167]/5 to-[#C45A2C]/5 flex items-center justify-center overflow-hidden'>
         {college?.featured_img ? (
           <img src={college.featured_img} alt={college.name} className='w-full h-full object-cover' />
         ) : (
@@ -64,8 +64,8 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
             {college?.college_logo ? (
               <img src={college.college_logo} alt={college.name} className='w-16 h-16 object-contain rounded-xl' />
             ) : (
-              <div className='w-16 h-16 rounded-2xl bg-[#0A6FA7]/10 flex items-center justify-center'>
-                <span className='text-2xl font-bold text-[#0A6FA7]'>{college?.name?.charAt(0)}</span>
+              <div className='w-16 h-16 rounded-2xl bg-[#1E7167]/10 flex items-center justify-center'>
+                <span className='text-2xl font-bold text-[#1E7167]'>{college?.name?.charAt(0)}</span>
               </div>
             )}
           </div>
@@ -82,21 +82,21 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
               className='w-full h-full object-contain p-0.5'
               onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }}
             />
-            <div className='hidden w-full h-full items-center justify-center text-lg font-bold bg-[#0A6FA7]/10 text-[#0A6FA7]'>
+            <div className='hidden w-full h-full items-center justify-center text-lg font-bold bg-[#1E7167]/10 text-[#1E7167]'>
               {college?.name?.charAt(0)}
             </div>
           </div>
         )}
 
         <Link href={`/colleges/${college.slug}`}>
-          <h3 className='font-bold text-sm text-gray-900 hover:text-[#0A6FA7] transition-colors leading-snug'>
+          <h3 className='font-bold text-sm text-gray-900 hover:text-[#1E7167] transition-colors leading-snug'>
             {college.name}
           </h3>
         </Link>
 
         {fullAddress && (
           <div className='flex items-center gap-1.5 mt-1.5'>
-            <MapPin className='w-3 h-3 text-[#30AD8F] flex-shrink-0' />
+            <MapPin className='w-3 h-3 text-[#C45A2C] flex-shrink-0' />
             <p className='text-[11px] text-gray-500 font-medium truncate max-w-full'>{fullAddress}</p>
           </div>
         )}
@@ -105,7 +105,7 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
       <div className='px-4 py-3 space-y-2.5 flex-1'>
         {universities.length > 0 && (
           <DetailRow
-            icon={<Building className='w-3.5 h-3.5 text-[#0A6FA7]' />}
+            icon={<Building className='w-3.5 h-3.5 text-[#1E7167]' />}
             label='University'
             value={universities.map((u) => u.fullname).join(', ')}
           />
@@ -261,7 +261,7 @@ const ComparisonCard = ({ college, index, onRemove, selectedProgramSlug = '', on
       <div className='px-4 pb-4 pt-1'>
         <Link
           href={`/colleges/${college.slug}`}
-          className='flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#0A6FA7]/5 hover:bg-[#0A6FA7] text-[#0A6FA7] hover:text-white text-xs font-bold transition-all duration-300'
+          className='flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#1E7167]/5 hover:bg-[#1E7167] text-[#1E7167] hover:text-white text-xs font-bold transition-all duration-300'
         >
           View Details
           <ExternalLink className='w-3 h-3' />
@@ -314,7 +314,7 @@ const ExpandableDetailRow = ({ icon, label, value, expanded, onToggle }) => {
           {isLong && (
             <button
               onClick={onToggle}
-              className='mt-0.5 text-[10px] font-semibold text-[#0A6FA7] hover:text-[#085a86] underline transition-colors cursor-pointer'
+              className='mt-0.5 text-[10px] font-semibold text-[#1E7167] hover:text-[#175A52] underline transition-colors cursor-pointer'
             >
               {expanded ? 'See Less' : 'See More'}
             </button>

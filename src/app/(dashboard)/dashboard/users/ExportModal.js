@@ -161,7 +161,7 @@ export default function ExportModal({ isOpen, onClose }) {
                   name='role'
                   value={formData.role}
                   onChange={handleChange}
-                  className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#387cae] focus-visible:ring-offset-2'
+                  className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E7167] focus-visible:ring-offset-2'
                 >
                   {ROLE_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -189,14 +189,14 @@ export default function ExportModal({ isOpen, onClose }) {
                         onClick={() => toggleEducationLevel(level.value)}
                         className={`flex items-center w-full px-3 py-2 text-sm rounded-md border transition-colors ${
                           isSelected
-                            ? 'bg-[#387cae]/5 text-[#387cae] border-[#387cae]/30'
+                            ? 'bg-[#1E7167]/5 text-[#1E7167] border-[#1E7167]/30'
                             : 'text-gray-700 hover:bg-gray-50 border-gray-200'
                         }`}
                       >
                         <div
                           className={`mr-3 flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
                             isSelected
-                              ? 'bg-[#387cae] border-[#387cae]'
+                              ? 'bg-[#1E7167] border-[#1E7167]'
                               : 'border-gray-300 bg-white'
                           }`}
                         >
@@ -267,7 +267,7 @@ export default function ExportModal({ isOpen, onClose }) {
             type='submit'
             form='export-form'
             disabled={loading}
-            className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 min-w-[120px]'
+            className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 min-w-[120px]'
           >
             {loading ? (
               <span className='flex items-center gap-2'>

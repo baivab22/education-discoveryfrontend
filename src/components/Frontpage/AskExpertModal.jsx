@@ -56,7 +56,7 @@ const AskExpertModal = () => {
             className='relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-[0_25px_60px_rgba(2,32,71,0.25)]'
           >
             {/* Top accent */}
-            <div className='absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0A6FA7] via-[#387cae] to-[#30AD8F]' />
+            <div className='absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1E7167] via-[#1E7167] to-[#C45A2C]' />
 
             {/* Close */}
             <button
@@ -70,10 +70,10 @@ const AskExpertModal = () => {
             {/* Header */}
             <div className='px-7 pb-5 pt-8'>
               <div className='flex items-center gap-2.5'>
-                <span className='flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A6FA7]/10'>
-                  <Headset className='h-5 w-5 text-[#0A6FA7]' />
+                <span className='flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E7167]/10'>
+                  <Headset className='h-5 w-5 text-[#1E7167]' />
                 </span>
-                <span className='text-[11px] font-bold uppercase tracking-[0.18em] text-[#0A6FA7]'>
+                <span className='text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E7167]'>
                   Free Expert Counseling
                 </span>
               </div>
@@ -97,10 +97,10 @@ const AskExpertModal = () => {
                     type='button'
                     whileTap={{ scale: 0.97 }}
                     onClick={() => handleNavigate(course)}
-                    className='group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-800 transition-all hover:border-[#0A6FA7]/40 hover:bg-[#0A6FA7]/5'
+                    className='group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-800 transition-all hover:border-[#1E7167]/40 hover:bg-[#1E7167]/5'
                   >
                     {course}
-                    <ArrowRight className='h-4 w-4 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#0A6FA7]' />
+                    <ArrowRight className='h-4 w-4 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#1E7167]' />
                   </motion.button>
                 ))}
               </div>
@@ -111,7 +111,7 @@ const AskExpertModal = () => {
               <button
                 type='button'
                 onClick={() => handleNavigate('')}
-                className='flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A6FA7] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(10,111,167,0.35)] transition-all hover:bg-[#085e8a] hover:shadow-[0_10px_30px_rgba(10,111,167,0.4)] active:scale-[0.99]'
+                className='flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E7167] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(10,111,167,0.35)] transition-all hover:bg-[#175A52] hover:shadow-[0_10px_30px_rgba(10,111,167,0.4)] active:scale-[0.99]'
               >
                 <GraduationCap className='h-5 w-5' />
                 Ask an Expert

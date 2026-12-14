@@ -10,7 +10,8 @@ const CollegeRankings = async () => {
       {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
-        next: { revalidate: 3600 }
+        // The complete rankings payload is larger than Next.js's data cache limit.
+        cache: 'no-store'
       }
     )
     if (response.ok) {

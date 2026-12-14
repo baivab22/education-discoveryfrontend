@@ -52,7 +52,7 @@ import VideoSection from '../college/components/VideoSection'
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -564,7 +564,7 @@ const CreateUpdateUniversityModal = ({
     >
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-2xl font-bold text-gray-900 flex items-center gap-2'>
-          <GraduationCap className='text-[#387cae]' size={24} />
+          <GraduationCap className='text-[#1E7167]' size={24} />
           {editSlug ? 'Edit University' : 'Add New University'}
         </DialogTitle>
         <DialogClose onClick={handleCloseAttempt} />
@@ -578,9 +578,9 @@ const CreateUpdateUniversityModal = ({
             <div className='absolute inset-0 z-50 bg-white/60 backdrop-blur-[2px] flex items-center justify-center rounded-b-3xl'>
               <div className='bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center gap-4 border border-gray-100 animate-in fade-in zoom-in duration-300'>
                 <div className='relative'>
-                  <div className='w-12 h-12 rounded-full border-4 border-gray-100 border-t-[#387cae] animate-spin'></div>
+                  <div className='w-12 h-12 rounded-full border-4 border-gray-100 border-t-[#1E7167] animate-spin'></div>
                   <div className='absolute inset-0 flex items-center justify-center'>
-                    <Info size={16} className='text-[#387cae] animate-pulse' />
+                    <Info size={16} className='text-[#1E7167] animate-pulse' />
                   </div>
                 </div>
                 <div className='text-center'>
@@ -614,7 +614,7 @@ const CreateUpdateUniversityModal = ({
                       <Input
                         id='fullname'
                         placeholder='Enter university name...'
-                        className='h-12 text-base rounded-md border-gray-200 focus:ring-[#387cae]/20'
+                        className='h-12 text-base rounded-md border-gray-200 focus:ring-[#1E7167]/20'
                         {...register('fullname', {
                           required: 'University name is required'
                         })}
@@ -634,7 +634,7 @@ const CreateUpdateUniversityModal = ({
                         <select
                           id='type_of_institute'
                           {...register('type_of_institute')}
-                          className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                          className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                         >
                           <option value='Public'>Public</option>
                           <option value='Private'>Private</option>
@@ -654,7 +654,7 @@ const CreateUpdateUniversityModal = ({
                             min={1000}
                             max={9999}
                             className={cn(
-                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#387cae]/20',
+                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#1E7167]/20',
                               errors.date_of_establish && 'border-red-500'
                             )}
                             {...register('date_of_establish', {
@@ -687,14 +687,14 @@ const CreateUpdateUniversityModal = ({
                       <div>
                         <Label htmlFor='qs_ranking'>QS World Ranking</Label>
                         <div className='relative'>
-                          <Medal className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#387cae]' />
+                          <Medal className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#1E7167]' />
                           <Input
                             id='qs_ranking'
                             type='number'
                             placeholder='e.g. 401'
                             min={1}
                             className={cn(
-                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#387cae]/20',
+                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#1E7167]/20',
                               errors.qs_ranking && 'border-red-500'
                             )}
                             {...register('qs_ranking', {
@@ -724,14 +724,14 @@ const CreateUpdateUniversityModal = ({
                       <div>
                         <Label htmlFor='the_ranking'>THE World Ranking</Label>
                         <div className='relative'>
-                          <Medal className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#c2410c]' />
+                          <Medal className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C45A2C]' />
                           <Input
                             id='the_ranking'
                             type='number'
                             placeholder='e.g. 801'
                             min={1}
                             className={cn(
-                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#387cae]/20',
+                              'h-11 pl-10 rounded-md border-gray-200 focus:ring-[#1E7167]/20',
                               errors.the_ranking && 'border-red-500'
                             )}
                             {...register('the_ranking', {
@@ -1078,7 +1078,7 @@ const CreateUpdateUniversityModal = ({
                       type='button'
                       variant='outline'
                       size='sm'
-                      className='rounded-md border-[#387cae]/20 text-[#387cae] hover:bg-[#387cae]/5'
+                      className='rounded-md border-[#1E7167]/20 text-[#1E7167] hover:bg-[#1E7167]/5'
                       onClick={() =>
                         appendMember({
                           role: '',
@@ -1097,7 +1097,7 @@ const CreateUpdateUniversityModal = ({
                     {memberFields.map((field, index) => (
                       <div
                         key={field.id}
-                        className='group relative p-6 bg-gray-50/50 border border-gray-100 rounded-2xl transition-all hover:bg-white hover:shadow-xl hover:shadow-[#387cae]/5 hover:border-[#387cae]/20'
+                        className='group relative p-6 bg-gray-50/50 border border-gray-100 rounded-2xl transition-all hover:bg-white hover:shadow-xl hover:shadow-[#1E7167]/5 hover:border-[#1E7167]/20'
                       >
                         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pr-10'>
                           <div>
@@ -1191,10 +1191,10 @@ const CreateUpdateUniversityModal = ({
                     subtitle='Logos and featured visuals'
                   />
                   <div className='space-y-8'>
-                    <div className='p-5 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#387cae]/30 transition-all group'>
+                    <div className='p-5 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#1E7167]/30 transition-all group'>
                       <Label
                         required={true}
-                        className='text-[10px] font-black text-slate-600 uppercase tracking-[0.1em] mb-4 block text-center group-hover:text-[#387cae]'
+                        className='text-[10px] font-black text-slate-600 uppercase tracking-[0.1em] mb-4 block text-center group-hover:text-[#1E7167]'
                       >
                         University Logo
                       </Label>
@@ -1223,10 +1223,10 @@ const CreateUpdateUniversityModal = ({
                       />
                     </div>
 
-                    <div className='p-5 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#387cae]/30 transition-all group'>
+                    <div className='p-5 bg-gray-50/50 rounded-2xl border border-gray-100 border-dashed hover:bg-white hover:border-[#1E7167]/30 transition-all group'>
                       <Label
                         required={true}
-                        className='text-[10px] font-black text-slate-600 uppercase tracking-[0.1em] mb-4 block text-center group-hover:text-[#387cae]'
+                        className='text-[10px] font-black text-slate-600 uppercase tracking-[0.1em] mb-4 block text-center group-hover:text-[#1E7167]'
                       >
                         Featured Image
                       </Label>

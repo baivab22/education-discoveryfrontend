@@ -32,10 +32,10 @@ const MembershipPricing = () => {
       <Navbar />
       <div className='min-h-screen bg-white'>
         <div className='max-w-[800px] mx-auto px-6 py-16 lg:py-24 text-center'>
-          {/* <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#1F6F5C] mb-4 flex items-center justify-center gap-2'>
-            <span className='w-6 h-px bg-[#1F6F5C]' />
-            MeroUni Membership
-            <span className='w-6 h-px bg-[#1F6F5C]' />
+          {/* <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#175A52] mb-4 flex items-center justify-center gap-2'>
+            <span className='w-6 h-px bg-[#175A52]' />
+            CollegeKhoj Membership
+            <span className='w-6 h-px bg-[#175A52]' />
           </p>
           <h1 className='text-3xl lg:text-4xl font-black text-gray-900 mb-10 font-poppins tracking-tight'>
             Membership Pricing
@@ -49,9 +49,9 @@ const MembershipPricing = () => {
           ) : (
             <div className='max-w-[800px] mx-auto text-left'>
               <div className='pt-12 border-t border-gray-100'>
-                <h2 className='text-2xl font-bold text-gray-900 mb-6 text-center'>
-                  Membership Details
-                </h2>
+                <h1 className='text-2xl font-bold text-gray-900 mb-6 text-center'>
+                  Membership Pricing and Details
+                </h1>
                 <div
                   className='space-y-8 text-gray-600 leading-relaxed text-lg prose prose-lg max-w-none'
                   dangerouslySetInnerHTML={{

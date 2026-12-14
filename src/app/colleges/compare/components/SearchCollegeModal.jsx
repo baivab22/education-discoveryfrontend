@@ -81,8 +81,8 @@ const SearchCollegeModal = ({ isOpen, onClose, onSelect, selectedSlugs = [] }) =
 
         {/* Search Input */}
         <div className='px-5 py-4'>
-          <div className='flex items-center bg-white rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 group'>
-            <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
+          <div className='flex items-center bg-white rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 group'>
+            <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
             <input
               ref={inputRef}
               type='text'
@@ -93,7 +93,7 @@ const SearchCollegeModal = ({ isOpen, onClose, onSelect, selectedSlugs = [] }) =
             />
             <div className='flex items-center gap-3'>
               {isSearching && (
-                <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]' />
+                <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]' />
               )}
               {query && (
                 <button
@@ -112,7 +112,7 @@ const SearchCollegeModal = ({ isOpen, onClose, onSelect, selectedSlugs = [] }) =
         <div className='max-h-[50vh] overflow-y-auto px-2 pb-3'>
           {isSearching && results.length === 0 && (
             <div className='flex items-center justify-center py-8'>
-              <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]' />
+              <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]' />
             </div>
           )}
 
@@ -147,7 +147,7 @@ const SearchCollegeModal = ({ isOpen, onClose, onSelect, selectedSlugs = [] }) =
                       {college.logo ? (
                         <img src={college.logo} alt={college.name} className='w-full h-full object-cover' />
                       ) : (
-                        <span className='text-sm font-bold text-[#0A70A7]'>
+                        <span className='text-sm font-bold text-[#1E7167]'>
                           {college.name?.charAt(0)}
                         </span>
                       )}

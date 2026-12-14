@@ -43,16 +43,13 @@ const UniversityCard = ({
     setIsLoading(true)
     try {
       const method = isWishlistPage || isInWishlist ? 'DELETE' : 'POST'
-      const response = await authFetch(
-        `${process.env.baseUrl}/wishlist`,
-        {
-          method,
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ college_id: collegeId, user_id: user.id })
-        }
-      )
+      const response = await authFetch(`${process.env.baseUrl}/wishlist`, {
+        method,
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ college_id: collegeId, user_id: user.id })
+      })
 
       if (!response.ok) {
         throw new Error(`HTTP Error! Status: ${response.status}`)
@@ -70,9 +67,10 @@ const UniversityCard = ({
 
       toast({
         title: 'Success',
-        description: method === 'DELETE'
-          ? 'Successfully removed from wishlist'
-          : 'Successfully added to wishlist'
+        description:
+          method === 'DELETE'
+            ? 'Successfully removed from wishlist'
+            : 'Successfully added to wishlist'
       })
     } catch (error) {
       console.error('Error updating wishlist:', error)
@@ -90,18 +88,18 @@ const UniversityCard = ({
     <motion.div
       whileHover={{ y: -4 }}
       onClick={() => router.push(`/colleges/${slug}`)}
-      className='group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col h-full'
+      className='group flex h-full cursor-pointer flex-col overflow-hidden border border-line bg-card shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40'
     >
-      <div className='relative h-52 overflow-hidden bg-gray-100'>
+      <div className='relative aspect-[16/10] overflow-hidden bg-sand'>
         <img
-          src={collegeImage || 'https://placehold.co/600x400'}
+          src={collegeImage || '/images/cover-placeholder.svg'}
           className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
           alt={name}
         />
         <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent'></div>
 
         <div className='absolute top-3 left-3 flex gap-2'>
-          <div className='bg-white px-2.5 py-1 rounded-md text-[10px] font-bold text-[#0A70A7] uppercase tracking-wider shadow-sm'>
+          <div className='border border-line bg-paper px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand'>
             {instituteType || 'College'}
           </div>
         </div>
@@ -111,11 +109,18 @@ const UniversityCard = ({
             <button
               onClick={handleWishlistToggle}
               disabled={isLoading}
-              className='p-2 bg-white/80 hover:bg-white rounded-full transition-all group/heart shadow-sm'
+              className='inline-flex h-10 w-10 items-center justify-center border border-line bg-paper/95 text-ink transition-colors hover:border-brand hover:text-brand'
+              aria-label={
+                isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'
+              }
+              aria-pressed={isInWishlist}
             >
               <Heart
-                className={`w-4 h-4 transition-all ${isInWishlist ? 'fill-red-500 text-red-500 scale-110' : 'text-gray-600 group-hover/heart:scale-110'
-                  }`}
+                className={`w-4 h-4 transition-all ${
+                  isInWishlist
+                    ? 'fill-red-500 text-red-500 scale-110'
+                    : 'text-gray-600 group-hover/heart:scale-110'
+                }`}
               />
             </button>
           )}
@@ -129,18 +134,18 @@ const UniversityCard = ({
         </div>
       </div>
 
-      <div className='p-6 flex flex-col flex-1'>
-        <h3 className='font-bold text-base text-gray-800 mb-4 group-hover:text-[#0A70A7] transition-colors leading-tight line-clamp-2 min-h-[2.5rem]'>
+      <div className='flex flex-1 flex-col p-4 sm:p-5'>
+        <h3 className='mb-4 line-clamp-2 min-h-[2.75rem] font-display text-base font-semibold leading-snug text-ink transition-colors group-hover:text-brand'>
           {name}
         </h3>
 
-        <div className='mt-auto pt-5 flex items-center gap-3 border-t border-gray-100'>
+        <div className='mt-auto flex items-center gap-2 border-t border-line pt-4'>
           <button
             onClick={(e) => {
               e.stopPropagation()
               router.push(`/colleges/${slug}`)
             }}
-            className='flex-1 py-2.5 px-3 bg-gray-50 text-gray-700 rounded-md hover:bg-gray-100 transition-colors text-[10px] font-bold flex items-center justify-center gap-1.5 uppercase tracking-wider'
+            className='btn btn-outline min-h-11 flex-1 gap-1.5 px-2 text-xs'
           >
             <Info className='w-3.5 h-3.5' />
             Details
@@ -151,7 +156,7 @@ const UniversityCard = ({
               e.stopPropagation()
               router.push(`/colleges/apply/${slug}`)
             }}
-            className='flex-1 py-2.5 px-3 bg-[#0A70A7] text-white rounded-md hover:bg-[#085a86] transition-all text-[10px] font-bold flex items-center justify-center gap-1.5 shadow-sm uppercase tracking-wider'
+            className='btn btn-primary min-h-11 flex-1 gap-1.5 px-2 text-xs'
           >
             <GraduationCap className='w-3.5 h-3.5' />
             Apply Now

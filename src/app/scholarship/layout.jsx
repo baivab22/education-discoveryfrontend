@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Scholarships in Nepal – Find & Apply for Funding Opportunities | MeroUni',
-    description: 'Explore scholarships available for Nepali students with deadlines, eligibility details, award amounts, and application info. Discover funding to support your education journey.'
+  title: 'Scholarships in Nepal: Eligibility and Applications',
+  description:
+    'Search scholarship opportunities for students in Nepal. Review the eligibility, deadlines, award details and application instructions included with each scholarship listing.'
 }
 
 export default function ScholarshipLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

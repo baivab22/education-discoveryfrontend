@@ -123,22 +123,22 @@ const ConsultancyCard = ({ consultancy }) => {
   return (
     <Link
       href={slug ? `/consultancy/${slug}` : '#'}
-      className='group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6FA7] focus-visible:ring-offset-2 rounded-md relative'
+      className='group relative block h-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2'
     >
-      <article className='bg-white rounded-md border border-gray-200/80 overflow-hidden h-full flex flex-col hover:border-gray-300 hover:shadow-md transition-all duration-200'>
+      <article className='flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card shadow-card transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand/30 group-hover:shadow-lift'>
         {/* Image — fixed 16:9 aspect ratio so image never stretches */}
-        <div className='relative w-full aspect-[16/9] bg-gray-100 overflow-hidden'>
+        <div className='relative aspect-[16/9] w-full overflow-hidden bg-sand'>
           <Image
             src={image || 'https://placehold.co/600x400?text=Consultancy'}
             alt={consultancy?.title || 'Consultancy'}
             fill
-            className='object-cover group-hover:scale-[1.02] transition-transform duration-300'
+            className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
             sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
           />
-          <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none' />
+          <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent opacity-70' />
 
           {/* Wishlist Button */}
-          <div className='absolute top-3 right-3 z-10'>
+          <div className='absolute right-3 top-3 z-10'>
             {(() => {
               if (!user) return null
               try {
@@ -158,14 +158,16 @@ const ConsultancyCard = ({ consultancy }) => {
                     handleWishlistToggle(e)
                   }}
                   disabled={isLoading}
-                  className='p-2 bg-white/80 hover:bg-white rounded-full transition-all shadow-sm'
+                  aria-label='Toggle wishlist'
+                  className='border border-line/40 bg-paper/90 p-2 backdrop-blur-sm transition-colors hover:bg-paper'
                 >
                   <Heart
-                    className={`w-4 h-4 transition-all ${
+                    className={`h-3.5 w-3.5 transition-all ${
                       isInWishlist
-                        ? 'fill-red-500 text-red-500'
-                        : 'text-gray-600'
+                        ? 'fill-destructive text-destructive'
+                        : 'text-ink/60'
                     } ${isLoading ? 'opacity-50' : ''}`}
+                    aria-hidden
                   />
                 </button>
               )
@@ -173,51 +175,61 @@ const ConsultancyCard = ({ consultancy }) => {
           </div>
 
           {isPinned && (
-            <span className='absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 text-xs font-semibold text-[#0A6FA7] shadow-sm z-10'>
+            <span className='absolute left-3 top-3 z-10 bg-paper/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-brand backdrop-blur-sm'>
               Featured
             </span>
           )}
         </div>
 
         {/* Content */}
-        <div className='p-5 flex flex-col flex-1 min-w-0'>
-          <div className='flex items-start gap-3 mb-4'>
+        <div className='flex min-w-0 flex-1 flex-col p-5'>
+          <div className='mb-4 flex items-start gap-3'>
             {logo && (
-              <div className='relative w-10 h-10 flex-shrink-0 rounded-md bg-gray-50 border border-gray-100 overflow-hidden'>
+              <div className='relative flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden border border-line bg-paper'>
                 <Image src={logo} alt='' fill className='object-contain p-1' />
               </div>
             )}
-            <div className='flex-1 min-w-0'>
-              <h2 className='text-base font-semibold text-gray-900 line-clamp-2 leading-snug group-hover:text-[#0A6FA7] transition-colors mb-1 flex items-center gap-1.5'>
+            <div className='min-w-0 flex-1'>
+              <h2 className='mb-1 flex items-center gap-1.5 line-clamp-2 font-serif text-[18px] leading-[1.25] tracking-[-0.01em] text-ink transition-colors group-hover:text-brand'>
                 {consultancy?.title || 'Consultancy'}
                 {consultancy?.is_verified && (
-                  <BadgeCheck className='w-4 h-4 md:w-5 md:h-5 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow-sm' />
+                  <BadgeCheck
+                    className='h-4 w-4 flex-shrink-0 text-brand'
+                    aria-label='Verified'
+                  />
                 )}
               </h2>
               {locationText && (
-                <div className='flex items-center gap-1.5 text-sm text-gray-500 min-w-0'>
-                  <MapPin className='w-3.5 h-3.5 flex-shrink-0 text-[#0A6FA7]' />
+                <div className='flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground'>
+                  <MapPin
+                    className='h-3 w-3 flex-shrink-0 text-brand'
+                    aria-hidden
+                  />
                   <span className='truncate'>{locationText}</span>
                 </div>
               )}
             </div>
           </div>
 
+          {description && (
+            <p className='mb-4 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground'>
+              {description}
+            </p>
+          )}
 
-
-          <div className='mt-auto pt-4 space-y-4'>
+          <div className='mt-auto space-y-4'>
             {destinations.length > 0 && (
-              <div className='pt-4 border-t border-gray-100 flex flex-wrap gap-1.5'>
+              <div className='flex flex-wrap gap-1.5 border-t border-line pt-4'>
                 {destinations.slice(0, 3).map((d, i) => (
                   <span
                     key={i}
-                    className='inline-flex px-2 py-0.5 rounded-md bg-gray-50 text-xs font-medium text-gray-600'
+                    className='inline-flex border border-line bg-sand px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-ink/70'
                   >
                     {typeof d === 'string' ? d : d.country}
                   </span>
                 ))}
                 {destinations.length > 3 && (
-                  <span className='inline-flex px-2 py-0.5 rounded-md bg-blue-50 text-xs font-medium text-[#0A6FA7]'>
+                  <span className='inline-flex border border-line bg-sand px-2 py-0.5 text-[9.5px] font-semibold text-brand'>
                     +{destinations.length - 3}
                   </span>
                 )}
@@ -227,9 +239,9 @@ const ConsultancyCard = ({ consultancy }) => {
               <Link
                 href={`/consultancy/apply/${slug}`}
                 onClick={(e) => e.stopPropagation()}
-                className='block w-full py-2.5 px-4 bg-[#0A70A7] text-white text-center text-sm font-bold rounded-lg hover:bg-[#085a86] transition-all shadow-sm'
+                className='btn btn-primary h-9 w-full text-[10px]'
               >
-                Apply Now
+                Apply now
               </Link>
             )}
           </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 const DegreeCard = ({ degree }) => {
   const slug = degree.slug ?? degree.slug
@@ -8,49 +9,57 @@ const DegreeCard = ({ degree }) => {
 
   return (
     <Link href={`/degree/${slug}`} className='group block h-full'>
-      <article className='bg-white rounded-[24px] border border-gray-100 overflow-hidden flex flex-col hover:border-[#0A6FA7]/30 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 h-full'>
-        <div className='aspect-[3/2] w-full bg-gray-50 flex items-center justify-center overflow-hidden'>
+      <article className='flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card shadow-card transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand/30 group-hover:shadow-lift'>
+        <div className='aspect-[3/2] w-full overflow-hidden bg-sand'>
           <img
-            src={degree.cover_image || degree.featured_image || '/images/logo.png'}
+            src={
+              degree.cover_image ||
+              degree.featured_image ||
+              '/images/cover-placeholder.svg'
+            }
             alt={degree.title}
             className={
               degree.cover_image || degree.featured_image
-                ? 'w-full h-full object-cover'
-                : 'w-2/3 h-auto object-contain opacity-50'
+                ? 'h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
+                : 'h-full w-full object-contain p-8 opacity-40'
             }
           />
         </div>
-        <div className='p-6 flex flex-col flex-1'>
+        <div className='flex flex-1 flex-col p-5'>
           {degree.short_name && (
-            <p className='text-xs font-semibold text-[#0A6FA7] uppercase tracking-wide mb-1'>
+            <p className='mb-2 text-xs font-semibold text-brand'>
               {degree.short_name}
             </p>
           )}
-          <h2 className='text-base font-semibold text-gray-900 line-clamp-2 mb-2'>
+          <h2 className='line-clamp-2 font-display text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand'>
             {degree.title}
           </h2>
           {isProgramShape && (
             <>
               {(degree.programlevel?.title || degree.programfaculty?.title) && (
-                <p className='text-sm text-gray-600 mb-3'>
+                <p className='mt-2 text-[12px] leading-relaxed text-muted-foreground'>
                   {[degree.programlevel?.title, degree.programfaculty?.title]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
               )}
               {(degree.duration || degree.credits) && (
-                <p className='text-xs text-gray-400 mb-4'>
-                  {[degree.duration, degree.credits].filter(Boolean).join(' · ')}
+                <p className='mt-1 text-xs text-muted-foreground'>
+                  {[degree.duration, degree.credits]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
               )}
             </>
           )}
-          <div className='mt-auto pt-3 border-t border-gray-50'>
-            <span
-              className='block py-2 rounded-md text-center text-sm font-medium text-gray-700 bg-gray-50 group-hover:bg-gray-100 transition-colors'
-            >
-              View
+          <div className='mt-auto flex items-center justify-between border-t border-line pt-4'>
+            <span className='flex min-h-10 items-center text-sm font-semibold text-ink/80 transition-colors group-hover:text-brand'>
+              View degree
             </span>
+            <ArrowUpRight
+              className='h-3.5 w-3.5 text-muted-foreground/60 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand'
+              aria-hidden
+            />
           </div>
         </div>
       </article>

@@ -113,7 +113,7 @@ const SortableCard = ({
       className={cn(
         'bg-white border rounded-xl transition-all duration-200 overflow-hidden',
         isDragging
-          ? 'border-[#387cae]/40 shadow-xl ring-2 ring-[#387cae]/20'
+          ? 'border-[#1E7167]/40 shadow-xl ring-2 ring-[#1E7167]/20'
           : 'border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300'
       )}
     >
@@ -159,7 +159,7 @@ const SortableCard = ({
             <Link
               href={`/consultancy/${consultancy.slug}`}
               target='_blank'
-              className='hover:text-[#387cae] hover:underline transition-colors truncate max-w-[250px]'
+              className='hover:text-[#1E7167] hover:underline transition-colors truncate max-w-[250px]'
             >
               {consultancy.title}
             </Link>
@@ -178,9 +178,9 @@ const SortableCard = ({
                 type='checkbox'
                 checked={!!consultancy.is_referable}
                 onChange={(e) => onToggleReferable(consultancy.id, e.target.checked)}
-                className='w-3.5 h-3.5 accent-[#387cae] cursor-pointer'
+                className='w-3.5 h-3.5 accent-[#1E7167] cursor-pointer'
               />
-              <span className='text-[10px] font-semibold text-[#387cae] uppercase'>Refer</span>
+              <span className='text-[10px] font-semibold text-[#1E7167] uppercase'>Refer</span>
             </label>
           </h3>
           <div className='flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5'>
@@ -240,11 +240,11 @@ const SortableCard = ({
 
 // ─── Drag Overlay Ghost Card ──────────────────────────────────────────────────
 const OverlayCard = ({ consultancy }) => (
-  <div className='bg-white border-2 border-[#387cae]/40 rounded-xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
+  <div className='bg-white border-2 border-[#1E7167]/40 rounded-xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
     <div className='flex items-center gap-4 p-4'>
       <GripVertical
         size={20}
-        className='text-[#387cae]/50 cursor-grabbing shrink-0'
+        className='text-[#1E7167]/50 cursor-grabbing shrink-0'
       />
       <div className='w-16 h-16 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden shrink-0'>
         {consultancy.logo ? (
@@ -537,11 +537,11 @@ export default function ConsultancyManager() {
   return (
     <div className='w-full'>
       {/* Sticky Header */}
-      <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+      <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-              <FaHandshake size={17} className='text-[#387cae]' />
+            <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+              <FaHandshake size={17} className='text-[#1E7167]' />
             </div>
             <div>
               <p className='text-sm font-bold text-gray-800'>Consultancies</p>
@@ -554,7 +554,7 @@ export default function ConsultancyManager() {
                   `${consultancies.length} total`
                 )}
                 {savingOrder && (
-                  <span className='inline-flex items-center gap-1 text-[#387cae]'>
+                  <span className='inline-flex items-center gap-1 text-[#1E7167]'>
                     · <Loader2 size={10} className='animate-spin' /> Saving
                     order…
                   </span>
@@ -574,13 +574,13 @@ export default function ConsultancyManager() {
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder='Search consultancies…'
-                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className='h-9 rounded-md border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 transition-all font-medium min-w-[120px]'
+              className='h-9 rounded-md border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 transition-all font-medium min-w-[120px]'
             >
               <option value='All'>All Status</option>
               <option value='Published'>Published</option>
@@ -588,7 +588,7 @@ export default function ConsultancyManager() {
             </select>
             <Button
               onClick={handleAdd}
-              className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+              className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
             >
               <Plus className='w-4 h-4' />
               Add Consultancy
@@ -614,7 +614,7 @@ export default function ConsultancyManager() {
           {!searchQuery && (
             <Button
               onClick={handleAdd}
-              className='mt-4 bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 text-sm'
+              className='mt-4 bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 text-sm'
             >
               <Plus size={15} /> Add First Consultancy
             </Button>

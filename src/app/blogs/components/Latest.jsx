@@ -23,9 +23,9 @@ const Latest = ({ blogs }) => {
       <div className='max-w-[1600px] mx-auto px-4 sm:px-8'>
         <div className='relative mb-8'>
           <h2 className='text-3xl font-extrabold text-gray-800'>
-            Latest <span className='text-[#0A70A7]'>Blogs</span>
+            Latest <span className='text-[#1E7167]'>Blogs</span>
           </h2>
-          <div className='absolute -bottom-2 left-0 w-12 h-1 bg-[#0A70A7] rounded-full'></div>
+          <div className='absolute -bottom-2 left-0 w-12 h-1 bg-[#1E7167] rounded-full'></div>
         </div>
 
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 h-auto lg:h-[500px]'>
@@ -42,7 +42,7 @@ const Latest = ({ blogs }) => {
                 <div className='absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent' />
 
                 <div className='absolute bottom-0 left-0 p-6 md:p-8 w-full z-10'>
-                  <span className='inline-block px-3 py-1 bg-[#0A70A7] text-white text-xs font-semibold rounded-md mb-3'>
+                  <span className='inline-block px-3 py-1 bg-[#1E7167] text-white text-xs font-semibold rounded-md mb-3'>
                     Featured
                   </span>
                   <h3 className='text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 leading-tight group-hover:text-blue-100 transition-colors'>
@@ -51,7 +51,7 @@ const Latest = ({ blogs }) => {
                   <div className='flex items-center text-gray-300 text-sm gap-4'>
                     <span>{formatDate(mainBlog.createdAt)}</span>
                     <span className='w-1 h-1 bg-gray-400 rounded-full'></span>
-                    <span className='flex items-center gap-1 text-[#387CAE] font-medium'>
+                    <span className='flex items-center gap-1 text-[#1E7167] font-medium'>
                       Read Article →
                     </span>
                   </div>

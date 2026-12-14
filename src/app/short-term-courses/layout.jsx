@@ -3,17 +3,18 @@ import Navbar from '@/components/Frontpage/Navbar'
 import Footer from '@/components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Short-term Courses in Nepal – Skills & Professional Training | MeroUni',
-    description: 'Find short-term vocational and professional courses in Nepal to enhance your skills. Explore training programs, certifications, and skill-based learning opportunities.'
+  title: 'Short-Term and Skills Courses in Nepal',
+  description:
+    'Explore short-term, vocational and professional training courses in Nepal. Compare course topics, duration, providers and other details available in each listing.'
 }
 
 export default function ShortTermCoursesLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

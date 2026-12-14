@@ -68,12 +68,12 @@ const ProgramContent = ({ program, error }) => {
       <Navbar />
 
       <main className='bg-white min-h-screen pb-20'>
-        <section className='relative w-full bg-[#0A6FA7]/5 border-b border-[#0A6FA7]/10 overflow-hidden'>
-          <div className='absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#0A6FA7]/10 to-transparent pointer-events-none' />
+        <section className='relative w-full bg-[#1E7167]/5 border-b border-[#1E7167]/10 overflow-hidden'>
+          <div className='absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#1E7167]/10 to-transparent pointer-events-none' />
           <div className='container mx-auto px-4 py-16 md:py-24 relative z-10'>
             <div className='max-w-4xl'>
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className='flex items-center gap-2 mb-8' >
-                <button onClick={() => router.back()} className='group flex items-center gap-2 text-sm font-bold text-[#0A6FA7] hover:text-[#085e8a] transition-all bg-white px-4 py-2 rounded-full shadow-sm border border-[#0A6FA7]/10' >
+                <button onClick={() => router.back()} className='group flex items-center gap-2 text-sm font-bold text-[#1E7167] hover:text-[#175A52] transition-all bg-white px-4 py-2 rounded-full shadow-sm border border-[#1E7167]/10' >
                   <ChevronLeft className='w-4 h-4 group-hover:-translate-x-1 transition-transform' />
                   Go Back
                 </button>
@@ -82,12 +82,12 @@ const ProgramContent = ({ program, error }) => {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} >
                 <div className='flex flex-wrap items-center gap-3 mb-6'>
                   {program.code && (
-                    <span className='px-3 py-1 bg-[#0A6FA7] text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg shadow-[#0A6FA7]/20'> {program.code} </span>
+                    <span className='px-3 py-1 bg-[#1E7167] text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg shadow-[#1E7167]/20'> {program.code} </span>
                   )}
                   {(program.degrees || []).map((deg) => (
                     <span
                       key={deg.id}
-                      className='bg-white px-3 py-1 rounded-md text-[#0A6FA7] text-xs font-bold border border-[#0A6FA7]/10 shadow-sm'
+                      className='bg-white px-3 py-1 rounded-md text-[#1E7167] text-xs font-bold border border-[#1E7167]/10 shadow-sm'
                     >
                       {deg.short_name || deg.title}
                     </span>
@@ -108,7 +108,7 @@ const ProgramContent = ({ program, error }) => {
                   ].map((stat, idx) => stat.value && (
                     <div key={idx} className='flex flex-col gap-1'>
                       <div className='flex items-center gap-2 text-gray-400'>
-                        <stat.icon className='w-4 h-4 text-[#0A6FA7]' />
+                        <stat.icon className='w-4 h-4 text-[#1E7167]' />
                         <span className='text-[10px] font-bold uppercase tracking-widest'>{stat.label}</span>
                       </div>
                       <p className='text-gray-900 font-bold'>{stat.value}</p>
@@ -132,7 +132,7 @@ const ProgramContent = ({ program, error }) => {
               ].map((section) => section.content && String(section.content).trim() !== '' && (
                 <motion.section key={section.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className='bg-white' >
                   <div className='flex items-center gap-3 mb-6'>
-                    <div className='w-12 h-12 rounded-2xl bg-[#0A6FA7]/5 flex items-center justify-center text-[#0A6FA7]'>
+                    <div className='w-12 h-12 rounded-2xl bg-[#1E7167]/5 flex items-center justify-center text-[#1E7167]'>
                       <section.icon className='w-6 h-6' />
                     </div>
                     <h2 className='text-2xl font-black text-gray-900 tracking-tight'>{section.title}</h2>
@@ -144,7 +144,7 @@ const ProgramContent = ({ program, error }) => {
               {groupedSyllabus && Object.keys(groupedSyllabus).length > 0 && (
                 <section className='bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100'>
                   <div className='flex items-center gap-3 mb-10'>
-                    <div className='w-12 h-12 rounded-2xl bg-[#0A6FA7] flex items-center justify-center text-white shadow-lg shadow-[#0A6FA7]/20'>
+                    <div className='w-12 h-12 rounded-2xl bg-[#1E7167] flex items-center justify-center text-white shadow-lg shadow-[#1E7167]/20'>
                       <GraduationCap className='w-6 h-6' />
                     </div>
                     <h2 className='text-2xl font-black text-gray-900 tracking-tight'>Syllabus structure</h2>
@@ -154,15 +154,15 @@ const ProgramContent = ({ program, error }) => {
                     {Object.entries(groupedSyllabus)
                       .sort(([a], [b]) => Number(a) - Number(b))
                       .map(([year, semesters]) => (
-                        <div key={year} className='relative pl-8 border-l-2 border-[#0A6FA7]/10 pb-4 last:pb-0'>
-                          <div className='absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0A6FA7] border-4 border-white shadow-sm' />
-                          <h3 className='text-xl font-black text-[#0A6FA7] mb-8'> Year {year} </h3>
+                        <div key={year} className='relative pl-8 border-l-2 border-[#1E7167]/10 pb-4 last:pb-0'>
+                          <div className='absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#1E7167] border-4 border-white shadow-sm' />
+                          <h3 className='text-xl font-black text-[#1E7167] mb-8'> Year {year} </h3>
                           <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
                             {semesters.yearly && (
                               <div className='col-span-full'>
                                 <div className='space-y-3'>
                                   {semesters.yearly.map((item) => (
-                                    <div key={item.id} className='bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex justify-between items-center group hover:border-[#0A6FA7]/30 transition-all'>
+                                    <div key={item.id} className='bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex justify-between items-center group hover:border-[#1E7167]/30 transition-all'>
                                       <span className='font-bold text-gray-800'>{item.programCourse?.title ?? '—'}</span>
                                       {item.is_elective && <span className='text-[10px] bg-amber-50 text-amber-600 px-2 py-1 rounded font-bold uppercase tracking-wider'>Elective</span>}
                                     </div>
@@ -179,7 +179,7 @@ const ProgramContent = ({ program, error }) => {
                                   <h4 className='text-xs font-black text-gray-400 uppercase tracking-[0.2em] px-1'> Semester {semester} </h4>
                                   <div className='space-y-2'>
                                     {items.map((item) => (
-                                      <div key={item.id} className='flex justify-between items-center p-4 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-[#0A6FA7]/20 transition-all group' >
+                                      <div key={item.id} className='flex justify-between items-center p-4 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-[#1E7167]/20 transition-all group' >
                                         <span className='font-bold text-gray-700 group-hover:text-gray-900 transition-colors'> {item.programCourse?.title ?? '—'} </span>
                                         {item.is_elective && ( <span className='text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded font-black uppercase'> Elective </span> )}
                                       </div>
@@ -209,9 +209,9 @@ const ProgramContent = ({ program, error }) => {
                       {program.colleges.map((college) => (
                         <div key={college.id} className='group'>
                           {college.slug ? (
-                            <Link href={`/colleges/${encodeURIComponent(college.slug)}`} className='flex items-center justify-between py-3 px-4 rounded-xl border border-gray-50 bg-gray-50/50 hover:bg-white hover:border-[#0A6FA7] hover:shadow-xl hover:shadow-[#0A6FA7]/5 transition-all text-gray-800' >
-                              <span className='font-bold text-sm line-clamp-1 group-hover:text-[#0A6FA7] transition-colors'>{college.name}</span>
-                              <ArrowRight className='w-4 h-4 text-[#0A6FA7] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all' />
+                            <Link href={`/colleges/${encodeURIComponent(college.slug)}`} className='flex items-center justify-between py-3 px-4 rounded-xl border border-gray-50 bg-gray-50/50 hover:bg-white hover:border-[#1E7167] hover:shadow-xl hover:shadow-[#1E7167]/5 transition-all text-gray-800' >
+                              <span className='font-bold text-sm line-clamp-1 group-hover:text-[#1E7167] transition-colors'>{college.name}</span>
+                              <ArrowRight className='w-4 h-4 text-[#1E7167] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all' />
                             </Link>
                           ) : (
                             <div className='py-3 px-4 rounded-xl border border-gray-50 bg-gray-50/50 text-gray-800 font-bold text-sm'> {college.name} </div>

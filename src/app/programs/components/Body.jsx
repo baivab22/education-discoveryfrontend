@@ -3,17 +3,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { debounce } from 'lodash'
-import {
-  Search,
-  X,
-  Loader2,
-  BookOpen,
-  Building2,
-  SlidersHorizontal
-} from 'lucide-react'
+import { Search, X, Loader2, BookOpen, SlidersHorizontal } from 'lucide-react'
 import ProgramCard from '@/ui/molecules/cards/ProgramCard'
 import EmptyState from '@/ui/shadcn/EmptyState'
 import Pagination from '@/ui/molecules/common/Pagination'
+import useModalDismissal from '@/hooks/useModalDismissal'
 import { getPrograms, getUniversities, getLevels } from '../actions'
 
 const FilterSection = React.memo(function FilterSection({
@@ -44,30 +38,31 @@ const FilterSection = React.memo(function FilterSection({
   }, [defaultValue])
 
   return (
-    <div className='bg-white rounded-2xl p-6 border border-gray-200 shadow-sm'>
-      <div className='flex justify-between items-center mb-4'>
-        <h3 className='text-gray-900 font-bold text-xs uppercase tracking-widest'>
-          {title}
-        </h3>
+    <div className='rounded-xl border border-line bg-card p-5 shadow-card'>
+      <div className='mb-4 flex items-center justify-between'>
+        <h3 className='text-sm font-semibold text-ink'>{title}</h3>
       </div>
       <div className='relative flex items-center mb-4'>
-        <Search className='absolute left-3 w-4 h-4 text-gray-400' />
+        <Search
+          className='absolute left-3 h-4 w-4 text-muted-foreground'
+          aria-hidden
+        />
         <input
           type='text'
           value={localSearch}
           onChange={handleInputChange}
           placeholder={`Search ${title.toLowerCase()}...`}
-          className='w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-100 rounded-lg text-sm outline-none focus:ring-1 focus:ring-[#0A70A7] transition-all'
+          className='w-full rounded-lg border border-line bg-background py-2.5 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 placeholder:text-muted-foreground'
         />
         {isLoading && (
           <div className='absolute right-3'>
-            <Loader2 className='animate-spin h-4 w-4 text-[#0A70A7]' />
+            <Loader2 className='h-4 w-4 animate-spin text-brand' />
           </div>
         )}
       </div>
-      <div className='mt-2 space-y-2 h-36 overflow-y-auto pr-2 custom-scrollbar'>
+      <div className='thin-scrollbar mt-2 max-h-48 space-y-2 overflow-y-auto pr-2'>
         {options.length === 0 ? (
-          <div className='text-center py-6 text-xs text-gray-400 italic'>
+          <div className='py-6 text-center text-sm text-muted-foreground'>
             No matches
           </div>
         ) : (
@@ -80,9 +75,9 @@ const FilterSection = React.memo(function FilterSection({
                 type='checkbox'
                 checked={selectedValues.includes(String(opt.id))}
                 onChange={() => onCheckboxChange(opt.id)}
-                className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7]'
+                className='h-4 w-4 rounded border-line accent-brand focus-visible:ring-2 focus-visible:ring-brand'
               />
-              <span className='text-gray-600 group-hover:text-[#0A70A7] text-sm font-medium transition-colors'>
+              <span className='text-sm font-medium text-ink/80 transition-colors group-hover:text-brand'>
                 {opt.name}
               </span>
             </label>
@@ -119,6 +114,7 @@ const Body = () => {
   const [searchInputValue, setSearchInputValue] = useState(q)
   const [isSearching, setIsSearching] = useState(false)
   const [showMobileFilters, setShowMobileFilters] = useState(false)
+  useModalDismissal(showMobileFilters, () => setShowMobileFilters(false))
 
   const [universities, setUniversities] = useState([])
   const [levels, setLevels] = useState([])
@@ -213,67 +209,77 @@ const Body = () => {
 
   return (
     <>
-      <div className='max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 py-10 mb-20'>
-        <div className='flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-8 border-b border-gray-100 pb-12'>
-          <div className='flex-1 w-full space-y-6'>
-            <div className='flex items-center gap-4 mb-2'>
-              <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
-                Programs
+      <div className='u-container mb-20 py-10 md:py-14'>
+        <div className='mb-8 border-b border-line pb-8 md:mb-10 md:pb-10'>
+          <div className='mb-5'>
+            <p className='eyebrow'>Program directory</p>
+            <div className='mt-3 flex flex-wrap items-baseline gap-3'>
+              <h1 className='display-title text-[38px] md:text-[52px]'>
+                Study programs <em className='text-brand'>in Nepal</em>
               </h1>
-              <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
-                {pagination.totalCount || '0'} Available
+              <span className='text-sm font-medium text-muted-foreground'>
+                {pagination.totalCount || '0'} programs
               </span>
             </div>
+            <p className='mt-3 max-w-2xl text-base text-muted-foreground'>
+              Explore study programs by education level and university.
+            </p>
+          </div>
 
-            <div className='flex items-stretch gap-3 w-full'>
-              <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative group'>
-                <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
-                <input
-                  type='text'
-                  value={searchInputValue}
-                  onChange={handleSearchChange}
-                  placeholder='Search programs, degrees or domains...'
-                  className='w-full px-4 py-2 bg-transparent text-base font-medium outline-none placeholder:text-gray-400'
-                />
-                <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
-                  {isSearching && (
-                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
-                  )}
-                  {searchInputValue && (
-                    <button
-                      onClick={() => {
-                        setSearchInputValue('')
-                        updateURL({ q: '', page: 1 })
-                      }}
-                      className='p-1 hover:bg-gray-100 rounded-full text-gray-400 hover:text-red-500 transition-all'
-                    >
-                      <X className='w-5 h-5' />
-                    </button>
-                  )}
-                </div>
+          <div className='flex w-full items-stretch gap-3'>
+            <div className='group relative flex min-w-0 flex-1 items-center rounded-xl border border-line bg-card px-4 shadow-card transition-all focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15'>
+              <Search
+                className='h-5 w-5 shrink-0 text-muted-foreground transition-colors group-focus-within:text-brand'
+                aria-hidden
+              />
+              <input
+                type='text'
+                value={searchInputValue}
+                onChange={handleSearchChange}
+                placeholder='Search programs, degrees or subjects…'
+                aria-label='Search programs, degrees or subjects'
+                className='w-full bg-transparent px-3 py-3.5 text-base text-ink outline-none placeholder:text-muted-foreground'
+              />
+              <div className='absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-3'>
+                {isSearching && (
+                  <div className='h-5 w-5 animate-spin rounded-full border-2 border-line border-t-brand'></div>
+                )}
+                {searchInputValue && (
+                  <button
+                    onClick={() => {
+                      setSearchInputValue('')
+                      updateURL({ q: '', page: 1 })
+                    }}
+                    className='rounded-full p-1 text-muted-foreground transition-colors hover:bg-sand hover:text-destructive'
+                    aria-label='Clear search'
+                  >
+                    <X className='h-5 w-5' />
+                  </button>
+                )}
               </div>
-
-              <button
-                onClick={() => setShowMobileFilters(true)}
-                className='lg:hidden px-4 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#0A70A7] hover:border-[#0A70A7] transition-all flex items-center justify-center shrink-0'
-                aria-label='Open Filters'
-              >
-                <SlidersHorizontal className='w-5 h-5' />
-              </button>
             </div>
+
+            <button
+              onClick={() => setShowMobileFilters(true)}
+              className='flex shrink-0 items-center justify-center rounded-xl border border-line bg-card px-4 text-ink shadow-card transition-colors hover:border-brand hover:text-brand lg:hidden'
+              aria-label='Open filters'
+            >
+              <SlidersHorizontal className='h-5 w-5' />
+            </button>
           </div>
         </div>
 
-        <div className='flex flex-col lg:flex-row gap-12'>
+        <div className='flex flex-col gap-8 lg:flex-row lg:gap-10'>
           {/* Sidebar */}
-          <aside className='lg:w-[320px] shrink-0 space-y-8 hidden lg:block sticky top-24 self-start max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar'>
-            <div className='flex justify-between items-center mb-[-12px]'>
-              <span className='text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]'>
-                Refine Results
-              </span>
+          <aside
+            aria-label='Filter programs'
+            className='sticky top-28 hidden max-h-[calc(100vh-140px)] w-[280px] shrink-0 self-start space-y-5 overflow-y-auto rounded-xl border border-line bg-card p-5 shadow-card lg:block'
+          >
+            <div className='flex items-center justify-between'>
+              <span className='text-sm font-semibold text-ink'>Filters</span>
               <button
                 onClick={() => router.push(pathname, { scroll: false })}
-                className='text-xs font-bold text-[#0A70A7] hover:text-red-500 transition-colors uppercase'
+                className='text-sm font-medium text-brand transition-colors hover:text-destructive'
               >
                 Clear All
               </button>
@@ -303,27 +309,27 @@ const Body = () => {
           </aside>
 
           {/* Content Area */}
-          <main className='flex-1'>
+          <div className='min-w-0 flex-1'>
             {loading ? (
-              <div className='grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-8'>
+              <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'>
                 {[...Array(6)].map((_, i) => (
                   <div
                     key={i}
-                    className='h-[400px] bg-gray-50 animate-pulse rounded-xl border border-gray-100'
+                    className='aspect-[3/4] animate-pulse rounded-xl border border-line bg-sand'
                   />
                 ))}
               </div>
             ) : programs.length > 0 ? (
               <>
-                <div className='grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-8'>
+                <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'>
                   {programs.map((program) => (
                     <ProgramCard key={program.id} program={program} />
                   ))}
                 </div>
 
                 {pagination.totalPages > 1 && (
-                  <div className='mt-20 flex justify-center'>
-                    <div className='bg-white px-8 py-4 rounded-[24px] shadow-sm border border-gray-100'>
+                  <div className='mt-12 flex justify-center border-t border-line pt-8'>
+                    <div className='rounded-xl border border-line bg-card px-5 py-3 shadow-card'>
                       <Pagination
                         currentPage={pagination.currentPage}
                         totalPages={pagination.totalPages}
@@ -346,7 +352,7 @@ const Body = () => {
                 />
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
 
@@ -357,19 +363,24 @@ const Body = () => {
             className='absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity'
             onClick={() => setShowMobileFilters(false)}
           />
-          <div className='absolute right-0 top-0 h-full w-[85%] max-w-[400px] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300'>
-            <div className='p-5 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10'>
+          <div
+            role='dialog'
+            aria-modal='true'
+            aria-label='Filter programs'
+            className='absolute right-0 top-0 flex h-full w-[88%] max-w-[420px] flex-col bg-paper shadow-panel animate-in slide-in-from-right duration-300'
+          >
+            <div className='sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper p-5'>
               <div className='flex flex-col'>
-                <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
+                <span className='text-sm font-medium text-muted-foreground'>
                   Filters
                 </span>
-                <h2 className='text-lg font-bold text-gray-900'>
+                <h2 className='mt-1 font-display text-xl font-semibold text-ink'>
                   Refine Results
                 </h2>
               </div>
               <div className='flex items-center gap-4'>
                 <button
-                  className='text-[#0A70A7] font-bold text-xs uppercase tracking-wider'
+                  className='text-sm font-semibold text-brand'
                   onClick={() => {
                     router.push(pathname, { scroll: false })
                     setShowMobileFilters(false)
@@ -379,14 +390,15 @@ const Body = () => {
                 </button>
                 <button
                   onClick={() => setShowMobileFilters(false)}
-                  className='p-2 hover:bg-gray-100 rounded-full text-gray-500'
+                  className='rounded-lg p-2 text-muted-foreground transition-colors hover:bg-sand hover:text-ink'
+                  aria-label='Close filters'
                 >
-                  <X className='w-6 h-6' />
+                  <X className='h-5 w-5' />
                 </button>
               </div>
             </div>
 
-            <div className='flex-1 overflow-y-auto p-5 space-y-8 custom-scrollbar'>
+            <div className='thin-scrollbar flex-1 space-y-5 overflow-y-auto p-5'>
               <FilterSection
                 title='Education Level'
                 inputField='level'

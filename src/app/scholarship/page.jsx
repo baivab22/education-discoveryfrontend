@@ -39,49 +39,50 @@ const FilterSection = React.memo(function FilterSection({
   }, [defaultValue])
 
   return (
-    <div className='bg-white rounded-2xl p-6 border border-gray-200 shadow-sm'>
-      <div className='flex justify-between items-center mb-4'>
-        <h3 className='text-gray-800 font-bold text-xs md:text-sm uppercase tracking-wider'>
-          {title}
-        </h3>
-      </div>
-      <div className='relative flex items-center mb-4'>
-        <Search className='absolute left-3 w-4 h-4 text-gray-400' />
+    <div className='border-b border-line pb-5'>
+      <h3 className='mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink'>
+        {title}
+      </h3>
+      <div className='relative mb-3 flex items-center'>
+        <Search
+          className='absolute left-3 h-3.5 w-3.5 text-muted-foreground'
+          aria-hidden
+        />
         <input
           type='text'
           value={localSearch}
           onChange={handleInputChange}
-          placeholder={`Search ${title.toLowerCase()}...`}
-          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#0A70A7] focus:border-[#0A70A7] transition-all'
+          placeholder={`Search ${title.toLowerCase()}…`}
+          className='w-full border border-line bg-card py-2 pl-9 pr-3 text-[12px] text-ink outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand'
         />
         {isLoading && (
           <div className='absolute right-3'>
-            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#0A70A7]'></div>
+            <div className='h-3.5 w-3.5 animate-spin rounded-full border-2 border-line border-t-brand'></div>
           </div>
         )}
       </div>
-      <div className='mt-2 space-y-2.5 overflow-y-auto h-48 pr-2 custom-scrollbar'>
+      <div className='thin-scrollbar mt-1 max-h-48 space-y-2 overflow-y-auto pr-2'>
         {isLoading ? (
-          <div className='flex items-center justify-center h-full'>
-            <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+          <div className='flex h-full items-center justify-center py-4'>
+            <div className='h-4 w-4 animate-spin rounded-full border-2 border-line border-t-brand'></div>
           </div>
         ) : options.length === 0 ? (
-          <div className='text-center py-6 text-xs text-gray-400 italic font-medium'>
+          <div className='py-4 text-[11px] italic text-muted-foreground'>
             No matches found
           </div>
         ) : (
           options.map((opt, idx) => (
             <label
               key={idx}
-              className='flex items-center gap-3 group cursor-pointer'
+              className='group flex cursor-pointer items-center gap-2.5'
             >
               <input
                 type='checkbox'
                 checked={selectedValues.includes(opt.id?.toString())}
                 onChange={() => onCheckboxChange(opt.id?.toString())}
-                className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+                className='h-3.5 w-3.5 cursor-pointer rounded-none border-line accent-brand'
               />
-              <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
+              <span className='text-[12.5px] font-medium text-ink/75 transition-colors group-hover:text-ink'>
                 {opt.title}
               </span>
             </label>
@@ -251,169 +252,167 @@ const ScholarshipPage = () => {
   }
 
   return (
-    <div className='min-h-screen bg-gray-50/50 py-12 px-6 font-sans'>
-      <div className='max-w-[1600px] mx-auto'>
-        {/* Header Section with Search (Unified Pattern) */}
-        <div className='flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-8 border-b border-gray-100 pb-12'>
-          <div className='flex-1 space-y-6 w-full'>
-            <div className='flex items-center gap-4 mb-2'>
-              <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
-                Scholarships
+    <div className='u-container pb-20 pt-8 md:pt-12'>
+      <div className='flex flex-col justify-between gap-8 border-b border-line pb-8 md:flex-row md:items-end'>
+        <div className='w-full flex-1 space-y-5'>
+          <div>
+            <p className='eyebrow'>Funding</p>
+            <div className='mt-3 flex flex-wrap items-baseline gap-3'>
+              <h1 className='display-title text-[38px] md:text-[52px]'>
+                Scholarships <em className='text-brand'>in Nepal</em>
               </h1>
-              <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
-                {pagination.totalCount || scholarships.length || '0'} Results
+              <span className='text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground'>
+                {pagination.totalCount || scholarships.length || '0'} results
               </span>
             </div>
+          </div>
 
-            <div className='flex items-stretch gap-3 w-full'>
-              <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative group'>
-                <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
-                <input
-                  type='text'
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder='Search scholarships by name...'
-                  className='w-full px-4 py-2 bg-transparent text-base font-medium outline-none placeholder:text-gray-400'
-                />
-                <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
-                  {isSearching && (
-                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
-                  )}
-                  {searchTerm && (
-                    <button
-                      onClick={() => setSearchTerm('')}
-                      className='p-1 hover:bg-gray-100 rounded-full text-gray-400 hover:text-red-500 transition-all'
-                    >
-                      <X className='w-5 h-5' />
-                    </button>
-                  )}
-                </div>
+          <div className='flex w-full items-stretch gap-2'>
+            <div className='group relative flex flex-1 items-center border border-line bg-card px-4 transition-colors focus-within:border-brand'>
+              <Search
+                className='h-[18px] w-[18px] text-muted-foreground transition-colors group-focus-within:text-brand'
+                aria-hidden
+              />
+              <input
+                type='text'
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder='Search scholarships by name…'
+                className='w-full bg-transparent px-3 py-3.5 text-[14px] font-medium text-ink outline-none placeholder:text-muted-foreground/70'
+              />
+              <div className='flex items-center gap-2'>
+                {isSearching && (
+                  <div className='h-4 w-4 animate-spin rounded-full border-2 border-line border-t-brand'></div>
+                )}
+                {searchTerm && (
+                  <button
+                    onClick={() => setSearchTerm('')}
+                    className='p-1 text-muted-foreground transition-colors hover:text-destructive'
+                  >
+                    <X className='h-4 w-4' />
+                  </button>
+                )}
               </div>
-
-              <button
-                onClick={() => setShowMobileFilters(true)}
-                className='lg:hidden px-4 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#0A70A7] hover:border-[#0A70A7] transition-all flex items-center justify-center shrink-0'
-                aria-label='Open Filters'
-              >
-                <SlidersHorizontal className='w-5 h-5' />
-              </button>
             </div>
+
+            <button
+              onClick={() => setShowMobileFilters(true)}
+              className='flex shrink-0 items-center justify-center border border-line bg-card px-4 text-ink transition-colors hover:border-ink lg:hidden'
+              aria-label='Open Filters'
+            >
+              <SlidersHorizontal className='h-5 w-5' />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar & Content Section */}
+      <div className='flex flex-col gap-10 pt-8 lg:flex-row lg:gap-12'>
+        {/* Sidebar */}
+        <div className='sidebar-scrollbar sticky top-32 hidden max-h-[calc(100vh-160px)] w-[260px] shrink-0 self-start space-y-6 overflow-y-auto pr-2 lg:block'>
+          <div className='flex items-center justify-between'>
+            <span className='text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground'>
+              Filters
+            </span>
+            {(searchTerm || selectedCategory) && (
+              <button
+                className='text-[10px] font-semibold uppercase tracking-[0.12em] text-brand transition-colors hover:text-brand-dark'
+                onClick={clearFilters}
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+          <FilterSection
+            title='Category'
+            inputField='category'
+            options={categories}
+            selectedValues={selectedCategory ? [selectedCategory] : []}
+            onCheckboxChange={handleCategoryToggle}
+            defaultValue={filterInput}
+            onSearchChange={(field, val) => handleCategorySearch(val)}
+            isLoading={isCategoriesLoading}
+          />
+
+          <div className='border-b border-line pb-5'>
+            <h3 className='mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink'>
+              Options
+            </h3>
+            <label className='group flex cursor-pointer items-center gap-2.5'>
+              <input
+                type='checkbox'
+                checked={activeOnly}
+                onChange={(e) => {
+                  const val = e.target.checked
+                  setActiveOnly(val)
+                  updateURL({ activeOnly: val ? '' : 'false', page: 1 })
+                }}
+                className='h-3.5 w-3.5 cursor-pointer rounded-none border-line accent-brand'
+              />
+              <span className='text-[12.5px] font-medium text-ink/75 transition-colors group-hover:text-ink'>
+                Hide expired scholarships
+              </span>
+            </label>
           </div>
         </div>
 
-        {/* Sidebar & Content Section (Left Sidebar) */}
-        <div className='flex flex-col lg:flex-row gap-12'>
-          {/* Sidebar */}
-          <div className='lg:w-[320px] space-y-8 shrink-0 hidden lg:block sticky top-24 self-start max-h-[calc(100vh-160px)] overflow-y-auto pr-2 sidebar-scrollbar'>
-            <div className='flex justify-between items-center mb-[-16px] px-1'>
-              <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
-                Filters
-              </span>
-              {(searchTerm || selectedCategory) && (
-                <button
-                  className='text-gray-400 hover:text-red-500 font-bold text-[10px] uppercase tracking-wider transition-colors'
-                  onClick={clearFilters}
-                >
-                  Clear All
-                </button>
-              )}
+        {/* Main Content */}
+        <div className='flex-1'>
+          {!loading && (
+            <div className='mb-6 flex items-center justify-between border-b border-line pb-3'>
+              <p className='text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground'>
+                Showing <span className='text-ink'>{scholarships.length}</span>{' '}
+                results
+              </p>
             </div>
-            <FilterSection
-              title='Category'
-              inputField='category'
-              options={categories}
-              selectedValues={selectedCategory ? [selectedCategory] : []}
-              onCheckboxChange={handleCategoryToggle}
-              defaultValue={filterInput}
-              onSearchChange={(field, val) => handleCategorySearch(val)}
-              isLoading={isCategoriesLoading}
+          )}
+
+          {/* Scholarships Grid */}
+          {loading ? (
+            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+              {Array(6)
+                .fill('')
+                .map((_, index) => (
+                  <CardSkeleton key={index} />
+                ))}
+            </div>
+          ) : scholarships.length === 0 ? (
+            <EmptyState
+              icon={Award}
+              title='No scholarships found'
+              description={
+                searchTerm || selectedCategory
+                  ? 'No scholarships match your search or filters'
+                  : 'No scholarships are currently available'
+              }
+              action={
+                searchTerm || selectedCategory
+                  ? { label: 'Clear all filters', onClick: clearFilters }
+                  : null
+              }
             />
-
-            <div className='bg-white rounded-2xl p-6 border border-gray-200 shadow-sm'>
-              <h3 className='text-gray-800 font-bold text-xs md:text-sm uppercase tracking-wider mb-4'>
-                Options
-              </h3>
-              <label className='flex items-center gap-3 group cursor-pointer'>
-                <input
-                  type='checkbox'
-                  checked={activeOnly}
-                  onChange={(e) => {
-                    const val = e.target.checked
-                    setActiveOnly(val)
-                    updateURL({ activeOnly: val ? '' : 'false', page: 1 })
-                  }}
-                  className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
-                />
-                <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
-                  Hide Expired Scholarships
-                </span>
-              </label>
-            </div>
-          </div>
-
-          {/* Main Content */}
-          <div className='flex-1'>
-            {!loading && (
-              <div className='mb-8 px-2'>
-                <p className='text-sm text-gray-500 font-semibold'>
-                  Showing{' '}
-                  <span className='text-gray-900'>{scholarships.length}</span>{' '}
-                  results
-                </p>
+          ) : (
+            <>
+              <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+                {scholarships.map((scholarship) => (
+                  <ScholarshipCard
+                    key={scholarship.id}
+                    scholarship={scholarship}
+                  />
+                ))}
               </div>
-            )}
 
-            {/* Scholarships Grid */}
-            {loading ? (
-              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                {Array(6)
-                  .fill('')
-                  .map((_, index) => (
-                    <CardSkeleton key={index} />
-                  ))}
-              </div>
-            ) : scholarships.length === 0 ? (
-              <div className='bg-white rounded-[32px] border border-gray-100 border-dashed py-20'>
-                <EmptyState
-                  icon={Award}
-                  title='No Scholarships Found'
-                  description={
-                    searchTerm || selectedCategory
-                      ? 'No scholarships match your search or filters'
-                      : 'No scholarships are currently available'
-                  }
-                  action={
-                    searchTerm || selectedCategory
-                      ? { label: 'Clear All Filters', onClick: clearFilters }
-                      : null
-                  }
-                />
-              </div>
-            ) : (
-              <>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                  {scholarships.map((scholarship) => (
-                    <ScholarshipCard
-                      key={scholarship.id}
-                      scholarship={scholarship}
-                    />
-                  ))}
+              {pagination.totalPages > 1 && (
+                <div className='mt-14 flex justify-center border-t border-line pt-8'>
+                  <Pagination
+                    currentPage={pagination.currentPage}
+                    totalPages={pagination.totalPages}
+                    onPageChange={handlePageChange}
+                  />
                 </div>
-
-                {pagination.totalPages > 1 && (
-                  <div className='mt-20 flex justify-center'>
-                    <div className='bg-white px-8 py-4 rounded-[24px] shadow-sm border border-gray-100'>
-                      <Pagination
-                        currentPage={pagination.currentPage}
-                        totalPages={pagination.totalPages}
-                        onPageChange={handlePageChange}
-                      />
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
+              )}
+            </>
+          )}
         </div>
       </div>
 
@@ -421,22 +420,18 @@ const ScholarshipPage = () => {
       {showMobileFilters && (
         <div className='fixed inset-0 z-[100] lg:hidden'>
           <div
-            className='absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity'
+            className='absolute inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity'
             onClick={() => setShowMobileFilters(false)}
           />
-          <div className='absolute right-0 top-0 h-full w-[85%] max-w-[400px] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300'>
-            <div className='p-5 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10'>
-              <div className='flex flex-col'>
-                <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
-                  Filters
-                </span>
-                <h2 className='text-lg font-bold text-gray-900'>
-                  Refine Results
-                </h2>
+          <div className='absolute right-0 top-0 flex h-full w-[85%] max-w-[400px] flex-col bg-paper shadow-panel'>
+            <div className='sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper p-5'>
+              <div>
+                <p className='eyebrow'>Refine</p>
+                <h2 className='mt-2 font-serif text-2xl text-ink'>Filters</h2>
               </div>
               <div className='flex items-center gap-4'>
                 <button
-                  className='text-[#0A70A7] font-bold text-xs uppercase tracking-wider'
+                  className='text-[10px] font-semibold uppercase tracking-[0.12em] text-brand'
                   onClick={() => {
                     clearFilters()
                     setShowMobileFilters(false)
@@ -446,14 +441,15 @@ const ScholarshipPage = () => {
                 </button>
                 <button
                   onClick={() => setShowMobileFilters(false)}
-                  className='p-2 hover:bg-gray-100 rounded-full text-gray-500'
+                  className='p-2 text-ink transition-colors hover:text-brand'
+                  aria-label='Close filters'
                 >
-                  <X className='w-6 h-6' />
+                  <X className='h-5 w-5' />
                 </button>
               </div>
             </div>
 
-            <div className='flex-1 overflow-y-auto p-5 space-y-6 sidebar-scrollbar'>
+            <div className='sidebar-scrollbar flex-1 space-y-6 overflow-y-auto p-5'>
               <FilterSection
                 title='Category'
                 inputField='category'
@@ -465,11 +461,11 @@ const ScholarshipPage = () => {
                 isLoading={isCategoriesLoading}
               />
 
-              <div className='bg-white rounded-2xl p-6 border border-gray-200 shadow-sm'>
-                <h3 className='text-gray-800 font-bold text-xs md:text-sm uppercase tracking-wider mb-4'>
+              <div className='border-b border-line pb-5'>
+                <h3 className='mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink'>
                   Options
                 </h3>
-                <label className='flex items-center gap-3 group cursor-pointer'>
+                <label className='group flex cursor-pointer items-center gap-2.5'>
                   <input
                     type='checkbox'
                     checked={activeOnly}
@@ -478,13 +474,22 @@ const ScholarshipPage = () => {
                       setActiveOnly(val)
                       updateURL({ activeOnly: val ? '' : 'false', page: 1 })
                     }}
-                    className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+                    className='h-3.5 w-3.5 cursor-pointer rounded-none border-line accent-brand'
                   />
-                  <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
-                    Hide Expired Scholarships
+                  <span className='text-[12.5px] font-medium text-ink/75 transition-colors group-hover:text-ink'>
+                    Hide expired scholarships
                   </span>
                 </label>
               </div>
+            </div>
+
+            <div className='sticky bottom-0 border-t border-line bg-paper p-5'>
+              <button
+                onClick={() => setShowMobileFilters(false)}
+                className='btn btn-primary h-12 w-full'
+              >
+                Apply filters
+              </button>
             </div>
           </div>
         </div>

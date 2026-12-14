@@ -222,7 +222,7 @@ export default function ForgotPasswordPage() {
             <div className='w-full max-w-md mb-4 text-left'>
                 <Link
                     href='/sign-in'
-                    className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0A6FA7] transition-colors font-medium'
+                    className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E7167] transition-colors font-medium'
                 >
                     <FaArrowLeft className='w-3 h-3' />
                     <span>Back to Sign In</span>
@@ -241,13 +241,13 @@ export default function ForgotPasswordPage() {
                     ${i < stepIndex
                                             ? 'bg-green-500 text-white'
                                             : i === stepIndex
-                                                ? 'bg-[#0A6FA7] text-white ring-4 ring-blue-100'
+                                                ? 'bg-[#1E7167] text-white ring-4 ring-blue-100'
                                                 : 'bg-gray-100 text-gray-400'}`
                                     }>
                                         {i < stepIndex ? '✓' : i + 1}
                                     </div>
                                     <span className={`text-[10px] font-semibold whitespace-nowrap
-                    ${i === stepIndex ? 'text-[#0A6FA7]' : i < stepIndex ? 'text-green-500' : 'text-gray-400'}`}>
+                    ${i === stepIndex ? 'text-[#1E7167]' : i < stepIndex ? 'text-green-500' : 'text-gray-400'}`}>
                                         {STEP_LABELS[i]}
                                     </span>
                                 </div>
@@ -275,14 +275,14 @@ export default function ForgotPasswordPage() {
                                 value={email}
                                 onChange={(e) => { setEmail(e.target.value); setEmailError('') }}
                                 placeholder='you@example.com'
-                                className={`w-full px-4 py-3 rounded-md border ${emailError ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                                className={`w-full px-4 py-3 rounded-md border ${emailError ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
                             />
                             {emailError && <p className='text-red-500 text-[10px] ml-1'>{emailError}</p>}
                         </div>
                         <button
                             type='submit'
                             disabled={sendOtpMutation.isPending}
-                            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
+                            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
                         >
                             {sendOtpMutation.isPending ? 'Sending...' : 'Send Reset Code'}
                         </button>
@@ -303,7 +303,7 @@ export default function ForgotPasswordPage() {
                                     onChange={(e) => handleOtpChange(index, e.target.value)}
                                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                                     onPaste={handleOtpPaste}
-                                    className='w-11 h-14 text-center text-xl font-bold border rounded-md focus:border-[#0A6FA7] focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all'
+                                    className='w-11 h-14 text-center text-xl font-bold border rounded-md focus:border-[#1E7167] focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all'
                                 />
                             ))}
                         </div>
@@ -311,7 +311,7 @@ export default function ForgotPasswordPage() {
                         <button
                             type='submit'
                             disabled={verifyOtpMutation.isPending}
-                            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
+                            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
                         >
                             {verifyOtpMutation.isPending ? 'Verifying...' : 'Verify Code'}
                         </button>
@@ -321,7 +321,7 @@ export default function ForgotPasswordPage() {
                                 type='button'
                                 disabled={resendOtpMutation.isPending}
                                 onClick={() => resendOtpMutation.mutate()}
-                                className='font-bold text-[#0A6FA7] hover:underline'
+                                className='font-bold text-[#1E7167] hover:underline'
                             >
                                 {resendOtpMutation.isPending ? 'Resending...' : 'Resend Code'}
                             </button>
@@ -340,7 +340,7 @@ export default function ForgotPasswordPage() {
                                     value={passwords.newPassword}
                                     onChange={(e) => { setPasswords(p => ({ ...p, newPassword: e.target.value })); setPasswordErrors(p => ({ ...p, newPassword: '' })) }}
                                     placeholder='••••••••'
-                                    className={`w-full px-4 py-3 rounded-md border ${passwordErrors.newPassword ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                                    className={`w-full px-4 py-3 rounded-md border ${passwordErrors.newPassword ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
                                 />
                                 <button type='button' onClick={() => setShowNewPw(p => !p)} className='absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'>
                                     {showNewPw ? <FaEyeSlash /> : <FaEye />}
@@ -356,7 +356,7 @@ export default function ForgotPasswordPage() {
                                     value={passwords.confirmPassword}
                                     onChange={(e) => { setPasswords(p => ({ ...p, confirmPassword: e.target.value })); setPasswordErrors(p => ({ ...p, confirmPassword: '' })) }}
                                     placeholder='••••••••'
-                                    className={`w-full px-4 py-3 rounded-md border ${passwordErrors.confirmPassword ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm`}
+                                    className={`w-full px-4 py-3 rounded-md border ${passwordErrors.confirmPassword ? 'border-red-500 bg-red-50/20' : 'border-gray-200'} focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm`}
                                 />
                                 <button type='button' onClick={() => setShowConfirmPw(p => !p)} className='absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'>
                                     {showConfirmPw ? <FaEyeSlash /> : <FaEye />}
@@ -367,7 +367,7 @@ export default function ForgotPasswordPage() {
                         <button
                             type='submit'
                             disabled={resetPasswordMutation.isPending}
-                            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
+                            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 text-sm'
                         >
                             {resetPasswordMutation.isPending ? 'Resetting...' : 'Reset Password'}
                         </button>
@@ -387,7 +387,7 @@ export default function ForgotPasswordPage() {
                         </p>
                         <button
                             onClick={() => router.push('/sign-in')}
-                            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] text-sm'
+                            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] text-sm'
                         >
                             Back to Sign In
                         </button>

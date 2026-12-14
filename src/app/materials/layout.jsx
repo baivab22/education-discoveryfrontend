@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Study Materials & Resources in Nepal – Syllabus, Notes & Guides | MeroUni',
-    description: 'Explore free study materials, syllabus outlines, notes, and educational resources for students in Nepal. Prepare better with organized guides and academic content.'
+  title: 'Study Materials, Notes and Syllabuses for Students',
+  description:
+    'Browse study materials, notes, syllabuses and learning resources organized by subject and academic level. Find resources to support exam preparation and coursework in Nepal.'
 }
 
 export default function MaterialsLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

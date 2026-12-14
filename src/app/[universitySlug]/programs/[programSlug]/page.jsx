@@ -17,14 +17,14 @@ export async function generateMetadata({ params }) {
             getProgramBySlug(finalProgramSlug)
         ])
 
-        if (!university || !program) return { title: 'Program | MeroUni' }
+        if (!university || !program) return { title: 'Program' }
 
         const title = program.title
         const description = stripHtml(program.curriculum || program.learning_outcomes || '').substring(0, 160)
         const ogImage = null 
 
         return {
-            title: `${title} | ${university.fullname || university.name} | MeroUni`,
+            title: `${title} | ${university.fullname || university.name}`,
             description: description,
             openGraph: {
                 title: `${title} - ${university.fullname || university.name}`,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/${universitySlug}/programs/${programSlug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'website',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Program | MeroUni' }
+        return { title: 'Program' }
     }
 }
 

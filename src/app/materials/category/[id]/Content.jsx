@@ -103,7 +103,7 @@ const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, cate
       <Navbar />
       <div className='flex flex-col max-w-[1600px] mx-auto px-8 mt-10'>
         <div className='flex items-center justify-between mb-6 px-4'>
-          <button onClick={handleBackToCategories} className='flex items-center gap-2 text-[#0A70A7] hover:text-[#085a85] font-medium' >
+          <button onClick={handleBackToCategories} className='flex items-center gap-2 text-[#1E7167] hover:text-[#175A52] font-medium' >
             <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M15 19l-7-7 7-7' />
             </svg>
@@ -126,7 +126,7 @@ const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, cate
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-2 text-sm font-semibold rounded-lg transition-all ${
                   activeTab === tab.id
-                    ? 'bg-white text-[#0A70A7] shadow-sm border border-gray-200'
+                    ? 'bg-white text-[#1E7167] shadow-sm border border-gray-200'
                     : 'text-gray-500 hover:text-gray-700'
                 }`}
               >

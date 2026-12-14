@@ -31,7 +31,7 @@ import { Select } from '@/ui/shadcn/select'
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -335,7 +335,7 @@ const BlogFormModal = ({
     <Dialog isOpen={isOpen} onClose={onClose} className='max-w-6xl'>
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-2xl font-bold text-gray-900 flex items-center gap-2'>
-          <Layers className='text-[#387cae]' size={24} />
+          <Layers className='text-[#1E7167]' size={24} />
           {isEditing ? 'Edit Blog' : 'Create New Blog Post'}
         </DialogTitle>
         <DialogClose onClick={onClose} />
@@ -437,7 +437,7 @@ const BlogFormModal = ({
                         {...register('description', {
                           required: 'Short description is required'
                         })}
-                        className='flex min-h-[80px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all resize-none'
+                        className='flex min-h-[80px] w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all resize-none'
                       />
                       {errors.description && (
                         <p className='text-xs font-semibold text-red-500 mt-2 ml-1'>
@@ -552,17 +552,17 @@ const BlogFormModal = ({
                       <input type='hidden' {...register('status')} />
                     </div>
 
-                    <div className='flex items-center justify-between p-4 bg-[#387cae]/5 rounded-md border border-[#387cae]/10'>
+                    <div className='flex items-center justify-between p-4 bg-[#1E7167]/5 rounded-md border border-[#1E7167]/10'>
                       <div className='flex items-center gap-3'>
                         <input
                           type='checkbox'
                           id='is_featured'
                           {...register('is_featured')}
-                          className='w-5 h-5 rounded border-gray-300 text-[#387cae] focus:ring-[#387cae]'
+                          className='w-5 h-5 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167]'
                         />
                         <Label
                           htmlFor='is_featured'
-                          className='text-sm font-bold text-[#387cae] cursor-pointer'
+                          className='text-sm font-bold text-[#1E7167] cursor-pointer'
                         >
                           Mark as Featured
                         </Label>
@@ -627,7 +627,7 @@ const BlogFormModal = ({
                 handleSubmit(onSubmitForm)()
               }}
               disabled={submitting}
-              className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+              className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
             >
               {submitting ? (
                 <>

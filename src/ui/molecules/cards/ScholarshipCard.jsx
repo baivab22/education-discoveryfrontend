@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, Award, ArrowRight, DollarSign, Clock, MapPin } from 'lucide-react'
+import { Calendar, Award, ArrowUpRight, DollarSign, Clock } from 'lucide-react'
 
 const formatDeadline = (dateString) => {
   if (!dateString) return ''
@@ -21,9 +21,9 @@ const getTimeLeft = (deadline) => {
   const diff = end - now
   const days = Math.ceil(diff / (1000 * 60 * 60 * 24))
   if (days < 0) return 'Expired'
-  if (days === 0) return 'Ends Today'
-  if (days === 1) return 'Ends Tomorrow'
-  if (days <= 7) return `${days} Days Left`
+  if (days === 0) return 'Ends today'
+  if (days === 1) return 'Ends tomorrow'
+  if (days <= 7) return `${days} days left`
   return null
 }
 
@@ -34,49 +34,55 @@ const ScholarshipCard = ({ scholarship }) => {
     ? new Date(scholarship.applicationDeadline) < new Date()
     : false
 
-  const image = scholarship.image || scholarship.featured_image || 'https://placehold.co/600x400?text=Scholarship'
+  const image =
+    scholarship.image ||
+    scholarship.featured_image ||
+    'https://placehold.co/600x400?text=Scholarship'
   const logo = scholarship.logo || scholarship.institute?.logo
-  const instituteName = scholarship.institute?.name || scholarship.organization || 'Educational Institute'
+  const instituteName =
+    scholarship.institute?.name ||
+    scholarship.organization ||
+    'Educational Institute'
 
   return (
-    <Link 
+    <Link
       href={`/scholarship/${scholarship.slug || scholarship.id}`}
       className='group block h-full focus:outline-none'
     >
-      <article className='bg-white rounded-xl border border-gray-200 overflow-hidden h-full flex flex-col hover:border-gray-300 hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-500'>
+      <article className='flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card shadow-card transition-all duration-200 group-hover:-translate-y-1 group-hover:border-brand/30 group-hover:shadow-lift'>
         {/* Image Section */}
-        <div className='relative w-full aspect-[16/9] bg-gray-100 overflow-hidden'>
+        <div className='relative aspect-[16/9] w-full overflow-hidden bg-sand'>
           <Image
             src={image}
             alt={scholarship.name}
             fill
-            className='object-cover group-hover:scale-105 transition-transform duration-700'
+            className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
             sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
           />
-          <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60' />
-          
-          {/* Status Badges */}
-          <div className='absolute top-4 left-4 flex gap-2'>
+          <span className='absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent opacity-70' />
+
+          {/* Status badge */}
+          <div className='absolute left-3 top-3 flex gap-2'>
             {isExpired ? (
-              <span className='px-3 py-1 rounded-md bg-red-500/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider shadow-sm'>
+              <span className='rounded-full bg-paper/95 px-3 py-1 text-xs font-semibold text-destructive shadow-sm backdrop-blur-sm'>
                 Expired
               </span>
             ) : timeLeft ? (
-              <span className='px-3 py-1 rounded-md bg-amber-500/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider shadow-sm'>
+              <span className='rounded-full bg-ochre px-3 py-1 text-xs font-semibold text-paper'>
                 {timeLeft}
               </span>
             ) : (
-              <span className='px-3 py-1 rounded-md bg-[#0A70A7]/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider shadow-sm'>
-                Active
+              <span className='rounded-full bg-teal px-3 py-1 text-xs font-semibold text-paper'>
+                Open
               </span>
             )}
           </div>
 
-          {/* Amount Badge if exists */}
+          {/* Amount */}
           {scholarship.amount && (
-            <div className='absolute bottom-4 right-4'>
-              <span className='px-3 py-1.5 rounded-lg bg-white/95 text-xs font-extrabold text-[#0A70A7] shadow-lg flex items-center gap-1.5'>
-                <DollarSign className='w-3.5 h-3.5' />
+            <div className='absolute bottom-3 right-3'>
+              <span className='flex items-center gap-1.5 bg-paper/95 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-sm'>
+                <DollarSign className='h-3 w-3 text-brand' aria-hidden />
                 {scholarship.amount}
               </span>
             </div>
@@ -84,70 +90,80 @@ const ScholarshipCard = ({ scholarship }) => {
         </div>
 
         {/* Content Section */}
-        <div className='p-6 flex flex-col flex-1'>
-          <div className='flex items-start gap-4 mb-4'>
+        <div className='flex flex-1 flex-col p-5'>
+          <div className='mb-4 flex items-start gap-3'>
             {logo ? (
-              <div className='relative w-12 h-12 flex-shrink-0 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden p-2'>
-                <Image src={logo} alt='' fill className='object-contain p-1.5' />
-              </div>
+              <span className='relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border border-line bg-paper'>
+                <Image src={logo} alt='' fill className='object-contain p-1' />
+              </span>
             ) : (
-              <div className='w-12 h-12 flex-shrink-0 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0A70A7]'>
-                <Award className='w-6 h-6' />
-              </div>
+              <span className='flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-sand text-brand'>
+                <Award className='h-4 w-4' aria-hidden />
+              </span>
             )}
-            <div className='flex-1 min-w-0'>
-              <h2 className='text-base md:text-lg font-bold text-gray-900 line-clamp-2 leading-tight group-hover:text-[#0A70A7] transition-colors duration-300'>
+            <div className='min-w-0 flex-1'>
+              <h2 className='line-clamp-2 font-serif text-[18px] leading-[1.25] tracking-[-0.01em] text-ink transition-colors group-hover:text-brand'>
                 {scholarship.name}
               </h2>
-              <p className='text-xs font-semibold text-gray-400 mt-1 truncate uppercase tracking-wider'>
+              <p className='mt-1 truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
                 {instituteName}
               </p>
             </div>
           </div>
 
-          {/* Meta Information */}
-          <div className='grid grid-cols-2 gap-4 mt-2 py-4 border-t border-gray-50'>
+          {/* Meta */}
+          <div className='mt-1 grid grid-cols-2 gap-3 border-t border-line py-4'>
             <div className='flex items-center gap-2.5'>
-              <div className='w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400'>
-                <Calendar className='w-4 h-4' />
-              </div>
-              <div className='flex flex-col'>
-                <span className='text-[9px] uppercase text-gray-400 font-bold tracking-widest'>Deadline</span>
-                <span className={`text-xs font-bold ${isExpired ? 'text-red-500' : 'text-gray-700'}`}>
+              <Calendar
+                className='h-3.5 w-3.5 shrink-0 text-brand'
+                aria-hidden
+              />
+              <div className='flex min-w-0 flex-col'>
+                <span className='text-[8.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                  Deadline
+                </span>
+                <span
+                  className={`truncate text-[11.5px] font-semibold ${
+                    isExpired ? 'text-destructive' : 'text-ink/80'
+                  }`}
+                >
                   {deadlineDisplay || 'N/A'}
                 </span>
               </div>
             </div>
 
             <div className='flex items-center gap-2.5'>
-              <div className='w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400'>
-                <Clock className='w-4 h-4' />
-              </div>
-              <div className='flex flex-col'>
-                <span className='text-[9px] uppercase text-gray-400 font-bold tracking-widest'>Level</span>
-                <span className='text-xs font-bold text-gray-700'>
-                  {scholarship.level || 'All Levels'}
+              <Clock className='h-3.5 w-3.5 shrink-0 text-brand' aria-hidden />
+              <div className='flex min-w-0 flex-col'>
+                <span className='text-[8.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                  Level
+                </span>
+                <span className='truncate text-[11.5px] font-semibold text-ink/80'>
+                  {scholarship.level || 'All levels'}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Action Footer */}
-          <div className='mt-auto pt-6 flex items-center justify-between gap-4'>
-            <span className='text-xs font-bold text-[#0A70A7] flex items-center gap-1.5 group/link'>
-              View Details
-              <ArrowRight className='w-4 h-4 group-hover/link:translate-x-1 transition-transform' />
+          {/* Footer */}
+          <div className='mt-auto flex items-center justify-between gap-4 border-t border-line pt-4'>
+            <span className='inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/70 transition-colors group-hover:text-brand'>
+              View details
+              <ArrowUpRight
+                className='h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
+                aria-hidden
+              />
             </span>
-            
+
             {!isExpired && (
               <button
-                className='px-5 py-2 rounded-lg bg-[#0A70A7] text-white text-xs font-bold hover:bg-[#085a86] transition-all shadow-md shadow-blue-900/10 active:scale-95'
+                className='btn btn-primary h-8 px-3 text-[10px]'
                 onClick={(e) => {
                   e.preventDefault()
                   window.location.href = `/scholarship/apply/${scholarship.slug || scholarship.id}`
                 }}
               >
-                Apply Now
+                Apply
               </button>
             )}
           </div>

@@ -43,7 +43,7 @@ import {
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className='flex items-center gap-3 mb-6'>
-    <div className='w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20'>
+    <div className='w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20'>
       <Icon size={20} />
     </div>
     <div>
@@ -310,7 +310,7 @@ export default function CreateUpdateConsultancy({
     >
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-2xl font-bold text-gray-900 flex items-center gap-2'>
-          <Layers className='text-[#387cae]' size={24} />
+          <Layers className='text-[#1E7167]' size={24} />
           {initialData ? 'Edit Consultancy' : 'Add New Consultancy'}
         </DialogTitle>
         <DialogClose onClick={onClose} />
@@ -451,7 +451,7 @@ export default function CreateUpdateConsultancy({
                       <div>
                         <Label>Contact Number 1</Label>
                         <div className='relative group'>
-                          <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#387cae] transition-colors'>
+                          <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E7167] transition-colors'>
                             <Phone size={18} />
                           </div>
                           <Input
@@ -464,7 +464,7 @@ export default function CreateUpdateConsultancy({
                       <div>
                         <Label>Contact Number 2</Label>
                         <div className='relative group'>
-                          <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#387cae] transition-colors'>
+                          <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E7167] transition-colors'>
                             <Phone size={18} />
                           </div>
                           <Input
@@ -563,7 +563,7 @@ export default function CreateUpdateConsultancy({
                             <select
                               value={field.value}
                               onChange={(e) => field.onChange(e.target.value)}
-                              className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#387cae]/5 focus:border-[#387cae] transition-all'
+                              className='flex h-11 w-full rounded-md border border-gray-200 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-4 focus:ring-[#1E7167]/5 focus:border-[#1E7167] transition-all'
                             >
                               <option value=''>Select Map Type</option>
                               <option value='embed_map_url'>
@@ -581,7 +581,7 @@ export default function CreateUpdateConsultancy({
                     <div>
                       <Label>Map Link/Code</Label>
                       <div className='relative group'>
-                        <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#387cae] transition-colors'>
+                        <div className='absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E7167] transition-colors'>
                           <MapPin size={18} />
                         </div>
                         <Input
@@ -636,17 +636,17 @@ export default function CreateUpdateConsultancy({
                         </p>
                       )}
                     </div>
-                    <div className='flex items-center justify-between p-4 bg-[#387cae]/5 rounded-md border border-[#387cae]/10'>
+                    <div className='flex items-center justify-between p-4 bg-[#1E7167]/5 rounded-md border border-[#1E7167]/10'>
                       <div className='flex items-center gap-3'>
                         <input
                           type='checkbox'
                           id='pinned'
                           {...register('pinned')}
-                          className='w-5 h-5 rounded border-gray-300 text-[#387cae] focus:ring-[#387cae]'
+                          className='w-5 h-5 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167]'
                         />
                         <Label
                           htmlFor='pinned'
-                          className='text-sm font-bold text-[#387cae] cursor-pointer'
+                          className='text-sm font-bold text-[#1E7167] cursor-pointer'
                         >
                           Pin this consultancy to top
                         </Label>
@@ -745,7 +745,7 @@ export default function CreateUpdateConsultancy({
                 handleSubmit(handleFormSubmit)()
               }}
               disabled={loading}
-              className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+              className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
             >
               {loading ? (
                 <>

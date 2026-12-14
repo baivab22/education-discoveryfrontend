@@ -3,24 +3,18 @@ import { Skeleton } from './Skeleton'
 
 const CardSkeleton = () => {
     return (
-        <div className='bg-white rounded-2xl p-6 border border-gray-100 shadow-sm animate-pulse flex flex-col gap-4'>
-            <div className='flex items-start gap-4'>
-                <Skeleton className='w-12 h-12 rounded-full' />
-                <div className='flex flex-col gap-3 w-full'>
-                    <Skeleton className='h-5 w-4/5' />
-                    <Skeleton className='h-4 w-3/5' />
-                </div>
+        <div className='flex animate-pulse flex-col gap-4 border border-line bg-card p-5'>
+            <Skeleton className='aspect-[3/2] w-full rounded-none' />
+            <div className='flex flex-col gap-3'>
+                <Skeleton className='h-5 w-4/5 rounded-none' />
+                <Skeleton className='h-3 w-3/5 rounded-none' />
             </div>
-            <div className='space-y-3 mt-2'>
-                <Skeleton className='h-3 w-full' />
-                <Skeleton className='h-3 w-full' />
-                <div className='flex gap-2 pt-2'>
-                    <Skeleton className='h-3 w-1/2' />
-                    <Skeleton className='h-3 w-1/2' />
-                </div>
+            <div className='mt-2 space-y-2'>
+                <Skeleton className='h-3 w-full rounded-none' />
+                <Skeleton className='h-3 w-full rounded-none' />
             </div>
-            <div className='mt-4'>
-                <Skeleton className='h-10 w-full rounded-2xl' />
+            <div className='mt-2 border-t border-line pt-4'>
+                <Skeleton className='h-4 w-24 rounded-none' />
             </div>
         </div>
     )

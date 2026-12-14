@@ -90,7 +90,7 @@ const MobileCategoryPills = ({ college }) => {
               onClick={() => handleScrollTo(section.name)}
               className={`text-sm font-medium cursor-pointer whitespace-nowrap px-4 py-1.5 rounded-full transition-all border ${
                 activeSection === section.name
-                  ? 'bg-[#0A6FA7] text-white border-[#0A6FA7]'
+                  ? 'bg-[#1E7167] text-white border-[#1E7167]'
                   : 'bg-gray-50 text-gray-500 border-gray-100 hover:text-gray-800'
               }`}
             >

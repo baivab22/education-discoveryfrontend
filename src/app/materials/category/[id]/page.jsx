@@ -15,8 +15,8 @@ export async function generateMetadata({ params }) {
             if (category) categoryName = category.name
         }
 
-        const title = categoryName ? `${categoryName} Materials | MeroUni` : 'Study Materials | MeroUni'
-        const description = `Browse and download ${categoryName || 'study'} materials, notes, and resources on MeroUni.`
+        const title = categoryName ? `${categoryName} Materials` : 'Study Materials'
+        const description = `Browse and download ${categoryName || 'study'} materials, notes, and resources on CollegeKhoj.`
 
         return {
             title: title,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
                 description: description,
                 url: `https://merouni.com/materials/category/${id}`,
                 type: 'website',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary',
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Study Materials | MeroUni' }
+        return { title: 'Study Materials' }
     }
 }
 

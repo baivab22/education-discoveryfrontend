@@ -49,7 +49,7 @@ const BlogContent = ({ initialBlog, slug }) => {
   if (error) return <div>Error: {error}</div>
 
   return (
-    <div className='relative min-h-screen bg-[#F8FAFC]'>
+    <div className='relative min-h-screen bg-[#F8FAFA]'>
       {loading ? (
         <Loading />
       ) : (
@@ -65,9 +65,9 @@ const BlogContent = ({ initialBlog, slug }) => {
 
               {blog?.pdf_file && (
                 <div className='mt-10'>
-                  <div className='p-6 bg-[#0A6FA7]/5 rounded-2xl border border-[#0A6FA7]/10 flex flex-col sm:flex-row items-center justify-between gap-6 hover:bg-[#0A6FA7]/10 transition-all duration-300 group'>
+                  <div className='p-6 bg-[#1E7167]/5 rounded-2xl border border-[#1E7167]/10 flex flex-col sm:flex-row items-center justify-between gap-6 hover:bg-[#1E7167]/10 transition-all duration-300 group'>
                     <div className='flex items-center gap-4'>
-                      <div className='p-4 bg-[#0A6FA7] rounded-2xl text-white shadow-lg shadow-[#0A6FA7]/20 transition-transform group-hover:scale-110'>
+                      <div className='p-4 bg-[#1E7167] rounded-2xl text-white shadow-lg shadow-[#1E7167]/20 transition-transform group-hover:scale-110'>
                         <svg
                           className='w-6 h-6'
                           fill='none'
@@ -95,7 +95,7 @@ const BlogContent = ({ initialBlog, slug }) => {
                       href={blog.pdf_file}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='w-full sm:w-auto text-center px-8 py-3 bg-white border border-[#0A6FA7]/20 text-[#0A6FA7] rounded-xl font-bold text-sm hover:bg-[#0A6FA7] hover:text-white hover:border-[#0A6FA7] transition-all shadow-sm'
+                      className='w-full sm:w-auto text-center px-8 py-3 bg-white border border-[#1E7167]/20 text-[#1E7167] rounded-xl font-bold text-sm hover:bg-[#1E7167] hover:text-white hover:border-[#1E7167] transition-all shadow-sm'
                     >
                       View Document
                     </a>

@@ -131,7 +131,7 @@ const VideoSection = ({
           <Button
             type='button'
             onClick={handleAddYoutubeLink}
-          // className='h-12 px-6 rounded-md bg-[#387cae] hover:bg-[#387cae]/90 text-white font-bold gap-2 shadow-lg shadow-[#387cae]/10 transition-all active:scale-95'
+          // className='h-12 px-6 rounded-md bg-[#1E7167] hover:bg-[#1E7167]/90 text-white font-bold gap-2 shadow-lg shadow-[#1E7167]/10 transition-all active:scale-95'
           >
             <Plus size={18} />
           </Button>
@@ -152,7 +152,7 @@ const VideoSection = ({
             onMouseEnter={() => setIsHovered(index)}
             onMouseLeave={() => setIsHovered(null)}
           >
-            <div className='relative aspect-video rounded-2xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#387cae]/10 group-hover:-translate-y-1'>
+            <div className='relative aspect-video rounded-2xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#1E7167]/10 group-hover:-translate-y-1'>
               <img
                 src={video.thumbnail || `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
                 alt={`YouTube Thumbnail ${index}`}
@@ -165,7 +165,7 @@ const VideoSection = ({
 
               {/* Overlay */}
               <div className='absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center'>
-                <div className='w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white transform transition-all duration-300 group-hover:scale-110 group-hover:bg-[#387cae] group-hover:border-[#387cae]'>
+                <div className='w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white transform transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1E7167] group-hover:border-[#1E7167]'>
                   <Play size={20} fill="currentColor" />
                 </div>
               </div>
@@ -175,7 +175,7 @@ const VideoSection = ({
                 href={video.url.replace('embed/', 'watch?v=')}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='absolute top-3 right-3 w-8 h-8 rounded-md bg-black/50 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#387cae]'
+                className='absolute top-3 right-3 w-8 h-8 rounded-md bg-black/50 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#1E7167]'
                 onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink size={14} />

@@ -70,7 +70,7 @@ function BannerPositionCard({
       ref={setDropRef}
       className={`border-2 border-dashed rounded-md p-4 min-h-[200px] flex flex-col relative transition-all duration-200 ${
         isOver
-          ? 'border-[#387cae] bg-[#387cae]/5 scale-[1.01]'
+          ? 'border-[#1E7167] bg-[#1E7167]/5 scale-[1.01]'
           : 'border-gray-300'
       } ${isDragging ? 'opacity-40' : ''}`}
     >
@@ -504,7 +504,7 @@ export default function BannerForm() {
 
         <DragOverlay>
           {activeDragBanner ? (
-            <div className='border-2 border-[#387cae] rounded-md p-4 bg-white shadow-2xl opacity-95 w-72'>
+            <div className='border-2 border-[#1E7167] rounded-md p-4 bg-white shadow-2xl opacity-95 w-72'>
               <img
                 src={activeDragBanner.banner_image}
                 alt={activeDragBanner.title || 'Banner'}

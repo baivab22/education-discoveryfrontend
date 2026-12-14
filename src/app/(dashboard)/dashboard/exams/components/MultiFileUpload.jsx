@@ -94,7 +94,7 @@ const MultiFileUpload = ({
     <div className='bg-white p-3 rounded-2xl border border-gray-100 shadow-sm'>
       <div className='flex items-center justify-between mb-4'>
         <div className='flex items-center gap-2'>
-            <div className='w-8 h-8 rounded-lg bg-[#387cae]/10 flex items-center justify-center text-[#387cae]'>
+            <div className='w-8 h-8 rounded-lg bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167]'>
                 <FileText size={16} />
             </div>
             {label && <Label required={required} className="text-xs font-bold text-gray-700 uppercase tracking-widest leading-none">{label}</Label>}
@@ -104,7 +104,7 @@ const MultiFileUpload = ({
           type='button'
           variant='outline'
           size='sm'
-          className='h-9 rounded-xl border-[#387cae]/20 text-[#387cae] hover:bg-[#387cae]/5 font-bold text-[11px] gap-2 uppercase tracking-wider'
+          className='h-9 rounded-xl border-[#1E7167]/20 text-[#1E7167] hover:bg-[#1E7167]/5 font-bold text-[11px] gap-2 uppercase tracking-wider'
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
         >
@@ -131,9 +131,9 @@ const MultiFileUpload = ({
         {fileUrls.map((url, index) => (
           <div 
             key={url || index} 
-            className='group relative flex items-center gap-3 p-3 bg-gray-50/50 border border-gray-100 rounded-2xl transition-all hover:bg-white hover:border-[#387cae]/30 hover:shadow-lg hover:shadow-[#387cae]/5'
+            className='group relative flex items-center gap-3 p-3 bg-gray-50/50 border border-gray-100 rounded-2xl transition-all hover:bg-white hover:border-[#1E7167]/30 hover:shadow-lg hover:shadow-[#1E7167]/5'
           >
-            <div className='w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#387cae] shrink-0 border border-gray-100 shadow-sm group-hover:scale-110 transition-transform'>
+            <div className='w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#1E7167] shrink-0 border border-gray-100 shadow-sm group-hover:scale-110 transition-transform'>
               <FileText size={20} />
             </div>
             
@@ -144,7 +144,7 @@ const MultiFileUpload = ({
                   href={url} 
                   target='_blank' 
                   rel='noopener noreferrer' 
-                  className='text-[11px] text-gray-900 hover:text-[#387cae] font-bold truncate max-w-[150px] md:max-w-[250px]'
+                  className='text-[11px] text-gray-900 hover:text-[#1E7167] font-bold truncate max-w-[150px] md:max-w-[250px]'
                 >
                   {url.split('/').pop()}
                 </a>
@@ -157,7 +157,7 @@ const MultiFileUpload = ({
                     href={url} 
                     download 
                     target='_blank'
-                    className='p-2 rounded-lg text-gray-400 hover:text-[#387cae] hover:bg-gray-100 transition-all'
+                    className='p-2 rounded-lg text-gray-400 hover:text-[#1E7167] hover:bg-gray-100 transition-all'
                     title="Download document"
                 >
                     <Download size={16} />
@@ -184,9 +184,9 @@ const MultiFileUpload = ({
         )}
 
         {isUploading && (
-           <div className='p-4 rounded-2xl border-2 border-dashed border-[#387cae]/20 bg-[#387cae]/5 flex items-center justify-center gap-3 animate-pulse'>
-              <Loader2 size={18} className='text-[#387cae] animate-spin' />
-              <span className='text-[10px] font-bold text-[#387cae] uppercase tracking-widest'>Processing Upload...</span>
+           <div className='p-4 rounded-2xl border-2 border-dashed border-[#1E7167]/20 bg-[#1E7167]/5 flex items-center justify-center gap-3 animate-pulse'>
+              <Loader2 size={18} className='text-[#1E7167] animate-spin' />
+              <span className='text-[10px] font-bold text-[#1E7167] uppercase tracking-widest'>Processing Upload...</span>
            </div>
         )}
       </div>

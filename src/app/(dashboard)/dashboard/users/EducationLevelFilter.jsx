@@ -48,7 +48,7 @@ export default function EducationLevelFilter({ selectedLevels, onChange }) {
           <GraduationCap className='w-4 h-4 text-gray-500' />
           <span>Education Level</span>
           {selectedLevels.length > 0 && (
-            <span className='ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#387cae] text-[10px] text-white'>
+            <span className='ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1E7167] text-[10px] text-white'>
               {selectedLevels.length}
             </span>
           )}
@@ -83,14 +83,14 @@ export default function EducationLevelFilter({ selectedLevels, onChange }) {
                     onClick={() => toggleLevel(level.id)}
                     className={`flex items-center w-full px-2 py-2 text-sm rounded-md transition-colors ${
                       isSelected
-                        ? 'bg-[#387cae]/5 text-[#387cae]'
+                        ? 'bg-[#1E7167]/5 text-[#1E7167]'
                         : 'text-gray-700 hover:bg-gray-50'
                     }`}
                   >
                     <div
                       className={`mr-3 flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
                         isSelected
-                          ? 'bg-[#387cae] border-[#387cae]'
+                          ? 'bg-[#1E7167] border-[#1E7167]'
                           : 'border-gray-300 bg-white'
                       }`}
                     >

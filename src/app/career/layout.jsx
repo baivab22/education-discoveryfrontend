@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Career Guidance in Nepal – Explore Career Paths | MeroUni',
-    description: 'Explore career options in Nepal with expert guidance, tips, and insights. Discover the right career path based on your interests, skills, and future goals.'
+  title: 'Career Guidance and Career Options in Nepal',
+  description:
+    'Explore career paths, work opportunities and career guidance in Nepal. Browse listings and resources to learn about roles, skills and next steps for your professional plans.'
 }
 
 export default function CareerLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

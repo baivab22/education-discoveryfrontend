@@ -11,36 +11,37 @@ export async function generateMetadata({ params }) {
     const finalSlug = slugify(decodedSlug)
     const program = await getProgramBySlug(finalSlug)
 
-    if (!program) return { title: 'Program | MeroUni' }
+    if (!program) return { title: 'Program' }
 
     const title = program.title
-    const description = stripHtml(
-      program.curriculum || program.learning_outcomes || ''
-    ).substring(0, 160)
+    const description =
+      stripHtml(program.curriculum || program.learning_outcomes || '').trim() ||
+      `${title} program in Nepal: review its curriculum, learning outcomes and institutions offering the course.`
+    const metaDescription = description.substring(0, 160)
     // Program level/degree info as backup
     const ogImage = null
 
     return {
-      title: `${title} | MeroUni`,
-      description: description,
+      title: `${title}`,
+      description: metaDescription,
       openGraph: {
         title: title,
-        description: description,
+        description: metaDescription,
         url: `https://merouni.com/programs/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'website',
-        siteName: 'MeroUni'
+        siteName: 'CollegeKhoj'
       },
       twitter: {
         card: 'summary_large_image',
         title: title,
-        description: description,
+        description: metaDescription,
 
         images: ogImage ? [ogImage] : []
       }
     }
   } catch (error) {
-    return { title: 'Program | MeroUni' }
+    return { title: 'Program' }
   }
 }
 

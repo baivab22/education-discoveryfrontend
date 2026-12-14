@@ -41,10 +41,10 @@ const CourseFeeSection = () => {
   const getSliderBackground = (isMin) => {
     const percentage = ((range[isMin ? 0 : 1] - MIN) / (MAX - MIN)) * 100
     return `linear-gradient(to right, 
-      #e5e7eb 0%, 
+      #D5E3E0 0%, 
       #22c55e ${isMin ? percentage : 0}%, 
       #22c55e ${isMin ? 100 : percentage}%, 
-      #e5e7eb 100%)`
+      #D5E3E0 100%)`
   }
 
   return (

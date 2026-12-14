@@ -35,7 +35,7 @@ const DisciplineCard = ({ item }) => (
           className='object-cover transition-transform duration-500 group-hover:scale-110'
         />
       ) : (
-        <div className='w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0A6FA7]/10 to-[#31AD8F]/10 text-[#0A6FA7]'>
+        <div className='w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E7167]/10 to-[#C45A2C]/10 text-[#1E7167]'>
           <BookOpen className='w-12 h-12 opacity-40' />
         </div>
       )}
@@ -49,8 +49,8 @@ const DisciplineCard = ({ item }) => (
         {item.description || `${item.title} discipline`}
       </p>
       <div className='mt-4 pt-3 border-t border-gray-50 flex items-center justify-between'>
-        <span className='text-xs font-semibold text-[#0A6FA7]'>View Degrees</span>
-        <div className='w-6 h-6 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#387cae] transition-colors'>
+        <span className='text-xs font-semibold text-[#1E7167]'>View Degrees</span>
+        <div className='w-6 h-6 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#1E7167] transition-colors'>
           <svg className='w-3 h-3 text-gray-400 group-hover:text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
             <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M9 5l7 7-7 7' />
           </svg>
@@ -166,13 +166,13 @@ const DisciplinesPage = () => {
               <h2 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
                 Disciplines
               </h2>
-              <span className='bg-blue-50 text-[#0A6FA7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
+              <span className='bg-blue-50 text-[#1E7167] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
                 {pagination.totalCount || '0'} Results
               </span>
             </div>
 
-            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A6FA7] focus-within:border-[#0A6FA7] transition-all px-5 py-2.5 relative w-full group'>
-              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A6FA7] transition-colors' />
+            <div className='flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 relative w-full group'>
+              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
               <input
                 type='text'
                 value={searchTerm}
@@ -182,7 +182,7 @@ const DisciplinesPage = () => {
               />
               <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
                 {isSearching && (
-                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A6FA7]' />
+                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]' />
                 )}
                 {searchTerm && (
                   <button
@@ -225,7 +225,7 @@ const DisciplinesPage = () => {
             {searchTerm && (
               <button
                 onClick={clearSearch}
-                className='mt-6 px-5 py-2 bg-[#0A6FA7] text-white rounded-xl text-sm font-semibold hover:bg-[#0e4f7a] transition-colors'
+                className='mt-6 px-5 py-2 bg-[#1E7167] text-white rounded-xl text-sm font-semibold hover:bg-[#2A8C80] transition-colors'
               >
                 Clear Search
               </button>

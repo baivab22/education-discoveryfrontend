@@ -117,7 +117,7 @@ const GallerySection = ({
       <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
         {showGallery.map((image, index) => (
           <div key={image.url || index} className='group relative aspect-square'>
-            <div className='w-full h-full rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 shadow-sm transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#387cae]/5 group-hover:-translate-y-1'>
+            <div className='w-full h-full rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 shadow-sm transition-all duration-300 group-hover:shadow-xl group-hover:shadow-[#1E7167]/5 group-hover:-translate-y-1'>
               <img
                 src={image.url}
                 alt={`Gallery ${index}`}
@@ -154,9 +154,9 @@ const GallerySection = ({
         )}
 
         {isUploading && (
-          <div className='aspect-square rounded-2xl border-2 border-dashed border-[#387cae]/20 bg-[#387cae]/5 flex flex-col items-center justify-center gap-2 animate-pulse'>
-            <Loader2 size={24} className='text-[#387cae] animate-spin' />
-            <span className='text-[10px] font-bold text-[#387cae] uppercase'>Uploading...</span>
+          <div className='aspect-square rounded-2xl border-2 border-dashed border-[#1E7167]/20 bg-[#1E7167]/5 flex flex-col items-center justify-center gap-2 animate-pulse'>
+            <Loader2 size={24} className='text-[#1E7167] animate-spin' />
+            <span className='text-[10px] font-bold text-[#1E7167] uppercase'>Uploading...</span>
           </div>
         )}
       </div>

@@ -52,7 +52,7 @@ import MembershipViewModal from './components/MembershipViewModal'
 
 const MEMBERSHIP_META = {
   PLUS2: { icon: Shield, label: '+2 / Grade 12', badge: 'bg-gray-100 text-gray-700 border-gray-200' },
-  BACHELORS: { icon: Crown, label: "Bachelor's", badge: 'bg-[#387cae]/10 text-[#387cae] border-[#387cae]/20' },
+  BACHELORS: { icon: Crown, label: "Bachelor's", badge: 'bg-[#1E7167]/10 text-[#1E7167] border-[#1E7167]/20' },
   GRADUATE: { icon: Gem, label: 'Graduate', badge: 'bg-purple-50 text-purple-700 border-purple-200' }
 }
 
@@ -686,7 +686,7 @@ const MembershipsPage = () => {
               type='button'
               onClick={() => handleCopyReference(reference)}
               title='Copy reference'
-              className='inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-gray-700 transition-colors hover:border-[#387cae]/40 hover:bg-[#387cae]/5 hover:text-[#387cae]'
+              className='inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-gray-700 transition-colors hover:border-[#1E7167]/40 hover:bg-[#1E7167]/5 hover:text-[#1E7167]'
             >
               {reference}
               <Copy size={11} className='text-gray-400' />
@@ -808,7 +808,7 @@ const MembershipsPage = () => {
               href={url}
               target='_blank'
               rel='noopener noreferrer'
-              className='text-[11px] font-semibold text-[#387cae] hover:underline'
+              className='text-[11px] font-semibold text-[#1E7167] hover:underline'
             >
               View
             </a>
@@ -841,7 +841,7 @@ const MembershipsPage = () => {
                   setApproveData(m)
                   setIsApproveOpen(true)
                 }}
-                className='p-1.5 text-[#387cae] hover:text-[#2d658e] hover:bg-[#387cae]/10'
+                className='p-1.5 text-[#1E7167] hover:text-[#2A8C80] hover:bg-[#1E7167]/10'
                 title='Update status'
               >
                 <BadgeCheck className='w-4 h-4' />
@@ -896,7 +896,7 @@ const MembershipsPage = () => {
               className={cn(
                 'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors',
                 active
-                  ? 'bg-[#387cae] text-white shadow-sm'
+                  ? 'bg-[#1E7167] text-white shadow-sm'
                   : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
               )}
             >
@@ -923,7 +923,7 @@ const MembershipsPage = () => {
             >
               <span className='w-9 h-9 rounded-lg bg-white shadow-sm border border-gray-100 flex items-center justify-center'>
                 {s.key === 'total' ? (
-                  <Wallet className='w-4 h-4 text-[#387cae]' />
+                  <Wallet className='w-4 h-4 text-[#1E7167]' />
                 ) : (
                   color.icon
                 )}
@@ -944,8 +944,8 @@ const MembershipsPage = () => {
       {/* Filters */}
       <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
         <div className='flex items-center gap-3'>
-          <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-            <Crown size={17} className='text-[#387cae]' strokeWidth={2} />
+          <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+            <Crown size={17} className='text-[#1E7167]' strokeWidth={2} />
           </div>
           <div>
             <p className='text-sm font-bold text-gray-800'>Memberships</p>
@@ -1024,8 +1024,8 @@ const MembershipsPage = () => {
           <div className='rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm'>
             <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
               <div className='flex items-center gap-3'>
-                <span className='flex h-9 w-9 items-center justify-center rounded-md bg-[#387cae]/10'>
-                  <Settings size={17} className='text-[#387cae]' />
+                <span className='flex h-9 w-9 items-center justify-center rounded-md bg-[#1E7167]/10'>
+                  <Settings size={17} className='text-[#1E7167]' />
                 </span>
                 <div>
                   <p className='text-sm font-bold text-gray-800'>Membership setup</p>
@@ -1037,7 +1037,7 @@ const MembershipsPage = () => {
               <Button
                 type='button'
                 onClick={() => openCreateOption()}
-                className='h-9 gap-2 bg-[#387cae] text-white hover:bg-[#2d658e]'
+                className='h-9 gap-2 bg-[#1E7167] text-white hover:bg-[#2A8C80]'
               >
                 <Plus size={15} />
                 Add option
@@ -1053,7 +1053,7 @@ const MembershipsPage = () => {
                   className={cn(
                     'rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors',
                     optionTypeFilter === type.value
-                      ? 'border-[#387cae] bg-[#387cae]/10 text-[#387cae]'
+                      ? 'border-[#1E7167] bg-[#1E7167]/10 text-[#1E7167]'
                       : 'border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-800'
                   )}
                 >
@@ -1108,7 +1108,7 @@ const MembershipsPage = () => {
                         variant='ghost'
                         size='sm'
                         onClick={() => openEditOption(option)}
-                        className='p-1.5 text-[#387cae] hover:bg-[#387cae]/10'
+                        className='p-1.5 text-[#1E7167] hover:bg-[#1E7167]/10'
                         title='Edit option'
                       >
                         <Edit2 size={15} />
@@ -1150,14 +1150,14 @@ const MembershipsPage = () => {
                     {option.type === 'PAYMENT_METHOD' &&
                       option.metadata?.payment_mode !== 'ACCOUNT' &&
                       option.metadata?.qr_code_url && (
-                        <span className='rounded-md bg-[#387cae]/10 px-2 py-1 font-semibold text-[#387cae]'>
+                        <span className='rounded-md bg-[#1E7167]/10 px-2 py-1 font-semibold text-[#1E7167]'>
                           QR uploaded
                         </span>
                       )}
                     {option.type === 'PAYMENT_METHOD' &&
                       option.metadata?.payment_mode !== 'QR' &&
                       hasAccountDetails(option.metadata) && (
-                        <span className='rounded-md bg-[#1F6F5C]/10 px-2 py-1 font-semibold text-[#1F6F5C]'>
+                        <span className='rounded-md bg-[#175A52]/10 px-2 py-1 font-semibold text-[#175A52]'>
                           Account details added
                         </span>
                       )}
@@ -1401,7 +1401,7 @@ const MembershipsPage = () => {
                             type='checkbox'
                             checked={checked}
                             onChange={() => toggleAssociatedLevel(level.slug)}
-                            className='h-4 w-4 rounded border-gray-300 text-[#387cae] focus:ring-[#387cae]'
+                            className='h-4 w-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167]'
                           />
                           {level.label}
                         </label>
@@ -1452,8 +1452,8 @@ const MembershipsPage = () => {
                           className={cn(
                             'rounded-xl border-2 p-3 text-left transition-colors',
                             active
-                              ? 'border-[#387cae] bg-[#387cae]/[0.06]'
-                              : 'border-gray-200 bg-white hover:border-[#387cae]/40'
+                              ? 'border-[#1E7167] bg-[#1E7167]/[0.06]'
+                              : 'border-gray-200 bg-white hover:border-[#1E7167]/40'
                           )}
                         >
                           <span className='block text-sm font-semibold text-gray-900'>
@@ -1533,7 +1533,7 @@ const MembershipsPage = () => {
                           onChange={(e) =>
                             handleOptionChange('account_name', e.target.value)
                           }
-                          placeholder='Merouniversity Pvt. Ltd.'
+                          placeholder='CollegeKhojversity Pvt. Ltd.'
                           className='h-10'
                         />
                       </div>
@@ -1608,7 +1608,7 @@ const MembershipsPage = () => {
                 type='checkbox'
                 checked={optionForm.is_active}
                 onChange={(e) => handleOptionChange('is_active', e.target.checked)}
-                className='h-4 w-4 rounded border-gray-300 text-[#387cae] focus:ring-[#387cae]'
+                className='h-4 w-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167]'
               />
               Show this option on the membership form
             </label>
@@ -1625,7 +1625,7 @@ const MembershipsPage = () => {
               <Button
                 type='submit'
                 disabled={savingOption}
-                className='gap-2 bg-[#387cae] text-white hover:bg-[#2d658e]'
+                className='gap-2 bg-[#1E7167] text-white hover:bg-[#2A8C80]'
               >
                 {savingOption && <Loader2 size={15} className='animate-spin' />}
                 {savingOption ? 'Saving...' : 'Save option'}

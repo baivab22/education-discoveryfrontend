@@ -32,7 +32,7 @@ export default function StudentDetailsModal({ isOpen, onClose, student }) {
         <DialogHeader className='px-6 py-4 border-b bg-gray-50/50 shrink-0'>
           <div className='flex items-center justify-between w-full'>
             <DialogTitle className='text-lg font-semibold text-gray-900 flex items-center gap-2'>
-              <User className='w-5 h-5 text-[#387cae]' />
+              <User className='w-5 h-5 text-[#1E7167]' />
               Student Details
             </DialogTitle>
             <DialogClose onClick={onClose} />
@@ -42,12 +42,12 @@ export default function StudentDetailsModal({ isOpen, onClose, student }) {
         <div className='p-6 space-y-6'>
           {/* Profile Header */}
           <div className='flex items-center gap-4'>
-            <div className='h-16 w-16 rounded-full bg-[#387cae]/10 flex items-center justify-center border border-[#387cae]/20 text-[#387cae] text-2xl font-bold uppercase shrink-0'>
+            <div className='h-16 w-16 rounded-full bg-[#1E7167]/10 flex items-center justify-center border border-[#1E7167]/20 text-[#1E7167] text-2xl font-bold uppercase shrink-0'>
               {firstName?.[0] || 'U'}
             </div>
             <div>
               <h3 className='text-xl font-bold text-gray-900'>{fullName}</h3>
-              <p className='text-sm font-medium text-[#387cae] bg-[#387cae]/10 inline-block px-2.5 py-0.5 rounded-full mt-1'>
+              <p className='text-sm font-medium text-[#1E7167] bg-[#1E7167]/10 inline-block px-2.5 py-0.5 rounded-full mt-1'>
                 Student
               </p>
             </div>

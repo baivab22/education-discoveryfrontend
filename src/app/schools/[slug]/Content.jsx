@@ -12,7 +12,7 @@ import ShareSection from '@/ui/organisms/common/ShareSection'
 
 const SchoolContent = ({ college }) => {
   return (
-    <div className='relative min-h-screen bg-[#F8FAFC]'>
+    <div className='relative min-h-screen bg-[#F8FAFA]'>
       <Header />
       <Navbar />
       <MobileCategoryPills college={college} />

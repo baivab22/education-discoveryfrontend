@@ -11,12 +11,12 @@ const Cardlist = ({ events }) => {
       <div className='max-w-[1200px] mx-auto px-6'>
         <div className='flex items-center justify-between mb-12'>
           <h2 className='text-2xl font-bold text-gray-900 flex items-center gap-3'>
-            <span className='w-1.5 h-8 bg-[#0A6FA7] rounded-full'></span>
+            <span className='w-1.5 h-8 bg-[#1E7167] rounded-full'></span>
             Related Events
           </h2>
           <Link
             href='/events'
-            className='group flex items-center gap-2 text-sm font-bold text-[#0A6FA7] hover:text-[#085a87] transition-colors'
+            className='group flex items-center gap-2 text-sm font-bold text-[#1E7167] hover:text-[#2A8C80] transition-colors'
           >
             <span>View All Events</span>
             <FaArrowRight className='w-3 h-3 transition-transform group-hover:translate-x-1' />

@@ -10,7 +10,7 @@ const SingleExam = ({ exam }) => {
   const decodedContent = data?.description ? he.decode(data.description) : ''
 
   return (
-    <div className='w-full px-6 min-h-screen bg-gradient-to-b from-[#f7fbfc] to-[#e9f3f7] py-10'>
+    <div className='w-full px-6 min-h-screen bg-gradient-to-b from-[#F8FAFA] to-[#EDF3F2] py-10'>
       <div className='max-w-4xl max-[960px]:w-full mx-auto bg-white rounded-2xl custom-shadow p-8'>
         {/* Exam Header */}
         {data.title && (
@@ -44,7 +44,7 @@ const SingleExam = ({ exam }) => {
         {(data.level?.title || data.university?.fullname) && (
           <div className='flex flex-wrap gap-2 mb-6'>
             {data.level?.title && (
-              <span className='bg-blue-100 text-[#2f6f9c] px-3 py-1 rounded-full text-sm font-medium'>
+              <span className='bg-blue-100 text-[#2A8C80] px-3 py-1 rounded-full text-sm font-medium'>
                 {data.level.title}
               </span>
             )}
@@ -176,7 +176,7 @@ const SingleExam = ({ exam }) => {
             href={data.pastQuestion}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-block w-full text-center bg-[#387CAE] hover:bg-[#2f6f9c] text-white px-6 py-3 rounded-md transition-colors duration-300'
+            className='inline-block w-full text-center bg-[#1E7167] hover:bg-[#2A8C80] text-white px-6 py-3 rounded-md transition-colors duration-300'
           >
             View Past Question
           </a>

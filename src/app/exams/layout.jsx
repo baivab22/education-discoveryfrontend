@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Education Exams in Nepal – Schedules, Routines & Dates | MeroUni',
-    description: 'Find upcoming education exams in Nepal with complete schedules, routines, dates, and details. Search and stay updated on board and entrance exams with MeroUni.'
+  title: 'Entrance and Education Exams in Nepal',
+  description:
+    'Find information about entrance and academic exams in Nepal. Search exam listings for available schedules, eligibility details, routines and related updates.'
 }
 
 export default function ExamsLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

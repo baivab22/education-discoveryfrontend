@@ -8,8 +8,9 @@ export async function generateMetadata({ searchParams }) {
 
   if (slugs.length < 2) {
     return {
-      title: 'Compare Colleges | MeroUni',
-      description: 'Compare multiple colleges side by side on MeroUni. Find the best college for your education.'
+      title: 'Compare Colleges in Nepal',
+      description:
+        'Compare college profiles side by side, including available programs, locations and other details provided for each institution. Use the comparison to shortlist colleges for further research.'
     }
   }
 
@@ -19,17 +20,17 @@ export async function generateMetadata({ searchParams }) {
   } catch {}
 
   const names = colleges.map((c) => c.name).join(' vs ')
-  const description = `Compare ${names} side by side on MeroUni. Programs, facilities, fees, and more.`
+  const description = `Compare ${names} side by side on CollegeKhoj. Programs, facilities, fees, and more.`
 
   return {
-    title: `Compare ${slugs.length} Colleges | MeroUni`,
+    title: `Compare ${slugs.length} Colleges`,
     description: description.substring(0, 160),
     openGraph: {
       title: `Compare ${names}`,
       description: description.substring(0, 160),
       url: `https://merouni.com/colleges/compare?slugs=${slugs.join(',')}`,
       type: 'website',
-      siteName: 'MeroUni'
+      siteName: 'CollegeKhoj'
     }
   }
 }
@@ -50,5 +51,11 @@ export default async function ComparePage({ searchParams }) {
 
   const programSlug = sp?.program || ''
 
-  return <CompareContent initialColleges={colleges} initialSlugs={slugs} programSlug={programSlug} />
+  return (
+    <CompareContent
+      initialColleges={colleges}
+      initialSlugs={slugs}
+      programSlug={programSlug}
+    />
+  )
 }

@@ -87,12 +87,12 @@ const ImageSection = ({ consultancy }) => {
             <h1 className='font-semibold text-xl md:text-2xl text-gray-900 truncate flex items-center gap-2'>
               {consultancy?.title || 'Consultancy'}
               {consultancy?.is_verified && (
-                <BadgeCheck className='w-5 h-5 md:w-7 md:h-7 text-[#1A8CFF] fill-[#1A8CFF] stroke-white flex-shrink-0 drop-shadow' />
+                <BadgeCheck className='w-5 h-5 md:w-7 md:h-7 text-[#1E7167] fill-[#1E7167] stroke-white flex-shrink-0 drop-shadow' />
               )}
             </h1>
             {addressString && (
               <div className='flex flex-row items-center gap-1.5 mt-1 text-gray-600'>
-                <MapPin className='w-4 h-4 sm:w-5 sm:h-5 text-[#0A6FA7] flex-shrink-0' />
+                <MapPin className='w-4 h-4 sm:w-5 sm:h-5 text-[#1E7167] flex-shrink-0' />
                 <p className='text-sm text-gray-600 truncate'>
                   {addressString}
                 </p>
@@ -106,9 +106,9 @@ const ImageSection = ({ consultancy }) => {
       <div className='px-4 sm:px-8 md:px-12 lg:px-24 w-full'>
         <div className='grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5'>
           {hasAddress && (
-            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#0A6FA7]/20 group'>
-              <div className='bg-blue-50 p-3 rounded-2xl mb-4 group-hover:bg-[#0A6FA7]/10 transition-colors duration-300'>
-                <MapPin className='w-6 h-6 text-[#0A6FA7]' />
+            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#1E7167]/20 group'>
+              <div className='bg-blue-50 p-3 rounded-2xl mb-4 group-hover:bg-[#1E7167]/10 transition-colors duration-300'>
+                <MapPin className='w-6 h-6 text-[#1E7167]' />
               </div>
               <p className='text-xs uppercase tracking-wider text-gray-500 font-medium mb-1'>
                 Address
@@ -120,7 +120,7 @@ const ImageSection = ({ consultancy }) => {
           )}
 
           {hasContacts && (
-            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#0A6FA7]/20 group'>
+            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#1E7167]/20 group'>
               <div className='bg-orange-50 p-3 rounded-2xl mb-4 group-hover:bg-orange-100 transition-colors duration-300'>
                 <Phone className='w-5 h-5 text-orange-500' />
               </div>
@@ -135,7 +135,7 @@ const ImageSection = ({ consultancy }) => {
                       <a
                         key={index}
                         href={`tel:${contact}`}
-                        className='block text-sm text-gray-700 hover:text-[#0A6FA7] transition-colors'
+                        className='block text-sm text-gray-700 hover:text-[#1E7167] transition-colors'
                       >
                         {contact}
                       </a>
@@ -152,7 +152,7 @@ const ImageSection = ({ consultancy }) => {
           )}
 
           {hasWebsite && (
-            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#0A6FA7]/20 group'>
+            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#1E7167]/20 group'>
               <div className='bg-sky-50 p-3 rounded-2xl mb-4 group-hover:bg-sky-100 transition-colors duration-300'>
                 <Globe className='w-5 h-5 text-sky-500' />
               </div>
@@ -163,7 +163,7 @@ const ImageSection = ({ consultancy }) => {
                 href={consultancy.website_url}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-sm text-gray-700 hover:text-[#0A6FA7] transition-colors line-clamp-1 break-all'
+                className='text-sm text-gray-700 hover:text-[#1E7167] transition-colors line-clamp-1 break-all'
               >
                 {consultancy.website_url.replace(/^https?:\/\//, '')}
               </a>
@@ -171,9 +171,9 @@ const ImageSection = ({ consultancy }) => {
           )}
 
           {hasDestinations && (
-            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#0A6FA7]/20 group'>
-              <div className='bg-emerald-50 p-3 rounded-2xl mb-4 group-hover:bg-[#30AD8F]/10 transition-colors duration-300'>
-                <MapPinned className='w-6 h-6 text-[#30AD8F]' />
+            <div className='bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#1E7167]/20 group'>
+              <div className='bg-emerald-50 p-3 rounded-2xl mb-4 group-hover:bg-[#C45A2C]/10 transition-colors duration-300'>
+                <MapPinned className='w-6 h-6 text-[#C45A2C]' />
               </div>
               <p className='text-xs uppercase tracking-wider text-gray-500 font-medium mb-1'>
                 Destinations

@@ -47,7 +47,7 @@ const VacancyContent = ({ vacancy }) => {
       <div className='container mx-auto px-4 pt-4 md:pt-6'>
         <Link
           href='/vacancies'
-          className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-400 hover:text-[#0A6FA7] transition-all group'
+          className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-400 hover:text-[#1E7167] transition-all group'
         >
           <ChevronLeft className='w-4 h-4 transition-transform group-hover:-translate-x-1' />
           Back to Vacancies
@@ -65,7 +65,7 @@ const VacancyContent = ({ vacancy }) => {
             >
               {vacancy.associated_organization_name && (
                 <div className='inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-200 rounded-full mb-6 shadow-sm'>
-                  <Building2 className='w-4 h-4 text-[#0A6FA7]' />
+                  <Building2 className='w-4 h-4 text-[#1E7167]' />
                   <span className='text-xs font-bold text-gray-700 uppercase tracking-wide'>
                     {vacancy.associated_organization_name}
                   </span>
@@ -150,7 +150,7 @@ const VacancyContent = ({ vacancy }) => {
             className='prose prose-lg prose-gray max-w-none
             prose-headings:font-bold prose-headings:text-gray-900
             prose-p:text-gray-600 prose-p:leading-relaxed
-            prose-a:text-[#0A6FA7] prose-a:no-underline hover:prose-a:underline
+            prose-a:text-[#1E7167] prose-a:no-underline hover:prose-a:underline
             prose-strong:text-gray-900
             prose-ul:list-disc prose-ul:pl-6
             prose-ol:list-decimal prose-ol:pl-6

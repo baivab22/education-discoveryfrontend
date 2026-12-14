@@ -85,7 +85,7 @@ export default function ViewConsultancy({ isOpen, onClose, slug }) {
                                                 href={consultancy.website_url.startsWith('http') ? consultancy.website_url : `https://${consultancy.website_url}`}
                                                 target='_blank'
                                                 rel='noopener noreferrer'
-                                                className='text-[#387cae] hover:underline flex items-center gap-1.5 text-sm font-medium'
+                                                className='text-[#1E7167] hover:underline flex items-center gap-1.5 text-sm font-medium'
                                             >
                                                 <Globe className='w-4 h-4' />
                                                 Website
@@ -140,7 +140,7 @@ export default function ViewConsultancy({ isOpen, onClose, slug }) {
                                                 const contacts = typeof consultancy.contact === 'string' ? JSON.parse(consultancy.contact) : consultancy.contact || []
                                                 return contacts.filter(Boolean).map((c, i) => (
                                                     <p key={i} className='text-sm text-gray-700 font-medium flex items-center gap-2'>
-                                                        <span className='w-1.5 h-1.5 rounded-full bg-[#387cae]' />
+                                                        <span className='w-1.5 h-1.5 rounded-full bg-[#1E7167]' />
                                                         {c}
                                                     </p>
                                                 ))
@@ -175,7 +175,7 @@ export default function ViewConsultancy({ isOpen, onClose, slug }) {
                                         </h4>
                                         <div className='flex flex-wrap gap-2'>
                                             {consultancy.consultancyCourses?.map((course, i) => (
-                                                <span key={i} className='px-3 py-1.5 bg-blue-50/50 border border-blue-100 text-[#387cae] rounded-md text-xs font-bold'>
+                                                <span key={i} className='px-3 py-1.5 bg-blue-50/50 border border-blue-100 text-[#1E7167] rounded-md text-xs font-bold'>
                                                     {course.title}
                                                 </span>
                                             ))}

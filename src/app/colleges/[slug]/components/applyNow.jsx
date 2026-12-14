@@ -19,7 +19,7 @@ const ApplyNow = ({ college }) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
-        className='relative bg-gradient-to-br from-[#0A6FA7] via-[#0A6FA7] to-[#30AD8F] rounded-[2.5rem] shadow-[0_20px_50px_rgba(10,111,167,0.2)] overflow-hidden'
+        className='relative bg-gradient-to-br from-[#1E7167] via-[#1E7167] to-[#C45A2C] rounded-[2.5rem] shadow-[0_20px_50px_rgba(10,111,167,0.2)] overflow-hidden'
       >
         {/* Decorative background elements */}
         <div className='absolute top-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full -mr-48 -mt-48'></div>
@@ -56,7 +56,7 @@ const ApplyNow = ({ college }) => {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleApplyClick}
-                className='group bg-white text-[#0A6FA7] px-10 py-5 rounded-2xl font-bold text-base shadow-2xl hover:shadow-[0_20px_40px_rgba(255,255,255,0.3)] transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-center'
+                className='group bg-white text-[#1E7167] px-10 py-5 rounded-2xl font-bold text-base shadow-2xl hover:shadow-[0_20px_40px_rgba(255,255,255,0.3)] transition-all duration-300 flex items-center gap-3 min-w-[200px] justify-center'
               >
                 <span>Apply Now</span>
                 <FaArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />

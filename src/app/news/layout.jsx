@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Education News in Nepal – Updates, Notices & Alerts | MeroUni',
-    description: 'Stay updated with the latest education news in Nepal, including admissions, exams, scholarships, and notices. Get timely updates for students and academic planning.'
+  title: 'Education News and Notices in Nepal',
+  description:
+    'Read education news, notices and updates relevant to students in Nepal. Browse announcements about admissions, examinations, scholarships and academic opportunities.'
 }
 
 export default function NewsLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

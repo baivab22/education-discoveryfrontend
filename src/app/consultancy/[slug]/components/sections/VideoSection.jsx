@@ -30,7 +30,7 @@ const VideoSection = ({ consultancy }) => {
   return (
     <div className='max-w-4xl'>
       <h2 className='text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2'>
-        <Video className='w-5 h-5 text-[#30AD8F]' />
+        <Video className='w-5 h-5 text-[#C45A2C]' />
         Video
       </h2>
       <div className='w-full aspect-video rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)]'>

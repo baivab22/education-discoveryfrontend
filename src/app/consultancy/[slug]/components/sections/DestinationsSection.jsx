@@ -25,7 +25,7 @@ const DestinationsSection = ({ consultancy }) => {
   return (
     <div className='max-w-4xl'>
       <h2 className='text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2'>
-        <Globe className='w-5 h-5 text-[#30AD8F]' />
+        <Globe className='w-5 h-5 text-[#C45A2C]' />
         Destinations
       </h2>
       <div className='flex flex-wrap gap-2'>

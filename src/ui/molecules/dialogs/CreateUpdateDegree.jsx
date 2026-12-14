@@ -347,7 +347,7 @@ export default function CreateUpdateDegree({
               <div className='lg:col-span-4 space-y-8'>
                 <section className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4'>
                   <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                    <Plus size={18} className='text-[#387cae]' />
+                    <Plus size={18} className='text-[#1E7167]' />
                     Media
                   </h3>
                   <div className='space-y-2'>
@@ -370,7 +370,7 @@ export default function CreateUpdateDegree({
 
                 <section className='bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4'>
                   <h3 className='text-base font-semibold text-slate-800 border-b pb-2 flex items-center gap-2'>
-                    <FileText size={18} className='text-[#387cae]' />
+                    <FileText size={18} className='text-[#1E7167]' />
                     SEO Settings
                   </h3>
                   <div className='space-y-4'>
@@ -433,7 +433,7 @@ export default function CreateUpdateDegree({
               type='button'
               disabled={submitting || submittingDraft}
               onClick={() => handleSubmit(onSubmit)()}
-              className='bg-[#387cae] hover:bg-[#2d658d] text-white gap-2'
+              className='bg-[#1E7167] hover:bg-[#2A8C80] text-white gap-2'
             >
               {submitting ? (
                 <>

@@ -66,7 +66,7 @@ const AdmissionViewModal = ({ isOpen, onClose, admission }) => {
                                     href={admission.pdf_file}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 text-sm font-medium text-[#387cae] hover:underline"
+                                    className="inline-flex items-center gap-2 text-sm font-medium text-[#1E7167] hover:underline"
                                 >
                                     View PDF
                                 </a>

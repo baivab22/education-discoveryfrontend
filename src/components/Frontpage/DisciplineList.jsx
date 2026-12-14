@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { BookOpen } from 'lucide-react'
-import { THEME_BLUE } from '@/constants/constants'
+import { ArrowUpRight, BookOpen } from 'lucide-react'
+import SectionHeading from '@/ui/molecules/SectionHeading'
 
 const DisciplineList = async () => {
   let disciplines = []
 
   try {
-    const response = await fetch(`${process.env.baseUrl}/discipline?limit=7`, {
+    const response = await fetch(`${process.env.baseUrl}/discipline?limit=8`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json'
@@ -24,134 +24,76 @@ const DisciplineList = async () => {
   }
 
   return (
-    <div className='py-8 md:py-10 bg-white'>
-      <div className='mb-6'>
-        <h2 className='text-lg md:text-xl font-bold text-gray-900'>
-          Disciplines
-        </h2>
-      </div>
+    <div>
+      <SectionHeading
+        eyebrow='Fields of study'
+        title='Or start with a subject you love.'
+        description='Explore study areas and follow them through to related degrees, colleges, and career paths.'
+        href='/disciplines'
+        linkLabel='All disciplines'
+      />
 
-      <div className='grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6'>
-        {disciplines.length > 0 ? (
-          disciplines.map((item) => (
-            <Link
-              key={item.id}
-              href={`/disciplines/${item.slug}`}
-              className='group cursor-pointer bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-sm transition-all duration-300'
-            >
-              <div className='relative aspect-[16/10] overflow-hidden bg-gray-100'>
-                {item.featured_image ? (
-                  <Image
-                    src={item.featured_image}
-                    alt={item.title || 'Discipline'}
-                    fill
-                    sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
-                    className='object-cover transition-transform duration-500 group-hover:scale-110'
-                  />
-                ) : (
-                  <div className='w-full h-full flex items-center justify-center text-gray-300'>
-                    <BookOpen className='w-10 h-10 md:w-12 md:h-12' />
-                  </div>
-                )}
-                <div className='absolute inset-0 bg-black/40 group-hover:opacity-20 transition-opacity duration-300'></div>
+      {disciplines.length > 0 ? (
+        <div className='overflow-hidden rounded-[1.5rem] border border-line bg-card shadow-card'>
+          <div className='grid sm:grid-cols-2'>
+            {disciplines.map((item, index) => (
+              <Link
+                key={item.id}
+                href={`/disciplines/${item.slug}`}
+                className={`group relative flex items-center gap-4 border-line p-4 transition-colors hover:bg-sand/60 sm:p-5 ${
+                  index < disciplines.length - 1 ? 'border-b' : ''
+                } ${index % 2 === 0 ? 'sm:border-r' : ''}`}
+              >
+                <span className='relative block h-[70px] w-[70px] shrink-0 overflow-hidden rounded-2xl bg-sand'>
+                  {item.featured_image ? (
+                    <Image
+                      src={item.featured_image}
+                      alt={item.title || 'Discipline'}
+                      fill
+                      sizes='70px'
+                      className='object-cover transition-transform duration-500 group-hover:scale-105'
+                    />
+                  ) : (
+                    <span className='flex h-full w-full items-center justify-center text-brand/40'>
+                      <BookOpen className='h-6 w-6' aria-hidden />
+                    </span>
+                  )}
+                </span>
 
-                <div className='absolute bottom-4 left-4 right-4'>
-                  <h3 className='text-sm md:text-base font-bold text-white leading-tight'>
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-
-              <div className='p-3 md:p-4'>
-                <p className='text-sm text-gray-500 line-clamp-2'>
-                  {item.description || `${item.title} discipline`}
-                </p>
-                <div className='mt-4 pt-3 border-t border-gray-50 flex items-center justify-between'>
-                  <span
-                    className='text-xs font-semibold'
-                    style={{ color: THEME_BLUE }}
-                  >
-                    View Degrees
+                <span className='min-w-0 flex-1'>
+                  <span className='flex items-center gap-2'>
+                    <span className='text-[10.5px] font-bold tabular-nums text-muted-foreground/60'>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className='h-px flex-1 bg-line' aria-hidden />
                   </span>
-                  <div className='w-6 h-6 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#387cae] transition-colors'>
-                    <svg
-                      className='w-3 h-3 text-gray-400 group-hover:text-white'
-                      fill='none'
-                      stroke='currentColor'
-                      viewBox='0 0 24 24'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth='2'
-                        d='M9 5l7 7-7 7'
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))
-        ) : (
-          <div className='col-span-full py-12 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-200'>
-            <BookOpen className='w-12 h-12 text-gray-300 mx-auto mb-3' />
-            <p className='text-gray-500 font-medium'>
-              No disciplines found available yet.
-            </p>
-          </div>
-        )}
-        {disciplines.length > 0 && (
-          <Link
-            href='/disciplines'
-            className='group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl relative min-h-[180px] justify-center items-center text-center p-4 md:p-6 cursor-pointer'
-            style={{
-              background:
-                'linear-gradient(135deg, #0A6FA7 0%, #0e4f7a 60%, #31AD8F 100%)'
-            }}
-          >
-            {/* Decorative blobs */}
-            <div className='absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10 pointer-events-none' />
-            <div className='absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-white/10 pointer-events-none' />
-            {/* Dot grid overlay */}
-            <div
-              className='absolute inset-0 opacity-5 pointer-events-none'
-              style={{
-                backgroundImage:
-                  'radial-gradient(circle, #fff 1px, transparent 1px)',
-                backgroundSize: '18px 18px'
-              }}
-            />
+                  <span className='mt-1.5 block truncate font-display text-[18px] font-semibold leading-tight text-ink transition-colors group-hover:text-brand'>
+                    {item.title}
+                  </span>
+                  <span className='mt-1 block line-clamp-1 text-[12.5px] leading-5 text-muted-foreground'>
+                    {item.description ||
+                      `Explore ${item.title} degrees and colleges`}
+                  </span>
+                </span>
 
-            <div className='relative z-10 flex flex-col items-center gap-3'>
-              <div className='w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300'>
-                <BookOpen className='w-4 h-4 md:w-5 md:h-5 text-white' />
-              </div>
-              <h2 className='text-white text-base font-bold leading-snug'>
-                Explore All Disciplines
-              </h2>
-              <p className='text-white/75 text-xs leading-relaxed'>
-                Browse every field &amp; academic program
-              </p>
-              <div className='mt-1 flex items-center gap-1 text-white/90 text-xs font-semibold group-hover:gap-2 transition-all duration-300'>
-                <span>View all</span>
-                <svg
-                  className='w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2.5'
-                    d='M9 5l7 7-7 7'
-                  />
-                </svg>
-              </div>
-            </div>
-          </Link>
-        )}
-      </div>
+                <span className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-background text-muted-foreground transition-all group-hover:border-brand group-hover:bg-brand group-hover:text-primary-foreground'>
+                  <ArrowUpRight className='h-4 w-4' aria-hidden />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className='rounded-[1.5rem] border border-dashed border-line bg-card px-6 py-14 text-center'>
+          <BookOpen className='mx-auto mb-3 h-8 w-8 text-muted-foreground/40' />
+          <p className='font-display text-xl font-semibold text-ink'>
+            Disciplines are being added
+          </p>
+          <p className='mt-2 text-[14px] text-muted-foreground'>
+            Check back soon or browse every degree in the meantime.
+          </p>
+        </div>
+      )}
     </div>
   )
 }

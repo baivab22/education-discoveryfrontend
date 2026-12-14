@@ -2,14 +2,14 @@
 
 const UniversityShimmer = () => {
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm h-full animate-pulse'>
-      <div className='aspect-[16/10] bg-gray-200' />
-      <div className='p-6 flex flex-col gap-4'>
-        <div className='h-6 bg-gray-200 rounded w-3/4' />
-        <div className='h-4 bg-gray-200 rounded w-1/2' />
-        <div className='mt-4 pt-4 border-t border-gray-100 flex gap-3'>
-          <div className='h-8 bg-gray-200 rounded flex-1' />
-          <div className='h-8 bg-gray-200 rounded flex-1' />
+    <div className='flex h-full animate-pulse flex-col overflow-hidden border border-line bg-card'>
+      <div className='aspect-[16/10] bg-sand' />
+      <div className='flex flex-col gap-4 p-5'>
+        <div className='h-5 w-3/4 bg-sand' />
+        <div className='h-3 w-1/2 bg-sand' />
+        <div className='mt-4 flex gap-3 border-t border-line pt-4'>
+          <div className='h-9 flex-1 bg-sand' />
+          <div className='h-9 flex-1 bg-sand' />
         </div>
       </div>
     </div>

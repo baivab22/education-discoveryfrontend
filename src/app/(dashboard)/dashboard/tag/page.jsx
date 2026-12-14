@@ -242,11 +242,11 @@ export default function TagForm() {
   return (
     <>
       <div className='w-full'>
-        <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+        <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
           <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
             <div className='flex items-center gap-3'>
-              <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                <TagIcon size={17} className='text-[#387cae]' strokeWidth={2} />
+              <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                <TagIcon size={17} className='text-[#1E7167]' strokeWidth={2} />
               </div>
               <div>
                 <p className='text-sm font-bold text-gray-800'>Tags</p>
@@ -273,7 +273,7 @@ export default function TagForm() {
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
                   placeholder='Search tags…'
-                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                 />
               </div>
               <Button
@@ -283,7 +283,7 @@ export default function TagForm() {
                   setEditingId(null)
                   reset()
                 }}
-                className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+                className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
               >
                 <Plus size={15} />
                 Add Tag
@@ -303,15 +303,15 @@ export default function TagForm() {
                 {tags.map((tag) => (
                   <div
                     key={tag.id}
-                    className='group flex items-center gap-2 bg-white border border-gray-200 hover:border-[#387cae]/50 hover:bg-[#387cae]/5 px-4 py-2 rounded-md transition-all duration-200 shadow-sm hover:shadow-md'
+                    className='group flex items-center gap-2 bg-white border border-gray-200 hover:border-[#1E7167]/50 hover:bg-[#1E7167]/5 px-4 py-2 rounded-md transition-all duration-200 shadow-sm hover:shadow-md'
                   >
-                    <span className='text-sm font-semibold text-gray-700 group-hover:text-[#387cae]'>
+                    <span className='text-sm font-semibold text-gray-700 group-hover:text-[#1E7167]'>
                       {tag.title}
                     </span>
-                    <div className='flex items-center gap-1 ml-2 pl-2 border-l border-gray-100 group-hover:border-[#387cae]/20 transition-colors'>
+                    <div className='flex items-center gap-1 ml-2 pl-2 border-l border-gray-100 group-hover:border-[#1E7167]/20 transition-colors'>
                       <button
                         onClick={() => handleEdit(tag)}
-                        className='p-1.5 text-[#387cae] hover:bg-[#387cae]/10 rounded-md transition-colors'
+                        className='p-1.5 text-[#1E7167] hover:bg-[#1E7167]/10 rounded-md transition-colors'
                         title='Edit Tag'
                       >
                         <Edit2 className='w-3.5 h-3.5' />
@@ -341,7 +341,7 @@ export default function TagForm() {
                           setEditingId(null)
                           reset()
                         }}
-                        className='mt-4 bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 text-sm'
+                        className='mt-4 bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 text-sm'
                       >
                         <Plus size={15} /> Add First Tag
                       </Button>
@@ -366,7 +366,7 @@ export default function TagForm() {
                       Previous
                     </button>
                     <div className='flex items-center px-4 bg-gray-50 rounded-md border border-gray-200'>
-                      <span className='text-sm font-semibold text-[#387cae]'>
+                      <span className='text-sm font-semibold text-[#1E7167]'>
                         {pagination.currentPage}
                       </span>
                       <span className='text-sm text-gray-400 mx-1'>/</span>

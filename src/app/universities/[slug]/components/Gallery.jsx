@@ -8,13 +8,13 @@ const ImageGallery = ({ images, title = 'Campus Gallery', universityName }) => {
 
   return (
     <section className='w-full mb-14 max-md:mb-7'>
-      <div className='relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#30AD8F]/5 to-white border border-[#30AD8F]/10 p-10 max-md:p-6 px-[75px] max-md:px-[30px]'>
+      <div className='relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#C45A2C]/5 to-white border border-[#C45A2C]/10 p-10 max-md:p-6 px-[75px] max-md:px-[30px]'>
         <div className='flex items-center justify-between mb-8'>
           <h2 className='font-bold text-lg md:text-xl text-gray-900'>
             {title}
           </h2>
 
-          <span className='text-sm font-medium bg-[#30AD8F]/20 text-[#30AD8F] px-4 py-1.5 rounded-full border border-[#30AD8F]/20 shadow-sm'>
+          <span className='text-sm font-medium bg-[#C45A2C]/20 text-[#C45A2C] px-4 py-1.5 rounded-full border border-[#C45A2C]/20 shadow-sm'>
             {images.length} Photo{images.length > 1 && 's'}
           </span>
         </div>

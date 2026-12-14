@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F7F2E6"/>
+  <g opacity="0.5" stroke="#E0D8C6" stroke-width="1">
+    <path d="M0 105H1200M0 210H1200M0 315H1200M0 420H1200M0 525H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect x="28" y="28" width="1144" height="574" stroke="#11241C" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- mark -->
+  <rect x="96" y="196" width="168" height="168" rx="38" fill="#12513E"/>
+  <path d="M180 232L248 264L180 296L112 264L180 232Z" fill="#F8F3E8"/>
+  <path d="M145 274V304C145 304 160 316 180 316C200 316 215 304 215 304V274" stroke="#F8F3E8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M248 264V296" stroke="#E3A02E" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="248" cy="306" r="9" fill="#E3A02E"/>
+
+  <text x="304" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="82" letter-spacing="-2" fill="#11241C">College<tspan font-weight="700" fill="#12513E">Khoj</tspan></text>
+
+  <text x="100" y="420" font-family="Georgia, 'Times New Roman', serif" font-size="36" letter-spacing="-0.5" fill="#11241C">Find the college that fits the life you want.</text>
+  <text x="100" y="472" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#4C5B53">Search, compare and choose colleges, degrees and scholarships across Nepal.</text>
+
+  <rect x="100" y="516" width="56" height="4" fill="#B5532F"/>
+  <text x="100" y="556" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="#B5532F">NEPAL'S EDUCATION DIRECTORY</text>
+
+</svg>

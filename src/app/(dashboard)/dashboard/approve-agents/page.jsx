@@ -200,10 +200,10 @@ export default function ApproveAgentsPage() {
 
   return (
     <div className='w-full'>
-      <div className='sticky top-0 z-30 bg-[#F7F8FA] py-3 mb-3'>
+      <div className='sticky top-0 z-30 bg-[#F3F7F6] py-3 mb-3'>
         <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex items-center gap-3'>
-          <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-            <UserCheck size={17} className='text-[#387cae]' />
+          <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+            <UserCheck size={17} className='text-[#1E7167]' />
           </div>
           <div>
             <p className='text-sm font-bold text-gray-800'>Pending Agent Requests</p>

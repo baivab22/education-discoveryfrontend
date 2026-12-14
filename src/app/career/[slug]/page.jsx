@@ -9,14 +9,14 @@ export async function generateMetadata({ params }) {
         const careerData = await getCareer(slug)
         const career = careerData.item
 
-        if (!career) return { title: 'Career | MeroUni' }
+        if (!career) return { title: 'Career' }
 
         const title = career.title
         const description = stripHtml(career.description || '').substring(0, 160)
         const ogImage = career.featuredImage
 
         return {
-            title: `${title} | MeroUni`,
+            title: `${title}`,
             description: description,
             openGraph: {
                 title: title,
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/career/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'article',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Career | MeroUni' }
+        return { title: 'Career' }
     }
 }
 

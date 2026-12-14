@@ -10,9 +10,9 @@ const Hero = ({ blog }) => {
       <div className='mb-8'>
         <Link
           href='/blogs'
-          className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#0A6FA7] transition-all'
+          className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#1E7167] transition-all'
         >
-          <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#0A6FA7] group-hover:text-white transition-all'>
+          <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#1E7167] group-hover:text-white transition-all'>
             <FaArrowLeft className='w-3 h-3' />
           </div>
           <span>Back to Blogs</span>
@@ -47,7 +47,7 @@ const Hero = ({ blog }) => {
               {blog?.newsAuthor?.lastName}
             </span>
             <span className='text-[11px] md:text-xs text-gray-500 uppercase tracking-wider font-semibold'>
-              Published by MeroUni Team
+              Published by CollegeKhoj Team
             </span>
           </div>
         </div>

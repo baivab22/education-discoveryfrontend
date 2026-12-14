@@ -86,7 +86,7 @@ const ViewReferableCollegesModal = ({ isOpen, onClose, onRemoveSuccess }) => {
         <div className='flex-1 overflow-y-auto p-6'>
           {loading ? (
             <div className='flex flex-col items-center justify-center py-12 gap-3 text-gray-500'>
-              <Loader2 className='w-8 h-8 animate-spin text-[#387cae]' />
+              <Loader2 className='w-8 h-8 animate-spin text-[#1E7167]' />
               <p>Fetching referable colleges...</p>
             </div>
           ) : colleges.length > 0 ? (
@@ -109,7 +109,7 @@ const ViewReferableCollegesModal = ({ isOpen, onClose, onRemoveSuccess }) => {
                       </div>
                     )}
                     <div>
-                      <h4 className='font-semibold text-gray-900 group-hover:text-[#387cae] transition-colors'>
+                      <h4 className='font-semibold text-gray-900 group-hover:text-[#1E7167] transition-colors'>
                         {college.name}
                       </h4>
                       <p className='text-xs text-gray-500'>

@@ -4,8 +4,9 @@ import Header from '../../components/Frontpage/Header'
 import VacanciesContent from './components/VacanciesContent'
 
 export const metadata = {
-  title: 'Job Vacancies & Career Opportunities in Nepal – MeroUni Careers',
-  description: 'Discover current job openings and career opportunities at MeroUni and in the education sector in Nepal. Browse vacancies, apply now, and grow your professional journey.'
+  title: 'Jobs and Vacancies in Nepal: Education Careers',
+  description:
+    'Browse job vacancies and career opportunities in Nepal’s education sector. Search openings by role or organization and review the responsibilities and application details in each listing.'
 }
 
 export default function VacanciesPage() {

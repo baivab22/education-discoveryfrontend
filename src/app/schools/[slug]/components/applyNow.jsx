@@ -13,7 +13,7 @@ const ApplyNow = ({ college }) => {
 
   return (
     <div className='relative w-full mb-10 px-4 sm:px-8 md:px-12 lg:px-24 overflow-hidden'>
-      <div className='relative bg-gradient-to-br from-[#0870A8] via-[#0A6FA7] to-[#30AD8F] rounded-2xl shadow-2xl overflow-hidden'>
+      <div className='relative bg-gradient-to-br from-[#1E7167] via-[#1E7167] to-[#C45A2C] rounded-2xl shadow-2xl overflow-hidden'>
         {/* Decorative background elements */}
         <div className='absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-32 -mt-32'></div>
         <div className='absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-24 -mb-24'></div>
@@ -40,7 +40,7 @@ const ApplyNow = ({ college }) => {
             {college?.slug && (
               <button
                 onClick={handleApplyClick}
-                className='group bg-white text-[#0870A8] px-6 md:px-8 py-3 md:py-4 rounded-md font-medium text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2 min-w-[160px] justify-center'
+                className='group bg-white text-[#1E7167] px-6 md:px-8 py-3 md:py-4 rounded-md font-medium text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2 min-w-[160px] justify-center'
               >
                 <span>Apply Now</span>
                 <FaArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />

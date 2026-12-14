@@ -374,7 +374,7 @@ export default function BoardDashboard() {
     // --- RENDER ---
 
     return (
-        <div className="flex flex-col h-[calc(100vh-100px)] font-sans text-gray-800 overflow-hidden bg-gradient-to-br from-[#f0f4f8] to-[#e8eef5]">
+        <div className="flex flex-col h-[calc(100vh-100px)] font-sans text-gray-800 overflow-hidden bg-gradient-to-br from-[#F1F6F5] to-[#EDF5F3]">
             
             {/* Breadcrumb */}
             <div className="flex items-center justify-between px-6 py-4">
@@ -402,11 +402,11 @@ export default function BoardDashboard() {
             <div className="flex-1 flex gap-4 px-6 pb-6 overflow-hidden">
                 
                 {/* Column 1: Boards */}
-                <div className="flex-1 flex flex-col min-w-[300px] bg-[#f8fafc] rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div className="flex-1 flex flex-col min-w-[300px] bg-[#F8FAFA] rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                     <div className="p-4 border-b border-gray-100">
                         <div className="flex items-center justify-between mb-1">
-                            <h3 className="text-[#387cae] font-extrabold text-sm uppercase tracking-wider">Boards</h3>
-                            <span className="px-2 py-0.5 rounded-full bg-[#387cae]/10 text-[#387cae] text-[10px] font-bold">{boards.length}</span>
+                            <h3 className="text-[#1E7167] font-extrabold text-sm uppercase tracking-wider">Boards</h3>
+                            <span className="px-2 py-0.5 rounded-full bg-[#1E7167]/10 text-[#1E7167] text-[10px] font-bold">{boards.length}</span>
                         </div>
                     </div>
 
@@ -427,7 +427,7 @@ export default function BoardDashboard() {
                                     onClick={handleBoardClick}
                                     onEdit={(i) => setEditingInlineId(i.id)}
                                     onDelete={(id) => confirmDelete(id, 'Board')}
-                                    accentColor="#387cae"
+                                    accentColor="#1E7167"
                                 />
                             ))
                         )}
@@ -462,7 +462,7 @@ export default function BoardDashboard() {
                 </div>
 
                 {/* Column 2: Streams */}
-                <div className={`flex-1 flex flex-col min-w-[300px] bg-[#f8fafc] rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-300 ${!selectedBoard ? 'opacity-50 pointer-events-none translate-x-4' : 'opacity-100'}`}>
+                <div className={`flex-1 flex flex-col min-w-[300px] bg-[#F8FAFA] rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-300 ${!selectedBoard ? 'opacity-50 pointer-events-none translate-x-4' : 'opacity-100'}`}>
                     <div className="p-4 border-b border-gray-100 bg-white/50">
                         <div className="flex items-center justify-between mb-1">
                             <h3 className="text-violet-600 font-extrabold text-sm uppercase tracking-wider">Streams</h3>

@@ -34,7 +34,7 @@ const AddressContactCard = ({ university }) => {
           {hasAddress && (
             <div className='shadow-[0px_0px_10px_2px_rgba(0,0,0,0.2)] rounded-md p-6'>
               <div className='flex items-center gap-2 mb-4'>
-                <MdLocationOn className='text-[#30AD8F]' size={22} />
+                <MdLocationOn className='text-[#C45A2C]' size={22} />
                 <h3 className='font-semibold text-base md:text-lg text-gray-800'>
                   Address
                 </h3>
@@ -43,14 +43,14 @@ const AddressContactCard = ({ university }) => {
               <div className='space-y-3 text-sm md:text-base text-gray-700'>
                 {university?.street && (
                   <div className='flex gap-2 items-start'>
-                    <HiOutlineOfficeBuilding className='mt-0.5 text-[#30AD8F]' />
+                    <HiOutlineOfficeBuilding className='mt-0.5 text-[#C45A2C]' />
                     <span>{university.street}</span>
                   </div>
                 )}
 
                 {(university?.city || university?.state) && (
                   <div className='flex gap-2 items-start'>
-                    <FaCity className='mt-0.5 text-[#30AD8F]' />
+                    <FaCity className='mt-0.5 text-[#C45A2C]' />
                     <span>
                       {[university.city, university.state]
                         .filter(Boolean)
@@ -61,7 +61,7 @@ const AddressContactCard = ({ university }) => {
 
                 {(university?.country || university?.postal_code) && (
                   <div className='flex gap-2 items-start'>
-                    <MdPublic className='mt-0.5 text-[#30AD8F]' />
+                    <MdPublic className='mt-0.5 text-[#C45A2C]' />
                     <span>
                       {[university.country, university.postal_code]
                         .filter(Boolean)
@@ -77,7 +77,7 @@ const AddressContactCard = ({ university }) => {
           {hasContact && (
             <div className='shadow-[0px_0px_10px_2px_rgba(0,0,0,0.2)] rounded-md p-6'>
               <div className='flex items-center gap-2 mb-4'>
-                <FaPhoneSquareAlt className='text-[#30AD8F]' size={18} />
+                <FaPhoneSquareAlt className='text-[#C45A2C]' size={18} />
                 <h3 className='font-semibold text-base md:text-lg text-gray-800'>
                   Contact
                 </h3>
@@ -86,7 +86,7 @@ const AddressContactCard = ({ university }) => {
               <div className='space-y-3 text-sm md:text-base text-gray-700'>
                 {university?.contact?.phone_number && (
                   <div className='flex gap-2 items-center'>
-                    <FaPhoneAlt className='text-[#30AD8F]' />
+                    <FaPhoneAlt className='text-[#C45A2C]' />
                     <a
                       href={`tel:${university.contact.phone_number}`}
                       className='hover:underline'
@@ -98,7 +98,7 @@ const AddressContactCard = ({ university }) => {
 
                 {university?.contact?.email && (
                   <div className='flex gap-2 items-center'>
-                    <MdEmail className='text-[#30AD8F]' />
+                    <MdEmail className='text-[#C45A2C]' />
                     <a
                       href={`mailto:${university.contact.email}`}
                       className='hover:underline break-all'
@@ -110,21 +110,21 @@ const AddressContactCard = ({ university }) => {
 
                 {university?.contact?.faxes && (
                   <div className='flex gap-2 items-center'>
-                    <BsMailbox className='text-[#30AD8F]' />
+                    <BsMailbox className='text-[#C45A2C]' />
                     <span>Fax: {university.contact.faxes}</span>
                   </div>
                 )}
 
                 {university?.contact?.poboxes && (
                   <div className='flex gap-2 items-center'>
-                    <BsMailbox className='text-[#30AD8F]' />
+                    <BsMailbox className='text-[#C45A2C]' />
                     <span>P.O. Box: {university.contact.poboxes}</span>
                   </div>
                 )}
 
                 {university?.contact?.website_url && (
                   <div className='flex gap-2 items-center'>
-                    <MdPublic className='text-[#30AD8F]' />
+                    <MdPublic className='text-[#C45A2C]' />
                     <a
                       href={
                         /^https?:\/\//i.test(university.contact.website_url)

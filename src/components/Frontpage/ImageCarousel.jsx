@@ -119,7 +119,7 @@ const ImageCarousel = () => {
                     <Link href={`/colleges/${college.slug}`}>
                       <button
                         type='button'
-                        className='text-white py-2 px-4 rounded-md shadow-lg hover:bg-[#30AD8F] transition-all duration-200'
+                        className='text-white py-2 px-4 rounded-md shadow-lg hover:bg-[#C45A2C] transition-all duration-200'
                       >
                         View More
                       </button>

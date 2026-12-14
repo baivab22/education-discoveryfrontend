@@ -1,17 +1,22 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { ArrowUpRight, GraduationCap } from 'lucide-react'
+import SectionHeading from '@/ui/molecules/SectionHeading'
 
 const FeaturedDegree = async () => {
   let degrees = []
 
   try {
-    const response = await fetch(`${process.env.baseUrl}/degree?page=1&limit=7`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      next: { revalidate: 3600 }
-    })
+    const response = await fetch(
+      `${process.env.baseUrl}/degree?page=1&limit=7`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        next: { revalidate: 3600 }
+      }
+    )
 
     if (response.ok) {
       const data = await response.json()
@@ -21,79 +26,122 @@ const FeaturedDegree = async () => {
     console.error('Error fetching degrees:', error)
   }
 
+  const [featured, ...rest] = degrees
+
   return (
-    <div className='py-8 md:py-10 bg-white'>
-      <div className='mb-6'>
-        <h2 className='text-lg md:text-xl font-bold text-gray-900'>
-          Degrees
-        </h2>
-      </div>
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5'>
-        {degrees?.map((item) => (
-          <Link
-            key={item.id}
-            href={`/degree/${encodeURIComponent(item.slug || '')}`}
-            className='group block bg-white rounded-md shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md'
-          >
-            <div className='aspect-[16/10] w-full overflow-hidden bg-gray-100 relative'>
-              {item.featured_image ? (
+    <div>
+      <SectionHeading
+        eyebrow='Popular degrees'
+        title='Programs students ask about most.'
+        description='Browse the degrees shaping careers in Nepal — then compare colleges, fees, and eligibility in one place.'
+        href='/degree'
+        linkLabel='All degrees'
+      />
+
+      {degrees.length === 0 ? (
+        <div className='rounded-[1.5rem] border border-dashed border-line bg-card px-6 py-14 text-center'>
+          <GraduationCap className='mx-auto h-8 w-8 text-muted-foreground/40' />
+          <p className='mt-3 font-display text-xl font-semibold text-ink'>
+            Degrees are being added
+          </p>
+          <p className='mt-2 text-sm text-muted-foreground'>
+            Check back soon or browse every program in the meantime.
+          </p>
+        </div>
+      ) : (
+        <div className='grid gap-4 lg:grid-cols-12'>
+          {featured && (
+            <Link
+              href={`/degree/${encodeURIComponent(featured.slug || '')}`}
+              className='group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[1.5rem] border border-line bg-sand p-6 shadow-card transition-all duration-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:col-span-5 lg:min-h-[420px]'
+            >
+              {featured.featured_image ? (
                 <Image
-                  src={item.featured_image}
-                  alt={item.title || 'Degree'}
+                  src={featured.featured_image}
+                  alt={featured.title || 'Degree'}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
-                  className='object-cover transition-transform duration-500 group-hover:scale-110'
+                  sizes='(max-width: 1024px) 100vw, 40vw'
+                  className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
                 />
               ) : (
-                <div className='w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0A6FA7]/10 to-[#31AD8F]/10 text-[#0A6FA7] text-4xl font-bold'>
-                  {item.short_name?.charAt(0) ||
-                    item.title?.charAt(0) ||
-                    'D'}
-                </div>
+                <div className='absolute inset-0 bg-brand-sheen' />
               )}
-            </div>
-            <div className='p-3 md:p-4 h-[100px] flex flex-col justify-between'>
-              <div>
-                <h2 className='text-xs md:text-sm font-bold text-gray-800 line-clamp-2 leading-tight group-hover:text-[#0A6FA7] transition-colors'>
-                  {item.title}
-                </h2>
-                {item.short_name && (
-                  <p className='text-xs text-gray-500 mt-1.5 font-medium'>
-                    {item.short_name}
-                  </p>
-                )}
-              </div>
-            </div>
-          </Link>
-        ))}
-        <Link
-          href='/degree'
-          className='group flex flex-col rounded-md overflow-hidden transition-all duration-300 hover:shadow-xl relative min-h-[180px] justify-center items-center text-center p-4 md:p-6 cursor-pointer'
-          style={{ background: 'linear-gradient(135deg, #0A6FA7 0%, #0e4f7a 60%, #31AD8F 100%)' }}
-        >
-          {/* Decorative blobs */}
-          <div className='absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10 pointer-events-none' />
-          <div className='absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-white/10 pointer-events-none' />
-          {/* Grid pattern overlay */}
-          <div className='absolute inset-0 opacity-5 pointer-events-none' style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
+              <div className='absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent' />
 
-          <div className='relative z-10 flex flex-col items-center gap-3'>
-            <div className='w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300'>
-              <svg className='w-5 h-5 text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' />
-              </svg>
-            </div>
-            <h2 className='text-white text-base font-bold leading-snug'>Explore All Degrees</h2>
-            <p className='text-white/75 text-xs leading-relaxed'>Browse every program &amp; career path</p>
-            <div className='mt-1 flex items-center gap-1 text-white/90 text-xs font-semibold group-hover:gap-2 transition-all duration-300'>
-              <span>View all</span>
-              <svg className='w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2.5' d='M9 5l7 7-7 7' />
-              </svg>
-            </div>
+              <span className='absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur'>
+                <GraduationCap className='h-3.5 w-3.5' aria-hidden />
+                Featured degree
+              </span>
+
+              <div className='relative'>
+                <p className='text-[11px] font-bold uppercase tracking-[0.14em] text-marigold'>
+                  {featured.short_name || 'Program'}
+                </p>
+                <h3 className='mt-2 max-w-[22ch] font-display text-[clamp(1.6rem,2.6vw,2.3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-white'>
+                  {featured.title}
+                </h3>
+                <div className='mt-5 flex items-center justify-between gap-4'>
+                  <span className='text-[13px] font-medium text-white/75'>
+                    Compare colleges and eligibility
+                  </span>
+                  <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
+                    <ArrowUpRight className='h-5 w-5' aria-hidden />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+
+          <div className='grid gap-4 sm:grid-cols-2 lg:col-span-7'>
+            {rest.map((item, index) => (
+              <Link
+                key={item.id}
+                href={`/degree/${encodeURIComponent(item.slug || '')}`}
+                className='group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+              >
+                <div className='flex items-start justify-between gap-3'>
+                  <span className='inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sand font-display text-[13px] font-bold text-brand'>
+                    {String(index + 2).padStart(2, '0')}
+                  </span>
+                  <ArrowUpRight
+                    className='h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand'
+                    aria-hidden
+                  />
+                </div>
+
+                <div className='mt-6'>
+                  <p className='text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted-foreground'>
+                    {item.short_name || 'Degree'}
+                  </p>
+                  <h3 className='mt-1.5 line-clamp-2 font-display text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-ink transition-colors group-hover:text-brand'>
+                    {item.title}
+                  </h3>
+                  <p className='mt-2 text-[12.5px] font-medium text-muted-foreground'>
+                    View program
+                  </p>
+                </div>
+              </Link>
+            ))}
+
+            <Link
+              href='/degree'
+              className='group flex items-center justify-between gap-4 rounded-[1.5rem] border border-brand/20 bg-brand/5 p-5 transition-colors hover:bg-brand/10 sm:col-span-2'
+            >
+              <div>
+                <p className='font-display text-lg font-semibold text-ink'>
+                  Looking for something else?
+                </p>
+                <p className='mt-1 text-[13px] text-muted-foreground'>
+                  Browse every degree offered across Nepal.
+                </p>
+              </div>
+              <span className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'>
+                <ArrowUpRight className='h-5 w-5' aria-hidden />
+              </span>
+            </Link>
           </div>
-        </Link>
-      </div>
+        </div>
+      )}
     </div>
   )
 }

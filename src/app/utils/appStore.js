@@ -1,7 +1,20 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { persistStore, persistReducer } from 'redux-persist'
-import storage from 'redux-persist/lib/storage' // defaults to localStorage for web
 import userReducer from './userSlice'
+
+// Redux Persist evaluates this module during server rendering too. Keep server
+// reads inert and use localStorage only in the browser to avoid SSR warnings.
+const storage = {
+  getItem: async (key) =>
+    typeof window === 'undefined' ? null : window.localStorage.getItem(key),
+  setItem: async (key, value) => {
+    if (typeof window !== 'undefined') window.localStorage.setItem(key, value)
+    return value
+  },
+  removeItem: async (key) => {
+    if (typeof window !== 'undefined') window.localStorage.removeItem(key)
+  }
+}
 
 // Persist configuration
 const persistConfig = {

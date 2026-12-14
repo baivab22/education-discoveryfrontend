@@ -42,17 +42,17 @@ export function ThemeSelect({
         type='button'
         onClick={() => setIsOpen((p) => !p)}
         className={cn(
-          'flex items-center gap-2 rounded-xl border-2 border-[#0A6FA7]/20 bg-white text-[#0A6FA7] font-bold transition-all shadow-sm hover:shadow-md hover:border-[#0A6FA7]/40 active:scale-[0.98]',
+          'flex items-center gap-2 rounded-xl border-2 border-[#1E7167]/20 bg-white text-[#1E7167] font-bold transition-all shadow-sm hover:shadow-md hover:border-[#1E7167]/40 active:scale-[0.98]',
           compact
             ? 'w-full justify-between px-3 py-1.5 text-xs'
             : 'h-[42px] px-3 sm:px-4 text-xs',
-          isOpen && 'border-[#0A6FA7] ring-2 ring-[#0A6FA7]/10',
+          isOpen && 'border-[#1E7167] ring-2 ring-[#1E7167]/10',
           triggerClassName
         )}
       >
         <span className='flex items-center gap-2 min-w-0'>
           {Icon && <Icon className='w-4 h-4 flex-shrink-0' />}
-          <span className={cn('truncate', !selected && 'text-[#0A6FA7]/50 font-semibold')}>
+          <span className={cn('truncate', !selected && 'text-[#1E7167]/50 font-semibold')}>
             {displayLabel}
           </span>
         </span>
@@ -86,14 +86,14 @@ export function ThemeSelect({
                   className={cn(
                     'w-full text-left px-4 py-2.5 text-xs font-semibold transition-colors flex items-center gap-2',
                     opt.value === value
-                      ? 'bg-[#0A6FA7]/5 text-[#0A6FA7]'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-[#0A6FA7]'
+                      ? 'bg-[#1E7167]/5 text-[#1E7167]'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-[#1E7167]'
                   )}
                 >
                   {opt.icon && <span className='flex-shrink-0'>{opt.icon}</span>}
                   <span className='truncate'>{opt.label}</span>
                   {opt.value === value && (
-                    <span className='ml-auto flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#0A6FA7]' />
+                    <span className='ml-auto flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#1E7167]' />
                   )}
                 </button>
               ))

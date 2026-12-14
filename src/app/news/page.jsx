@@ -48,11 +48,11 @@ const FilterSection = React.memo(function FilterSection({
           value={localSearch}
           onChange={handleInputChange}
           placeholder={`Search ${title.toLowerCase()}...`}
-          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#0A70A7] focus:border-[#0A70A7] transition-all'
+          className='w-full pl-9 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#1E7167] focus:border-[#1E7167] transition-all'
         />
         {isLoading && (
           <div className='absolute right-3'>
-            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#0A70A7]'></div>
+            <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-[#1E7167]'></div>
           </div>
         )}
       </div>
@@ -71,7 +71,7 @@ const FilterSection = React.memo(function FilterSection({
                 type='checkbox'
                 checked={selectedValues.includes(opt.id?.toString())}
                 onChange={() => onCheckboxChange(opt.id?.toString())}
-                className='w-4 h-4 rounded border-gray-300 text-[#0A70A7] focus:ring-[#0A70A7] transition-all cursor-pointer'
+                className='w-4 h-4 rounded border-gray-300 text-[#1E7167] focus:ring-[#1E7167] transition-all cursor-pointer'
               />
               <span className='text-gray-600 group-hover:text-gray-900 text-sm font-medium transition-colors'>
                 {opt.title}
@@ -248,16 +248,16 @@ const News = () => {
           <div className='flex-1 space-y-6 w-full'>
             <div className='flex items-center gap-4 mb-2'>
               <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
-                News
+                Education news in Nepal
               </h1>
-              <span className='bg-blue-50 text-[#0A6FA7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
+              <span className='bg-blue-50 text-[#1E7167] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
                 {pagination.totalCount || news.length} Results
               </span>
             </div>
 
             <div className='flex items-center gap-3 w-full'>
-              <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative group'>
-                <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A6FA7] transition-colors' />
+              <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#1E7167] focus-within:border-[#1E7167] transition-all px-5 py-2.5 relative group'>
+                <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#1E7167] transition-colors' />
                 <input
                   type='text'
                   value={searchQuery}
@@ -267,7 +267,7 @@ const News = () => {
                 />
                 <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
                   {isSearching && (
-                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E7167]'></div>
                   )}
                   {searchQuery && (
                     <button
@@ -281,7 +281,7 @@ const News = () => {
               </div>
               <button
                 onClick={() => setShowMobileFilters(true)}
-                className='lg:hidden p-3.5 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#0A70A7] hover:border-[#0A70A7] transition-all flex items-center justify-center shrink-0'
+                className='lg:hidden p-3.5 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#1E7167] hover:border-[#1E7167] transition-all flex items-center justify-center shrink-0'
                 aria-label='Open Filters'
               >
                 <SlidersHorizontal className='w-5 h-5' />
@@ -345,11 +345,13 @@ const News = () => {
                 <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
                   Filters
                 </span>
-                <h2 className='text-lg font-bold text-gray-900'>Refine Results</h2>
+                <h2 className='text-lg font-bold text-gray-900'>
+                  Refine Results
+                </h2>
               </div>
               <div className='flex items-center gap-4'>
                 <button
-                  className='text-[#0A70A7] font-bold text-xs uppercase tracking-wider'
+                  className='text-[#1E7167] font-bold text-xs uppercase tracking-wider'
                   onClick={() => {
                     clearFilters()
                     setShowMobileFilters(false)
@@ -382,7 +384,7 @@ const News = () => {
             <div className='p-5 border-t border-gray-100 bg-gray-50 sticky bottom-0'>
               <button
                 onClick={() => setShowMobileFilters(false)}
-                className='w-full py-4 bg-[#0A70A7] text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-lg shadow-blue-200 hover:bg-[#085a86] transition-all'
+                className='w-full py-4 bg-[#1E7167] text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-lg shadow-blue-200 hover:bg-[#175A52] transition-all'
               >
                 Apply Filters
               </button>

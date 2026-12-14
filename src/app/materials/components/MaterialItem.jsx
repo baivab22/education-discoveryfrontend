@@ -79,7 +79,7 @@ const MaterialItem = ({ material }) => {
             <button
               onClick={handleDownload}
               disabled={downloading}
-              className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0A70A7] text-white font-semibold text-sm hover:bg-[#085a85] active:scale-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed'
+              className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#1E7167] text-white font-semibold text-sm hover:bg-[#175A52] active:scale-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed'
             >
               {downloading ? (
                 <Loader2 size={14} className="animate-spin" />

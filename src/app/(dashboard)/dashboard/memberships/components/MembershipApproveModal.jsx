@@ -90,7 +90,7 @@ const MembershipApproveModal = ({
     <Dialog isOpen={isOpen} onClose={onClose} className='max-w-md'>
       <DialogHeader className='bg-white border-b border-gray-100 p-6'>
         <DialogTitle className='text-xl font-bold text-gray-900 flex items-center gap-2'>
-          <Crown className='text-[#387cae]' size={22} />
+          <Crown className='text-[#1E7167]' size={22} />
           Update Membership Status
         </DialogTitle>
         <DialogClose onClick={onClose} />
@@ -103,8 +103,8 @@ const MembershipApproveModal = ({
             <p className='text-xs text-gray-500'>
               {membership.student_email || membership.student?.email || 'No email'}
             </p>
-            <div className='mt-3 rounded-lg border border-[#387cae]/25 bg-white px-3 py-2'>
-              <p className='text-[10px] font-bold uppercase tracking-wider text-[#387cae]'>
+            <div className='mt-3 rounded-lg border border-[#1E7167]/25 bg-white px-3 py-2'>
+              <p className='text-[10px] font-bold uppercase tracking-wider text-[#1E7167]'>
                 Payment reference
               </p>
               <p className='mt-0.5 font-mono text-sm font-bold tracking-wider text-gray-900 select-all'>
@@ -199,7 +199,7 @@ const MembershipApproveModal = ({
           type='button'
           onClick={handleSubmit}
           disabled={submitting}
-          className='bg-[#387cae] hover:bg-[#2d658e] text-white min-w-[130px]'
+          className='bg-[#1E7167] hover:bg-[#2A8C80] text-white min-w-[130px]'
         >
           {submitting ? (
             <>

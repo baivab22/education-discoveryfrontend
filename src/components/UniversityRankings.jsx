@@ -10,8 +10,8 @@ const RankingChip = ({ label, rank, className }) => {
       className={cn(
         'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-bold leading-none',
         label === 'QS'
-          ? 'bg-[#387cae]/10 text-[#1c5a83] border border-[#387cae]/20'
-          : 'bg-[#c2410c]/10 text-[#9a3412] border border-[#c2410c]/20',
+          ? 'bg-[#1E7167]/10 text-[#175A52] border border-[#1E7167]/20'
+          : 'bg-[#C45A2C]/10 text-[#A44924] border border-[#C45A2C]/20',
         className
       )}
       title={`${label} World University Ranking: #${rank}`}
@@ -19,7 +19,7 @@ const RankingChip = ({ label, rank, className }) => {
       <span
         className={cn(
           'w-1 h-1 rounded-full',
-          label === 'QS' ? 'bg-[#387cae]' : 'bg-[#c2410c]'
+          label === 'QS' ? 'bg-[#1E7167]' : 'bg-[#C45A2C]'
         )}
       />
       {label} #{rank}

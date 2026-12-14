@@ -1,43 +1,61 @@
 import React, { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 import BannerLayout from '@/components/Frontpage/BannerLayout'
-import SideBanner from '@/components/Frontpage/SideBanner'
 import FeaturedAdmission from '@/components/Frontpage/FeaturedAdmission'
 import Header from '@/components/Frontpage/Header'
+import HomeHero from '@/components/Frontpage/HomeHero'
 import Navbar from '@/components/Frontpage/Navbar'
+import ScrollReveal from '@/components/Frontpage/ScrollReveal'
+import TrustStrip from '@/components/Frontpage/TrustStrip'
 import ScrollToTop from '@/ui/molecules/common/ScrollToTop'
 
-// Dynamically import below-the-fold components
-const DisciplineList = dynamic(() => import('@/components/Frontpage/DisciplineList'))
-const AskExpertModal = dynamic(() => import('@/components/Frontpage/AskExpertModal'))
-
-const FeaturedDegree = dynamic(() => import('@/components/Frontpage/FeaturedDegree'))
-const CollegeRankings = dynamic(() => import('@/components/Frontpage/CollegeRankings'))
+const ExploreLevels = dynamic(
+  () => import('@/components/Frontpage/ExploreLevels')
+)
+const DisciplineList = dynamic(
+  () => import('@/components/Frontpage/DisciplineList')
+)
+const FeaturedDegree = dynamic(
+  () => import('@/components/Frontpage/FeaturedDegree')
+)
+const CollegeRankings = dynamic(
+  () => import('@/components/Frontpage/CollegeRankings')
+)
+const HomeStories = dynamic(() => import('@/components/Frontpage/HomeStories'))
+const HomeCTA = dynamic(() => import('@/components/Frontpage/HomeCTA'))
 const Footer = dynamic(() => import('@/components/Frontpage/Footer'))
 
+const topBannerPositions = [1, 2, 3]
+
 export const metadata = {
-  title: 'Merouni: Search, Compare and Choose Your Best Education Path',
-  description: 'Explore Nepal’s colleges, courses, scholarships and education opportunities on Merouni. Compare options, track admissions & results, and get smart guidance to shape your academic and career journey.',
+  title: 'Colleges, Courses & Scholarships in Nepal',
+  alternates: {
+    canonical: '/'
+  },
+  description:
+    'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
   openGraph: {
-    title: 'Merouni: Search, Compare and Choose Your Best Education Path',
-    description: 'Explore Nepal’s colleges, courses, scholarships and education opportunities on Merouni. Compare options, track admissions & results, and get smart guidance to shape your academic and career journey.',
+    title: 'CollegeKhoj: Colleges, Courses & Scholarships in Nepal',
+    description:
+      'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
     url: 'https://merouni.com',
     type: 'website',
-    siteName: 'MeroUni',
+    siteName: 'CollegeKhoj',
     images: [
       {
-        url: 'https://merouni.com/images/logo.png',
+        url: 'https://merouni.com/images/og-collegekhoj.png',
         width: 1200,
         height: 630,
-        alt: 'MeroUni',
-      },
-    ],
+        alt: 'CollegeKhoj — Find the college that fits the life you want'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Merouni: Search, Compare and Choose Your Best Education Path',
-    description: 'Explore Nepal’s colleges, courses, scholarships and education opportunities on Merouni.',
-    images: ['https://merouni.com/images/logo.png'],
+    title: 'Colleges, Courses & Scholarships in Nepal',
+    description:
+      'Compare colleges and courses in Nepal, explore admissions and find scholarships by study level and subject.',
+    images: ['https://merouni.com/images/og-collegekhoj.png']
   }
 }
 
@@ -45,13 +63,14 @@ const Page = async () => {
   let banners = []
 
   try {
-    const response = await fetch(`${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      cache: 'no-store'
-    })
+    const response = await fetch(
+      `${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`,
+      {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store'
+      }
+    )
 
     if (response.ok) {
       const data = await response.json()
@@ -62,60 +81,79 @@ const Page = async () => {
   }
 
   return (
-    <div className='min-h-screen bg-white'>
+    <div className='min-h-screen bg-background text-foreground'>
       <Header />
       <Navbar />
+      <BannerLayout banners={banners} positions={topBannerPositions} />
 
-      <div className='py-2 md:py-4'>
-        <div className='container px-4 sm:px-6 md:px-8 mx-auto'>
-          {/* Main Banner */}
-          
-          <BannerLayout banners={banners} />
+      <main id='main' className='min-w-0'>
+        <HomeHero />
+        <TrustStrip />
 
-          <div className='flex gap-4 md:gap-6'>
-            {/* Featured Admission Section */}
-            <div className='flex flex-col md:w-3/4 w-full sm:w-full'>
-              <FeaturedAdmission />
-            </div>
-
-            {/* Desktop Side Banner */}
-            <div className='w-full md:w-1/4 hidden md:block mt-4 md:mt-6'>
-              <SideBanner banners={banners} />
-            </div>
+        <ScrollReveal as='section' className='section'>
+          <div className='u-container'>
+            <ExploreLevels />
           </div>
-        </div>
-      </div>
+        </ScrollReveal>
 
-      {/* Mobile side banners: same 148px tile height as desktop sidebar; gutters match main container */}
-      <div className='container px-4 sm:px-6 md:px-8 mx-auto block md:hidden mt-4'>
-        <SideBanner banners={banners} />
-      </div>
+        <ScrollReveal as='section' className='section-band section'>
+          <div className='u-container'>
+            <FeaturedAdmission />
+          </div>
+        </ScrollReveal>
 
-      {/* Below the fold sections in original order */}
-      <div className='container mx-auto px-4 sm:px-6 md:px-8 mb-20'>
-        <Suspense fallback={<div className="h-96 bg-gray-50 animate-pulse rounded-md my-8" />}>
-          <CollegeRankings />
-        </Suspense>
+        <ScrollReveal as='section' className='section'>
+          <div className='u-container'>
+            <Suspense
+              fallback={<div className='h-96 animate-pulse rounded-[1.5rem] bg-card' />}
+            >
+              <FeaturedDegree />
+            </Suspense>
+          </div>
+        </ScrollReveal>
 
+        <ScrollReveal as='section' className='section pt-0'>
+          <div className='u-container'>
+            <Suspense
+              fallback={<div className='h-64 animate-pulse rounded-[1.5rem] bg-sand' />}
+            >
+              <DisciplineList />
+            </Suspense>
+          </div>
+        </ScrollReveal>
 
+        <ScrollReveal as='section' className='section-band section'>
+          <div className='u-container'>
+            <Suspense
+              fallback={<div className='h-96 animate-pulse rounded-[1.5rem] bg-card' />}
+            >
+              <CollegeRankings />
+            </Suspense>
+          </div>
+        </ScrollReveal>
 
-        <Suspense fallback={<div className="h-64 bg-gray-50 animate-pulse rounded-md my-8" />}>
-          <FeaturedDegree />
-        </Suspense>
+        <ScrollReveal as='section' className='section'>
+          <div className='u-container'>
+            <Suspense
+              fallback={<div className='h-96 animate-pulse rounded-[1.5rem] bg-card' />}
+            >
+              <HomeStories />
+            </Suspense>
+          </div>
+        </ScrollReveal>
 
-        <Suspense fallback={<div className="h-64 bg-gray-50 animate-pulse rounded-2xl my-8" />}>
-          <DisciplineList />
-        </Suspense>
-      </div>
+        <ScrollReveal as='section' className='pb-14 md:pb-20'>
+          <div className='u-container'>
+            <HomeCTA />
+          </div>
+        </ScrollReveal>
+      </main>
 
-      {/* Footer - Dynamic */}
-      <Suspense fallback={<div className="h-64 bg-gray-100" />}>
+      <Suspense fallback={<div className='h-64 bg-sand' />}>
         <Footer />
       </Suspense>
 
       <ScrollToTop />
-
-      {/* <AskExpertModal /> */}
     </div>
   )
 }

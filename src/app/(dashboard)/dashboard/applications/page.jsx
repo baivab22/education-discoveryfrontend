@@ -309,7 +309,7 @@ const ApplicationsPage = () => {
 
 
       {/* Sticky Header */}
-      <div className='sticky top-0 z-30 bg-[#F7F8FA] py-4'>
+      <div className='sticky top-0 z-30 bg-[#F3F7F6] py-4'>
         <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-md shadow-sm border'>
           <div className="flex items-center gap-3 w-full max-w-md">
             <SearchInput
@@ -323,7 +323,7 @@ const ApplicationsPage = () => {
             <Button
               variant="outline"
               onClick={loadApplications}
-              className="gap-2 text-slate-600 hover:text-[#387cae] hover:border-[#387cae] h-11 px-6 rounded-md font-bold text-xs uppercase tracking-wider"
+              className="gap-2 text-slate-600 hover:text-[#1E7167] hover:border-[#1E7167] h-11 px-6 rounded-md font-bold text-xs uppercase tracking-wider"
             >
               <RefreshCw size={14} className={cn(loading && "animate-spin")} />
               Refresh
@@ -351,7 +351,7 @@ const ApplicationsPage = () => {
         <DialogContent className='max-w-md p-0'>
           <DialogHeader className="px-6 py-4 border-b bg-slate-50/50 rounded-t-lg">
             <DialogTitle className="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <div className="w-8 h-8 rounded-md bg-[#387cae] flex items-center justify-center text-white">
+              <div className="w-8 h-8 rounded-md bg-[#1E7167] flex items-center justify-center text-white">
                 <RefreshCw size={16} />
               </div>
               Update Application Status
@@ -382,7 +382,7 @@ const ApplicationsPage = () => {
                     value={statusForm.remarks}
                     onChange={(e) => setStatusForm({ ...statusForm, remarks: e.target.value })}
                     placeholder='Add any internal notes or remarks...'
-                    className="resize-none focus:ring-[#387cae]/10 h-32"
+                    className="resize-none focus:ring-[#1E7167]/10 h-32"
                   />
                 </div>
               </div>
@@ -402,7 +402,7 @@ const ApplicationsPage = () => {
               type='submit'
               form="status-form"
               disabled={updatingId === selectedApplication?.id}
-              className="bg-[#387cae] hover:bg-[#387cae]/90 text-white min-w-[140px] h-11 px-6 font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#387cae]/20"
+              className="bg-[#1E7167] hover:bg-[#1E7167]/90 text-white min-w-[140px] h-11 px-6 font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#1E7167]/20"
             >
               {updatingId === selectedApplication?.id ? (
                 <>

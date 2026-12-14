@@ -29,8 +29,8 @@ const MemberSection = ({ validMembers }) => {
               </div>
             ) : (
               <div className='flex items-center gap-4 mb-5 pb-4 border-b border-gray-200'>
-                <div className='flex-shrink-0 w-20 h-20 rounded-2xl bg-white flex items-center justify-center group-hover:bg-[#30AD8F]/20 transition-colors border border-gray-100'>
-                  <FaUser className='w-8 h-8 text-[#30AD8F]' />
+                <div className='flex-shrink-0 w-20 h-20 rounded-2xl bg-white flex items-center justify-center group-hover:bg-[#C45A2C]/20 transition-colors border border-gray-100'>
+                  <FaUser className='w-8 h-8 text-[#C45A2C]' />
                 </div>
                 {member.name?.trim() && (
                   <h3 className='text-base font-semibold text-gray-900 leading-tight'>
@@ -70,7 +70,7 @@ const MemberSection = ({ validMembers }) => {
                     </p>
                     <a
                       href={`tel:${member.contact_number}`}
-                      className='text-sm text-[#0A6FA7] mt-0.5 block hover:underline transition-all'
+                      className='text-sm text-[#1E7167] mt-0.5 block hover:underline transition-all'
                     >
                       {member.contact_number}
                     </a>

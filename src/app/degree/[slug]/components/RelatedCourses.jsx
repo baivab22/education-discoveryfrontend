@@ -43,7 +43,7 @@ const RelatedCourses = ({ degree }) => {
 
   return (
     <div className='flex flex-col max-w-4xl mx-auto mb-20 my-16 px-4'>
-      <h2 className='text-2xl font-bold text-gray-900 mb-10 border-l-4 border-[#30AD8F] pl-4'>
+      <h2 className='text-2xl font-bold text-gray-900 mb-10 border-l-4 border-[#C45A2C] pl-4'>
         Other Degrees You Might Like
       </h2>
 
@@ -53,14 +53,14 @@ const RelatedCourses = ({ degree }) => {
             <div className='cursor-pointer group bg-white border rounded-2xl shadow-sm hover:scale-105 transition p-6 flex flex-col justify-between h-full'>
               {/* Placeholder top section */}
               <div className='flex justify-center items-center mb-4'>
-                <div className='w-20 h-20 rounded-full bg-[#0A6FA7] flex items-center justify-center text-white font-bold text-xl'>
+                <div className='w-20 h-20 rounded-full bg-[#1E7167] flex items-center justify-center text-white font-bold text-xl'>
                   {degree.title?.charAt(0) || 'D'}
                 </div>
               </div>
 
               {/* Content */}
               <div className='flex flex-col flex-grow text-center'>
-                <h3 className='text-lg font-semibold text-gray-800 group-hover:text-[#0A6FA7] transition'>
+                <h3 className='text-lg font-semibold text-gray-800 group-hover:text-[#1E7167] transition'>
                   {degree.title}
                 </h3>
                 <p className='text-sm text-gray-500 mt-1'>

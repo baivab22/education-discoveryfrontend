@@ -28,7 +28,7 @@ const UpperSection = ({ university }) => {
           alt={university?.fullname || 'University Image'}
           className='h-[25vh] w-full md:h-[400px] object-cover bg-gray-200'
         />
-        <div className='flex flex-row lg:h-[95px] bg-[#30AD8F] bg-opacity-5 items-center p-0 px-8 sm:px-14 md:px-24'>
+        <div className='flex flex-row lg:h-[95px] bg-[#C45A2C] bg-opacity-5 items-center p-0 px-8 sm:px-14 md:px-24'>
           <div className='flex items-center justify-center rounded-full bg-white -translate-y-8 overflow-hidden w-24 h-24 md:w-32 md:h-32 shadow-sm border-4 border-white'>
             <img
               src={
@@ -51,9 +51,9 @@ const UpperSection = ({ university }) => {
       <div className='px-4 sm:px-8 md:px-12 lg:px-24 w-full mt-12 mb-12'>
         <div className='grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-4 md:gap-5'>
           {/* Established */}
-          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#30AD8F]/20 group w-full sm:w-[200px] md:w-[220px]'>
-            <div className='bg-blue-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-[#0A6FA7]/10 transition-colors duration-300'>
-              <MdDateRange className='w-4 h-4 sm:w-6 sm:h-6 text-[#0A6FA7]' />
+          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#C45A2C]/20 group w-full sm:w-[200px] md:w-[220px]'>
+            <div className='bg-blue-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-[#1E7167]/10 transition-colors duration-300'>
+              <MdDateRange className='w-4 h-4 sm:w-6 sm:h-6 text-[#1E7167]' />
             </div>
             <p className='text-[9px] sm:text-xs uppercase tracking-wider text-gray-400 sm:text-gray-500 font-bold sm:font-medium mb-1'>
               Established
@@ -64,7 +64,7 @@ const UpperSection = ({ university }) => {
           </div>
 
           {/* Contact */}
-          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#30AD8F]/20 group w-full sm:w-[200px] md:w-[220px]'>
+          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#C45A2C]/20 group w-full sm:w-[200px] md:w-[220px]'>
             <div className='bg-orange-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-orange-100 transition-colors duration-300'>
               <FaPhoneAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-orange-500' />
             </div>
@@ -73,14 +73,14 @@ const UpperSection = ({ university }) => {
             </p>
             <a
               href={`tel:${university?.contact?.phone_number || ''}`}
-              className='block text-[11px] sm:text-sm text-gray-700 hover:text-[#0A6FA7] transition-colors font-bold sm:font-medium'
+              className='block text-[11px] sm:text-sm text-gray-700 hover:text-[#1E7167] transition-colors font-bold sm:font-medium'
             >
               {university?.contact?.phone_number || 'N/A'}
             </a>
           </div>
 
           {/* Website */}
-          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#30AD8F]/20 group w-full sm:w-[200px] md:w-[220px]'>
+          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#C45A2C]/20 group w-full sm:w-[200px] md:w-[220px]'>
             <div className='bg-sky-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-sky-100 transition-colors duration-300'>
               <BsGlobe2 className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-sky-500' />
             </div>
@@ -97,7 +97,7 @@ const UpperSection = ({ university }) => {
               }
               target='_blank'
               rel='noopener noreferrer'
-              className='text-[11px] sm:text-sm text-gray-700 hover:text-[#0A6FA7] transition-colors line-clamp-1 break-all font-bold sm:font-medium'
+              className='text-[11px] sm:text-sm text-gray-700 hover:text-[#1E7167] transition-colors line-clamp-1 break-all font-bold sm:font-medium'
             >
               {university?.contact?.website_url
                 ? university.contact.website_url.replace(
@@ -109,9 +109,9 @@ const UpperSection = ({ university }) => {
           </div>
 
           {/* Address */}
-          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#30AD8F]/20 group w-full sm:w-[200px] md:w-[220px]'>
-            <div className='bg-emerald-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-[#30AD8F]/10 transition-colors duration-300'>
-              <FaMapMarkerAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#30AD8F]' />
+          <div className='bg-white rounded-xl sm:rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 p-3 sm:p-5 flex flex-col items-center justify-center text-center border border-gray-100 hover:border-[#C45A2C]/20 group w-full sm:w-[200px] md:w-[220px]'>
+            <div className='bg-emerald-50 p-2 sm:p-3 rounded-lg sm:rounded-2xl mb-2 sm:mb-4 group-hover:bg-[#C45A2C]/10 transition-colors duration-300'>
+              <FaMapMarkerAlt className='w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#C45A2C]' />
             </div>
             <p className='text-[9px] sm:text-xs uppercase tracking-wider text-gray-400 sm:text-gray-500 font-bold sm:font-medium mb-1'>
               Address

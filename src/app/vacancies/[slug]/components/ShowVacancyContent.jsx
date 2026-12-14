@@ -29,7 +29,7 @@ const ShowVacancyContent = ({ initialData, slug }) => {
   if (loading) {
     return (
       <main className='flex items-center justify-center min-h-screen bg-white'>
-        <div className='animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#0A6FA7]'></div>
+        <div className='animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1E7167]'></div>
       </main>
     )
   }

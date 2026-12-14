@@ -1,63 +1,67 @@
-import { useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+'use client'
+
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+
+const getSafeFaqs = (data) => {
+  if (Array.isArray(data)) return data
+  if (typeof data === 'string') {
+    try {
+      const parsed = JSON.parse(data)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  }
+  return []
+}
 
 export default function FaqSection({ faqs: rawFaqs }) {
-    const getSafeFaqs = (data) => {
-        if (Array.isArray(data)) return data;
-        if (typeof data === 'string') {
-            try {
-                const parsed = JSON.parse(data);
-                return Array.isArray(parsed) ? parsed : [];
-            } catch {
-                return [];
-            }
-        }
-        return [];
-    };
+  const faqs = getSafeFaqs(rawFaqs)
+  const [openIndex, setOpenIndex] = useState(null)
 
-    const faqs = getSafeFaqs(rawFaqs);
-    const [openIndex, setOpenIndex] = useState(null)
+  if (faqs.length === 0) return null
 
-    const toggleFaq = (index) => {
-        setOpenIndex(openIndex === index ? null : index)
-    }
+  return (
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Need to know</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Frequently asked questions
+      </h2>
+      <div className='mt-5 divide-y divide-line border-y border-line'>
+        {faqs.map((faq, index) => {
+          const isOpen = openIndex === index
+          const answerId = `college-faq-answer-${index}`
 
-    if (faqs.length === 0) {
-        return null
-    }
-
-    return (
-        <div className="bg-white rounded-md border p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">FAQs</h2>
-            <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                    <div
-                        key={index}
-                        className={`border rounded-md p-4 transition-all duration-200 ${openIndex === index ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-100 hover:border-gray-200'
-                            }`}
-                    >
-                        <button
-                            onClick={() => toggleFaq(index)}
-                            className="w-full text-left font-medium text-gray-900 flex justify-between items-center gap-4"
-                        >
-                            <span className="text-sm md:text-base">{faq.question}</span>
-                            {openIndex === index ? (
-                                <ChevronUp className="w-5 h-5 text-gray-500 flex-shrink-0" />
-                            ) : (
-                                <ChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0" />
-                            )}
-                        </button>
-
-                        {openIndex === index && (
-                            <div className="mt-3 pt-3 border-t border-gray-200/50">
-                                <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                                    {faq.answer}
-                                </p>
-                            </div>
-                        )}
-                    </div>
-                ))}
-            </div>
-        </div>
-    )
+          return (
+            <article key={faq.id || index} className='py-1'>
+              <h3>
+                <button
+                  type='button'
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  className='flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-sm font-semibold text-ink transition-colors hover:text-brand sm:text-base'
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-brand transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    aria-hidden
+                  />
+                </button>
+              </h3>
+              {isOpen && (
+                <div
+                  id={answerId}
+                  className='pb-4 pr-8 text-sm leading-6 text-muted-foreground'
+                >
+                  {faq.answer}
+                </div>
+              )}
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
 }

@@ -45,7 +45,7 @@ const ImageSection = ({ degree }) => {
             className='max-w-4xl'
           >
             <div className='flex items-center space-x-3 mb-6'>
-              <span className='px-3 py-1 bg-[#30AD8F]/10 text-[#30AD8F] text-xs font-bold rounded-full border border-[#30AD8F]/20'>
+              <span className='px-3 py-1 bg-[#C45A2C]/10 text-[#C45A2C] text-xs font-bold rounded-full border border-[#C45A2C]/20'>
                 {degree?.code}
               </span>
               {degree?.programlevel?.title && (
@@ -79,7 +79,7 @@ const ImageSection = ({ degree }) => {
         >
           <div className='w-full h-full bg-gray-50 flex items-center justify-center'>
             <img
-              src={degree?.cover_image || degree?.featured_image || '/images/logo.png'}
+              src={degree?.cover_image || degree?.featured_image || '/images/cover-placeholder.svg'}
               alt={degree?.title || 'Degree Image'}
               className={
                 degree?.cover_image || degree?.featured_image
@@ -122,7 +122,7 @@ const ImageSection = ({ degree }) => {
             viewport={{ once: true }}
           >
             <h2 className='text-3xl font-bold text-gray-900 mb-10 flex items-center'>
-              <span className='w-1.5 h-8 bg-[#30AD8F] rounded-full mr-4' />
+              <span className='w-1.5 h-8 bg-[#C45A2C] rounded-full mr-4' />
               Description & Learning Outcomes
             </h2>
             {degree?.description && !degree?.learning_outcomes?.includes(degree.description) && (
@@ -143,7 +143,7 @@ const ImageSection = ({ degree }) => {
               [&_p]:text-gray-600 [&_p]:leading-relaxed [&_p]:mb-6
               [&_ul]:list-none [&_ul]:pl-0
               [&_li]:relative [&_li]:pl-8 [&_li]:mb-4
-              [&_li::before]:content-[""] [&_li::before]:absolute [&_li::before]:left-0 [&_li::before]:top-3 [&_li::before]:w-2 [&_li::before]:h-2 [&_li::before]:bg-[#30AD8F] [&_li::before]:rounded-full
+              [&_li::before]:content-[""] [&_li::before]:absolute [&_li::before]:left-0 [&_li::before]:top-3 [&_li::before]:w-2 [&_li::before]:h-2 [&_li::before]:bg-[#C45A2C] [&_li::before]:rounded-full
               '
               dangerouslySetInnerHTML={{ __html: degree?.learning_outcomes || '' }}
             />
@@ -177,7 +177,7 @@ const ImageSection = ({ degree }) => {
                 { icon: Clock, label: 'Delivery Type', value: degree?.delivery_type }
               ].filter(i => i.value).map((item, idx) => (
                 <div key={idx} className='flex items-center p-5 bg-white border border-gray-100 rounded-2xl'>
-                  <item.icon className='w-5 h-5 text-[#30AD8F] mr-4' />
+                  <item.icon className='w-5 h-5 text-[#C45A2C] mr-4' />
                   <div>
                     <p className='text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5'>{item.label}</p>
                     <p className='text-gray-900 font-bold text-sm'>{item.value}</p>

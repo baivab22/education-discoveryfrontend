@@ -3,17 +3,18 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Education Events in Nepal – Workshops, Fairs & Updates | MeroUni',
-    description: 'Discover upcoming education events in Nepal including college fairs, workshops, seminars, and student activities. Stay updated with the latest academic event listings.'
+  title: 'Education Events in Nepal: Fairs and Workshops',
+  description:
+    'Find education events in Nepal, including college fairs, workshops, seminars and student activities. Review event dates, venues and participation details in each listing.'
 }
 
 export default function EventsLayout({ children }) {
-    return (
-        <>
-            <Header />
-            <Navbar />
-            {children}
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <Header />
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }

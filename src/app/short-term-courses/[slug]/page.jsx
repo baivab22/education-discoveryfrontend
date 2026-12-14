@@ -8,14 +8,14 @@ export async function generateMetadata({ params }) {
     try {
         const course = await fetchSkillCourseBySlug(slug)
 
-        if (!course) return { title: 'Skill Course | MeroUni' }
+        if (!course) return { title: 'Skill Course' }
 
         const title = course.title
         const description = stripHtml(course.description || course.content || '').substring(0, 160)
         const ogImage = course.thumbnail_image
 
         return {
-            title: `${title} | MeroUni`,
+            title: `${title}`,
             description: description,
             openGraph: {
                 title: title,
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/short-term-courses/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'website',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Skill Course | MeroUni' }
+        return { title: 'Skill Course' }
     }
 }
 

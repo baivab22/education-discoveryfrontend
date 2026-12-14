@@ -22,10 +22,10 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                 {loading ? (
                     <div className="flex flex-col justify-center items-center h-64 gap-6 bg-white">
                         <div className="relative">
-                            <div className="w-12 h-12 border-4 border-[#387cae]/10 border-t-[#387cae] rounded-full animate-spin"></div>
-                            <Newspaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 text-[#387cae] animate-pulse" />
+                            <div className="w-12 h-12 border-4 border-[#1E7167]/10 border-t-[#1E7167] rounded-full animate-spin"></div>
+                            <Newspaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 text-[#1E7167] animate-pulse" />
                         </div>
-                        <p className="text-sm font-medium text-[#387cae] uppercase tracking-widest animate-pulse">Fetching Details...</p>
+                        <p className="text-sm font-medium text-[#1E7167] uppercase tracking-widest animate-pulse">Fetching Details...</p>
                     </div>
                 ) : news ? (
                     <div className="space-y-6 py-2">
@@ -46,7 +46,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                             <div className="absolute bottom-6 left-6 right-6">
                                 <div className="flex flex-wrap gap-2 mb-3">
-                                    <span className="px-2.5 py-1 bg-[#387cae] rounded-full text-[10px] font-bold uppercase tracking-widest text-white">
+                                    <span className="px-2.5 py-1 bg-[#1E7167] rounded-full text-[10px] font-bold uppercase tracking-widest text-white">
                                         {news.newsCategory?.title || 'News Update'}
                                     </span>
                                     <span className={`px-2.5 py-1 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest text-white border ${news.status === 'published' ? 'bg-emerald-500/50 border-emerald-500/50' : 'bg-amber-500/50 border-amber-500/50'}`}>
@@ -63,7 +63,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-6 border-b">
                             <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                                 <div className="p-2 bg-white rounded-lg shadow-sm">
-                                    <Calendar className="w-4 h-4 text-[#387cae]" />
+                                    <Calendar className="w-4 h-4 text-[#1E7167]" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Posted On</span>
@@ -72,7 +72,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                             </div>
                             <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                                 <div className="p-2 bg-white rounded-lg shadow-sm">
-                                    <User className="w-4 h-4 text-[#387cae]" />
+                                    <User className="w-4 h-4 text-[#1E7167]" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Author</span>
@@ -81,7 +81,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                             </div>
                             <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                                 <div className="p-2 bg-white rounded-lg shadow-sm">
-                                    <MapPin className="w-4 h-4 text-[#387cae]" />
+                                    <MapPin className="w-4 h-4 text-[#1E7167]" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Institution</span>
@@ -90,7 +90,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                             </div>
                             <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                                 <div className="p-2 bg-white rounded-lg shadow-sm">
-                                    <Globe className="w-4 h-4 text-[#387cae]" />
+                                    <Globe className="w-4 h-4 text-[#1E7167]" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Visibility</span>
@@ -104,7 +104,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                             {news.description && (
                                 <div className="relative">
                                     <h3 className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">Introduction</h3>
-                                    <div className="pl-4 border-l-2 border-[#387cae]/30">
+                                    <div className="pl-4 border-l-2 border-[#1E7167]/30">
                                         <HTMLRenderer html={news.description} />
                                     </div>
                                 </div>
@@ -126,7 +126,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                                         href={news.pdf_file}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex text-sm font-semibold text-[#387cae] hover:underline"
+                                        className="inline-flex text-sm font-semibold text-[#1E7167] hover:underline"
                                     >
                                         View PDF
                                     </a>
@@ -152,7 +152,7 @@ const ViewNewsModal = ({ isOpen, onClose, news, loading }) => {
                                     onClick={onClose}
                                     variant="default"
                                     size="sm"
-                                    className="bg-[#387cae] hover:bg-[#2d648c] text-[10px] uppercase font-bold tracking-wider rounded-lg px-6"
+                                    className="bg-[#1E7167] hover:bg-[#2A8C80] text-[10px] uppercase font-bold tracking-wider rounded-lg px-6"
                                 >
                                     Close
                                 </Button>

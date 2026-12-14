@@ -74,13 +74,13 @@ const AdminChart = () => {
           <XAxis
             dataKey='name'
             axisLine={false}
-            tick={{ fill: '#d1d5db' }}
+            tick={{ fill: '#C4D6D2' }}
             tickLine={false}
             tickMargin={10}
           />
           <YAxis
             axisLine={false}
-            tick={{ fill: '#d1d5db' }}
+            tick={{ fill: '#C4D6D2' }}
             tickLine={false}
             tickMargin={20}
           />

@@ -159,7 +159,7 @@ export default function SearchSelectCreate({
               : placeholder
           }
           className={cn(
-            'pl-10 pr-10 rounded-md border-gray-200 focus:ring-[#387cae]/20 transition-all',
+            'pl-10 pr-10 rounded-md border-gray-200 focus:ring-[#1E7167]/20 transition-all',
             sizeClass,
             !isMulti &&
               currentSelected.length > 0 &&
@@ -204,7 +204,7 @@ export default function SearchSelectCreate({
         {!showCustomPanel && (
           <div className='absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-2'>
             {loading ? (
-              <Loader2 className='h-4 w-4 animate-spin text-[#387cae]' />
+              <Loader2 className='h-4 w-4 animate-spin text-[#1E7167]' />
             ) : !isMulti && currentSelected.length > 0 && query.length === 0 ? (
               <button
                 type='button'
@@ -250,7 +250,7 @@ export default function SearchSelectCreate({
                       'px-4 py-3 flex items-center justify-between cursor-pointer transition-colors border-b border-gray-50 last:border-0',
                       isSelected
                         ? 'bg-gray-50 cursor-default opacity-60'
-                        : 'hover:bg-[#387cae]/5',
+                        : 'hover:bg-[#1E7167]/5',
                       isDisabled && 'opacity-40 cursor-not-allowed grayscale'
                     )}
                   >
@@ -271,7 +271,7 @@ export default function SearchSelectCreate({
                       </div>
                     )}
                     {isSelected && (
-                      <Check className='h-4 w-4 text-[#387cae] shrink-0 ml-2' />
+                      <Check className='h-4 w-4 text-[#1E7167] shrink-0 ml-2' />
                     )}
                   </div>
                 )
@@ -297,7 +297,7 @@ export default function SearchSelectCreate({
                 <Button
                   type='button'
                   variant='ghost'
-                  className='w-full justify-start gap-2 h-10 text-[#387cae] hover:text-[#387cae]/90 hover:bg-[#387cae]/5 rounded-md text-xs font-bold'
+                  className='w-full justify-start gap-2 h-10 text-[#1E7167] hover:text-[#1E7167]/90 hover:bg-[#1E7167]/5 rounded-md text-xs font-bold'
                 >
                   <Plus className='h-4 w-4' />
                   {createLabel} "{query}"
@@ -312,7 +312,7 @@ export default function SearchSelectCreate({
           {currentSelected.map((item, index) => (
             <div
               key={item[valueKey] || index}
-              className='bg-[#387cae]/10 text-[#387cae] px-3 py-1.5 rounded-md text-xs font-bold border border-[#387cae]/20 flex items-center gap-2 group animate-in slide-in-from-left-2 duration-200'
+              className='bg-[#1E7167]/10 text-[#1E7167] px-3 py-1.5 rounded-md text-xs font-bold border border-[#1E7167]/20 flex items-center gap-2 group animate-in slide-in-from-left-2 duration-200'
             >
               {typeof item === 'object'
                 ? item[displayKey] || item.name || ''
@@ -320,7 +320,7 @@ export default function SearchSelectCreate({
               <button
                 type='button'
                 onClick={() => onRemove(item)}
-                className='text-[#387cae]/40 hover:text-[#387cae] transition-colors'
+                className='text-[#1E7167]/40 hover:text-[#1E7167] transition-colors'
               >
                 <X className='h-3 w-3' />
               </button>

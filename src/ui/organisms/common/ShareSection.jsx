@@ -65,7 +65,7 @@ const ShareSection = ({ title, type = 'blog', isVisible = true }) => {
                 >
                     <div className='md:pointer-events-auto bg-white/95 backdrop-blur-xl border border-white shadow-[0_8px_40px_rgba(0,0,0,0.12)] py-3 px-6 md:px-8 rounded-2xl md:rounded-full flex items-center gap-4 md:gap-6 mx-4 md:mx-0'>
                         <div className='flex items-center gap-2 border-r border-gray-100 pr-4 mr-2'>
-                            <div className='p-1.5 bg-[#387cae]/10 text-[#387cae] rounded-lg'>
+                            <div className='p-1.5 bg-[#1E7167]/10 text-[#1E7167] rounded-lg'>
                                 <Share2 className='w-4 h-4' />
                             </div>
                             <span className='text-gray-900 text-xs uppercase tracking-[0.15em] font-extrabold'>
@@ -116,7 +116,7 @@ const ShareSection = ({ title, type = 'blog', isVisible = true }) => {
                                             initial={{ rotate: -90, opacity: 0 }}
                                             animate={{ rotate: 0, opacity: 1 }}
                                             exit={{ rotate: 90, opacity: 0 }}
-                                            className='text-gray-400 group-hover:text-[#387cae] transition-colors'
+                                            className='text-gray-400 group-hover:text-[#1E7167] transition-colors'
                                         >
                                             <Copy className='w-5 h-5' />
                                         </motion.div>

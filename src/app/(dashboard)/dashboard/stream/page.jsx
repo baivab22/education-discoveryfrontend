@@ -203,10 +203,10 @@ export default function StreamForm() {
   return (
     <div className='w-full'>
       {/* Header */}
-      <div className='sticky top-0 z-30 bg-[#F7F8FA] py-4'>
+      <div className='sticky top-0 z-30 bg-[#F3F7F6] py-4'>
         <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-md shadow-sm border'>
           <SearchInput value={searchQuery} onChange={(e) => handleSearchInput(e.target.value)} placeholder='Search streams...' className='max-w-md w-full' />
-          <Button onClick={() => { setIsOpen(true); setEditing(false); setEditingId(null); reset() }} className="bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2">
+          <Button onClick={() => { setIsOpen(true); setEditing(false); setEditingId(null); reset() }} className="bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2">
             <Plus className="w-4 h-4" /> Add Stream
           </Button>
         </div>
@@ -258,7 +258,7 @@ export default function StreamForm() {
           </div>
           <div className='px-6 py-4 border-t flex justify-end gap-3'>
             <Button type='button' variant='outline' onClick={handleCloseModal} disabled={isSubmitting}>Cancel</Button>
-            <Button type='submit' form="stream-form" disabled={isSubmitting} className='bg-[#387cae] hover:bg-[#387cae]/90 text-white'>
+            <Button type='submit' form="stream-form" disabled={isSubmitting} className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white'>
               {isSubmitting ? 'Saving…' : editing ? 'Update Stream' : 'Create Stream'}
             </Button>
           </div>

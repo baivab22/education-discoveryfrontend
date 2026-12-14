@@ -38,8 +38,8 @@ export default function ViewExpertSessionModal({ isOpen, onClose, session }) {
                     {/* Header Info */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b pb-4">
                         <div className="flex items-start gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-[#0A6FA7]/10 flex items-center justify-center shrink-0">
-                                <User className="w-5 h-5 text-[#0A6FA7]" />
+                            <div className="w-10 h-10 rounded-lg bg-[#1E7167]/10 flex items-center justify-center shrink-0">
+                                <User className="w-5 h-5 text-[#1E7167]" />
                             </div>
                             <div>
                                 <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Full Name</label>
@@ -47,8 +47,8 @@ export default function ViewExpertSessionModal({ isOpen, onClose, session }) {
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-[#30AD8F]/10 flex items-center justify-center shrink-0">
-                                <Phone className="w-5 h-5 text-[#30AD8F]" />
+                            <div className="w-10 h-10 rounded-lg bg-[#C45A2C]/10 flex items-center justify-center shrink-0">
+                                <Phone className="w-5 h-5 text-[#C45A2C]" />
                             </div>
                             <div>
                                 <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Phone</label>
@@ -56,8 +56,8 @@ export default function ViewExpertSessionModal({ isOpen, onClose, session }) {
                             </div>
                         </div>
                         <div className="flex items-start gap-3 col-span-1 sm:col-span-2">
-                            <div className="w-10 h-10 rounded-lg bg-[#387cae]/10 flex items-center justify-center shrink-0">
-                                <GraduationCap className="w-5 h-5 text-[#387cae]" />
+                            <div className="w-10 h-10 rounded-lg bg-[#1E7167]/10 flex items-center justify-center shrink-0">
+                                <GraduationCap className="w-5 h-5 text-[#1E7167]" />
                             </div>
                             <div>
                                 <label className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Desired Course</label>

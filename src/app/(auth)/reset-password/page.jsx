@@ -111,7 +111,7 @@ const ResetPassword = () => {
       <div className='w-full max-w-md mb-4 text-left'>
         <Link
           href='/sign-in'
-          className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0A6FA7] transition-colors font-medium'
+          className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E7167] transition-colors font-medium'
         >
           <FaArrowLeft className='w-3 h-3' />
           <span>Back to Login</span>
@@ -150,7 +150,7 @@ const ResetPassword = () => {
               required
               maxLength={6}
               placeholder='XXXXXX'
-              className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm'
+              className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm'
             />
           </div>
 
@@ -163,7 +163,7 @@ const ResetPassword = () => {
                 placeholder='••••••••'
                 value={formData.newPassword}
                 onChange={handleChange}
-                className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm'
+                className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm'
               />
               <button
                 type='button'
@@ -184,7 +184,7 @@ const ResetPassword = () => {
                 placeholder='••••••••'
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#0A6FA7] transition-all text-sm ${passwordError ? 'border-red-500 bg-red-50/20' : ''}`}
+                className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm ${passwordError ? 'border-red-500 bg-red-50/20' : ''}`}
               />
               <button
                 type='button'
@@ -202,7 +202,7 @@ const ResetPassword = () => {
           <button
             type='submit'
             disabled={loading}
-            className='w-full py-3.5 px-6 bg-[#0A6FA7] text-white rounded-md font-bold hover:bg-[#085a86] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 mt-4 text-sm'
+            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 mt-4 text-sm'
           >
             {loading ? 'Resetting...' : 'Reset Password'}
           </button>

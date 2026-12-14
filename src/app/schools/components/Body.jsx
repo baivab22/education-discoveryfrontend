@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux'
 import FilterSection from './FilterSection'
 import { ShimmerCard } from './ShimmerCard'
 import Pagination from '@/ui/molecules/common/Pagination'
+import useModalDismissal from '@/hooks/useModalDismissal'
 
 // Helper to construct School filter params
 const buildSchoolQueryParams = (page, filters = {}, q = '') => {
@@ -78,7 +79,8 @@ const fetchSchoolsFromAPI = async (page = 1, filters = {}, q = '') => {
             ...(school.boards || []).map((b) => b.name),
             ...(school.streams || []).map((s) => s.name)
           ],
-          universityName: school.university?.fullname || school.university?.name,
+          universityName:
+            school.university?.fullname || school.university?.name,
           is_verified: school.is_verified
         })) || [],
       pagination: data.pagination || {
@@ -171,6 +173,7 @@ const SchoolFinder = () => {
     stream: ''
   })
   const [showMobileFilters, setShowMobileFilters] = useState(false)
+  useModalDismissal(showMobileFilters, () => setShowMobileFilters(false))
 
   const [boards, setBoards] = useState([])
   const [streams, setStreams] = useState([])
@@ -371,69 +374,76 @@ const SchoolFinder = () => {
   }
 
   return (
-    <div className='max-w-[1600px] mx-auto p-4 md:p-8 lg:p-12 mb-20'>
-      <div className='flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-8 border-b border-gray-100 pb-12'>
-        <div className='flex-1 space-y-6 w-full'>
-          <div className='flex items-center gap-4 mb-2'>
-            <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>
-              Schools
-            </h1>
-            <span className='bg-blue-50 text-[#0A70A7] px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider'>
-              {pagination.totalCount || '0'} Results
-            </span>
+    <div className='u-container pb-20 pt-8 md:pt-12'>
+      <div className='flex flex-col justify-between gap-8 border-b border-line pb-8 md:flex-row md:items-end'>
+        <div className='w-full flex-1 space-y-5'>
+          <div>
+            <p className='eyebrow'>Schools</p>
+            <div className='mt-3 flex flex-wrap items-baseline gap-3'>
+              <h1 className='display-title text-[38px] md:text-[52px]'>
+                Schools <em className='text-brand'>in Nepal</em>
+              </h1>
+              <span className='text-sm font-medium text-muted-foreground'>
+                {pagination.totalCount || '0'} results
+              </span>
+            </div>
           </div>
 
-          <div className='flex items-center gap-3 w-full'>
-            <div className='flex-1 flex bg-white items-center rounded-2xl border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-[#0A70A7] focus-within:border-[#0A70A7] transition-all px-5 py-2.5 relative group'>
-              <Search className='w-5 h-5 text-gray-400 group-focus-within:text-[#0A70A7] transition-colors' />
+          <div className='flex w-full items-center gap-2'>
+            <div className='group relative flex flex-1 items-center border border-line bg-card px-4 transition-colors focus-within:border-brand'>
+              <Search
+                className='h-[18px] w-[18px] text-muted-foreground transition-colors group-focus-within:text-brand'
+                aria-hidden
+              />
               <input
                 type='text'
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder='Search by school name, city or state...'
-                className='w-full px-4 py-2 bg-transparent text-base font-medium outline-none placeholder:text-gray-400'
+                placeholder='Search by school name, city or district…'
+                className='w-full bg-transparent px-3 py-3.5 text-[14px] font-medium text-ink outline-none placeholder:text-muted-foreground/70'
               />
-              <div className='absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-3'>
+              <div className='flex items-center gap-2'>
                 {isSearching && (
-                  <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-[#0A70A7]'></div>
+                  <div className='h-4 w-4 animate-spin rounded-full border-2 border-line border-t-brand'></div>
                 )}
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className='p-1 hover:bg-gray-100 rounded-full text-gray-400 hover:text-red-500 transition-all'
+                    className='p-1 text-muted-foreground transition-colors hover:text-destructive'
                     title='Clear search'
                   >
-                    <X className='w-5 h-5' />
+                    <X className='h-4 w-4' />
                   </button>
                 )}
               </div>
             </div>
             <button
               onClick={() => setShowMobileFilters(true)}
-              className='lg:hidden p-3.5 bg-white border border-gray-300 rounded-2xl shadow-sm text-gray-600 hover:text-[#0A70A7] hover:border-[#0A70A7] transition-all flex items-center justify-center shrink-0'
+              className='flex shrink-0 items-center justify-center border border-line bg-card p-3.5 text-ink transition-colors hover:border-ink lg:hidden'
               aria-label='Open Filters'
             >
-              <SlidersHorizontal className='w-5 h-5' />
+              <SlidersHorizontal className='h-5 w-5' />
             </button>
           </div>
         </div>
       </div>
 
-      <div className='flex flex-col lg:flex-row gap-12'>
-        <div className='lg:w-[320px] space-y-8 shrink-0 hidden lg:block sticky top-24 self-start max-h-[calc(100vh-160px)] overflow-y-auto pr-2 sidebar-scrollbar'>
-          <div className='flex justify-between items-center mb-[-16px] px-1'>
-            <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
-              Filters
-            </span>
+      <div className='flex flex-col gap-10 pt-8 lg:flex-row lg:gap-12'>
+        <aside
+          aria-label='Filter schools'
+          className='sidebar-scrollbar sticky top-32 hidden max-h-[calc(100vh-160px)] w-[280px] shrink-0 self-start space-y-5 overflow-y-auto rounded-xl border border-line bg-card p-5 shadow-card lg:block'
+        >
+          <div className='flex items-center justify-between'>
+            <span className='text-sm font-semibold text-ink'>Filters</span>
             <button
-              className='text-gray-400 hover:text-red-500 font-bold text-[10px] uppercase tracking-wider transition-colors'
+              className='text-sm font-medium text-brand transition-colors hover:text-brand-dark'
               onClick={() => {
                 setSearchQuery('')
                 setFilterInputs({ type: '', board: '', stream: '' })
                 router.push(pathname, { scroll: false })
               }}
             >
-              Clear All
+              Clear all
             </button>
           </div>
           <FilterSection
@@ -466,17 +476,17 @@ const SchoolFinder = () => {
             defaultValue={filterInputs.type}
             onSearchChange={handleFilterSearchChange}
           />
-        </div>
+        </aside>
 
         <div className='flex-1'>
           {isLoading ? (
-            <div className='grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-10'>
+            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'>
               {Array.from({ length: 9 }).map((_, idx) => (
                 <ShimmerCard key={idx} />
               ))}
             </div>
           ) : schools.length > 0 ? (
-            <div className='grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-10'>
+            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'>
               {schools.map((s, idx) => (
                 <SchoolCard
                   key={s.collegeId ?? idx}
@@ -498,10 +508,10 @@ const SchoolFinder = () => {
           ) : (
             <EmptyState
               icon={Building2}
-              title='No Schools Found'
-              description="We couldn't find any schools matching your current search or filter criteria. Try clearing some filters to see more results."
+              title='No schools found'
+              description="We couldn't find any schools matching your current search or filters. Try clearing some filters to see more results."
               action={{
-                label: 'Clear All Filters',
+                label: 'Clear all filters',
                 onClick: () => {
                   setSearchQuery('')
                   setFilterInputs({ type: '', board: '', stream: '' })
@@ -512,14 +522,12 @@ const SchoolFinder = () => {
           )}
 
           {pagination.totalPages > 1 && (
-            <div className='mt-20 flex justify-center'>
-              <div className='bg-white px-8 py-4 rounded-[24px] shadow-sm border border-gray-100'>
-                <Pagination
-                  currentPage={pagination.currentPage}
-                  totalPages={pagination.totalPages}
-                  onPageChange={handlePageChange}
-                />
-              </div>
+            <div className='mt-14 flex justify-center border-t border-line pt-8'>
+              <Pagination
+                currentPage={pagination.currentPage}
+                totalPages={pagination.totalPages}
+                onPageChange={handlePageChange}
+              />
             </div>
           )}
         </div>
@@ -529,22 +537,23 @@ const SchoolFinder = () => {
       {showMobileFilters && (
         <div className='fixed inset-0 z-[100] lg:hidden'>
           <div
-            className='absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity'
+            className='absolute inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity'
             onClick={() => setShowMobileFilters(false)}
           />
-          <div className='absolute right-0 top-0 h-full w-[85%] max-w-[400px] bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300'>
-            <div className='p-5 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10'>
-              <div className='flex flex-col'>
-                <span className='text-xs font-bold text-gray-400 uppercase tracking-widest'>
-                  Filters
-                </span>
-                <h2 className='text-lg font-bold text-gray-900'>
-                  Refine Results
-                </h2>
+          <div
+            role='dialog'
+            aria-modal='true'
+            aria-label='Filter schools'
+            className='absolute right-0 top-0 flex h-full w-[88%] max-w-[420px] flex-col bg-paper shadow-panel'
+          >
+            <div className='sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper p-5'>
+              <div>
+                <p className='eyebrow'>Refine</p>
+                <h2 className='mt-2 font-serif text-2xl text-ink'>Filters</h2>
               </div>
               <div className='flex items-center gap-4'>
                 <button
-                  className='text-[#0A70A7] font-bold text-xs uppercase tracking-wider'
+                  className='text-sm font-semibold text-brand'
                   onClick={() => {
                     router.push(pathname, { scroll: false })
                     setShowMobileFilters(false)
@@ -554,14 +563,15 @@ const SchoolFinder = () => {
                 </button>
                 <button
                   onClick={() => setShowMobileFilters(false)}
-                  className='p-2 hover:bg-gray-100 rounded-full text-gray-500'
+                  className='p-2 text-ink transition-colors hover:text-brand'
+                  aria-label='Close filters'
                 >
-                  <X className='w-6 h-6' />
+                  <X className='h-5 w-5' />
                 </button>
               </div>
             </div>
 
-            <div className='flex-1 overflow-y-auto p-5 space-y-6 sidebar-scrollbar'>
+            <div className='sidebar-scrollbar flex-1 space-y-6 overflow-y-auto p-5'>
               <FilterSection
                 title='Board'
                 inputField='board'
@@ -596,12 +606,12 @@ const SchoolFinder = () => {
               />
             </div>
 
-            <div className='p-5 border-t border-gray-100 bg-gray-50 sticky bottom-0'>
+            <div className='sticky bottom-0 border-t border-line bg-paper p-5'>
               <button
                 onClick={() => setShowMobileFilters(false)}
-                className='w-full py-4 bg-[#0A70A7] text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-lg shadow-blue-200 hover:bg-[#085a86] transition-all'
+                className='btn btn-primary h-12 w-full'
               >
-                Apply Filters
+                Apply filters
               </button>
             </div>
           </div>

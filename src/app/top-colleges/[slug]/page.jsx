@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
     const title = `Top ${rankingGroup.degree.title} Colleges in Nepal`
     const description =
       rankingGroup.description ||
-      `Explore the best colleges offering ${rankingGroup.degree.title} in Nepal. Compare rankings, programs, and facilities.`
+      `Explore ranked colleges offering ${rankingGroup.degree.title} in Nepal. Compare their positions and review each college profile.`
 
     return {
       title: title,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
         description: description,
         url: `https://merouni.com/top-colleges/${slug}`,
         type: 'website',
-        siteName: 'MeroUni'
+        siteName: 'CollegeKhoj'
       },
       twitter: {
         card: 'summary_large_image',
@@ -82,7 +82,7 @@ export default async function CollegeRankingDetailPage({ params }) {
           <div className='container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl'>
             <Link
               href='/top-colleges'
-              className='inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#0A6FA7] mb-6 transition-colors'
+              className='inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#1E7167] mb-6 transition-colors'
             >
               <ArrowLeft className='w-4 h-4 mr-2' />
               Back to Top Colleges
@@ -94,12 +94,12 @@ export default async function CollegeRankingDetailPage({ params }) {
               </div>
               <h1 className='text-3xl md:text-4xl font-black text-gray-900 leading-tight'>
                 Top Colleges for{' '}
-                <span className='text-[#0A6FA7]'>{degree.title}</span>
+                <span className='text-[#1E7167]'>{degree.title}</span>
               </h1>
             </div>
 
             {description && (
-              <p className='text-lg text-gray-600 leading-relaxed max-w-3xl border-l-4 border-[#0A6FA7] pl-4 mt-6'>
+              <p className='text-lg text-gray-600 leading-relaxed max-w-3xl border-l-4 border-[#1E7167] pl-4 mt-6'>
                 {description}
               </p>
             )}
@@ -107,7 +107,7 @@ export default async function CollegeRankingDetailPage({ params }) {
             <div className='flex items-center gap-6 mt-10'>
               <Link
                 href={`/degree/${degree.slug || ''}`}
-                className='text-sm font-bold text-[#0A6FA7] hover:text-[#085a86] transition-colors flex items-center gap-1 group/link'
+                className='text-sm font-bold text-[#1E7167] hover:text-[#175A52] transition-colors flex items-center gap-1 group/link'
               >
                 <span>View Degree</span>
                 <span className='group-hover/link:translate-x-1 transition-transform'>
@@ -134,7 +134,7 @@ export default async function CollegeRankingDetailPage({ params }) {
                 <Link
                   key={ranking.id}
                   href={`/colleges/${college.slug || ''}?from=college-ranking-detail&degreeSlug=${degreeSlugParam}`}
-                  className='group block bg-white rounded-3xl p-6 transition-all duration-300 border border-gray-100 hover:border-[#0A6FA7] hover:shadow-2xl hover:shadow-[#0A6FA7]/10'
+                  className='group block bg-white rounded-3xl p-6 transition-all duration-300 border border-gray-100 hover:border-[#1E7167] hover:shadow-2xl hover:shadow-[#1E7167]/10'
                 >
                   <div className='flex flex-col sm:flex-row items-center gap-6 md:gap-8'>
                     {/* Rank Badge */}
@@ -173,13 +173,13 @@ export default async function CollegeRankingDetailPage({ params }) {
 
                       {/* Name & Location */}
                       <div className='flex flex-col flex-1 min-w-0'>
-                        <h2 className='text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#0A6FA7] transition-colors truncate'>
+                        <h2 className='text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#1E7167] transition-colors truncate'>
                           {college.name}
                         </h2>
 
                         {college.collegeAddress && (
                           <div className='flex items-center text-sm font-medium text-gray-400 mt-2'>
-                            <MapPin className='w-4 h-4 mr-1.5 text-[#0A6FA7]/50' />
+                            <MapPin className='w-4 h-4 mr-1.5 text-[#1E7167]/50' />
                             <span>
                               {college.collegeAddress.city}
                               {college.collegeAddress.state
@@ -193,7 +193,7 @@ export default async function CollegeRankingDetailPage({ params }) {
 
                     {/* View Details Button */}
                     <div className='hidden lg:flex flex-shrink-0 ml-auto'>
-                      <span className='inline-flex items-center justify-center px-8 py-3 rounded-2xl bg-gray-50 text-[#0A6FA7] font-bold text-sm tracking-wide group-hover:bg-[#0A6FA7] group-hover:text-white group-hover:shadow-xl group-hover:shadow-[#0A6FA7]/20 transition-all duration-300'>
+                      <span className='inline-flex items-center justify-center px-8 py-3 rounded-2xl bg-gray-50 text-[#1E7167] font-bold text-sm tracking-wide group-hover:bg-[#1E7167] group-hover:text-white group-hover:shadow-xl group-hover:shadow-[#1E7167]/20 transition-all duration-300'>
                         Explore
                       </span>
                     </div>

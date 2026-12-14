@@ -20,7 +20,7 @@ const SmallCardList = ({ news = [] }) => {
           <h2 className='text-3xl md:text-4xl font-black text-gray-900 mb-4 text-center'>
             Related News
           </h2>
-          <div className='w-24 h-1.5 bg-[#0A6FA7] rounded-full'></div>
+          <div className='w-24 h-1.5 bg-[#1E7167] rounded-full'></div>
         </div>
       )}
       <div className='w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>

@@ -31,7 +31,7 @@ const Pagination = ({ pagination, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#0A70A7] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
+        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#1E7167] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
         aria-label='Previous page'
       >
         <ChevronLeft className='w-5 h-5' />
@@ -42,7 +42,7 @@ const Pagination = ({ pagination, onPageChange }) => {
           <>
             <button
               onClick={() => onPageChange(1)}
-              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7] transition-all'
+              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#1E7167] transition-all'
             >
               1
             </button>
@@ -56,8 +56,8 @@ const Pagination = ({ pagination, onPageChange }) => {
             onClick={() => onPageChange(pg)}
             className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold transition-all ${
               currentPage === pg
-                ? 'bg-[#0A70A7] text-white shadow-lg shadow-blue-100'
-                : 'text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7]'
+                ? 'bg-[#1E7167] text-white shadow-lg shadow-blue-100'
+                : 'text-gray-500 hover:bg-gray-50 hover:text-[#1E7167]'
             }`}
           >
             {pg}
@@ -71,7 +71,7 @@ const Pagination = ({ pagination, onPageChange }) => {
             )}
             <button
               onClick={() => onPageChange(totalPages)}
-              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#0A70A7] transition-all'
+              className='w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-gray-500 hover:bg-gray-50 hover:text-[#1E7167] transition-all'
             >
               {totalPages}
             </button>
@@ -82,7 +82,7 @@ const Pagination = ({ pagination, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#0A70A7] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
+        className='p-2 rounded-xl border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-[#1E7167] disabled:opacity-50 disabled:hover:bg-transparent transition-all'
         aria-label='Next page'
       >
         <ChevronRight className='w-5 h-5' />

@@ -84,7 +84,7 @@ const ExamViewModal = ({ isOpen, onClose, exam }) => {
                                                 href={link}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-xs font-bold text-[#387cae] uppercase tracking-wider hover:underline flex items-center gap-2"
+                                                className="text-xs font-bold text-[#1E7167] uppercase tracking-wider hover:underline flex items-center gap-2"
                                             >
                                                 <div className='w-6 h-6 rounded bg-white flex items-center justify-center shadow-sm'>
                                                     {link?.includes('.pdf') ? 'PDF' : 'DOC'}

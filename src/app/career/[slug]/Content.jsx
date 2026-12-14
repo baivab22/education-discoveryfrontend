@@ -28,7 +28,7 @@ const CareerContent = ({ data }) => {
         <div className="max-w-3xl mx-auto px-4 py-8">
           <Link
             href="/career"
-            className="inline-flex items-center text-gray-500 hover:text-[#0A6FA7] mb-6 transition-colors text-sm font-semibold bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm"
+            className="inline-flex items-center text-gray-500 hover:text-[#1E7167] mb-6 transition-colors text-sm font-semibold bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm"
           >
             <ChevronLeft className="w-4 h-4 mr-1" />
             Back to Careers
@@ -38,7 +38,7 @@ const CareerContent = ({ data }) => {
             <div className="p-6 md:p-8 border-b border-gray-50 bg-gray-50/50">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                 <div className="flex-1">
-                  <span className="inline-block px-3 py-1 bg-[#0A6FA7]/10 text-[#0A6FA7] text-[10px] font-bold rounded-full mb-3 uppercase tracking-widest">
+                  <span className="inline-block px-3 py-1 bg-[#1E7167]/10 text-[#1E7167] text-[10px] font-bold rounded-full mb-3 uppercase tracking-widest">
                     {data?.status === 'open' ? 'Open Position' : 'Closed Position'}
                   </span>
                   <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 tracking-tight">
@@ -62,7 +62,7 @@ const CareerContent = ({ data }) => {
                       Already Applied
                     </button>
                   ) : user && (
-                    <button onClick={() => setApplyModalOpen(true)} className="px-6 py-2.5 bg-[#0A6FA7] text-white rounded-lg font-semibold text-sm hover:bg-[#0A6FA7]/90 hover:shadow shadow-sm transition-all">
+                    <button onClick={() => setApplyModalOpen(true)} className="px-6 py-2.5 bg-[#1E7167] text-white rounded-lg font-semibold text-sm hover:bg-[#1E7167]/90 hover:shadow shadow-sm transition-all">
                       Apply Now
                     </button>
                   )}
@@ -84,7 +84,7 @@ const CareerContent = ({ data }) => {
                 </div>
               )}
 
-              <div className="prose prose-base max-w-none text-gray-600 prose-headings:text-gray-900 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-4 prose-a:text-[#0A6FA7] prose-a:no-underline hover:prose-a:underline prose-li:marker:text-[#0A6FA7] prose-ul:pt-1 [&_.table-wrapper]:overflow-x-auto [&_.table-wrapper]:my-6 [&_.table-wrapper]:w-full [&_.table-wrapper]:rounded-lg [&_.table-wrapper]:border [&_.table-wrapper]:border-gray-200 [&_table]:min-w-full [&_table]:border-collapse [&_th]:bg-gray-50 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-sm [&_th]:text-gray-900 [&_th]:border-b [&_th]:border-gray-200 [&_td]:p-3 [&_td]:text-sm [&_td]:border-b [&_td]:border-gray-200 [&_tr:last-child_td]:border-0 [&_tr:nth-child(even)]:bg-gray-50/50"
+              <div className="prose prose-base max-w-none text-gray-600 prose-headings:text-gray-900 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-4 prose-a:text-[#1E7167] prose-a:no-underline hover:prose-a:underline prose-li:marker:text-[#1E7167] prose-ul:pt-1 [&_.table-wrapper]:overflow-x-auto [&_.table-wrapper]:my-6 [&_.table-wrapper]:w-full [&_.table-wrapper]:rounded-lg [&_.table-wrapper]:border [&_.table-wrapper]:border-gray-200 [&_table]:min-w-full [&_table]:border-collapse [&_th]:bg-gray-50 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-sm [&_th]:text-gray-900 [&_th]:border-b [&_th]:border-gray-200 [&_td]:p-3 [&_td]:text-sm [&_td]:border-b [&_td]:border-gray-200 [&_tr:last-child_td]:border-0 [&_tr:nth-child(even)]:bg-gray-50/50"
                 dangerouslySetInnerHTML={{ __html: processContent(data?.content) }}
               />
 
@@ -102,11 +102,11 @@ const CareerContent = ({ data }) => {
                 ) : user ? (
                   <>
                     <div className="w-12 h-12 bg-white border border-gray-100 shadow-sm rounded-full flex items-center justify-center mb-4">
-                      <Briefcase className="w-6 h-6 text-[#0A6FA7]" />
+                      <Briefcase className="w-6 h-6 text-[#1E7167]" />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3 tracking-tight"> Ready to join our team? </h3>
                     <p className="text-gray-500 mb-6 text-sm max-w-md mx-auto"> If you think you're a good fit for this position, we'd love to hear from you. </p>
-                    <button onClick={() => setApplyModalOpen(true)} className="px-8 py-3 bg-[#0A6FA7] text-white rounded-lg font-semibold text-sm hover:bg-[#0A6FA7]/90 shadow-sm transition-all">
+                    <button onClick={() => setApplyModalOpen(true)} className="px-8 py-3 bg-[#1E7167] text-white rounded-lg font-semibold text-sm hover:bg-[#1E7167]/90 shadow-sm transition-all">
                       Submit Application
                     </button>
                   </>

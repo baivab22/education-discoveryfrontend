@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
     const { slug } = await params
     try {
         const video = await getVideoBySlug(slug)
-        if (!video) return { title: 'Video | MeroUni' }
+        if (!video) return { title: 'Video' }
 
         const title = video.title
         const description = (
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
         }
 
         return {
-            title: `${title} | MeroUni`,
+            title: `${title}`,
             description: description,
             openGraph: {
                 title: title,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
                 url: `https://merouni.com/watch/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'video.other',
-                siteName: 'MeroUni'
+                siteName: 'CollegeKhoj'
             },
             twitter: {
                 card: 'summary_large_image',
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
             }
         }
     } catch (error) {
-        return { title: 'Video | MeroUni' }
+        return { title: 'Video' }
     }
 }
 

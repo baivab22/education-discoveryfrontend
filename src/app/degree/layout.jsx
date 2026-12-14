@@ -3,8 +3,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Explore Academic Degrees in Nepal – BBA, BIM, BCA & More | MeroUni',
-    description: 'Discover popular bachelor degrees in Nepal with program info, eligibility, and curriculum details. Compare degrees like BBA, BIM, BCA and choose the right academic path.'
+  title: 'Degree Programs in Nepal: BBA, BIM, BCA and More',
+  description:
+    'Explore bachelor’s and other degree programs offered in Nepal. Compare subjects, course structure, eligibility information and colleges offering each degree.'
 }
 
 export default function DegreeLayout({ children }) {

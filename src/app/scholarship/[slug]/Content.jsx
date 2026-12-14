@@ -46,8 +46,8 @@ const ScholarshipContent = ({ scholarship, error }) => {
           <div className='flex-1'>
             <div className='mb-8'>
               <div className='flex items-start gap-4 mb-6'>
-                <div className='bg-[#0A6FA7]/10 p-4 rounded-2xl'>
-                  <FaAward className='w-8 h-8 text-[#0A6FA7]' />
+                <div className='bg-[#1E7167]/10 p-4 rounded-2xl'>
+                  <FaAward className='w-8 h-8 text-[#1E7167]' />
                 </div>
                 <div className='flex-1'>
                   <h1 className='text-3xl md:text-4xl font-bold text-gray-900 mb-4 tracking-tight'> {scholarship.name} </h1>
@@ -71,7 +71,7 @@ const ScholarshipContent = ({ scholarship, error }) => {
             {scholarship.contactInfo && (
               <div className='mb-12'>
                 <h2 className='text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2'>
-                  <FaUser className='w-6 h-6 text-[#0A6FA7]' />
+                  <FaUser className='w-6 h-6 text-[#1E7167]' />
                   Contact Information
                 </h2>
                 <div className='text-gray-700 leading-relaxed prose prose-gray max-w-none' dangerouslySetInnerHTML={{ __html: scholarship.contactInfo }} />

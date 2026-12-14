@@ -10,9 +10,9 @@ const Hero = ({ news }) => {
       <div className='mb-8'>
         <Link
           href='/news'
-          className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#0A6FA7] transition-all'
+          className='group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#1E7167] transition-all'
         >
-          <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#0A6FA7] group-hover:text-white transition-all'>
+          <div className='p-1.5 rounded-full bg-gray-100 group-hover:bg-[#1E7167] group-hover:text-white transition-all'>
             <FaArrowLeft className='w-3 h-3' />
           </div>
           <span>Back to News</span>
@@ -21,7 +21,7 @@ const Hero = ({ news }) => {
 
       {/* Category Badge & Date */}
       <div className='flex items-center gap-3 mb-6'>
-        <span className='bg-[#0A6FA7] text-white text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full'>
+        <span className='bg-[#1E7167] text-white text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full'>
           News
         </span>
         <span className='w-1.5 h-1.5 rounded-full bg-gray-300'></span>
@@ -49,7 +49,7 @@ const Hero = ({ news }) => {
               {news?.newsAuthor?.lastName || news?.author?.lastName}
             </span>
             <span className='text-[11px] md:text-xs text-gray-500 uppercase tracking-wider font-semibold'>
-              Published by MeroUni Team
+              Published by CollegeKhoj Team
             </span>
           </div>
         </div>

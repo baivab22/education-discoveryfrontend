@@ -1,20 +1,16 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { FaArrowUp } from 'react-icons/fa'
+import { ArrowUp } from 'lucide-react'
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
+      setIsVisible(window.scrollY > 400)
     }
 
-    window.addEventListener('scroll', toggleVisibility)
+    window.addEventListener('scroll', toggleVisibility, { passive: true })
     return () => window.removeEventListener('scroll', toggleVisibility)
   }, [])
 
@@ -24,13 +20,17 @@ const ScrollToTop = () => {
 
   return (
     <button
-      className={`fixed bottom-5 right-5 p-3 bg-blue-600 text-white rounded-full shadow-lg transition-opacity duration-300 ${
-        isVisible ? 'opacity-100' : 'opacity-0'
+      type='button'
+      className={`fixed bottom-6 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand/20 bg-card text-brand shadow-lift transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+        isVisible
+          ? 'pointer-events-auto translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-2 opacity-0'
       }`}
       onClick={scrollToTop}
       aria-label='Scroll to top'
+      tabIndex={isVisible ? 0 : -1}
     >
-      <FaArrowUp size={20} />
+      <ArrowUp className='h-5 w-5' aria-hidden />
     </button>
   )
 }

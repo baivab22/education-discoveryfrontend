@@ -3,8 +3,9 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 
 export const metadata = {
-    title: 'Educational Consultancy in Nepal – Expert Study & Career Guidance | MeroUni',
-    description: 'Get trusted educational consultancy services in Nepal for admissions, career planning, study abroad support, and university applications. Expert guidance for students at every step.'
+  title: 'Educational Consultancies in Nepal: Study Guidance',
+  description:
+    'Find education consultancies in Nepal and review their services, locations and study destinations. Compare available guidance for admissions, course selection and overseas study planning.'
 }
 
 export default function ConsultancyLayout({ children }) {

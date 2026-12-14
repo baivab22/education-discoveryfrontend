@@ -82,7 +82,7 @@ const SingleConsultancy = ({ consultancy }) => {
           <div className='absolute w-full h-full inset-0 bg-black/25 z-10'></div>
         </div>
 
-        <div className='flex flex-row bg-[#30AD8F] bg-opacity-5 h-[110px] mb-10 items-center px-[75px] max-md:px-[30px] gap-4'>
+        <div className='flex flex-row bg-[#C45A2C] bg-opacity-5 h-[110px] mb-10 items-center px-[75px] max-md:px-[30px] gap-4'>
           {logo ? (
             <div className='relative w-20 h-20 flex-shrink-0'>
               <Image
@@ -123,7 +123,7 @@ const SingleConsultancy = ({ consultancy }) => {
         {/* Website URL */}
         <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
           <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-            <ExternalLink className='text-[#30AD8F]' size={20} /> Website
+            <ExternalLink className='text-[#C45A2C]' size={20} /> Website
           </h2>
           {websiteUrl ? (
             <a
@@ -133,7 +133,7 @@ const SingleConsultancy = ({ consultancy }) => {
               className='text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-2'
             >
               {websiteUrl}
-              <ExternalLink className='text-[#30AD8F]' size={16} />
+              <ExternalLink className='text-[#C45A2C]' size={16} />
             </a>
           ) : (
             <p className='text-gray-500 italic'>No website available.</p>
@@ -144,7 +144,7 @@ const SingleConsultancy = ({ consultancy }) => {
         {googleMapUrl && (
           <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
             <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-              <Map className='text-[#30AD8F]' size={20} /> Location
+              <Map className='text-[#C45A2C]' size={20} /> Location
             </h2>
             <div className='w-full h-96 rounded-md overflow-hidden'>
               <div
@@ -159,7 +159,7 @@ const SingleConsultancy = ({ consultancy }) => {
         {videoUrl && (
           <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
             <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-              <Video className='text-[#30AD8F]' size={20} /> Video
+              <Video className='text-[#C45A2C]' size={20} /> Video
             </h2>
             <div className='w-full aspect-video rounded-md overflow-hidden'>
               {(() => {
@@ -196,7 +196,7 @@ const SingleConsultancy = ({ consultancy }) => {
         {contacts.length > 0 && contacts.some((c) => c) && (
           <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
             <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-              <Phone className='text-[#30AD8F]' size={20} /> Contact Information
+              <Phone className='text-[#C45A2C]' size={20} /> Contact Information
             </h2>
             <div className='space-y-2'>
               {contacts.map(
@@ -206,7 +206,7 @@ const SingleConsultancy = ({ consultancy }) => {
                       key={i}
                       className='text-gray-700 flex items-center gap-2'
                     >
-                      <Phone className='text-[#30AD8F]' size={16} />
+                      <Phone className='text-[#C45A2C]' size={16} />
                       {contact}
                     </p>
                   )
@@ -222,7 +222,7 @@ const SingleConsultancy = ({ consultancy }) => {
           address?.zip) && (
             <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
               <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-                <MapPin className='text-[#30AD8F]' size={20} /> Address
+                <MapPin className='text-[#C45A2C]' size={20} /> Address
               </h2>
               <p className='text-gray-700'>
                 {[address.street, address.city, address.state, address.zip]
@@ -236,7 +236,7 @@ const SingleConsultancy = ({ consultancy }) => {
         {destinations.length > 0 && (
           <div className='bg-white rounded-md custom-shadow p-6 mb-8'>
             <h2 className='text-lg font-semibold flex items-center gap-2 mb-3'>
-              <Globe className='text-[#30AD8F]' size={20} /> Destinations
+              <Globe className='text-[#C45A2C]' size={20} /> Destinations
             </h2>
             <ul className='list-disc list-inside text-gray-700'>
               {destinations.map((d, i) => (

@@ -125,7 +125,7 @@ const SchoolOverview = ({ college }) => {
       {visibleSections.length > 0 && (
         <aside className='w-full md:w-48 lg:w-56 md:sticky md:top-32 flex-shrink-0'>
           <div className='hidden md:flex items-center gap-3 mb-8 px-1'>
-            <div className='w-1.5 h-6 bg-gradient-to-b from-[#0A6FA7] to-[#30AD8F] rounded-full' />
+            <div className='w-1.5 h-6 bg-gradient-to-b from-[#1E7167] to-[#C45A2C] rounded-full' />
             <p className='text-xs font-bold uppercase tracking-widest text-gray-400'>Contents</p>
           </div>
 
@@ -137,14 +137,14 @@ const SchoolOverview = ({ college }) => {
                 onClick={() => handleScroll(index)}
                 className={`text-sm font-bold cursor-pointer whitespace-nowrap px-4 py-2.5 md:px-2 transition-all relative flex items-center gap-3 ${
                   activeSection === index
-                    ? 'text-[#0A6FA7]'
+                    ? 'text-[#1E7167]'
                     : 'text-gray-400 hover:text-gray-900'
                 }`}
               >
                 <div
                   className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
                     activeSection === index
-                      ? 'bg-[#0A6FA7] scale-125 shadow-[0_0_8px_rgba(10,111,167,0.5)]'
+                      ? 'bg-[#1E7167] scale-125 shadow-[0_0_8px_rgba(10,111,167,0.5)]'
                       : 'bg-transparent scale-0'
                   }`}
                 />
@@ -186,7 +186,7 @@ const SchoolOverview = ({ college }) => {
               {hasMap && (
                 <div className='mb-10'>
                   <p className='text-xs font-bold uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-3'>
-                    <span className='w-1.5 h-4 bg-[#30AD8F] rounded-full' />
+                    <span className='w-1.5 h-4 bg-[#C45A2C] rounded-full' />
                     Location Map
                   </p>
                   <div className='w-full h-56 rounded-3xl overflow-hidden border border-gray-100 shadow-inner bg-gray-50'>
@@ -197,7 +197,7 @@ const SchoolOverview = ({ college }) => {
               {hasAddress && (
                 <div>
                   <p className='text-xs font-bold uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-3'>
-                    <span className='w-1.5 h-4 bg-[#0A6FA7] rounded-full' />
+                    <span className='w-1.5 h-4 bg-[#1E7167] rounded-full' />
                     Office Address
                   </p>
                   <div className='bg-gray-50/50 p-6 rounded-3xl border border-gray-100'>
@@ -234,7 +234,7 @@ const SchoolOverview = ({ college }) => {
             {hasMap && (
               <div className='mb-10'>
                 <p className='text-xs font-bold uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-3'>
-                  <span className='w-1.5 h-4 bg-[#30AD8F] rounded-full' />
+                  <span className='w-1.5 h-4 bg-[#C45A2C] rounded-full' />
                   Location Map
                 </p>
                 <div className='w-full h-56 rounded-3xl overflow-hidden border border-gray-100 shadow-inner bg-gray-50'>
@@ -245,7 +245,7 @@ const SchoolOverview = ({ college }) => {
             {hasAddress && (
               <div>
                 <p className='text-xs font-bold uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-3'>
-                  <span className='w-1.5 h-4 bg-[#0A6FA7] rounded-full' />
+                  <span className='w-1.5 h-4 bg-[#1E7167] rounded-full' />
                   Office Address
                 </p>
                 <div className='bg-gray-50/50 p-6 rounded-3xl border border-gray-100'>

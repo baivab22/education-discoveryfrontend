@@ -43,7 +43,7 @@ const MaterialCard = ({
               {onBackClick && (
                 <button
                   onClick={onBackClick}
-                  className='flex items-center gap-2 text-[#0A70A7] hover:text-[#085a85] font-medium'
+                  className='flex items-center gap-2 text-[#1E7167] hover:text-[#175A52] font-medium'
                 >
                   <svg
                     className='w-5 h-5'

@@ -3,7 +3,7 @@ import { FaMapMarkerAlt, FaCalendarCheck, FaClock, FaUserTie } from 'react-icons
 
 const MetaItem = ({ icon: Icon, label, value }) => (
   <div className='flex items-start gap-4 py-4 border-b border-gray-50 last:border-0'>
-    <div className='p-2 rounded-md bg-blue-50 text-[#0A6FA7]'>
+    <div className='p-2 rounded-md bg-blue-50 text-[#1E7167]'>
       {Icon && <Icon size={16} />}
     </div>
     <div className='flex flex-col'>
@@ -58,7 +58,7 @@ const EventDetails = ({ event }) => {
       {hostData?.map_url && (
         <div className='mt-8 pt-8 border-t border-gray-100'>
           <h3 className='text-sm font-bold text-gray-900 uppercase tracking-widest mb-4 flex items-center gap-2'>
-            <FaMapMarkerAlt className='text-[#0A6FA7]' />
+            <FaMapMarkerAlt className='text-[#1E7167]' />
             Location
           </h3>
           <div className='w-full h-48 rounded-md overflow-hidden border border-gray-100 shadow-sm'>

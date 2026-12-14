@@ -5,8 +5,9 @@ import Header from '../../components/Frontpage/Header'
 import Body from './components/Body'
 
 export const metadata = {
-  title: 'College & University Admission in Nepal – Guide & Updates | MeroUni',
-  description: 'Get complete admission info for colleges and universities in Nepal, including deadlines, requirements, and application tips. Find your pathway to higher education.'
+  title: 'College Admissions in Nepal: Open Applications',
+  description:
+    'Browse college and university admission notices in Nepal. Search opportunities by institution or course and review the application dates, eligibility and contact details provided in each listing.'
 }
 
 const page = () => {

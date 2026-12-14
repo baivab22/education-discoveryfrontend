@@ -1,150 +1,154 @@
-import React, { useState, useMemo } from 'react'
+'use client'
+
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Search, GraduationCap } from 'lucide-react'
+import { ArrowRight, GraduationCap, Search } from 'lucide-react'
 import {
   Dialog,
-  DialogHeader,
-  DialogTitle,
+  DialogClose,
   DialogContent,
-  DialogClose
+  DialogHeader,
+  DialogTitle
 } from '@/ui/shadcn/dialog'
 import { Input } from '@/ui/shadcn/input'
 
 const ProgramSection = ({ college }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-
   const programs = Array.isArray(college?.collegePrograms)
     ? college.collegePrograms
     : []
   const displayedPrograms = programs.slice(0, 4)
 
   const filteredPrograms = useMemo(() => {
-    if (!searchQuery.trim()) return programs
-    return programs.filter((p) =>
-      p?.program?.title?.toLowerCase().includes(searchQuery.toLowerCase())
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return programs
+    return programs.filter((item) =>
+      item?.program?.title?.toLowerCase().includes(query)
     )
   }, [programs, searchQuery])
 
   if (programs.length === 0) return null
 
+  const getProgramHref = (item) => `/programs/${item?.program?.slug || ''}`
+  const getApplyHref = (item) =>
+    `/colleges/apply/${college?.slug || ''}/${item?.id || ''}`
+
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
-      <div className='flex items-center justify-between mb-8'>
-        <div className='flex items-center gap-3'>
-          <div className='w-1.5 h-6 bg-[#0A6FA7] rounded-full' />
-          <h2 className='text-xl font-bold text-gray-900'>Offered Programs</h2>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <div className='flex flex-wrap items-end justify-between gap-4'>
+        <div>
+          <p className='eyebrow'>Find your course</p>
+          <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+            Programs offered
+          </h2>
         </div>
-        <span className='text-xs font-bold bg-[#0A6FA7]/10 text-[#0A6FA7] px-4 py-1.5 rounded-full border border-[#0A6FA7]/20 uppercase tracking-wider'>
-          {programs.length} Program{programs.length > 1 && 's'}
+        <span className='border border-line bg-paper px-3 py-2 text-xs font-semibold text-muted-foreground'>
+          {programs.length} {programs.length === 1 ? 'program' : 'programs'}
         </span>
       </div>
 
-      <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-        {displayedPrograms.map((item, idx) => (
-          <div
-            key={item.id || idx}
-            className='group flex flex-col justify-between rounded-xl bg-gray-50/50 p-5 border border-transparent hover:border-[#0A6FA7]/30 hover:bg-white hover:shadow-lg transition-all duration-300'
+      <div className='mt-5 grid gap-3 sm:grid-cols-2'>
+        {displayedPrograms.map((item, index) => (
+          <article
+            key={item.id || index}
+            className='flex min-h-[148px] flex-col border border-line bg-paper p-4 transition-colors hover:border-brand/50 sm:p-5'
           >
-            <div className='flex items-start justify-between gap-3 mb-4'>
-              <div className='flex items-center gap-3 min-w-0'>
-                <span className='h-1.5 w-1.5 rounded-full bg-[#0A6FA7]/60 group-hover:bg-[#0A6FA7] transition-colors shadow-sm flex-shrink-0' />
+            <div className='flex items-start gap-3'>
+              <span className='grid h-10 w-10 shrink-0 place-items-center bg-brand/10 text-brand'>
+                <GraduationCap className='h-5 w-5' aria-hidden />
+              </span>
+              <div className='min-w-0 flex-1'>
+                <p className='text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                  Program {String(index + 1).padStart(2, '0')}
+                </p>
                 <Link
-                  href={`/programs/${item?.program?.slug}`}
-                  className='text-sm font-bold text-gray-700 group-hover:text-[#0A6FA7] transition-colors line-clamp-2'
+                  href={getProgramHref(item)}
+                  className='mt-1 block text-base font-semibold leading-6 text-ink transition-colors hover:text-brand'
                 >
-                  {item?.program?.title || 'N/A'}
+                  {item?.program?.title || 'Program details'}
                 </Link>
               </div>
-              <ArrowRight className='w-3.5 h-3.5 text-[#0A6FA7] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all flex-shrink-0' />
             </div>
 
             <Link
-              href={`/colleges/apply/${college.slug}/${item.id}`}
-              className='w-full py-2 px-4 bg-[#0A6FA7] text-white rounded-lg hover:bg-[#085e8a] transition-all text-[10px] font-bold flex items-center justify-center gap-1.5 shadow-sm uppercase tracking-wider opacity-90 hover:opacity-100'
+              href={getApplyHref(item)}
+              className='mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
             >
-              <GraduationCap className='w-3.5 h-3.5' />
-              Apply Now
+              Enquire about this program
+              <ArrowRight className='h-4 w-4' aria-hidden />
             </Link>
-          </div>
+          </article>
         ))}
       </div>
 
       {programs.length > 4 && (
-        <div className='mt-8 flex justify-center'>
+        <div className='mt-5 border-t border-line pt-4'>
           <button
+            type='button'
             onClick={() => setIsDialogOpen(true)}
-            className='text-sm font-bold text-[#0A6FA7] hover:text-[#085e8a] flex items-center gap-2 transition-colors uppercase tracking-wider'
+            className='inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
           >
-            View all Programs
-            <ArrowRight className='w-4 h-4' />
+            View all {programs.length} programs
+            <ArrowRight className='h-4 w-4' aria-hidden />
           </button>
         </div>
       )}
 
-      {/* View All Dialog */}
       <Dialog
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         className='max-w-2xl'
       >
         <DialogHeader>
-          <DialogTitle className='flex items-center gap-3 text-[#0A6FA7]'>
-            <div className='w-1.5 h-5 bg-[#0A6FA7] rounded-full' />
-            All Offered Programs
-          </DialogTitle>
+          <DialogTitle>Programs offered</DialogTitle>
           <DialogClose onClick={() => setIsDialogOpen(false)} />
         </DialogHeader>
-
-        <DialogContent className='p-6'>
-          <div className='relative mb-6'>
-            <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400' />
-            <Input
-              placeholder='Search programs...'
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className='pl-10 h-11 border-gray-200 focus-visible:ring-[#0A6FA7] rounded-xl'
+        <DialogContent className='p-5 sm:p-6'>
+          <label className='relative mb-4 block'>
+            <span className='sr-only'>Search programs</span>
+            <Search
+              className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground'
+              aria-hidden
             />
-          </div>
+            <Input
+              placeholder='Search programs'
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              className='h-11 pl-10'
+            />
+          </label>
 
-          <div className='flex flex-col gap-3 h-[400px] md:h-[500px] overflow-y-auto px-1 pb-4 no-scrollbar'>
-            {filteredPrograms?.length > 0 ? (
-              filteredPrograms?.map((item, idx) => (
-                <div
-                  key={item.id || idx}
-                  className='group flex items-center justify-between rounded-xl bg-gray-50/50 px-4 py-3 border border-transparent hover:border-[#0A6FA7]/30 hover:bg-white hover:shadow-md transition-all duration-200'
+          <div className='max-h-[55vh] space-y-2 overflow-y-auto pr-1'>
+            {filteredPrograms.length > 0 ? (
+              filteredPrograms.map((item, index) => (
+                <article
+                  key={item.id || index}
+                  className='flex flex-wrap items-center justify-between gap-3 border border-line bg-paper p-3 sm:px-4'
                 >
-                  <div className='flex items-center gap-3 flex-1 min-w-0'>
-                    <span className='h-1.5 w-1.5 rounded-full bg-[#0A6FA7]/60 group-hover:bg-[#0A6FA7] transition-colors shadow-sm flex-shrink-0' />
-                    <Link
-                      href={`/programs/${item?.program?.slug}`}
-                      className='text-sm font-bold text-gray-700 group-hover:text-[#0A6FA7] transition-colors truncate'
-                    >
-                      {item?.program?.title || 'N/A'}
-                    </Link>
-                  </div>
-                  <div className='flex items-center gap-3'>
-                    <Link
-                      href={`/colleges/apply/${college.slug}/${item.id}`}
-                      className='px-3 py-1 bg-[#0A6FA7] text-white text-[10px] font-bold rounded-md hover:bg-[#085e8a] transition-colors uppercase tracking-wider'
-                    >
-                      Apply
-                    </Link>
-                    <ArrowRight className='w-3 h-3 text-[#0A6FA7] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all' />
-                  </div>
-                </div>
+                  <Link
+                    href={getProgramHref(item)}
+                    className='min-h-10 min-w-0 flex-1 py-2 text-sm font-semibold text-ink hover:text-brand'
+                  >
+                    {item?.program?.title || 'Program details'}
+                  </Link>
+                  <Link
+                    href={getApplyHref(item)}
+                    className='btn btn-primary min-h-10 px-3 text-xs'
+                  >
+                    Enquire
+                  </Link>
+                </article>
               ))
             ) : (
-              <div className='col-span-full py-12 text-center'>
-                <p className='text-gray-400 text-sm font-medium'>
-                  No programs found matching your search.
-                </p>
-              </div>
+              <p className='py-10 text-center text-sm text-muted-foreground'>
+                No programs match that search.
+              </p>
             )}
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   )
 }
 

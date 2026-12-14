@@ -15,7 +15,7 @@ import { Textarea } from '@/ui/shadcn/textarea'
 
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
     <div className="flex items-center gap-3 mb-6 font-primary">
-        <div className="w-10 h-10 rounded-md bg-[#387cae]/10 flex items-center justify-center text-[#387cae] shadow-sm border border-[#387cae]/20">
+        <div className="w-10 h-10 rounded-md bg-[#1E7167]/10 flex items-center justify-center text-[#1E7167] shadow-sm border border-[#1E7167]/20">
             <Icon size={20} />
         </div>
         <div>
@@ -297,7 +297,7 @@ const EventFormModal = ({
         <Dialog isOpen={isOpen} onClose={onClose} className='max-w-6xl'>
             <DialogHeader className="bg-white border-b border-gray-100 p-6">
                 <DialogTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                    <Layers className="text-[#387cae]" size={24} />
+                    <Layers className="text-[#1E7167]" size={24} />
                     {isEditing ? 'Edit Event' : 'Create New Event'}
                 </DialogTitle>
                 <DialogClose onClick={onClose} />
@@ -543,7 +543,7 @@ const EventFormModal = ({
                                 setValue('status', 'published', { shouldDirty: true });
                                 handleSubmit(onSubmitForm)();
                             }}
-                            className='bg-[#387cae] hover:bg-[#2d638c] text-white px-8 shadow-md transition-all active:scale-95'
+                            className='bg-[#1E7167] hover:bg-[#2A8C80] text-white px-8 shadow-md transition-all active:scale-95'
                             disabled={submitting}
                         >
                             {submitting ? (

@@ -26,14 +26,14 @@ const DisciplineContent = ({ discipline, degrees, error }) => {
     <main className='bg-gray-50/30 min-h-screen'>
       <div className='bg-white border-b border-gray-100'>
         <div className='container mx-auto px-4 py-12 md:py-16'>
-          <Link href="/" className='inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#0A6FA7] mb-8 transition-colors' >
+          <Link href="/" className='inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#1E7167] mb-8 transition-colors' >
             <ArrowLeft className='w-4 h-4 mr-2' /> Back to Explore
           </Link>
 
           <div className='flex flex-col md:flex-row gap-10 items-start'>
             <div className='flex-1 max-w-3xl'>
               <div className='flex items-center gap-3 mb-4'>
-                <span className='px-3 py-1 bg-[#0A6FA7]/10 text-[#0A6FA7] text-xs font-bold rounded-full border border-[#0A6FA7]/20 uppercase tracking-wider'> Field of Study </span>
+                <span className='px-3 py-1 bg-[#1E7167]/10 text-[#1E7167] text-xs font-bold rounded-full border border-[#1E7167]/20 uppercase tracking-wider'> Field of Study </span>
               </div>
               <h1 className='text-3xl md:text-5xl font-bold text-gray-900 mb-6'> {discipline.title} </h1>
               <p className='text-gray-600 text-lg leading-relaxed'> {discipline.description || 'Explore various degree programs and career paths within this field of study.'} </p>
@@ -52,7 +52,7 @@ const DisciplineContent = ({ discipline, degrees, error }) => {
         <div className='flex items-center justify-between mb-10'>
           <div>
             <h2 className='text-2xl font-bold text-gray-900 mb-2 flex items-center gap-2'>
-              <GraduationCap className='w-7 h-7 text-[#0A6FA7]' /> Available Degrees
+              <GraduationCap className='w-7 h-7 text-[#1E7167]' /> Available Degrees
             </h2>
             <p className='text-gray-500'>Browse academic programs in {discipline.title}</p>
           </div>
@@ -70,7 +70,7 @@ const DisciplineContent = ({ discipline, degrees, error }) => {
             <div className='w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6'> <Search className='w-10 h-10 text-gray-300' /> </div>
             <h3 className='text-xl font-bold text-gray-900 mb-2'>No Degrees Found</h3>
             <p className='text-gray-500 max-w-md mx-auto'> We currently don't have any degree programs listed under {discipline.title}. Please check back later or explore other fields. </p>
-            <Link href="/" className='mt-8 inline-flex px-6 py-3 bg-[#0A6FA7] text-white font-bold rounded-md hover:bg-[#085a88] transition-colors shadow-lg shadow-blue-900/10' > Explore Other Fields </Link>
+            <Link href="/" className='mt-8 inline-flex px-6 py-3 bg-[#1E7167] text-white font-bold rounded-md hover:bg-[#2A8C80] transition-colors shadow-lg shadow-blue-900/10' > Explore Other Fields </Link>
           </div>
         )}
       </div>

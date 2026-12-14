@@ -29,7 +29,7 @@ const ViewCollegeModal = ({
             onClose={handleCloseViewModal}
             className='max-w-6xl'
         >
-            <DialogContent className='max-h-[95vh] overflow-y-auto p-0 border-0 bg-[#F8FAFC]'>
+            <DialogContent className='max-h-[95vh] overflow-y-auto p-0 border-0 bg-[#F8FAFA]'>
                 <DialogHeader className="hidden">
                     <DialogTitle>College Details</DialogTitle>
                 </DialogHeader>
@@ -46,7 +46,7 @@ const ViewCollegeModal = ({
                 {loadingView ? (
                     <div className='flex items-center justify-center py-24'>
                         <div className="flex flex-col items-center gap-4">
-                            <div className='w-12 h-12 border-4 border-[#387cae]/20 border-t-[#387cae] rounded-full animate-spin' />
+                            <div className='w-12 h-12 border-4 border-[#1E7167]/20 border-t-[#1E7167] rounded-full animate-spin' />
                             <p className="text-slate-400 font-medium animate-pulse">Fetching college details...</p>
                         </div>
                     </div>
@@ -74,7 +74,7 @@ const ViewCollegeModal = ({
                                             className='object-contain w-full h-full p-2'
                                         />
                                     ) : (
-                                        <div className="w-full h-full flex items-center justify-center text-4xl font-bold bg-[#387cae]/10 text-[#387cae]">
+                                        <div className="w-full h-full flex items-center justify-center text-4xl font-bold bg-[#1E7167]/10 text-[#1E7167]">
                                             {college?.name?.charAt(0)}
                                         </div>
                                     )}
@@ -87,13 +87,13 @@ const ViewCollegeModal = ({
                                     </h1>
                                     <div className="flex flex-wrap gap-3 mt-2">
                                         {college.institute_type && (
-                                            <span className="px-3 py-1 bg-blue-50 text-[#0A6FA7] text-xs font-bold uppercase tracking-wider rounded-full border border-blue-100">
+                                            <span className="px-3 py-1 bg-blue-50 text-[#1E7167] text-xs font-bold uppercase tracking-wider rounded-full border border-blue-100">
                                                 {college.institute_type}
                                             </span>
                                         )}
                                         {hasAddress && (
                                             <div className='flex items-center gap-1.5 text-gray-500 font-medium text-sm'>
-                                                <MapPin className='w-4 h-4 text-[#30AD8F]' />
+                                                <MapPin className='w-4 h-4 text-[#C45A2C]' />
                                                 <span>{college?.collegeAddress?.city}, {college?.collegeAddress?.district}</span>
                                             </div>
                                         )}
@@ -105,8 +105,8 @@ const ViewCollegeModal = ({
                         {/* Quick Stats Grid */}
                         <div className="px-6 md:px-12 -mt-4 mb-8">
                             <div className='grid grid-cols-2 lg:grid-cols-4 gap-4'>
-                                <div className='bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 group hover:border-[#387cae]/30 transition-all'>
-                                    <div className='bg-blue-50 p-3 rounded-xl text-[#0A6FA7] group-hover:bg-[#0A6FA7] group-hover:text-white transition-colors'>
+                                <div className='bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 group hover:border-[#1E7167]/30 transition-all'>
+                                    <div className='bg-blue-50 p-3 rounded-xl text-[#1E7167] group-hover:bg-[#1E7167] group-hover:text-white transition-colors'>
                                         <University size={20} />
                                     </div>
                                     <div>
@@ -162,7 +162,7 @@ const ViewCollegeModal = ({
                                 {/* Overview */}
                                 <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-1.5 h-6 bg-[#0A6FA7] rounded-full" />
+                                        <div className="w-1.5 h-6 bg-[#1E7167] rounded-full" />
                                         <h2 className="text-xl font-bold text-gray-900">Overview</h2>
                                     </div>
                                     <div className="prose prose-slate max-w-none text-slate-600 leading-relaxed">
@@ -175,13 +175,13 @@ const ViewCollegeModal = ({
                                 {college.collegePrograms?.length > 0 && (
                                     <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
                                         <div className="flex items-center gap-3 mb-8">
-                                            <div className="w-1.5 h-6 bg-[#30AD8F] rounded-full" />
+                                            <div className="w-1.5 h-6 bg-[#C45A2C] rounded-full" />
                                             <h2 className="text-xl font-bold text-gray-900">Available Programs</h2>
                                         </div>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             {college.collegePrograms.map((cp, idx) => (
                                                 <div key={idx} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 group hover:bg-white hover:shadow-md transition-all">
-                                                    <div className="bg-white p-2 rounded-lg text-[#0A6FA7] shadow-sm">
+                                                    <div className="bg-white p-2 rounded-lg text-[#1E7167] shadow-sm">
                                                         <BookOpen size={18} />
                                                     </div>
                                                     <span className="font-bold text-slate-700 text-sm">{cp.program?.title}</span>
@@ -217,7 +217,7 @@ const ViewCollegeModal = ({
                                 {/* Address & Map */}
                                 <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-1.5 h-6 bg-[#30AD8F] rounded-full" />
+                                        <div className="w-1.5 h-6 bg-[#C45A2C] rounded-full" />
                                         <h2 className="text-xl font-bold text-gray-900">Location</h2>
                                     </div>
                                     <div className="space-y-4">
@@ -238,7 +238,7 @@ const ViewCollegeModal = ({
                                                 href={college.google_map_url} 
                                                 target="_blank" 
                                                 rel="noopener noreferrer"
-                                                className="flex items-center justify-center gap-2 p-3 bg-[#30AD8F]/10 text-[#30AD8F] rounded-xl font-bold text-sm hover:bg-[#30AD8F] hover:text-white transition-all"
+                                                className="flex items-center justify-center gap-2 p-3 bg-[#C45A2C]/10 text-[#C45A2C] rounded-xl font-bold text-sm hover:bg-[#C45A2C] hover:text-white transition-all"
                                             >
                                                 <MapPin size={16} />
                                                 View on Google Maps

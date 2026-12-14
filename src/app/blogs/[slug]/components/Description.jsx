@@ -12,7 +12,7 @@ const Description = ({ blog }) => {
   return (
     <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
       <div className='flex items-center gap-3 mb-6'>
-        <div className='w-1.5 h-6 bg-[#0A6FA7] rounded-full' />
+        <div className='w-1.5 h-6 bg-[#1E7167] rounded-full' />
         <h2 className='text-xl font-bold text-gray-900'>Description & Overview</h2>
       </div>
 

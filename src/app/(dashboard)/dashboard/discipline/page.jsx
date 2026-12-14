@@ -63,7 +63,7 @@ const SortableCard = ({ discipline, rank, onView, onEdit, onDelete }) => {
       className={cn(
         'bg-white border rounded-2xl transition-all duration-200',
         isDragging
-          ? 'border-[#387cae]/30 bg-[#387cae]/[0.03]'
+          ? 'border-[#1E7167]/30 bg-[#1E7167]/[0.03]'
           : 'border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300'
       )}
     >
@@ -138,9 +138,9 @@ const SortableCard = ({ discipline, rank, onView, onEdit, onDelete }) => {
 
 // ─── Drag Overlay Ghost Card ──────────────────────────────────────────────────
 const OverlayCard = ({ discipline, rank }) => (
-  <div className='bg-white border-2 border-[#387cae]/40 rounded-2xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
+  <div className='bg-white border-2 border-[#1E7167]/40 rounded-2xl shadow-2xl rotate-[0.6deg] scale-[1.01]'>
     <div className='flex items-center gap-3 px-4 py-3'>
-      <GripVertical size={18} className='text-[#387cae]/50 cursor-grabbing shrink-0' />
+      <GripVertical size={18} className='text-[#1E7167]/50 cursor-grabbing shrink-0' />
       <div className='w-[52px] h-[52px] rounded-md bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden shrink-0'>
         {discipline.featured_image ? (
           <img
@@ -347,11 +347,11 @@ export default function DisciplineManager() {
     <>
       <div className='w-full'>
 
-        <div className='sticky mb-3 top-0 z-30 bg-[#F7F8FA] py-3'>
+        <div className='sticky mb-3 top-0 z-30 bg-[#F3F7F6] py-3'>
           <div className='bg-white rounded-2xl border border-gray-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3'>
             <div className='flex items-center gap-3'>
-              <div className='w-9 h-9 rounded-md bg-[#387cae]/10 flex items-center justify-center shrink-0'>
-                <BookOpen size={17} className='text-[#387cae]' />
+              <div className='w-9 h-9 rounded-md bg-[#1E7167]/10 flex items-center justify-center shrink-0'>
+                <BookOpen size={17} className='text-[#1E7167]' />
               </div>
               <div>
                 <p className='text-sm font-bold text-gray-800'>Disciplines</p>
@@ -364,7 +364,7 @@ export default function DisciplineManager() {
                     `${disciplines.length} total`
                   )}
                   {saving && (
-                    <span className='inline-flex items-center gap-1 text-[#387cae]'>
+                    <span className='inline-flex items-center gap-1 text-[#1E7167]'>
                       · <Loader2 size={10} className='animate-spin' /> Saving order…
                     </span>
                   )}
@@ -380,7 +380,7 @@ export default function DisciplineManager() {
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
                   placeholder='Search disciplines…'
-                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#387cae]/25 focus:border-[#387cae]/40 transition'
+                  className='w-full pl-8 pr-3 h-9 rounded-md border border-gray-200 text-sm text-gray-700 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#1E7167]/25 focus:border-[#1E7167]/40 transition'
                 />
               </div>
 
@@ -389,7 +389,7 @@ export default function DisciplineManager() {
                   setEditingDiscipline(null)
                   setIsOpen(true)
                 }}
-                className='bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
+                className='bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 h-9 px-4 rounded-md text-sm font-semibold shrink-0'
               >
                 <Plus size={15} />
                 Add Discipline
@@ -416,7 +416,7 @@ export default function DisciplineManager() {
                   setEditingDiscipline(null)
                   setIsOpen(true)
                 }}
-                className='mt-4 bg-[#387cae] hover:bg-[#387cae]/90 text-white gap-2 text-sm'
+                className='mt-4 bg-[#1E7167] hover:bg-[#1E7167]/90 text-white gap-2 text-sm'
               >
                 <Plus size={15} /> Add First Discipline
               </Button>

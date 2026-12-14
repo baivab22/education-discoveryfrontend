@@ -88,9 +88,9 @@ const Featured = () => {
       <div className='flex items-center justify-between mb-8'>
         <div className='relative'>
           <h2 className='text-3xl font-extrabold text-gray-800'>
-            Featured <span className='text-[#0A70A7]'>Colleges</span>
+            Featured <span className='text-[#1E7167]'>Colleges</span>
           </h2>
-          <div className='absolute -bottom-2 left-0 w-12 h-1 bg-[#0A70A7] rounded-full'></div>
+          <div className='absolute -bottom-2 left-0 w-12 h-1 bg-[#1E7167] rounded-full'></div>
         </div>
 
         <div className='flex gap-2 hidden sm:flex'>
@@ -116,7 +116,7 @@ const Featured = () => {
         {canScrollLeft && (
           <button
             onClick={scrollLeft}
-            className='absolute left-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/80 backdrop-blur-md shadow-lg rounded-full text-gray-700 hover:text-[#0A70A7] transition-all opacity-0 group-hover:opacity-100 sm:hidden'
+            className='absolute left-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/80 backdrop-blur-md shadow-lg rounded-full text-gray-700 hover:text-[#1E7167] transition-all opacity-0 group-hover:opacity-100 sm:hidden'
           >
             <GoArrowLeft size={20} />
           </button>
@@ -145,7 +145,7 @@ const Featured = () => {
         {canScrollRight && (
           <button
             onClick={scrollRight}
-            className='absolute right-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/80 backdrop-blur-md shadow-lg rounded-full text-gray-700 hover:text-[#0A70A7] transition-all opacity-0 group-hover:opacity-100 sm:hidden'
+            className='absolute right-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/80 backdrop-blur-md shadow-lg rounded-full text-gray-700 hover:text-[#1E7167] transition-all opacity-0 group-hover:opacity-100 sm:hidden'
           >
             <GoArrowRight size={20} />
           </button>
