@@ -4,8 +4,15 @@ import { fileURLToPath } from 'node:url'
 /** @type {import('next').NextConfig} */
 const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
-const apiBaseUrl = (process.env.NEXT_APP_API_BASE_URL || '').replace(/\/+$/, '')
-const versionPrefix = process.env.NEXT_APP_API_VERSION_URL_PREFIX || ''
+// Production backend (defaults ensure production hits the correct API even if env vars are missing).
+const DEFAULT_API_BASE_URL = 'https://api.abhushangallery.com'
+const DEFAULT_API_VERSION_PREFIX = '/api/v1'
+
+const apiBaseUrl = (
+  process.env.NEXT_APP_API_BASE_URL || DEFAULT_API_BASE_URL
+).replace(/\/+$/, '')
+const versionPrefix =
+  process.env.NEXT_APP_API_VERSION_URL_PREFIX || DEFAULT_API_VERSION_PREFIX
 
 const nextConfig = {
   outputFileTracingRoot: projectRoot,
