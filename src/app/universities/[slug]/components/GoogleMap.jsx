@@ -1,32 +1,30 @@
 'use client'
+
 import { MapPin } from 'lucide-react'
 
 const GoogleMap = ({ mapUrl }) => {
   if (!mapUrl) return null
 
-  // Check if it's an iframe string or just a URL
   const isIframe = mapUrl.trim().startsWith('<iframe')
 
   if (isIframe) {
     return (
       <div
-        className='w-full rounded-xl overflow-hidden [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0'
-        style={{ height: '350px' }}
+        className='h-[350px] w-full overflow-hidden rounded-xl [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0'
         dangerouslySetInnerHTML={{ __html: mapUrl }}
       />
     )
   }
 
-  // Plain URL — show a "View on Map" hyperlink
   return (
     <a
       href={mapUrl}
       target='_blank'
       rel='noopener noreferrer'
-      className='inline-flex items-center gap-2 px-4 py-2.5 bg-[#1E7167] hover:bg-[#175A52] text-white text-sm font-medium rounded-xl transition-all shadow-sm active:scale-95'
+      className='btn btn-outline min-h-11'
     >
-      <MapPin className='w-4 h-4' />
-      View on Map
+      <MapPin className='h-4 w-4 text-brand' aria-hidden />
+      View on map
     </a>
   )
 }

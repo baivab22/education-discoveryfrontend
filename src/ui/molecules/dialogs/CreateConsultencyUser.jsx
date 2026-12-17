@@ -53,7 +53,7 @@ export default function CreateConsultencyUser({
         firstName = existingAccount.firstName || ''
         lastName = existingAccount.lastName || ''
         phoneNo = existingAccount.phoneNo || ''
-        // Extract part before @merouni.com
+        // Extract part before @kuncollege.com
         if (existingAccount.email) {
           emailName = existingAccount.email.split('@')[0]
         }
@@ -100,7 +100,7 @@ export default function CreateConsultencyUser({
   const onSubmit = async (data) => {
     if (!selectedConsultancy) return
     try {
-      const fullEmail = `${data.emailName.trim()}@merouni.com`
+      const fullEmail = `${data.emailName.trim()}@kuncollege.com`
       const payload = {
         firstName: data.firstName.trim(),
         lastName: data.lastName.trim(),
@@ -236,7 +236,7 @@ export default function CreateConsultencyUser({
                   className={`flex-1 ${errors.emailName ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                 />
                 <div className='flex-none px-3 py-2 border rounded-md bg-gray-100 flex items-center text-gray-500 text-sm font-medium select-none'>
-                  @merouni.com
+                  @kuncollege.com
                 </div>
               </div>
               {errors.emailName && (

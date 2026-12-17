@@ -1,5 +1,5 @@
 
-> my-app@0.1.0 build /Users/sdsys/Files/merouni.com/frontend
+> my-app@0.1.0 build /Users/sdsys/Files/kuncollege.com/frontend
 > cross-env NEXT_LINT=false next build
 
    ▲ Next.js 15.2.8

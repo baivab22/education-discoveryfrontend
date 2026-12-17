@@ -1,15 +1,24 @@
 'use client'
-import React, { useState, useEffect, useRef } from 'react'
+
+import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
-import Header from '../../../../components/Frontpage/Header'
-import Navbar from '../../../../components/Frontpage/Navbar'
-import Footer from '../../../../components/Frontpage/Footer'
 import { getMaterialsByCategory } from '../../action'
 import MaterialsGrid from '../../components/MaterialsGrid'
 import Pagination from '../../../blogs/components/Pagination'
+import {
+  BackLink,
+  DetailChip,
+  DetailContainer,
+  DetailPage,
+  DetailSection
+} from '@/ui/organisms/detail'
 
-const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, categories }) => {
+const MaterialsCategoryContent = ({
+  categoryIdFromUrl,
+  initialCategoryName,
+  categories
+}) => {
   const router = useRouter()
   const isLoadingRef = useRef(false)
 
@@ -21,7 +30,8 @@ const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, cate
   })
   const [materials, setMaterials] = useState([])
   const [selectedCategory, setSelectedCategory] = useState(categoryIdFromUrl)
-  const [selectedCategoryName, setSelectedCategoryName] = useState(initialCategoryName)
+  const [selectedCategoryName, setSelectedCategoryName] =
+    useState(initialCategoryName)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [debouncedSearch, setDebouncedSearch] = useState('')
@@ -71,7 +81,12 @@ const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, cate
     setError(null)
     try {
       const isPremium = activeTab === 'premium'
-      const response = await getMaterialsByCategory(page, debouncedSearch, selectedCategory, isPremium)
+      const response = await getMaterialsByCategory(
+        page,
+        debouncedSearch,
+        selectedCategory,
+        isPremium
+      )
       if (response && response.pagination) {
         setMaterials(response.materials)
         setPagination((prev) => ({ ...prev, ...response.pagination }))
@@ -98,50 +113,78 @@ const MaterialsCategoryContent = ({ categoryIdFromUrl, initialCategoryName, cate
   ]
 
   return (
-    <>
-      <Header />
-      <Navbar />
-      <div className='flex flex-col max-w-[1600px] mx-auto px-8 mt-10'>
-        <div className='flex items-center justify-between mb-6 px-4'>
-          <button onClick={handleBackToCategories} className='flex items-center gap-2 text-[#1E7167] hover:text-[#175A52] font-medium' >
-            <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M15 19l-7-7 7-7' />
-            </svg>
+    <DetailPage>
+      <DetailContainer className='space-y-5 pb-16 pt-2 md:space-y-6 md:pt-4'>
+        <div className='flex flex-wrap items-center justify-between gap-3'>
+          <BackLink onClick={handleBackToCategories}>
             Back to Categories
-          </button>
-          <h2 className='text-2xl font-bold text-gray-800'> {selectedCategoryName || 'Loading...'} </h2>
-          <div className='w-24'></div>
+          </BackLink>
+          <DetailChip tone='brand'>Study Materials</DetailChip>
         </div>
 
-        <div className='flex flex-col items-center mb-8 w-full gap-4'>
-          <div className='relative w-full max-w-md'>
-            <input type='text' placeholder='Search material...' className='w-full p-2 pl-10 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500' onChange={(e) => setSearchTerm(e.target.value)} value={searchTerm} />
-            <Search className='absolute left-3 top-2.5 h-5 w-5 text-gray-400' />
+        <DetailSection
+          eyebrow='Browse collection'
+          title={selectedCategoryName || 'Loading...'}
+          action={
+            <DetailChip tone='neutral'>
+              {activeTab === 'premium' ? 'Premium' : 'Free'}
+            </DetailChip>
+          }
+        >
+          <div className='flex flex-col items-center gap-4'>
+            <div className='relative w-full max-w-md'>
+              <input
+                type='text'
+                placeholder='Search material...'
+                className='w-full rounded-xl border border-line bg-card px-4 py-2.5 pl-10 text-sm text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand'
+                onChange={(e) => setSearchTerm(e.target.value)}
+                value={searchTerm}
+              />
+              <Search
+                className='absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground'
+                aria-hidden
+              />
+            </div>
+
+            <div className='inline-flex rounded-xl border border-line bg-sand p-1'>
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type='button'
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`rounded-xl px-6 py-2 text-sm font-semibold transition-all ${
+                    activeTab === tab.id
+                      ? 'border border-line bg-card text-brand shadow-card'
+                      : 'border border-transparent text-muted-foreground hover:text-ink'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className='inline-flex rounded-xl border border-gray-200 bg-gray-50 p-1'>
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-6 py-2 text-sm font-semibold rounded-lg transition-all ${
-                  activeTab === tab.id
-                    ? 'bg-white text-[#1E7167] shadow-sm border border-gray-200'
-                    : 'text-gray-500 hover:text-gray-700'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className='mt-5'>
+            <MaterialsGrid materials={materials} loading={loading} />
           </div>
-        </div>
 
-        <MaterialsGrid materials={materials} loading={loading} />
-        {error && <div className='text-center py-12'> <p className='text-red-500 text-lg'>{error}</p> </div>}
-        {selectedCategory && ( <Pagination pagination={pagination} onPageChange={handlePageChange} /> )}
-      </div>
-      <Footer />
-    </>
+          {error ? (
+            <div className='mt-5 rounded-xl border border-line bg-card p-4 text-center text-sm font-medium text-ink'>
+              {error}
+            </div>
+          ) : null}
+
+          {selectedCategory ? (
+            <div className='mt-5 flex justify-center'>
+              <Pagination
+                pagination={pagination}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          ) : null}
+        </DetailSection>
+      </DetailContainer>
+    </DetailPage>
   )
 }
 

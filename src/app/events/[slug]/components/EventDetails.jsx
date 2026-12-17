@@ -1,14 +1,19 @@
+import { CalendarDays, Clock, MapPin, Users } from 'lucide-react'
 import GoogleMap from '@/app/colleges/[slug]/components/GoogleMap'
-import { FaMapMarkerAlt, FaCalendarCheck, FaClock, FaUserTie } from 'react-icons/fa'
+import { DetailSideCard } from '@/ui/organisms/detail'
 
 const MetaItem = ({ icon: Icon, label, value }) => (
-  <div className='flex items-start gap-4 py-4 border-b border-gray-50 last:border-0'>
-    <div className='p-2 rounded-md bg-blue-50 text-[#1E7167]'>
-      {Icon && <Icon size={16} />}
+  <div className='flex items-start gap-3 border-b border-line py-3 last:border-0'>
+    <div className='grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-sand text-brand'>
+      {Icon ? <Icon className='h-4 w-4' aria-hidden /> : null}
     </div>
-    <div className='flex flex-col'>
-      <span className='text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5'>{label}</span>
-      <span className='text-sm font-semibold text-gray-800 leading-snug'>{value || 'N/A'}</span>
+    <div className='min-w-0'>
+      <p className='text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+        {label}
+      </p>
+      <p className='mt-0.5 break-words text-sm font-medium leading-5 text-ink'>
+        {value || 'N/A'}
+      </p>
     </div>
   </div>
 )
@@ -32,7 +37,8 @@ const EventDetails = ({ event }) => {
     if (event?.event_host) {
       if (typeof event.event_host === 'string') {
         const firstPass = JSON.parse(event.event_host)
-        hostData = typeof firstPass === 'string' ? JSON.parse(firstPass) : firstPass
+        hostData =
+          typeof firstPass === 'string' ? JSON.parse(firstPass) : firstPass
       } else {
         hostData = event.event_host
       }
@@ -42,31 +48,40 @@ const EventDetails = ({ event }) => {
   }
 
   return (
-    <div className='bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-100 p-6 lg:p-8 sticky top-28'>
-      <h3 className='text-lg font-bold text-gray-900 mb-6 flex items-center gap-2'>
-        Event Details
-      </h3>
-
+    <DetailSideCard title='Event Details' eyebrow='At a glance'>
       <div className='flex flex-col'>
-        <MetaItem icon={FaUserTie} label='Host' value={hostData?.host} />
-        {hostData?.event_organizer && <MetaItem icon={FaUserTie} label='Organizer' value={hostData?.event_organizer} />}
-        <MetaItem icon={FaCalendarCheck} label='Run Time' value={`${hostData?.start_date || 'N/A'} - ${hostData?.end_date || 'N/A'}`} />
-        <MetaItem icon={FaClock} label='Time' value={formatTime(hostData?.time)} />
-        {hostData?.location && <MetaItem icon={FaMapMarkerAlt} label='Address' value={hostData?.location} />}
+        <MetaItem icon={Users} label='Host' value={hostData?.host} />
+        {hostData?.event_organizer ? (
+          <MetaItem
+            icon={Users}
+            label='Organizer'
+            value={hostData.event_organizer}
+          />
+        ) : null}
+        <MetaItem
+          icon={CalendarDays}
+          label='Run Time'
+          value={`${hostData?.start_date || 'N/A'} - ${hostData?.end_date || 'N/A'}`}
+        />
+        <MetaItem
+          icon={Clock}
+          label='Time'
+          value={formatTime(hostData?.time)}
+        />
+        {hostData?.location ? (
+          <MetaItem icon={MapPin} label='Address' value={hostData.location} />
+        ) : null}
       </div>
 
-      {hostData?.map_url && (
-        <div className='mt-8 pt-8 border-t border-gray-100'>
-          <h3 className='text-sm font-bold text-gray-900 uppercase tracking-widest mb-4 flex items-center gap-2'>
-            <FaMapMarkerAlt className='text-[#1E7167]' />
-            Location
-          </h3>
-          <div className='w-full h-48 rounded-md overflow-hidden border border-gray-100 shadow-sm'>
+      {hostData?.map_url ? (
+        <div className='mt-5 border-t border-line pt-5'>
+          <p className='eyebrow mb-3'>Location</p>
+          <div className='h-48 overflow-hidden rounded-xl border border-line bg-sand'>
             <GoogleMap mapUrl={hostData.map_url} />
           </div>
         </div>
-      )}
-    </div>
+      ) : null}
+    </DetailSideCard>
   )
 }
 

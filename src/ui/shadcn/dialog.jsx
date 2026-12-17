@@ -3,13 +3,24 @@ import { X } from 'lucide-react'
 import { cn } from '@/app/lib/utils'
 
 const Dialog = React.forwardRef(
-  ({ isOpen, onClose, children, className, closeOnOutsideClick = true, ...props }, ref) => {
+  (
+    {
+      isOpen,
+      onClose,
+      children,
+      className,
+      closeOnOutsideClick = true,
+      ...props
+    },
+    ref
+  ) => {
     React.useEffect(() => {
       const originalStyle = window.getComputedStyle(document.body).overflow
       const originalPaddingRight = document.body.style.paddingRight
 
       if (isOpen) {
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+        const scrollbarWidth =
+          window.innerWidth - document.documentElement.clientWidth
         document.body.style.paddingRight = `${scrollbarWidth}px`
         document.body.style.overflow = 'hidden'
       }
@@ -27,7 +38,10 @@ const Dialog = React.forwardRef(
         className='fixed inset-0 z-[1000] flex items-center justify-center p-4'
         {...props}
       >
-        <div className='fixed inset-0 bg-black/50' onClick={closeOnOutsideClick ? onClose : undefined} />
+        <div
+          className='fixed inset-0 bg-black/50'
+          onClick={closeOnOutsideClick ? onClose : undefined}
+        />
         <div
           ref={ref}
           className={cn(
@@ -46,7 +60,7 @@ Dialog.displayName = 'Dialog'
 const DialogHeader = ({ className, ...props }) => (
   <div
     className={cn(
-      'flex flex-col space-y-1.5 text-center sm:text-left px-6 pt-6 pb-4 border-b border-gray-100',
+      'flex flex-col space-y-1.5 border-b border-line px-6 pb-4 pt-6 text-center sm:text-left',
       className
     )}
     {...props}
@@ -81,11 +95,11 @@ const DialogContent = React.forwardRef(
       ref={ref}
       className={cn(
         'overflow-y-auto px-6 py-4',
-        'scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent',
-        'hover:scrollbar-thumb-gray-400',
+        'scrollbar-thin scrollbar-track-transparent scrollbar-thumb-line',
+        'hover:scrollbar-thumb-muted-foreground/40',
         '[&::-webkit-scrollbar]:w-2',
         '[&::-webkit-scrollbar-track]:bg-transparent',
-        '[&::-webkit-scrollbar-thumb]:bg-gray-300',
+        '[&::-webkit-scrollbar-thumb]:bg-line',
         '[&::-webkit-scrollbar-thumb]:rounded-full',
         '[&::-webkit-scrollbar-thumb]:opacity-0',
         'hover:[&::-webkit-scrollbar-thumb]:opacity-100',
@@ -117,7 +131,7 @@ const DialogClose = React.forwardRef(
       ref={ref}
       type='button'
       className={cn(
-        'absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#1E7167] focus:ring-offset-2',
+        'absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2',
         className
       )}
       onClick={onClick}

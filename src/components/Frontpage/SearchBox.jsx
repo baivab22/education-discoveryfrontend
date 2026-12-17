@@ -45,7 +45,8 @@ const quickLinks = [
 const resolveImage = (image) => {
   if (!image) return null
   if (image.startsWith('http')) return encodeURI(image)
-  return `${process.env.mediaUrl}/${image}`
+  const base = (process.env.mediaUrl || '').replace(/\/+$/, '')
+  return `${base}${image.startsWith('/') ? '' : '/'}${image}`
 }
 
 const ResultSection = ({ title, items, icon: Icon, path, onClose }) => {

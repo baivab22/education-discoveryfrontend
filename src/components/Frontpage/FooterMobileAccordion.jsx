@@ -81,8 +81,8 @@ const FooterMobileAccordion = ({ sections, contactInfo, linkClass, headingClass 
             </li>
             <li className='flex items-center gap-3'>
               <Mail className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-              <a href={`mailto:${contactInfo.email || 'info@merouni.com'}`} className={linkClass}>
-                {contactInfo.email || 'info@merouni.com'}
+              <a href={`mailto:${contactInfo.email || 'info@kuncollege.com'}`} className={linkClass}>
+                {contactInfo.email || 'info@kuncollege.com'}
               </a>
             </li>
           </ul>

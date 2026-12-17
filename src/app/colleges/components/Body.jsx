@@ -5,11 +5,16 @@ import CollegeCard from '@/ui/molecules/cards/CollegeCard'
 import EmptyState from '@/ui/shadcn/EmptyState'
 import { useRouter } from '@bprogress/next/app'
 import { debounce } from 'lodash'
-import { Building2, Search, X, SlidersHorizontal } from 'lucide-react'
+import {
+  Building2,
+  Search,
+  X,
+  SlidersHorizontal,
+  ChevronDown
+} from 'lucide-react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
-import useModalDismissal from '@/hooks/useModalDismissal'
 // Local FilterSection component
 const FilterSection = React.memo(function FilterSection({
   title,
@@ -19,10 +24,12 @@ const FilterSection = React.memo(function FilterSection({
   onCheckboxChange,
   defaultValue,
   onSearchChange,
-  isLoading
+  isLoading,
+  searchable,
+  isOpen,
+  onToggle
 }) {
   const [localSearch, setLocalSearch] = useState(defaultValue || '')
-
   const debouncedSearch = useMemo(
     () => debounce((val) => onSearchChange(inputField, val), 300),
     [onSearchChange, inputField]
@@ -41,62 +48,113 @@ const FilterSection = React.memo(function FilterSection({
   useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch])
 
   return (
-    <div className='border-b border-line pb-5'>
-      <div className='mb-3 flex items-center justify-between gap-3'>
-        <h3 className='text-sm font-semibold text-ink'>{title}</h3>
-        {selectedValues.length > 0 && (
-          <span className='rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand'>
-            {selectedValues.length} selected
-          </span>
-        )}
-      </div>
-      <div className='relative mb-3 flex items-center'>
-        <Search
-          className='absolute left-3 h-3.5 w-3.5 text-muted-foreground'
+    <div
+      className={`relative w-full ${isOpen ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+    >
+      <button
+        type='button'
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className={`inline-flex min-h-10 w-full items-center justify-between gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+          isOpen || selectedValues.length > 0
+            ? 'border-brand/30 bg-brand/5 text-brand'
+            : 'border-line bg-background text-ink hover:border-brand/30 hover:bg-sand/50'
+        }`}
+      >
+        <span className='flex min-w-0 items-center gap-2'>
+          <span className='truncate'>{title}</span>
+          {selectedValues.length > 0 && (
+            <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white'>
+              {selectedValues.length}
+            </span>
+          )}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 transition-transform ${
+            isOpen ? 'rotate-180' : ''
+          }`}
           aria-hidden
         />
-        <input
-          type='text'
-          value={localSearch}
-          onChange={handleInputChange}
-          placeholder={`Search ${title.toLowerCase()}…`}
-          aria-label={`Search ${title.toLowerCase()} filters`}
-          className='w-full rounded-lg border border-line bg-background py-2.5 pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15'
-        />
-        {isLoading && (
-          <div className='absolute right-3'>
-            <div className='h-3.5 w-3.5 animate-spin rounded-full border-2 border-line border-t-brand'></div>
-          </div>
-        )}
-      </div>
-      <div className='thin-scrollbar mt-1 max-h-40 space-y-2 overflow-y-auto pr-2'>
-        {isLoading ? (
-          <div className='flex h-full items-center justify-center py-4'>
-            <div className='h-4 w-4 animate-spin rounded-full border-2 border-line border-t-brand'></div>
-          </div>
-        ) : options.length === 0 ? (
-          <div className='py-4 text-sm text-muted-foreground'>
-            No matches found
-          </div>
-        ) : (
-          options.map((opt, idx) => (
-            <label
-              key={opt.id ?? opt.name ?? idx}
-              className='group flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-2 transition-colors hover:bg-sand/70'
-            >
-              <input
-                type='checkbox'
-                checked={selectedValues.includes(opt.id || opt.name)}
-                onChange={() => onCheckboxChange(opt.id || opt.name)}
-                className='h-4 w-4 cursor-pointer rounded border-line accent-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2'
-              />
-              <span className='text-sm font-medium text-ink/80 transition-colors group-hover:text-ink'>
-                {opt.name}
+      </button>
+      {isOpen && (
+        <div className='border-t border-line px-3.5 pb-3.5 pt-3'>
+          <div className='mb-3 flex items-center justify-between gap-3'>
+            <div>
+              <h3 className='text-sm font-semibold text-ink'>{title}</h3>
+              <p className='mt-0.5 text-xs text-muted-foreground'>
+                {selectedValues.length > 0
+                  ? `${selectedValues.length} selected`
+                  : 'Choose one or more'}
+              </p>
+            </div>
+            {selectedValues.length > 0 && (
+              <span className='rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand'>
+                {selectedValues.length} active
               </span>
-            </label>
-          ))
-        )}
-      </div>
+            )}
+          </div>
+          {searchable && (
+            <div className='relative mb-2.5 flex items-center'>
+              <Search
+                className='absolute left-3 h-3.5 w-3.5 text-muted-foreground'
+                aria-hidden
+              />
+              <input
+                type='text'
+                value={localSearch}
+                onChange={handleInputChange}
+                placeholder={`Search ${title.toLowerCase()}`}
+                aria-label={`Search ${title.toLowerCase()} filters`}
+                className='w-full rounded-lg border border-line bg-card py-2 pl-9 pr-9 text-sm text-ink outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/15'
+              />
+              {isLoading ? (
+                <span className='absolute right-3 h-3.5 w-3.5 animate-spin rounded-full border-2 border-line border-t-brand' />
+              ) : localSearch ? (
+                <button
+                  type='button'
+                  onClick={() => handleInputChange({ target: { value: '' } })}
+                  className='absolute right-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition hover:bg-sand hover:text-ink'
+                  aria-label={`Clear ${title.toLowerCase()} search`}
+                >
+                  <X className='h-3.5 w-3.5' aria-hidden />
+                </button>
+              ) : null}
+            </div>
+          )}
+          <div className='thin-scrollbar max-h-60 space-y-0.5 overflow-y-auto pr-1'>
+            {isLoading ? (
+              <div className='flex h-16 items-center justify-center'>
+                <div className='h-4 w-4 animate-spin rounded-full border-2 border-line border-t-brand'></div>
+              </div>
+            ) : options.length === 0 ? (
+              <div className='py-3 text-sm text-muted-foreground'>
+                No matches found
+              </div>
+            ) : (
+              options.map((opt, idx) => (
+                <label
+                  key={opt.id ?? opt.name ?? idx}
+                  className={`group flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2 transition-colors ${
+                    selectedValues.includes(opt.id || opt.name)
+                      ? 'bg-brand/5'
+                      : 'hover:bg-sand/70'
+                  }`}
+                >
+                  <input
+                    type='checkbox'
+                    checked={selectedValues.includes(opt.id || opt.name)}
+                    onChange={() => onCheckboxChange(opt.id || opt.name)}
+                    className='h-4 w-4 cursor-pointer rounded border-line accent-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2'
+                  />
+                  <span className='text-[13px] font-medium text-ink/80 transition-colors group-hover:text-ink'>
+                    {opt.name}
+                  </span>
+                </label>
+              ))
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 })
@@ -310,6 +368,7 @@ const Body = () => {
   const [searchQuery, setSearchQuery] = useState(initialSearch)
   const [isSearching, setIsSearching] = useState(false)
   const filterFetchRef = useRef(false)
+  const [openFilterKey, setOpenFilterKey] = useState(null)
 
   // Filter Input States (for search within filters)
   const [filterSearchInputs, setFilterSearchInputs] = useState({
@@ -318,9 +377,6 @@ const Body = () => {
     affiliation: '',
     instituteType: ''
   })
-  const [showMobileFilters, setShowMobileFilters] = useState(false)
-  useModalDismissal(showMobileFilters, () => setShowMobileFilters(false))
-
   const [degrees, setDegrees] = useState([])
   const [districts, setDistricts] = useState([])
   const [affiliations, setAffiliations] = useState([])
@@ -602,6 +658,7 @@ const Body = () => {
   )
 
   const clearAllFilters = () => {
+    setOpenFilterKey(null)
     debouncedCollegeSearch.cancel()
     filterFetchRef.current = false
     setSearchQuery('')
@@ -633,7 +690,8 @@ const Body = () => {
       selectedValues: selectedDegrees,
       onCheckboxChange: (value) => handleFilterChange('degree', value),
       defaultValue: filterSearchInputs.degree,
-      isLoading: isDegreesLoading
+      isLoading: isDegreesLoading,
+      searchable: true
     },
     {
       title: 'District',
@@ -642,7 +700,8 @@ const Body = () => {
       selectedValues: selectedDistricts,
       onCheckboxChange: (value) => handleFilterChange('district', value),
       defaultValue: filterSearchInputs.district,
-      isLoading: isDistrictsLoading
+      isLoading: isDistrictsLoading,
+      searchable: true
     },
     {
       title: 'University affiliation',
@@ -651,7 +710,8 @@ const Body = () => {
       selectedValues: selectedAffiliations,
       onCheckboxChange: (value) => handleFilterChange('affiliation', value),
       defaultValue: filterSearchInputs.affiliation,
-      isLoading: isAffiliationsLoading
+      isLoading: isAffiliationsLoading,
+      searchable: true
     },
     {
       title: 'Institute type',
@@ -660,7 +720,8 @@ const Body = () => {
       selectedValues: selectedTypes,
       onCheckboxChange: (value) => handleFilterChange('type', value),
       defaultValue: filterSearchInputs.instituteType,
-      isLoading: false
+      isLoading: false,
+      searchable: false
     }
   ]
 
@@ -670,6 +731,12 @@ const Body = () => {
         key={group.inputField}
         {...group}
         onSearchChange={handleFilterSearchChange}
+        isOpen={openFilterKey === group.inputField}
+        onToggle={() =>
+          setOpenFilterKey((current) =>
+            current === group.inputField ? null : group.inputField
+          )
+        }
       />
     ))
 
@@ -700,30 +767,20 @@ const Body = () => {
 
   return (
     <div className='u-container mb-20 pb-10 pt-8 md:pb-16 md:pt-12'>
-      <header className='overflow-hidden rounded-2xl border border-line bg-card shadow-card'>
-        <div className='relative px-5 py-7 sm:px-8 sm:py-9 lg:px-10'>
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-brand/5 blur-3xl'
-          />
-          <div className='relative'>
-            <p className='eyebrow'>College directory</p>
-            <div className='mt-3 flex flex-wrap items-center gap-x-4 gap-y-2'>
-              <h1 className='display-title text-[34px] sm:text-[42px] lg:text-[50px]'>
-                Colleges <em className='text-brand'>in Nepal</em>
-              </h1>
-              <span className='inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1.5 text-sm font-semibold text-brand'>
-                <Building2 className='h-4 w-4' aria-hidden />
-                {Number(pagination.totalCount || 0).toLocaleString()} colleges
-              </span>
-            </div>
-            <p className='mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base'>
-              Compare colleges by location, affiliation, institute type, and the
-              programs you want to study.
-            </p>
+      <header className='rounded-2xl border border-line bg-card shadow-card'>
+        <div className='flex flex-col gap-3 px-4 py-3 sm:px-5 md:flex-row md:items-center md:gap-5'>
+          <div className='flex shrink-0 items-center gap-3'>
+            <h1 className='font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl'>
+              Colleges <em className='text-brand'>in Nepal</em>
+            </h1>
+            <span className='inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand'>
+              <Building2 className='h-3.5 w-3.5' aria-hidden />
+              {Number(pagination.totalCount || 0).toLocaleString()} colleges
+            </span>
+          </div>
 
-            <div className='mt-6 flex gap-2 sm:mt-7'>
-              <div className='group flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-background px-4 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15'>
+          <div className='flex min-w-0 flex-1'>
+            <div className='group flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-background px-4 transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15'>
                 <Search
                   className='h-5 w-5 shrink-0 text-muted-foreground transition-colors group-focus-within:text-brand'
                   aria-hidden
@@ -734,7 +791,7 @@ const Body = () => {
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder='Search by college, city, or district'
                   aria-label='Search colleges by name, city, or district'
-                  className='min-w-0 flex-1 bg-transparent py-3.5 text-sm text-ink outline-none placeholder:text-muted-foreground sm:text-base'
+                  className='min-w-0 flex-1 bg-transparent py-2.5 text-sm text-ink outline-none placeholder:text-muted-foreground sm:text-base'
                 />
                 {isSearching ? (
                   <span
@@ -752,50 +809,40 @@ const Body = () => {
                   </button>
                 ) : null}
               </div>
-              <button
-                type='button'
-                onClick={() => setShowMobileFilters(true)}
-                className='inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 text-sm font-semibold text-ink shadow-sm transition hover:border-brand hover:text-brand lg:hidden'
-                aria-label={`Open college filters${activeFilterCount ? `, ${activeFilterCount} active` : ''}`}
-              >
-                <SlidersHorizontal className='h-4 w-4' aria-hidden />
-                <span className='hidden sm:inline'>Filters</span>
-                {activeFilterCount > 0 && (
-                  <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-bold text-white'>
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-            </div>
           </div>
         </div>
       </header>
 
-      <div className='mt-7 flex flex-col gap-6 lg:mt-9 lg:flex-row lg:items-start lg:gap-8'>
+      <div className='mt-5 flex flex-col items-start gap-5 lg:flex-row'>
         <aside
-          aria-label='Filter colleges'
-          className='sidebar-scrollbar sticky top-32 hidden max-h-[calc(100vh-150px)] w-[288px] shrink-0 self-start overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-card lg:block'
+          aria-label='College filters'
+          className='w-full shrink-0 rounded-2xl border border-line bg-card p-3 shadow-card lg:sticky lg:top-28 lg:w-[280px]'
         >
-          <div className='mb-5 flex items-start justify-between gap-4'>
-            <div>
-              <h2 className='font-display text-lg font-semibold text-ink'>
-                Refine results
-              </h2>
-              <p className='mt-1 text-sm text-muted-foreground'>
-                Choose what matters to you
-              </p>
+          <div className='mb-3 flex items-center justify-between gap-3 rounded-xl bg-sand/70 px-3.5 py-3'>
+            <div className='flex items-center gap-2.5'>
+              <SlidersHorizontal className='h-4 w-4 text-brand' aria-hidden />
+              <div>
+                <h2 className='text-sm font-semibold text-ink'>Filters</h2>
+                <p className='mt-0.5 text-xs text-muted-foreground'>
+                  {activeFilterCount > 0
+                    ? `${activeFilterCount} active`
+                    : 'Refine the college list'}
+                </p>
+              </div>
             </div>
             {activeFilterCount > 0 && (
               <button
                 type='button'
                 onClick={clearAllFilters}
-                className='rounded-lg px-2 py-1 text-sm font-semibold text-brand transition-colors hover:bg-brand/10'
+                className='rounded-lg px-2 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand/10'
               >
                 Clear all
               </button>
             )}
           </div>
-          <div className='space-y-5'>{renderFilterGroups()}</div>
+          <div className='grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1'>
+            {renderFilterGroups()}
+          </div>
         </aside>
 
         <section
@@ -847,13 +894,13 @@ const Body = () => {
           )}
 
           {isLoading ? (
-            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4'>
+            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
               {Array.from({ length: 6 }).map((_, index) => (
                 <UniversityCardShimmer key={index} />
               ))}
             </div>
           ) : colleges.length > 0 ? (
-            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4'>
+            <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
               {colleges.map((college, index) => (
                 <CollegeCard
                   key={college.collegeId ?? index}
@@ -900,59 +947,6 @@ const Body = () => {
         </section>
       </div>
 
-      {showMobileFilters && (
-        <div className='fixed inset-0 z-[100] lg:hidden'>
-          <button
-            type='button'
-            className='absolute inset-0 bg-ink/50 backdrop-blur-[2px]'
-            onClick={() => setShowMobileFilters(false)}
-            aria-label='Close college filters'
-          />
-          <div
-            role='dialog'
-            aria-modal='true'
-            aria-label='Filter colleges'
-            className='absolute right-0 top-0 flex h-full w-[90%] max-w-[440px] flex-col rounded-l-2xl bg-paper shadow-panel'
-          >
-            <div className='flex items-center justify-between border-b border-line p-5'>
-              <div>
-                <p className='eyebrow'>College directory</p>
-                <h2 className='mt-2 font-display text-2xl font-semibold text-ink'>
-                  Refine results
-                </h2>
-              </div>
-              <button
-                type='button'
-                onClick={() => setShowMobileFilters(false)}
-                className='inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink transition hover:border-brand hover:text-brand'
-                aria-label='Close filters'
-              >
-                <X className='h-5 w-5' aria-hidden />
-              </button>
-            </div>
-            <div className='sidebar-scrollbar flex-1 space-y-5 overflow-y-auto p-5'>
-              {renderFilterGroups()}
-            </div>
-            <div className='flex gap-3 border-t border-line bg-paper p-5'>
-              <button
-                type='button'
-                onClick={clearAllFilters}
-                className='btn btn-outline min-h-12 flex-1'
-              >
-                Reset
-              </button>
-              <button
-                type='button'
-                onClick={() => setShowMobileFilters(false)}
-                className='btn btn-primary min-h-12 flex-[2]'
-              >
-                Show {Number(pagination.totalCount || 0).toLocaleString()}{' '}
-                colleges
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

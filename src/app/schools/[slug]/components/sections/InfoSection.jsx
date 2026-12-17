@@ -1,6 +1,4 @@
-import React from 'react'
-import { FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa'
-import { BsGlobe2 } from 'react-icons/bs'
+import { Globe2, MapPin, Phone } from 'lucide-react'
 
 const InfoSection = ({ college }) => {
   const address = college?.collegeAddress || {}
@@ -14,11 +12,8 @@ const InfoSection = ({ college }) => {
   )
   const hasContact = contacts.length > 0 || !!college?.website_url
 
-  if (!hasAddress && !hasContact) {
-    return null
-  }
+  if (!hasAddress && !hasContact) return null
 
-  // Build address string
   const addressParts = [
     address.street,
     address.city,
@@ -28,54 +23,44 @@ const InfoSection = ({ college }) => {
   ].filter(Boolean)
 
   return (
-    <div className='w-full max-w-4xl'>
-      <h2 className='text-lg font-semibold text-gray-900 mb-6'>
-        Contact & Address
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Get in touch</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Contact &amp; address
       </h2>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6'>
-        {/* Contact Information */}
+      <div className='mt-5 grid gap-4 md:grid-cols-2'>
         {hasContact && (
-          <div className='bg-white border border-gray-100 rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-6 sm:p-8 flex flex-col group hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all duration-300'>
-            <div className='flex items-center gap-3 mb-6'>
-              <div className='flex-shrink-0 w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center group-hover:bg-orange-100 transition-colors'>
-                <FaPhoneAlt className='w-4 h-4 text-orange-500' />
-              </div>
-              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#1E7167] transition-colors'>
-                Contact Info
-              </h3>
-            </div>
-
-            <div className='space-y-4'>
-              {/* Phone Numbers */}
-              {contacts.length > 0 && (
-                <div className='space-y-3'>
-                  {contacts.map((contact, index) => (
-                    <a
-                      key={index}
-                      href={`tel:${contact.contact_number}`}
-                      className='group flex items-center gap-3 text-gray-500 hover:text-[#1E7167] transition-all'
-                    >
-                      <div className='w-1.5 h-1.5 rounded-full bg-gray-200 group-hover:bg-[#1E7167] transition-colors'></div>
-                      <span className='text-sm text-gray-700'>
-                        {contact.contact_number}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              )}
-
-              {/* Website */}
+          <div className='border border-line bg-paper p-4 sm:p-5'>
+            <h3 className='flex items-center gap-2 text-sm font-semibold text-ink'>
+              <Phone className='h-4 w-4 text-brand' aria-hidden />
+              Contact info
+            </h3>
+            <div className='mt-4 space-y-3 text-sm leading-6 text-muted-foreground'>
+              {contacts.map((contact, index) => (
+                <a
+                  key={index}
+                  href={`tel:${contact.contact_number}`}
+                  className='flex items-center gap-2 transition-colors hover:text-brand'
+                >
+                  <Phone className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                  <span>{contact.contact_number}</span>
+                </a>
+              ))}
               {college?.website_url && (
                 <a
-                  href={college.website_url}
+                  href={
+                    /^https?:\/\//i.test(college.website_url)
+                      ? college.website_url
+                      : `https://${college.website_url}`
+                  }
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='group flex items-center gap-3 text-gray-500 hover:text-[#1E7167] transition-all pt-3 border-t border-gray-50'
+                  className='flex items-center gap-2 border-t border-line pt-3 transition-colors hover:text-brand'
                 >
-                  <BsGlobe2 className='w-4 h-4 text-sky-400 group-hover:text-[#1E7167]' />
-                  <span className='text-sm text-gray-700 truncate break-all'>
-                    {college.website_url.replace(/^https?:\/\//, '')}
+                  <Globe2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                  <span className='truncate break-all'>
+                    {college.website_url.replace(/^https?:\/\//i, '')}
                   </span>
                 </a>
               )}
@@ -83,33 +68,27 @@ const InfoSection = ({ college }) => {
           </div>
         )}
 
-        {/* Address Information */}
         {hasAddress && (
-          <div className='bg-white border border-gray-100 rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)] p-6 sm:p-8 flex flex-col group hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all duration-300'>
-            <div className='flex items-center gap-3 mb-6'>
-              <div className='flex-shrink-0 w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center group-hover:bg-[#C45A2C]/10 transition-colors'>
-                <FaMapMarkerAlt className='w-4 h-4 text-[#C45A2C]' />
-              </div>
-              <h3 className='text-base font-semibold text-gray-800 group-hover:text-[#C45A2C] transition-colors'>
-                Location
-              </h3>
-            </div>
-
-            <div className='text-gray-500 leading-relaxed'>
-              {addressParts.length > 0 ? (
-                <p className='text-sm text-gray-700'>
-                  {addressParts.join(', ')}
-                </p>
-              ) : (
-                <p className='text-gray-400 italic'>
-                  Address details not provided
-                </p>
-              )}
-            </div>
+          <div className='border border-line bg-paper p-4 sm:p-5'>
+            <h3 className='flex items-center gap-2 text-sm font-semibold text-ink'>
+              <MapPin className='h-4 w-4 text-brand' aria-hidden />
+              Location
+            </h3>
+            <p className='mt-4 flex items-start gap-2 text-sm leading-6 text-muted-foreground'>
+              <MapPin
+                className='mt-0.5 h-4 w-4 shrink-0 text-brand'
+                aria-hidden
+              />
+              <span>
+                {addressParts.length > 0
+                  ? addressParts.join(', ')
+                  : 'Address details not provided'}
+              </span>
+            </p>
           </div>
         )}
       </div>
-    </div>
+    </section>
   )
 }
 

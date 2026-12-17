@@ -5,6 +5,6 @@ export default function robots() {
             allow: '/',
             disallow: ['/dashboard/', '/api/'],
         },
-        sitemap: 'https://merouni.com/sitemap.xml',
+        sitemap: 'https://kuncollege.com/sitemap.xml',
     }
 }

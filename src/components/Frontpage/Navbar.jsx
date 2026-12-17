@@ -209,10 +209,10 @@ const Navbar = () => {
               +977 984 074 7576
             </a>
             <a
-              href='mailto:info@merouni.com'
+              href='mailto:info@kuncollege.com'
               className='mt-0.5 block text-sm text-muted-foreground'
             >
-              info@merouni.com
+              info@kuncollege.com
             </a>
           </div>
         </div>

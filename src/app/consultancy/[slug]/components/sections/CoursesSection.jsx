@@ -1,27 +1,31 @@
 'use client'
 
-import React from 'react'
 import { BookOpen } from 'lucide-react'
 
 const CoursesSection = ({ consultancy }) => {
   const courses = consultancy?.consultancyCourses || []
 
-  if (courses.length === 0) {
-    return null
-  }
+  if (courses.length === 0) return null
 
   return (
-    <div className='max-w-4xl'>
-      <h2 className='text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2'>
-        <BookOpen className='w-5 h-5 text-[#1E7167]' />
-        Offered Courses
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Services</p>
+      <h2 className='mt-2 flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        <BookOpen className='h-5 w-5 text-brand' aria-hidden />
+        Offered courses
       </h2>
-      <ul className='list-disc list-inside space-y-2 text-gray-600 text-sm'>
+      <ul className='mt-5 grid gap-2 sm:grid-cols-2'>
         {courses.map((course, index) => (
-          <li key={index}>{course.title}</li>
+          <li
+            key={index}
+            className='flex items-start gap-3 border border-line bg-paper px-4 py-3 text-sm leading-6 text-ink'
+          >
+            <span className='mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand' />
+            {course.title}
+          </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 

@@ -1,7 +1,14 @@
 'use client'
-import { GraduationCap, ArrowLeft, BookOpen } from 'lucide-react'
-import Link from 'next/link'
+
 import { useMemo } from 'react'
+import Link from 'next/link'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  GraduationCap
+} from 'lucide-react'
 import EmptyState from '@/ui/shadcn/EmptyState'
 import OfferedColleges from './components/OfferedColleges'
 import RelatedCourses from './components/RelatedCourses'
@@ -9,55 +16,66 @@ import Syllabus from './components/syllabus'
 import ImageSection from './components/upperSection'
 import ShareSection from '@/ui/organisms/common/ShareSection'
 import HTMLRenderer from '@/ui/HTMLRenderer'
+import {
+  DetailChip,
+  DetailColumns,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard,
+  RelatedBand
+} from '@/ui/organisms/detail'
 
 const ProgramCard = ({ program }) => {
-  if (!program.slug) {
+  if (!program?.slug) {
     return (
-      <div className='h-full p-6 rounded-2xl border border-gray-100 bg-gray-50/50 grayscale opacity-60'>
-        <div className='mb-4'>
-          <div className='w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400'>
-            <GraduationCap className='w-5 h-5' />
-          </div>
+      <div className='flex h-full flex-col rounded-2xl border border-line bg-sand/40 p-5 opacity-70'>
+        <div className='mb-4 grid h-10 w-10 place-items-center rounded-xl bg-card text-muted-foreground'>
+          <GraduationCap className='h-5 w-5' aria-hidden />
         </div>
-        <h3 className='font-bold text-gray-500 line-clamp-2'>{program.title}</h3>
-        <p className='text-xs text-gray-400 mt-2 italic'>Coming soon</p>
+        <h3 className='font-display text-base font-semibold text-muted-foreground line-clamp-2'>
+          {program?.title}
+        </h3>
+        <p className='mt-2 text-xs italic text-muted-foreground'>Coming soon</p>
       </div>
     )
   }
 
-  const universityName = program.university_programs?.[0]?.university?.fullname;
-
-  const detailHref = `/programs/${program.slug}`;
+  const universityName = program.university_programs?.[0]?.university?.fullname
+  const detailHref = `/programs/${program.slug}`
 
   return (
     <Link
       href={detailHref}
-      className='group relative h-full p-6 rounded-2xl border border-gray-100 bg-white hover:border-[#C45A2C] hover:shadow-xl transition-all duration-300 block'
+      className='group flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-card'
     >
-      <div className='flex flex-col h-full'>
-        <div className='flex items-center gap-3 mb-4'>
-          <div className='p-2 rounded-xl bg-[#C45A2C]/5 text-[#C45A2C] group-hover:bg-[#C45A2C] group-hover:text-white transition-colors duration-300 flex-shrink-0'>
-            <GraduationCap className='w-5 h-5' />
-          </div>
-          {universityName && (
-            <p className='text-[10px] font-bold text-[#C45A2C] uppercase tracking-wider line-clamp-1'>
-              {universityName}
-            </p>
-          )}
+      <div className='mb-4 flex items-start gap-3'>
+        <div className='grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-white'>
+          <GraduationCap className='h-5 w-5' aria-hidden />
         </div>
-        <h3 className='font-bold text-gray-900 leading-snug line-clamp-2 mb-2 group-hover:text-[#C45A2C] transition-colors'>
-          {program.title}
-        </h3>
-        <div className='mt-auto pt-4 border-t border-gray-50 flex items-center justify-between text-[10px] uppercase tracking-wider text-gray-400 font-bold'>
-          <span>{program.duration || 'Full Time'}</span>
-          {program.code && <span>{program.code}</span>}
-        </div>
+        {universityName ? (
+          <p className='pt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-brand line-clamp-2'>
+            {universityName}
+          </p>
+        ) : null}
+      </div>
+
+      <h3 className='font-display text-base font-semibold leading-6 text-ink transition-colors group-hover:text-brand line-clamp-2'>
+        {program.title}
+      </h3>
+
+      <div className='mt-auto flex items-center justify-between gap-3 border-t border-line/70 pt-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground'>
+        <span>{program.duration || 'Full time'}</span>
+        <span className='inline-flex items-center gap-1 text-brand'>
+          {program.code || 'View'}
+          <ArrowUpRight className='h-3.5 w-3.5' aria-hidden />
+        </span>
       </div>
     </Link>
   )
 }
 
-const DegreeContent = ({ degree, error, slug }) => {
+const DegreeContent = ({ degree, error, slug: _slug }) => {
   const uniqueColleges = useMemo(() => {
     if (degree?.colleges && degree.colleges.length > 0) return degree.colleges
     if (!degree?.programs) return []
@@ -74,88 +92,206 @@ const DegreeContent = ({ degree, error, slug }) => {
 
   if (error || !degree) {
     return (
-      <div className='container mx-auto px-4 py-10'>
-        <EmptyState
-          icon={BookOpen}
-          title={error === 'Degree not found' || !degree ? 'Degree Not Found' : 'Something went wrong'}
-          description={error || "We couldn't find the degree you're looking for. It might have been moved or deleted."}
-          action={{
-            label: 'Browse All Degrees',
-            onClick: () => (window.location.href = '/degree')
-          }}
-        />
-      </div>
+      <DetailPage>
+        <div className='u-container w-full py-16 md:py-24'>
+          <EmptyState
+            icon={BookOpen}
+            title={
+              error === 'Degree not found' || !degree
+                ? 'Degree Not Found'
+                : 'Something went wrong'
+            }
+            description={
+              error ||
+              "We couldn't find the degree you're looking for. It might have been moved or deleted."
+            }
+            action={{
+              label: 'Browse All Degrees',
+              onClick: () => (window.location.href = '/degree')
+            }}
+          />
+        </div>
+      </DetailPage>
     )
   }
 
   const isSimpleDegree = degree && degree.short_name != null && !degree.syllabus
 
-  return (
-    <>
-      {isSimpleDegree ? (
-        <div className='bg-white min-h-screen'>
-          <div className='w-full bg-gray-50 border-b border-gray-100 py-16 md:py-20 relative'>
-            <div className='absolute top-6 left-6 md:left-24 z-10'>
-              <Link href='/degree' className='inline-flex items-center gap-2 px-4 py-2 bg-white/80 hover:bg-white backdrop-blur-md text-gray-700 rounded-full text-sm font-medium transition-all shadow-sm border border-gray-100' >
-                <ArrowLeft className='w-4 h-4' />
-                <span>Back to Degrees</span>
-              </Link>
-            </div>
-            <div className='container mx-auto px-4'>
-              <div className='max-w-4xl mx-auto'>
-                {degree.short_name && <p className='text-xs font-bold text-[#C45A2C] uppercase tracking-[0.2em] mb-3'> {degree.short_name} </p>}
-                <h1 className='text-3xl md:text-5xl font-bold text-gray-900 mb-6'> {degree.title} </h1>
-                {degree.description && <p className='text-gray-600 text-lg max-w-2xl leading-relaxed italic'> {degree.description} </p>}
-              </div>
-            </div>
-          </div>
+  if (isSimpleDegree) {
+    const facts = [
+      degree.level && {
+        label: 'Level',
+        value: degree.level,
+        icon: GraduationCap
+      },
+      degree.short_name && {
+        label: 'Short name',
+        value: degree.short_name,
+        icon: BookOpen
+      },
+      uniqueColleges.length > 0 && {
+        label: 'Colleges',
+        value: String(uniqueColleges.length),
+        icon: Building2
+      }
+    ].filter(Boolean)
 
-          <div className='container mx-auto px-4 pt-16'>
-            <div className='max-w-4xl mx-auto'>
-              <div className='w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-gray-50 flex items-center justify-center mb-16'>
-                <img src={degree.cover_image || degree.featured_image || '/images/collegekhoj-mark.png'} alt={degree.title} className={degree.cover_image || degree.featured_image ? 'w-full h-full object-cover' : 'w-1/3 h-auto object-contain opacity-50'} />
-              </div>
-              {degree.content && ( <div className='mb-20'> <HTMLRenderer html={degree.content} /> </div> )}
-              {degree.programs && degree.programs.length > 0 && (
-                <div className='mb-20'>
-                  <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#C45A2C] pl-4'> Available Programs </h2>
-                  <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                    {degree.programs.map((program) => ( <ProgramCard key={program.id} program={program} /> ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      ) : (
-        <>
-          <ImageSection degree={degree} />
-          {degree.content && (
-            <div className='container mx-auto px-4 py-20'>
-              <div className='max-w-4xl mx-auto'>
+    const aside = (
+      <DetailSideCard title='Explore degrees' eyebrow='Next step'>
+        <p className='text-sm leading-6 text-muted-foreground'>
+          Browse all degree options and find the path that matches your goals.
+        </p>
+        <Link
+          href='/degree'
+          className='btn btn-outline mt-4 min-h-10 w-full px-4 text-sm'
+        >
+          All degrees
+          <ArrowRight className='h-4 w-4' aria-hidden />
+        </Link>
+      </DetailSideCard>
+    )
+
+    return (
+      <DetailPage>
+        <DetailHero
+          backHref='/degree'
+          backLabel='All degrees'
+          eyebrow='Degree profile'
+          image={
+            degree.cover_image ||
+            degree.featured_image ||
+            '/images/degreeHero.webp'
+          }
+          imageAlt={degree.title || 'Degree'}
+          name={degree.title}
+          badges={
+            degree.short_name ? (
+              <DetailChip tone='brand'>{degree.short_name}</DetailChip>
+            ) : null
+          }
+          facts={facts}
+        />
+
+        <div className='u-container w-full pb-16 pt-2 md:pt-4'>
+          <DetailColumns aside={aside}>
+            {degree.description ? (
+              <DetailSection
+                id='overview'
+                eyebrow='Overview'
+                title='About this degree'
+              >
+                <p className='text-base leading-7 text-muted-foreground'>
+                  {degree.description}
+                </p>
+              </DetailSection>
+            ) : null}
+
+            {degree.content ? (
+              <DetailSection
+                id='details'
+                eyebrow='Details'
+                title='Degree details'
+              >
                 <HTMLRenderer html={degree.content} />
-              </div>
-            </div>
-          )}
-          <Syllabus degree={degree} />
-          <RelatedCourses degree={degree} />
-          {degree.programs && degree.programs.length > 0 && (
-            <div className='container mx-auto px-4 py-20'>
-              <div className='max-w-4xl mx-auto'>
-                <h2 className='text-2xl font-bold text-gray-900 mb-8 border-l-4 border-[#C45A2C] pl-4'> Available Programs </h2>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                  {degree.programs.map((program) => ( <ProgramCard key={program.id} program={program} /> ))}
+              </DetailSection>
+            ) : null}
+
+            {degree.programs && degree.programs.length > 0 ? (
+              <DetailSection
+                id='programs'
+                eyebrow='Study options'
+                title='Available programs'
+              >
+                <div className='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3'>
+                  {degree.programs.map((program) => (
+                    <ProgramCard key={program.id} program={program} />
+                  ))}
                 </div>
+              </DetailSection>
+            ) : null}
+
+            {aside ? <div className='space-y-4 xl:hidden'>{aside}</div> : null}
+          </DetailColumns>
+        </div>
+
+        <OfferedColleges colleges={uniqueColleges} />
+
+        <div className='u-container w-full pb-10'>
+          <ShareSection title={degree?.title} type='degree' />
+        </div>
+      </DetailPage>
+    )
+  }
+
+  return (
+    <DetailPage>
+      <ImageSection degree={degree} />
+
+      <div className='u-container w-full pb-16 pt-2 md:pt-4'>
+        <DetailColumns
+          aside={
+            <DetailSideCard title='Explore degrees' eyebrow='Next step'>
+              <p className='text-sm leading-6 text-muted-foreground'>
+                See related degrees and programs to plan your academic path.
+              </p>
+              <Link
+                href='/degree'
+                className='btn btn-outline mt-4 min-h-10 w-full px-4 text-sm'
+              >
+                All degrees
+                <ArrowRight className='h-4 w-4' aria-hidden />
+              </Link>
+            </DetailSideCard>
+          }
+        >
+          {degree.content ? (
+            <DetailSection
+              id='overview'
+              eyebrow='Overview'
+              title='About this degree'
+            >
+              <HTMLRenderer html={degree.content} />
+            </DetailSection>
+          ) : null}
+
+          <Syllabus degree={degree} />
+
+          {degree.programs && degree.programs.length > 0 ? (
+            <DetailSection
+              id='programs'
+              eyebrow='Study options'
+              title='Available programs'
+            >
+              <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+                {degree.programs.map((program) => (
+                  <ProgramCard key={program.id} program={program} />
+                ))}
               </div>
-            </div>
-          )}
-        </>
-      )}
+            </DetailSection>
+          ) : null}
+
+          <RelatedCourses degree={degree} />
+        </DetailColumns>
+      </div>
+
       <OfferedColleges colleges={uniqueColleges} />
-      <div className='container mx-auto px-4 pb-20'>
+
+      <RelatedBand
+        eyebrow='Keep exploring'
+        title='Find colleges offering this degree.'
+        description='Compare colleges and discover programs that match your ambitions.'
+        actions={
+          <Link href='/colleges' className='btn btn-primary min-h-11 px-5'>
+            Browse colleges
+            <ArrowRight className='h-4 w-4' aria-hidden />
+          </Link>
+        }
+      />
+
+      <div className='u-container w-full pb-10'>
         <ShareSection title={degree?.title} type='degree' />
       </div>
-    </>
+    </DetailPage>
   )
 }
 

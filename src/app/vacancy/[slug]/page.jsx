@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { getNewsBySlug } from '@/app/(dashboard)/dashboard/news/action'
 import Navbar from '@/components/Frontpage/Navbar'
 import Footer from '@/components/Frontpage/Footer'
@@ -9,6 +9,7 @@ import Description from '@/app/blogs/[slug]/components/Description'
 import Cardlist from '@/app/blogs/[slug]/components/Cardlist'
 import Loading from '@/ui/molecules/Loading'
 import SmallCardList from '@/app/blogs/[slug]/components/SmallCardList'
+import { DetailContainer, DetailPage } from '@/ui/organisms/detail'
 
 const NewsDetailsPage = ({ params }) => {
   const [news, setNews] = useState(null)
@@ -20,12 +21,11 @@ const NewsDetailsPage = ({ params }) => {
     const fetchNewsDetails = async () => {
       try {
         const resolvedParams = await params
-        const slug = resolvedParams.slug // No need to await params.slug
+        const slug = resolvedParams.slug
 
         const newsData = await getNewsBySlug(slug)
 
-        setNews(newsData.blog || null) // Set eventData directly
-        // setRelatedNews(allNews);
+        setNews(newsData.blog || null)
         setRelatedNews(newsData.similarBlogs || [])
       } catch (err) {
         setError(err.message)
@@ -35,34 +35,45 @@ const NewsDetailsPage = ({ params }) => {
     }
 
     fetchNewsDetails()
-  }, [params]) // Add params.slug to dependency array
+  }, [params])
 
-
-  // if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>
-  // if (!event) return <div>No event found</div>;
+  if (error) {
+    return (
+      <DetailPage>
+        <Header />
+        <Navbar />
+        <DetailContainer className='pb-16 pt-6'>
+          <p className='text-sm text-muted-foreground'>Error: {error}</p>
+        </DetailContainer>
+        <Footer />
+      </DetailPage>
+    )
+  }
 
   return (
-    <div>
+    <DetailPage>
       <Header />
       <Navbar />
       {loading ? (
-        <Loading />
+        <div className='flex min-h-[60vh] items-center justify-center'>
+          <Loading />
+        </div>
       ) : (
         <>
-          <Hero news={news} />
-          <div className='p-12 px-18 flex w-full gap-16 max-[855px]:gap-10 max-[400px]:gap-8'>
-            <Description news={news} />
+          <Hero blog={news} />
+          <DetailContainer className='pb-6 pt-2 md:pt-4'>
+            <Description blog={news} />
+          </DetailContainer>
+          <div className='max-[868px]:hidden'>
             <Cardlist news={relatedNews} />
           </div>
-          <div className='p-12 px-18 -mt-8 hidden max-[855px]:block '>
-            <SmallCardList news={relatedNews} />
+          <div className='hidden max-[868px]:block'>
+            <SmallCardList blogs={relatedNews} />
           </div>
         </>
       )}
-
       <Footer />
-    </div>
+    </DetailPage>
   )
 }
 

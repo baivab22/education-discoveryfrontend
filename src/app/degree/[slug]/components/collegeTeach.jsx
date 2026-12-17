@@ -1,7 +1,9 @@
+'use client'
+
 import React from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Building2, MapPin } from 'lucide-react'
+import { ArrowUpRight, Building2 } from 'lucide-react'
+import { DetailSection } from '@/ui/organisms/detail'
 
 const CollegeTeach = ({ degree }) => {
   if (!degree || !degree.colleges || degree.colleges.length === 0) {
@@ -9,54 +11,56 @@ const CollegeTeach = ({ degree }) => {
   }
 
   return (
-    <div className='container mx-auto px-4 py-20'>
-      <div className='max-w-4xl mx-auto'>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className='flex flex-col items-center md:items-start'
-        >
-          <h2 className='text-3xl font-bold text-gray-900 mb-8 flex items-center bg-gray-50/50 p-4 rounded-2xl w-full'>
-            <Building2 className='w-8 h-8 text-[#C45A2C] mr-4' />
-            Colleges offering this course
-          </h2>
-
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-6 w-full'>
-            {degree.colleges.map((college, index) => {
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  viewport={{ once: true }}
-                >
-                  <Link href={`/colleges/${college.slug || college.slug}`}>
-                    <div className='group bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300 flex items-center space-x-5 h-full'>
-                      <div className='w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gray-50 border border-gray-100 group-hover:border-[#C45A2C]/20 transition-colors'>
-                        <img
-                          src={college.college_logo || college.logo || '/images/collegePhoto.png'}
-                          alt={college.name}
-                          className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-500'
-                        />
-                      </div>
-
-                      <div className='flex-1'>
-                        <h3 className='font-bold text-gray-900 group-hover:text-[#1E7167] transition-colors line-clamp-1'>
-                          {college.name}
-                        </h3>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              )
-            })}
-          </div>
-        </motion.div>
+    <DetailSection
+      id='offering-colleges'
+      eyebrow='Where to study'
+      title='Colleges offering this course'
+    >
+      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+        {degree.colleges.map((college, index) => (
+          <Link
+            key={college.id || index}
+            href={`/colleges/${college.slug || college.slugs || ''}`}
+            className='group flex items-center gap-4 rounded-2xl border border-line bg-background p-4 transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-card'
+          >
+            <div className='grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-card p-2'>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={
+                  college.college_logo ||
+                  college.logo ||
+                  '/images/collegekhoj-mark.png'
+                }
+                alt={college.name || 'College'}
+                className='h-full w-full object-contain'
+                onError={(event) => {
+                  if (
+                    event.currentTarget.src.endsWith(
+                      '/images/collegekhoj-mark.png'
+                    )
+                  )
+                    return
+                  event.currentTarget.src = '/images/collegekhoj-mark.png'
+                }}
+              />
+            </div>
+            <div className='min-w-0 flex-1'>
+              <p className='font-display text-base font-semibold leading-6 text-ink transition-colors group-hover:text-brand line-clamp-2'>
+                {college.name}
+              </p>
+              <p className='mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand'>
+                <Building2 className='h-3.5 w-3.5' aria-hidden />
+                View college
+              </p>
+            </div>
+            <ArrowUpRight
+              className='h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand'
+              aria-hidden
+            />
+          </Link>
+        ))}
       </div>
-    </div>
+    </DetailSection>
   )
 }
 

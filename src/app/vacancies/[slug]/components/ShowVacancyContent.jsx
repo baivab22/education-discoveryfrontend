@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { getVacancy } from '../../actions'
 import VacancyContent from './VacancyContent'
+import { DetailContainer, DetailPage } from '@/ui/organisms/detail'
 
 const ShowVacancyContent = ({ initialData, slug }) => {
   const [data, setData] = useState(initialData)
@@ -28,30 +29,44 @@ const ShowVacancyContent = ({ initialData, slug }) => {
 
   if (loading) {
     return (
-      <main className='flex items-center justify-center min-h-screen bg-white'>
-        <div className='animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#1E7167]'></div>
-      </main>
+      <DetailPage>
+        <div className='flex min-h-[60vh] items-center justify-center'>
+          <div className='h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand' />
+        </div>
+      </DetailPage>
     )
   }
 
   if (error) {
     return (
-      <main className='container mx-auto px-4 py-8 min-h-[60vh]'>
-        <div className='bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-2xl'>
-          <p className='font-bold'>Error loading vacancy</p>
-          <p className='text-sm mt-1'>{error}</p>
-        </div>
-      </main>
+      <DetailPage>
+        <DetailContainer className='py-10'>
+          <div className='rounded-2xl border border-line bg-card p-6'>
+            <p className='font-display text-base font-semibold text-ink'>
+              Error loading vacancy
+            </p>
+            <p className='mt-1 text-sm text-muted-foreground'>{error}</p>
+          </div>
+        </DetailContainer>
+      </DetailPage>
     )
   }
+
   if (!data) {
     return (
-      <main className='container mx-auto px-4 py-8 min-h-[60vh] flex items-center justify-center'>
-        <div className='text-center'>
-          <h1 className='text-2xl font-bold text-gray-900 mb-2'>Vacancy Not Found</h1>
-          <p className='text-gray-500'>The vacancy you are looking for does not exist or has been removed.</p>
-        </div>
-      </main>
+      <DetailPage>
+        <DetailContainer className='flex min-h-[60vh] items-center py-10'>
+          <div className='mx-auto text-center'>
+            <h1 className='font-display text-2xl font-semibold text-ink'>
+              Vacancy Not Found
+            </h1>
+            <p className='mt-2 text-sm text-muted-foreground'>
+              The vacancy you are looking for does not exist or has been
+              removed.
+            </p>
+          </div>
+        </DetailContainer>
+      </DetailPage>
     )
   }
 

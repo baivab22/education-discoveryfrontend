@@ -44,9 +44,9 @@ const ContactSidebar = () => {
         {
             icon: Mail,
             label: 'Email',
-            value: contactInfo.email || 'info@merouni.com',
+            value: contactInfo.email || 'info@kuncollege.com',
             sub: 'Online support 24/7',
-            link: `mailto:${contactInfo.email || 'info@merouni.com'}`
+            link: `mailto:${contactInfo.email || 'info@kuncollege.com'}`
         },
         {
             icon: MapPin,

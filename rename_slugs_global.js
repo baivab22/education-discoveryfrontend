@@ -27,7 +27,7 @@ function walkDir(dir, callback) {
   })
 }
 
-walkDir('/Users/sdsys/Files/merouni.com/frontend/src', (fullPath) => {
+walkDir('/Users/sdsys/Files/kuncollege.com/frontend/src', (fullPath) => {
   let content = fs.readFileSync(fullPath, 'utf8')
   const original = content
 

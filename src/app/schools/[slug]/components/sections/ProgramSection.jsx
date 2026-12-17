@@ -1,51 +1,53 @@
+'use client'
+
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import { ArrowRight, GraduationCap } from 'lucide-react'
 
 const ProgramSection = ({ college }) => {
-  const route = useRouter()
-
-  const handleApply = (id) => {
-    route.push(`/schools/apply/${college.slug}/${id}`)
-  }
-  const handleDegree = (degree) => {
-    route.push(`/degree/${degree}`)
-  }
+  const router = useRouter()
 
   if (!college?.collegeCourses || college.collegeCourses.length === 0) {
     return null
   }
 
   return (
-    <div className='bg-white rounded-md border p-6'>
-      <h2 className='text-xl font-bold text-gray-900 mb-6'>
-        Offered Programs
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Find your course</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Programs offered
       </h2>
 
-      <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8'>
+      <div className='mt-5 grid gap-3 sm:grid-cols-2'>
         {college.collegeCourses.map((course, index) => (
-          <div
-            key={index}
-            className='group flex flex-col justify-between rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all duration-200 hover:border-[#1E7167]/20 hover:bg-white hover:shadow-md'
+          <article
+            key={course.id || index}
+            className='flex flex-col border border-line bg-paper p-4 sm:p-5'
           >
-            <div>
-              <h3
-                onClick={() => handleDegree(course?.program?.title)}
-                className='text-base font-semibold text-gray-800 cursor-pointer group-hover:text-[#1E7167] transition-colors leading-snug mb-4'
+            <div className='flex items-start gap-3'>
+              <span className='grid h-10 w-10 shrink-0 place-items-center bg-brand/10 text-brand'>
+                <GraduationCap className='h-5 w-5' aria-hidden />
+              </span>
+              <button
+                type='button'
+                onClick={() => router.push(`/degree/${course?.program?.title}`)}
+                className='min-w-0 flex-1 text-left text-base font-semibold leading-6 text-ink transition-colors hover:text-brand'
               >
-                {course.program.title}
-              </h3>
+                {course?.program?.title || 'Program details'}
+              </button>
             </div>
             <button
-              onClick={() => handleApply(course.id)}
               type='button'
-              className='w-full sm:w-max bg-[#1E7167] hover:bg-[#175A52] text-white text-sm font-medium py-2.5 px-6 rounded-md transition-all active:scale-95 shadow-sm'
+              onClick={() =>
+                router.push(`/schools/apply/${college.slug}/${course.id}`)
+              }
+              className='mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
             >
-              Apply Now
+              Apply now <ArrowRight className='h-4 w-4' aria-hidden />
             </button>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

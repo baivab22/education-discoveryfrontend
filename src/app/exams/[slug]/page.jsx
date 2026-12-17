@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
         description: exam.description
           ? exam.description.replace(/<[^>]+>/g, '').substring(0, 160)
           : '',
-        url: `https://merouni.com/exams/${slug}`,
+        url: `https://kuncollege.com/exams/${slug}`,
         type: 'article',
         siteName: 'CollegeKhoj',
       },

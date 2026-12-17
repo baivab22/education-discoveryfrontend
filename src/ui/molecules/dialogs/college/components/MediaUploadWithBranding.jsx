@@ -60,15 +60,14 @@ const FileUploadWithPreview = ({
       formData.append("file", file)
       formData.append("authorId", "1")
 
-      const mediaUrl = process.env.mediaUrl
-      const version = process.env.version
+      const baseUrl = process.env.baseUrl
 
-      if (!mediaUrl || !version) {
+      if (!baseUrl) {
         throw new Error("Environment variables not configured")
       }
 
       const response = await fetch(
-        `${mediaUrl}${version}/media/upload`,
+        `${baseUrl}/media/upload`,
         {
           method: "POST",
           body: formData,

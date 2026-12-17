@@ -1,52 +1,65 @@
+'use client'
+
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const LevelSections = ({ university }) => {
   const [loading, setLoading] = useState(true)
-  const [allLevels, setAllLevels] = useState([])
   const [filteredLevels, setFilteredLevels] = useState([])
 
-  const fetchLevels = async () => {
-    setLoading(true)
-    try {
-      const response = await axios.get(`${process.env.baseUrl}/level?limit=20`)
-      const data = response.data
-      setAllLevels(data.items || [])
-
-      if (Array.isArray(university?.levels) && university.levels.length > 0) {
-        const filtered = data.items.filter(level =>
-          university.levels.includes(level.id)
-        )
-        setFilteredLevels(filtered)
-      }
-    } catch (error) {
-      console.error('Error fetching levels:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
-    fetchLevels()
-  }, [university])
+    let mounted = true
+    const fetchLevels = async () => {
+      setLoading(true)
+      try {
+        const response = await axios.get(
+          `${process.env.baseUrl}/level?limit=20`
+        )
+        const allLevels = response.data?.items || []
+        if (
+          mounted &&
+          Array.isArray(university?.levels) &&
+          university.levels.length > 0
+        ) {
+          setFilteredLevels(
+            allLevels.filter((level) => university.levels.includes(level.id))
+          )
+        } else if (mounted) {
+          setFilteredLevels([])
+        }
+      } catch (error) {
+        console.error('Error fetching levels:', error)
+        if (mounted) setFilteredLevels([])
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
 
-  if (loading) return null
-  if (filteredLevels.length === 0) return null
+    fetchLevels()
+    return () => {
+      mounted = false
+    }
+  }, [university?.levels])
+
+  if (loading || filteredLevels.length === 0) return null
 
   return (
-    <div className="p-10 max-md:p-6 px-[75px] max-md:px-[30px] w-full max-md:mb-7">
-      <h2 className="font-bold text-lg md:text-xl mb-8">Levels Offered</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {filteredLevels.map(level => (
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Academic structure</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Levels offered
+      </h2>
+      <div className='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3'>
+        {filteredLevels.map((level) => (
           <div
             key={level.id}
-            className="bg-white p-4 rounded-md shadow-[0px_0px_10px_1px_rgba(0,0,0,0.1)]"
+            className='border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink'
           >
             {level.title}
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

@@ -1,35 +1,21 @@
-import React from 'react'
 import HTMLRenderer from '@/ui/HTMLRenderer'
+import { DetailSection } from '@/ui/organisms/detail'
 
 const Description = ({ news }) => {
-  const featuredImage = news?.featured_image || news?.image || news?.featuredImage
-  
+  const hasSummary = !!news?.description
+  const hasContent = !!news?.content
+
+  if (!hasSummary && !hasContent) return null
+
   return (
-    <div className='mb-10'>
-      {/* News Thumbnail Image */}
-      {featuredImage && (
-        <div className="w-full mb-10 group">
-          <div className='overflow-hidden rounded-2xl md:rounded-[2rem] shadow-2xl shadow-[#1E7167]/10 transition-transform duration-700 hover:scale-[1.01] border border-gray-100'>
-            <img
-              src={featuredImage}
-              alt={news?.title || 'News featured image'}
-              className='w-full h-auto max-h-[600px] object-cover'
-            />
-          </div>
+    <DetailSection eyebrow='News update' title='Full story'>
+      {hasSummary ? (
+        <div className={hasContent ? 'mb-6 border-b border-line pb-6' : ''}>
+          <HTMLRenderer html={news.description} />
         </div>
-      )}
-
-      {/* Introduction/Description */}
-      {news?.description && (
-        <HTMLRenderer
-          html={news.description}
-          className="mb-10 text-gray-700"
-        />
-      )}
-
-      {/* Main Content */}
-      <HTMLRenderer html={news?.content} />
-    </div>
+      ) : null}
+      {hasContent ? <HTMLRenderer html={news.content} /> : null}
+    </DetailSection>
   )
 }
 

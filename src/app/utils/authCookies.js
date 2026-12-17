@@ -1,4 +1,4 @@
-// The backend issues the auth cookie on the shared `.merouni.com` domain in
+// The backend issues the auth cookie on the shared `.kuncollege.com` domain in
 // production, while the sign-in page also writes a host-only copy for the
 // current host. Clearing only one of those leaves the other behind, which means
 // a "logged out" browser can still be authenticated by the backend (and keep
@@ -13,9 +13,9 @@ export function clearAuthCookie() {
   document.cookie = `token=; ${expired} SameSite=Lax`
 
   const hostname = window.location.hostname
-  if (hostname === 'merouni.com' || hostname.endsWith('.merouni.com')) {
+  if (hostname === 'kuncollege.com' || hostname.endsWith('.kuncollege.com')) {
     // Shared cookie set by the backend on login/refresh.
-    document.cookie = `token=; ${expired} domain=.merouni.com; SameSite=Lax`
-    document.cookie = `token=; ${expired} domain=merouni.com; SameSite=Lax`
+    document.cookie = `token=; ${expired} domain=.kuncollege.com; SameSite=Lax`
+    document.cookie = `token=; ${expired} domain=kuncollege.com; SameSite=Lax`
   }
 }

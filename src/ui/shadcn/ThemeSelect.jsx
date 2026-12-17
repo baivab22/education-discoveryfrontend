@@ -40,41 +40,44 @@ export function ThemeSelect({
     <div ref={containerRef} className={cn('relative', className)}>
       <button
         type='button'
-        onClick={() => setIsOpen((p) => !p)}
+        onClick={() => setIsOpen((open) => !open)}
         className={cn(
-          'flex items-center gap-2 rounded-xl border-2 border-[#1E7167]/20 bg-white text-[#1E7167] font-bold transition-all shadow-sm hover:shadow-md hover:border-[#1E7167]/40 active:scale-[0.98]',
+          'flex items-center gap-2 rounded-xl border border-line bg-card font-semibold text-ink shadow-card transition-all hover:border-brand/40 hover:shadow-md',
           compact
             ? 'w-full justify-between px-3 py-1.5 text-xs'
-            : 'h-[42px] px-3 sm:px-4 text-xs',
-          isOpen && 'border-[#1E7167] ring-2 ring-[#1E7167]/10',
+            : 'h-[42px] px-3 text-xs sm:px-4',
+          isOpen && 'border-brand ring-2 ring-brand/10',
           triggerClassName
         )}
       >
-        <span className='flex items-center gap-2 min-w-0'>
-          {Icon && <Icon className='w-4 h-4 flex-shrink-0' />}
-          <span className={cn('truncate', !selected && 'text-[#1E7167]/50 font-semibold')}>
+        <span className='flex min-w-0 items-center gap-2'>
+          {Icon ? <Icon className='h-4 w-4 shrink-0' aria-hidden /> : null}
+          <span
+            className={cn('truncate', !selected && 'text-muted-foreground')}
+          >
             {displayLabel}
           </span>
         </span>
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200',
+            'h-3.5 w-3.5 shrink-0 transition-transform duration-200',
             isOpen && 'rotate-180'
           )}
+          aria-hidden
         />
       </button>
 
-      {isOpen && (
+      {isOpen ? (
         <div
           className={cn(
-            'absolute z-50 mt-1.5 bg-white border border-gray-100 rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150',
-            compact ? 'w-full' : 'min-w-[200px] right-0',
+            'absolute z-50 mt-1.5 overflow-hidden rounded-xl border border-line bg-card shadow-card',
+            compact ? 'w-full' : 'right-0 min-w-[200px]',
             dropdownClassName
           )}
         >
-          <div className='max-h-60 overflow-y-auto thin-scrollbar py-1'>
+          <div className='thin-scrollbar max-h-60 overflow-y-auto py-1'>
             {options.length === 0 ? (
-              <div className='px-4 py-3 text-xs text-gray-400 text-center italic'>
+              <div className='px-4 py-3 text-center text-xs italic text-muted-foreground'>
                 No options
               </div>
             ) : (
@@ -84,23 +87,27 @@ export function ThemeSelect({
                   type='button'
                   onClick={() => handleSelect(opt)}
                   className={cn(
-                    'w-full text-left px-4 py-2.5 text-xs font-semibold transition-colors flex items-center gap-2',
+                    'flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs font-semibold transition-colors',
                     opt.value === value
-                      ? 'bg-[#1E7167]/5 text-[#1E7167]'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-[#1E7167]'
+                      ? 'bg-brand/5 text-brand'
+                      : 'text-muted-foreground hover:bg-sand hover:text-brand'
                   )}
                 >
-                  {opt.icon && <span className='flex-shrink-0'>{opt.icon}</span>}
+                  {opt.icon ? (
+                    <span className='shrink-0'>{opt.icon}</span>
+                  ) : null}
                   <span className='truncate'>{opt.label}</span>
-                  {opt.value === value && (
-                    <span className='ml-auto flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#1E7167]' />
-                  )}
+                  {opt.value === value ? (
+                    <span className='ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-brand' />
+                  ) : null}
                 </button>
               ))
             )}
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   )
 }
+
+export default ThemeSelect

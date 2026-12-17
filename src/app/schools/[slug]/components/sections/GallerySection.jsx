@@ -1,90 +1,86 @@
-import React, { useState, useEffect } from 'react'
-import { X, PlayCircle } from 'lucide-react'
+'use client'
+
+import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 
 const GallerySection = ({ college }) => {
   const [selectedImage, setSelectedImage] = useState(null)
 
-  const images = college?.collegeGallery?.filter((item) => {
-    return item.file_type == 'image'
-  }) || []
+  const images =
+    college?.collegeGallery?.filter((item) => item.file_type === 'image') || []
+  const videos =
+    college?.collegeGallery?.filter((item) => item.file_type === 'video') || []
 
-  const videos = college?.collegeGallery?.filter((item) => {
-    return item.file_type == 'video'
-  }) || []
-
-  // Lock body scroll when lightbox is open
   useEffect(() => {
-    if (selectedImage) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
+    if (!selectedImage) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedImage(null)
     }
+    window.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [selectedImage])
 
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setSelectedImage(null)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
-
-  if (images.length === 0 && videos.length === 0) {
-    return null
-  }
+  if (images.length === 0 && videos.length === 0) return null
 
   return (
-    <div className='bg-white rounded-md border p-6'>
-      <h2 className='text-xl font-bold text-gray-900 mb-6'>Gallery</h2>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Campus life</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Gallery
+      </h2>
 
-      {/* Images Grid */}
       {images.length > 0 && (
-        <div className='mb-8'>
-          <h3 className='text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider'>Photos</h3>
-          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
+        <div className='mt-5'>
+          <p className='text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+            Photos
+          </p>
+          <div className='mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3'>
             {images.map((photo, index) => (
-              <div
-                className='group relative aspect-square rounded-md overflow-hidden cursor-pointer bg-gray-100'
-                onClick={() => setSelectedImage(photo.file_url)}
+              <button
                 key={index}
+                type='button'
+                aria-label={`View school photo ${index + 1}`}
+                onClick={() => setSelectedImage(photo.file_url)}
+                className='group relative aspect-[4/3] cursor-pointer overflow-hidden bg-sand'
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  alt={college?.name || 'College Photo'}
-                  src={
-                    photo.file_url ||
-                    'https://img.freepik.com/premium-vector/default-image-icon-vector-missing-picture-page-website-design-mobile-app-no-photo-available_87543-11093.jpg?w=996'
-                  }
-                  className='w-full h-full object-cover transition-transform duration-500 group-hover:scale-110'
-                  loading="lazy"
+                  src={photo.file_url || '/images/degreeHero.webp'}
+                  alt={college?.name || 'School photo'}
+                  loading='lazy'
+                  className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]'
                 />
-                <div className='absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300' />
-              </div>
+                <span className='absolute inset-0 border border-transparent transition-colors group-hover:border-brand/40' />
+              </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Videos Grid */}
       {videos.length > 0 && (
-        <div>
-          <h3 className='text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider'>Videos</h3>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+        <div className='mt-5'>
+          <p className='text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+            Videos
+          </p>
+          <div className='mt-3 grid gap-3 md:grid-cols-2'>
             {videos.map((item, index) => (
-              <div key={index} className='rounded-md overflow-hidden bg-gray-100 border'>
+              <div
+                key={index}
+                className='overflow-hidden border border-line bg-sand'
+              >
                 <div className='relative w-full pt-[56.25%]'>
                   <iframe
                     src={item.file_url}
                     title={`Video ${index + 1}`}
                     allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                     allowFullScreen
-                    className='absolute top-0 left-0 w-full h-full'
-                  ></iframe>
+                    className='absolute left-0 top-0 h-full w-full'
+                  />
                 </div>
               </div>
             ))}
@@ -92,33 +88,29 @@ const GallerySection = ({ college }) => {
         </div>
       )}
 
-      {/* Lightbox / Modal */}
       {selectedImage && (
         <div
-          className='fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4'
+          className='fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm'
           onClick={() => setSelectedImage(null)}
         >
           <button
+            type='button'
             onClick={() => setSelectedImage(null)}
-            className='absolute top-4 right-4 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full p-2 transition-all z-[110]'
             aria-label='Close gallery'
+            className='absolute right-4 top-4 z-[110] inline-flex h-10 w-10 items-center justify-center border border-line bg-card text-ink transition-colors hover:text-brand'
           >
-            <X size={24} />
+            <X className='h-5 w-5' aria-hidden />
           </button>
-
-          <div
-            className='relative max-w-[90vw] max-h-[90vh] flex items-center justify-center'
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={selectedImage}
-              alt='Full View'
-              className='max-w-full max-h-[90vh] object-contain rounded-md shadow-2xl'
-            />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={selectedImage}
+            alt='Full view'
+            className='max-h-[90vh] max-w-[90vw] object-contain'
+            onClick={(event) => event.stopPropagation()}
+          />
         </div>
       )}
-    </div>
+    </section>
   )
 }
 

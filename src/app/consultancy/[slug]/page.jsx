@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
             openGraph: {
                 title: title,
                 description: description,
-                url: `https://merouni.com/consultancy/${slug}`,
+                url: `https://kuncollege.com/consultancy/${slug}`,
                 images: ogImage ? [{ url: ogImage }] : [],
                 type: 'website',
                 siteName: 'CollegeKhoj'

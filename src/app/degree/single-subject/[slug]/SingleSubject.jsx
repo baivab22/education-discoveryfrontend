@@ -1,9 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { BookOpen, Clock, GraduationCap, Hash } from 'lucide-react'
 import { getCourseBySlug } from '../../actions'
-import he from 'he'
 import { PageSkeleton } from '../../../../ui/shadcn/PageSkeleton'
+import HTMLRenderer from '@/ui/HTMLRenderer'
+import EmptyState from '@/ui/shadcn/EmptyState'
+import {
+  DetailChip,
+  DetailColumns,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard
+} from '@/ui/organisms/detail'
 
 const SingleSubject = ({ slug }) => {
   const [course, setCourse] = useState(null)
@@ -16,9 +26,9 @@ const SingleSubject = ({ slug }) => {
     const fetchCourseDetails = async () => {
       try {
         setLoading(true)
-        const CourseData = await getCourseBySlug(slug)
-        if (CourseData) {
-          setCourse(CourseData)
+        const courseData = await getCourseBySlug(slug)
+        if (courseData) {
+          setCourse(courseData)
         } else {
           setError('No data found')
         }
@@ -33,95 +43,141 @@ const SingleSubject = ({ slug }) => {
     fetchCourseDetails()
   }, [slug])
 
-  const decodedContent = course?.description
-    ? he.decode(course.description)
-    : ''
-  const syllabusArray = course?.syllabus ? JSON.parse(course.syllabus) : []
+  let syllabusArray = []
+  if (course?.syllabus) {
+    try {
+      const parsed = JSON.parse(course.syllabus)
+      syllabusArray = Array.isArray(parsed) ? parsed : []
+    } catch {
+      syllabusArray = String(course.syllabus)
+        .split('\n')
+        .map((item) => item.trim())
+        .filter(Boolean)
+    }
+  }
 
-  if (loading)
+  if (loading) {
+    return <PageSkeleton />
+  }
+
+  if (error || !course) {
     return (
-      <>
-        <PageSkeleton />
-      </>
+      <DetailPage>
+        <div className='u-container w-full py-16 md:py-24'>
+          <EmptyState
+            icon={BookOpen}
+            title='Course not found'
+            description={
+              error || "We couldn't find the course you're looking for."
+            }
+            action={{
+              label: 'Browse Degrees',
+              onClick: () => (window.location.href = '/degree')
+            }}
+          />
+        </div>
+      </DetailPage>
     )
-  if (error) return <p className='text-center mt-10 text-red-600'>{error}</p>
+  }
+
+  const facts = [
+    course?.credits && {
+      label: 'Credits',
+      value: String(course.credits),
+      icon: Hash
+    },
+    course?.duration && {
+      label: 'Duration',
+      value: String(course.duration),
+      icon: Clock
+    },
+    course?.coursefaculty?.title && {
+      label: 'Faculty',
+      value: course.coursefaculty.title,
+      icon: GraduationCap
+    }
+  ].filter(Boolean)
 
   return (
-    <div className='container mx-auto p-6'>
-      <h2 className='font-bold text-3xl leading-10 mt-8 text-center'>
-        {course?.title}
-      </h2>
-      <p className='mb-7 mt-4 text-2xl font-semibold text-center'>
-        {course?.code}
-      </p>
+    <DetailPage>
+      <DetailHero
+        backHref='/degree'
+        backLabel='Degrees'
+        eyebrow='Course subject'
+        image='/images/degreeHero.webp'
+        imageAlt={course?.title || 'Course subject'}
+        name={course?.title}
+        badges={
+          course?.code ? (
+            <DetailChip tone='brand'>{course.code}</DetailChip>
+          ) : null
+        }
+        facts={facts}
+      />
 
-      <div className='flex w-full justify-between'>
-        <p>Credits: {course?.credits || 'N/A'}</p>
-        <p>- {course?.coursefaculty?.title || 'N/A'}</p>
+      <div className='u-container w-full pb-16 pt-2 md:pt-4'>
+        <DetailColumns
+          aside={
+            <DetailSideCard title='Subject details' eyebrow='At a glance'>
+              <dl className='space-y-3 text-sm'>
+                <div className='flex items-start justify-between gap-4'>
+                  <dt className='text-muted-foreground'>Code</dt>
+                  <dd className='font-semibold text-ink'>
+                    {course?.code || 'N/A'}
+                  </dd>
+                </div>
+                <div className='flex items-start justify-between gap-4'>
+                  <dt className='text-muted-foreground'>Credits</dt>
+                  <dd className='font-semibold text-ink'>
+                    {course?.credits || 'N/A'}
+                  </dd>
+                </div>
+                <div className='flex items-start justify-between gap-4'>
+                  <dt className='text-muted-foreground'>Duration</dt>
+                  <dd className='font-semibold text-ink'>
+                    {course?.duration || 'N/A'}
+                  </dd>
+                </div>
+                <div className='flex items-start justify-between gap-4'>
+                  <dt className='text-muted-foreground'>Faculty</dt>
+                  <dd className='text-right font-semibold text-ink'>
+                    {course?.coursefaculty?.title || 'N/A'}
+                  </dd>
+                </div>
+              </dl>
+            </DetailSideCard>
+          }
+        >
+          {course?.description ? (
+            <DetailSection
+              id='description'
+              eyebrow='Overview'
+              title='Description'
+            >
+              <HTMLRenderer html={course.description} />
+            </DetailSection>
+          ) : null}
+
+          {syllabusArray.length > 0 ? (
+            <DetailSection id='syllabus' eyebrow='Structure' title='Syllabus'>
+              <ul className='space-y-3'>
+                {syllabusArray.map((item, index) => (
+                  <li
+                    key={`${index}-${String(item).slice(0, 24)}`}
+                    className='flex items-start gap-3 rounded-xl border border-line bg-background px-4 py-3 text-sm leading-6 text-muted-foreground'
+                  >
+                    <span className='mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/10 text-[11px] font-semibold text-brand'>
+                      {index + 1}
+                    </span>
+                    <span>{String(item)}</span>
+                  </li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
+        </DetailColumns>
       </div>
-
-      {decodedContent && (
-        <>
-          <h2 className='text-lg font-bold mt-10'>Description</h2>
-          <div
-            dangerouslySetInnerHTML={{ __html: decodedContent }}
-            className='text-gray-800 mt-4 leading-7
-              [&>iframe]:w-full
-              [&>iframe]:max-w-[calc(100vw-40px)]
-              [&>iframe]:aspect-video
-              [&>iframe]:h-auto
-              [&>iframe]:rounded-md
-              [&>iframe]:mt-4
-              [&>iframe]:mx-auto
-              [&>iframe]:block
-              [&_table]:w-full
-              [&_table]:my-4
-              [&_table]:border-collapse
-              [&_th]:bg-gray-100
-              [&_th]:p-2
-              [&_th]:text-left
-              [&_th]:border
-              [&_th]:border-gray-300
-              [&_td]:p-2
-              [&_td]:border
-              [&_td]:border-gray-300
-              [&_tr:nth-child(even)]:bg-gray-50
-              [&_h1]:text-2xl
-              [&_h1]:font-bold
-              [&_h1]:mt-8
-              [&_h1]:mb-4
-              [&_h2]:text-xl
-              [&_h2]:font-bold
-              [&_h2]:mt-6
-              [&_h2]:mb-3
-              text-xs md:text-sm lg:text-base
-              overflow-x-hidden
-              [&_ol]:list-decimal [&_ol]:pl-8 [&_ol]:my-4 [&_ol]:space-y-2
-              [&_ul]:list-disc [&_ul]:pl-8 [&_ul]:my-4 [&_ul]:space-y-2
-              [&_li]:pl-2
-              max-lg:[&_ol]:text-sm max-lg:[&_ul]:text-sm max-lg:[&_ol]:space-y-1 max-lg:[&_ul]:space-y-1'
-          />
-        </>
-      )}
-
-      {syllabusArray.length > 0 && (
-        <div className='mt-7'>
-          <h2 className='text-lg font-bold'>Syllabus</h2>
-          <ul className='list-disc pl-8 my-4 space-y-2'>
-            {syllabusArray.map((item, index) => (
-              <li key={index} className='pl-2'>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className='mt-7'>
-        <h2 className='text-lg font-bold'>Duration</h2>
-        <p>{course?.duration || 'N/A'}</p>
-      </div>
-    </div>
+    </DetailPage>
   )
 }
 

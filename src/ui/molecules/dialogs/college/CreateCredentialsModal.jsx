@@ -93,7 +93,7 @@ const CreateCredentialsModal = ({
         if (!selectedCollege) return
 
         try {
-            const fullEmail = `${data.emailName}@merouni.com`
+            const fullEmail = `${data.emailName}@kuncollege.com`
             const payload = {
                 firstName: data.firstName,
                 lastName: data.lastName,
@@ -206,7 +206,7 @@ const CreateCredentialsModal = ({
                                     }
                                 })}
                             />
-                            <span className='text-muted-foreground'>@merouni.com</span>
+                            <span className='text-muted-foreground'>@kuncollege.com</span>
                         </div>
                         {errors.emailName && (
                             <p className='text-xs text-red-500'>{errors.emailName.message}</p>

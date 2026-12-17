@@ -15,7 +15,7 @@ export const metadata = {
     title: 'College Rankings in Nepal',
     description:
       'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.',
-    url: 'https://merouni.com/top-colleges',
+    url: 'https://kuncollege.com/top-colleges',
     type: 'website',
     siteName: 'CollegeKhoj'
   },

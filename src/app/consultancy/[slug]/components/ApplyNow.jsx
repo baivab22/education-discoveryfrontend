@@ -1,7 +1,7 @@
-import React from 'react'
-import { FaArrowRight, FaHandshake } from 'react-icons/fa'
+'use client'
+
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { ArrowRight, ExternalLink, Handshake } from 'lucide-react'
 
 const ApplyNow = ({ consultancy }) => {
   const router = useRouter()
@@ -13,56 +13,47 @@ const ApplyNow = ({ consultancy }) => {
   }
 
   return (
-    <div className='relative w-full mb-10 px-4 sm:px-8 md:px-12 lg:px-24 overflow-hidden'>
-      <div className='relative bg-gradient-to-br from-[#1E7167] via-[#1E7167] to-[#C45A2C] rounded-2xl shadow-2xl overflow-hidden'>
-        {/* Decorative background elements */}
-        <div className='absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-32 -mt-32'></div>
-        <div className='absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-24 -mb-24'></div>
-
-        <div className='relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 p-8 md:p-12 lg:p-16'>
-          {/* Left side - Text content */}
-          <div className='flex-1 text-center md:text-left'>
-            <div className='flex items-center justify-center md:justify-start gap-2 mb-4'>
-              <FaHandshake className='w-6 h-6 md:w-8 md:h-8 text-white' />
-              <h3 className='text-lg md:text-xl font-semibold text-white'>
-                Ready to Consultation?
-              </h3>
-            </div>
-            <p className='text-sm md:text-base text-white/90 mb-2'>
-              Get expert guidance for your study abroad journey.
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <div className='flex flex-wrap items-center justify-between gap-5'>
+        <div className='flex items-start gap-4'>
+          <span className='grid h-12 w-12 shrink-0 place-items-center bg-brand/10 text-brand'>
+            <Handshake className='h-6 w-6' aria-hidden />
+          </span>
+          <div>
+            <p className='eyebrow'>Expert guidance</p>
+            <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+              Ready for a consultation?
+            </h2>
+            <p className='mt-2 max-w-xl text-sm leading-6 text-muted-foreground'>
+              Connect with {consultancy?.title || 'our consultancy'}{' '}
+              professionals and plan your study abroad journey.
             </p>
-            <p className='text-sm text-white/80'>
-              Connect with {consultancy?.title} professionals today.
-            </p>
-          </div>
-
-          {/* Right side - Action buttons */}
-          <div className='flex flex-col sm:flex-row gap-4 items-center'>
-            {consultancy?.slug && (
-              <Link
-                href={`/consultancy/apply/${consultancy.slug}`}
-                className='group bg-white text-[#1E7167] px-6 md:px-8 py-3 md:py-4 rounded-md font-medium text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2 min-w-[160px] justify-center'
-              >
-                <span>Apply Now</span>
-                <FaArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
-              </Link>
-            )}
-
-            {consultancy?.website_url && (
-              <a
-                href={consultancy.website_url}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='group bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-6 md:px-8 py-3 md:py-4 rounded-md font-medium text-sm hover:bg-white/20 hover:border-white/50 transition-all duration-300 flex items-center gap-2 min-w-[160px] justify-center'
-              >
-                <span>Visit Website</span>
-                <FaArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
-              </a>
-            )}
           </div>
         </div>
+
+        <div className='flex w-full flex-wrap gap-2.5 sm:w-auto'>
+          {consultancy?.slug && (
+            <button
+              type='button'
+              onClick={handleApplyClick}
+              className='btn btn-primary min-h-11 flex-1 px-4 sm:flex-none'
+            >
+              Apply now <ArrowRight className='h-4 w-4' aria-hidden />
+            </button>
+          )}
+          {consultancy?.website_url && (
+            <a
+              href={consultancy.website_url}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='btn btn-outline min-h-11 flex-1 px-4 sm:flex-none'
+            >
+              Visit website <ExternalLink className='h-4 w-4' aria-hidden />
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
 

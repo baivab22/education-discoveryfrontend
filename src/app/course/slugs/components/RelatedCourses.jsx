@@ -1,84 +1,62 @@
-'use client'
-
 import React from 'react'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { RelatedBand } from '@/ui/organisms/detail'
+
+const items = [
+  {
+    title: 'BSc CSIT',
+    href: '/degree',
+    description: 'Explore computer science and information technology programs.'
+  },
+  {
+    title: 'BIM',
+    href: '/degree',
+    description: 'A blend of IT and management for modern careers.'
+  },
+  {
+    title: 'BIT',
+    href: '/degree',
+    description: 'Information technology with practical, industry focus.'
+  }
+]
 
 const RelatedCourses = () => {
   return (
-    <div className='flex flex-col  max-w-[1150px]  mx-auto mb-20'>
-      <h2 className='font-bold text-3xl leading-10 mb-4'>
-        Other Colleges you might like
-      </h2>
-      <div className='grid grid-cols-3 gap-2'>
-        <div className='cursor-pointer  p-4 max-w-sm '>
-          <div className='flex justify-center border-2 rounded-3xl items-center  overflow-hidden mb-2 p-4 '>
-            <img
-              src='/images/islington.png'
-              alt={'College logo'}
-              className='w-48 h-48 object-cover'
-            />
-          </div>
-          <div className='px-4 pb-4 flex flex-col '>
-            <h3 className='text-lg   font-bold text-center'>Workshop</h3>
-            <p className='text-xs text-gray-700 text-center'>
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint,
-              totam.
+    <RelatedBand
+      eyebrow='Explore more'
+      title='Other courses you might like'
+      description='Discover related courses and degrees that match your interests.'
+    >
+      <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+        {items.map((item) => (
+          <Link
+            key={item.title}
+            href={item.href}
+            className='group rounded-2xl border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-card'
+          >
+            <div className='mb-4 grid h-20 place-items-center rounded-xl border border-line bg-background p-3'>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src='/images/islington.png'
+                alt={item.title}
+                className='h-full w-auto object-contain'
+              />
+            </div>
+            <h3 className='font-display text-lg font-semibold text-ink transition-colors group-hover:text-brand'>
+              {item.title}
+            </h3>
+            <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+              {item.description}
             </p>
-          </div>
-        </div>
-        <div className='cursor-pointer  p-4 max-w-sm '>
-          <div className='flex justify-center border-2 rounded-3xl items-center  overflow-hidden mb-2 p-4 '>
-            <img
-              src='/images/islington.png'
-              //  src={college.logo}
-              alt={'College logo'}
-              className='w-48 h-48 object-cover'
-            />
-          </div>
-          <div className='px-4 pb-4 flex flex-col '>
-            <h3 className='text-lg   font-bold text-center'>Workshop</h3>
-            <p className='text-xs text-gray-700 text-center'>
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint,
-              totam.
-            </p>
-          </div>
-        </div>
-        <div className='cursor-pointer  p-4 max-w-sm '>
-          <div className='flex justify-center border-2 rounded-3xl items-center  overflow-hidden mb-2 p-4 '>
-            <img
-              src='/images/islington.png'
-              //  src={college.logo}
-              alt={'College logo'}
-              className='w-48 h-48 object-cover'
-            />
-          </div>
-          <div className='px-4 pb-4 flex flex-col '>
-            <h3 className='text-lg   font-bold text-center'>Workshop</h3>
-            <p className='text-xs text-gray-700 text-center'>
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint,
-              totam.
-            </p>
-          </div>
-        </div>
-        <div className='cursor-pointer  p-4 max-w-sm '>
-          <div className='flex justify-center border-2 rounded-3xl items-center  overflow-hidden mb-2 p-4 '>
-            <img
-              src='/images/islington.png'
-              //  src={college.logo}
-              alt={'College logo'}
-              className='w-48 h-48 object-cover'
-            />
-          </div>
-          <div className='px-4 pb-4 flex flex-col '>
-            <h3 className='text-lg   font-bold text-center'>Workshop</h3>
-            <p className='text-xs text-gray-700 text-center'>
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint,
-              totam.
-            </p>
-          </div>
-        </div>
+            <span className='mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand'>
+              Explore
+              <ArrowUpRight className='h-4 w-4' aria-hidden />
+            </span>
+          </Link>
+        ))}
       </div>
-    </div>
+    </RelatedBand>
   )
 }
 

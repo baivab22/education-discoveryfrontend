@@ -1,5 +1,3 @@
-import React from 'react'
-
 const getEmbedUrl = (url) => {
   if (!url) return null
   if (url.includes('youtube.com/embed/')) return url
@@ -15,50 +13,47 @@ const getEmbedUrl = (url) => {
 }
 
 const VideoSection = ({ university }) => {
-  const videos = university?.videos
+  const videos = Array.isArray(university?.videos) ? university.videos : []
 
-  if (!videos || !Array.isArray(videos) || videos.length === 0) return null
+  if (videos.length === 0) return null
 
   return (
-    <section className='w-full mb-14 max-md:mb-7'>
-      <div className='relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#C45A2C]/5 to-white border border-[#C45A2C]/10 p-10 max-md:p-6 px-[75px] max-md:px-[30px]'>
-        <div className='flex items-center justify-between mb-8'>
-          <h2 className='font-bold text-lg md:text-xl text-gray-900'>
-            Campus Videos
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <div className='flex flex-wrap items-end justify-between gap-4'>
+        <div>
+          <p className='eyebrow'>Campus life</p>
+          <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+            Campus videos
           </h2>
-
-          {videos.length > 1 && (
-            <span className='text-sm font-medium bg-[#C45A2C]/20 text-[#C45A2C] px-4 py-1.5 rounded-full'>
-              {videos.length} Videos
-            </span>
-          )}
         </div>
+        {videos.length > 1 ? (
+          <span className='border border-line bg-paper px-3 py-2 text-xs font-semibold text-muted-foreground'>
+            {videos.length} videos
+          </span>
+        ) : null}
+      </div>
 
-        <div className={`grid gap-6 ${videos.length === 1
-            ? 'grid-cols-1 max-w-3xl'
-            : 'grid-cols-1 md:grid-cols-2'
-          }`}>
-          {videos.map((videoUrl, index) => {
-            const embedUrl = getEmbedUrl(videoUrl)
-            if (!embedUrl) return null
-
-            return (
-              <div
-                key={index}
-                className='group relative w-full rounded-2xl overflow-hidden aspect-video shadow-sm hover:shadow-xl transition-all duration-300 border border-white bg-black'
-              >
+      <div className='mt-5 grid gap-3 md:grid-cols-2'>
+        {videos.map((videoUrl, index) => {
+          const embedUrl = getEmbedUrl(videoUrl)
+          if (!embedUrl) return null
+          return (
+            <div
+              key={index}
+              className='overflow-hidden border border-line bg-sand'
+            >
+              <div className='relative w-full pt-[56.25%]'>
                 <iframe
                   src={embedUrl}
-                  title={`YouTube video ${index + 1} of ${university?.fullname}`}
+                  title={`Video ${index + 1} of ${university?.fullname || 'university'}`}
                   allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                   allowFullScreen
-                  className='w-full h-full opacity-90 group-hover:opacity-100 transition-opacity'
+                  className='absolute left-0 top-0 h-full w-full'
                 />
-                <div className='absolute inset-0 pointer-events-none border-2 border-transparent group-hover:border-[#C45A2C]/20 rounded-2xl transition-all duration-300' />
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

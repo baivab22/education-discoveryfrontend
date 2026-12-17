@@ -1,8 +1,8 @@
 import { authFetch } from '../utils/authFetch'
 
 /**
- * Exports the database as a SQL file.
- * Triggers a download of the .sql file.
+ * Exports the database as a compressed MongoDB archive.
+ * Triggers a download of the .archive.gz file.
  */
 export async function exportDatabase() {
     try {
@@ -24,7 +24,7 @@ export async function exportDatabase() {
 
         // Suggest a filename
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
-        const fileName = `collegekhoj-backup-${timestamp}.sql`
+        const fileName = `collegekhoj-backup-${timestamp}.archive.gz`
         link.setAttribute('download', fileName)
 
         document.body.appendChild(link)

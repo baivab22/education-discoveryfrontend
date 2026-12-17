@@ -400,7 +400,7 @@ const CreateUpdateUniversityModal = ({
 
     try {
       const response = await axios.post(
-        `${process.env.mediaUrl}${process.env.version}/media/upload`,
+        `${process.env.baseUrl}/media/upload`,
         formData,
         {
           headers: {

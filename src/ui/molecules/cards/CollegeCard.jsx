@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Building2,
-  GraduationCap,
   Heart,
   MapPin
 } from 'lucide-react'
@@ -28,6 +27,7 @@ const CollegeCard = ({
   logo: logoProp,
   degrees: degreesProp,
   isVerified: isVerifiedProp,
+  compact = false,
   wishlistCollegeIds,
   onWishlistUpdate
 }) => {
@@ -168,7 +168,11 @@ const CollegeCard = ({
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       className='card card-hover group relative flex h-full flex-col overflow-hidden rounded-[1.5rem]'
     >
-      <div className='relative aspect-[16/10] w-full overflow-hidden bg-sand'>
+      <div
+        className={`relative w-full overflow-hidden bg-sand ${
+          compact ? 'aspect-[16/6]' : 'aspect-[16/10]'
+        }`}
+      >
         <Image
           src={collegeImage || '/images/cover-placeholder.svg'}
           alt={name || 'College'}
@@ -178,12 +182,12 @@ const CollegeCard = ({
         />
         <div className='absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent' />
 
-        <div className='absolute left-4 top-4 z-10 flex flex-wrap gap-2'>
-          <span className='inline-flex min-h-7 items-center rounded-full border border-white/60 bg-white/92 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm backdrop-blur'>
+        <div className='pointer-events-none absolute left-4 top-4 z-10 flex flex-wrap gap-2'>
+          <span className='inline-flex min-h-7 items-center rounded-full border border-white bg-white px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm'>
             {instituteType || 'College'}
           </span>
           {isVerified && (
-            <span className='inline-flex min-h-7 items-center gap-1 rounded-full border border-white/30 bg-brand/90 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm backdrop-blur'>
+            <span className='inline-flex min-h-7 items-center gap-1 rounded-full border border-brand bg-brand px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm'>
               <BadgeCheck className='h-3 w-3' aria-hidden />
               Verified
             </span>
@@ -200,7 +204,7 @@ const CollegeCard = ({
                 isInWishlist ? 'Remove from shortlist' : 'Save to shortlist'
               }
               aria-pressed={isInWishlist}
-              className='inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/92 text-ink shadow-sm backdrop-blur transition-colors hover:border-brand/30 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50'
+              className='inline-flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white text-ink shadow-sm transition-colors hover:border-brand/30 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50'
             >
               <Heart
                 className={`h-4 w-4 transition-colors ${
@@ -214,24 +218,42 @@ const CollegeCard = ({
           </div>
         )}
 
-        <span className='absolute -bottom-6 left-5 z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-card p-2 shadow-card'>
+        <span
+          className={`pointer-events-none absolute z-10 flex items-center justify-center rounded-xl border border-line bg-card p-1.5 shadow-card ${
+            compact ? '-bottom-4 left-4 h-10 w-10' : '-bottom-6 left-5 h-14 w-14 p-2'
+          }`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} alt='' className='h-full w-full object-contain' />
         </span>
       </div>
 
-      <div className='flex min-w-0 flex-1 flex-col p-5 pt-9 sm:p-6 sm:pt-10'>
+      <Link
+        href={slug ? `/colleges/${slug}` : '/colleges'}
+        aria-label={`View ${name || 'college'} details`}
+        className='absolute inset-0 z-[1] rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand'
+      />
+
+      <div
+        className={`flex min-w-0 flex-1 flex-col ${
+          compact ? 'p-3 pt-6' : 'p-5 pt-9 sm:p-6 sm:pt-10'
+        }`}
+      >
         <div className='min-w-0 flex-1'>
-          <h3 className='font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-ink md:text-[1.3rem]'>
+          <h3
+            className={`font-display font-semibold leading-snug tracking-[-0.02em] text-ink ${
+              compact ? 'text-base' : 'text-xl md:text-[1.3rem]'
+            }`}
+          >
             <Link
               href={slug ? `/colleges/${slug}` : '/colleges'}
-              className='line-clamp-2 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+              className={`relative z-10 ${compact ? 'line-clamp-1' : 'line-clamp-2'} transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
             >
               {name}
             </Link>
           </h3>
 
-          <div className='mt-3 space-y-2'>
+          <div className={compact ? 'mt-2 space-y-1.5' : 'mt-3 space-y-2'}>
             {universityName && (
               <p className='flex items-center gap-2 text-[13px] font-medium text-ink/70'>
                 <Building2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
@@ -246,12 +268,8 @@ const CollegeCard = ({
             )}
           </div>
 
-          {degrees?.length > 0 && (
+          {!compact && degrees?.length > 0 && (
             <div className='mt-4'>
-              <p className='mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground'>
-                <GraduationCap className='h-3.5 w-3.5 text-brand' aria-hidden />
-                Programs
-              </p>
               <div className='flex flex-wrap gap-1.5'>
                 {degrees.slice(0, 3).map((prog) => {
                   const abbreviation =
@@ -263,7 +281,7 @@ const CollegeCard = ({
                     <Link
                       key={prog.id || abbreviation}
                       href={`/degree/${prog.slug || ''}`}
-                      className='max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75 transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand'
+                      className='relative z-10 max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75 transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand'
                     >
                       {abbreviation}
                     </Link>
@@ -286,17 +304,21 @@ const CollegeCard = ({
           )}
         </div>
 
-        <div className='mt-5 flex items-center gap-2 border-t border-line pt-4'>
+        <div
+          className={`flex items-center gap-2 border-t border-line ${
+            compact ? 'mt-2 pt-2' : 'mt-5 pt-4'
+          }`}
+        >
           <Link
             href={slug ? `/colleges/${slug}` : '/colleges'}
-            className='inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/8 px-3 text-[13px] font-semibold text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+            className={`relative z-10 inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand/8 px-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${compact ? 'min-h-8 text-xs' : 'min-h-10 rounded-xl text-[13px]'}`}
           >
             View college
             <ArrowUpRight className='h-4 w-4' aria-hidden />
           </Link>
           <Link
             href={slug ? `/colleges/apply/${slug}` : '/colleges'}
-            className='inline-flex min-h-10 items-center justify-center rounded-xl px-3 text-[13px] font-semibold text-ink/70 transition-colors hover:bg-sand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+            className={`relative z-10 inline-flex items-center justify-center px-2 font-semibold text-ink/70 transition-colors hover:bg-sand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${compact ? 'min-h-8 rounded-lg text-xs' : 'min-h-10 rounded-xl px-3 text-[13px]'}`}
           >
             Apply
           </Link>

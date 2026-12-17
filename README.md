@@ -4,9 +4,9 @@ Development Branch : develop
 
 
 
-# 🏫 Merouni.com — Frontend
+# 🏫 KunCollege.com — Frontend
 
-This is the frontend codebase for [Merouni](https://merouni.com/), an education discovery platform connecting students with colleges, universities, and academic resources in Nepal.
+This is the frontend codebase for [KunCollege](https://kuncollege.com/), an education discovery platform connecting students with colleges, universities, and academic resources in Nepal.
 
 The project is built using **Next.js 15 (App Router)** with a clean, maintainable architecture. It supports authenticated routing, role-based access, and follows modern best practices for frontend development.
 
@@ -40,13 +40,13 @@ Here's a detailed explanation of these commands, written professionally for incl
 
 ## 🧑‍💻 Local Development Setup
 
-Follow these steps to run the Merouni frontend application locally using **Node.js** and **Next.js 15**:
+Follow these steps to run the KunCollege frontend application locally using **Node.js** and **Next.js 15**:
 
 ### 1. Clone the Repository
 
 ```bash
-git clone git@github.com:your-org/merouni-frontend.git
-cd merouni-frontend
+git clone git@github.com:your-org/kuncollege-frontend.git
+cd kuncollege-frontend
 ```
 
 - This downloads the project from GitHub to your local machine.

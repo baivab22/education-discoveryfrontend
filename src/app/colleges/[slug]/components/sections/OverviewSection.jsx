@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import HTMLRenderer from '@/ui/HTMLRenderer'
+import { DetailSection } from '@/ui/organisms/detail'
 
 const OverviewSection = ({ college }) => {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -16,18 +17,13 @@ const OverviewSection = ({ college }) => {
   if (!description && !college?.content) return null
 
   return (
-    <section className='border border-line bg-card p-5 sm:p-7'>
-      <p className='eyebrow'>About the college</p>
-      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
-        Overview
-      </h2>
-
-      {description && (
-        <div className='mt-4 max-w-[70ch]'>
+    <DetailSection eyebrow='About the college' title='Overview'>
+      {description ? (
+        <div className='max-w-[70ch]'>
           <p className='text-[15px] leading-7 text-muted-foreground'>
             {visibleDescription}
           </p>
-          {shouldTruncate && (
+          {shouldTruncate ? (
             <button
               type='button'
               onClick={() => setIsExpanded((expanded) => !expanded)}
@@ -36,16 +32,16 @@ const OverviewSection = ({ college }) => {
             >
               {isExpanded ? 'Show less' : 'Read full overview'}
             </button>
-          )}
+          ) : null}
         </div>
-      )}
+      ) : null}
 
-      {college?.content && (
-        <div className='prose mt-5 max-w-none border-t border-line pt-5'>
-          <HTMLRenderer html={college.content} className='mt-0' />
+      {college?.content ? (
+        <div className='mt-5 border-t border-line pt-5'>
+          <HTMLRenderer html={college.content} />
         </div>
-      )}
-    </section>
+      ) : null}
+    </DetailSection>
   )
 }
 

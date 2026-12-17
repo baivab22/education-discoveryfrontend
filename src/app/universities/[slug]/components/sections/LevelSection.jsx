@@ -1,53 +1,65 @@
+'use client'
+
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const LevelSection = ({ university }) => {
   const [loading, setLoading] = useState(true)
   const [filteredLevels, setFilteredLevels] = useState([])
 
-  const fetchLevels = async () => {
-    setLoading(true)
-    try {
-      const response = await axios.get(`${process.env.baseUrl}/level?limit=20`)
-      const data = response.data
-      const allLevels = data.items || []
-
-      if (Array.isArray(university?.levels) && university.levels.length > 0) {
-        const filtered = allLevels.filter(level =>
-          university.levels.includes(level.id)
-        )
-        setFilteredLevels(filtered)
-      }
-    } catch (error) {
-      console.error('Error fetching levels:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
+    let mounted = true
+    const fetchLevels = async () => {
+      setLoading(true)
+      try {
+        const response = await axios.get(
+          `${process.env.baseUrl}/level?limit=20`
+        )
+        const allLevels = response.data?.items || []
+        if (
+          mounted &&
+          Array.isArray(university?.levels) &&
+          university.levels.length > 0
+        ) {
+          setFilteredLevels(
+            allLevels.filter((level) => university.levels.includes(level.id))
+          )
+        } else if (mounted) {
+          setFilteredLevels([])
+        }
+      } catch (error) {
+        console.error('Error fetching levels:', error)
+        if (mounted) setFilteredLevels([])
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
+
     fetchLevels()
-  }, [university])
+    return () => {
+      mounted = false
+    }
+  }, [university?.levels])
 
   if (loading || filteredLevels.length === 0) return null
 
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
-      <div className='flex items-center gap-3 mb-8'>
-        <div className='w-1.5 h-6 bg-indigo-500 rounded-full' />
-        <h2 className='text-xl font-bold text-gray-900'>Levels Offered</h2>
-      </div>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
-        {filteredLevels.map(level => (
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Academic structure</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Levels offered
+      </h2>
+      <div className='mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+        {filteredLevels.map((level) => (
           <div
             key={level.id}
-            className='bg-gray-50/50 p-4 rounded-xl border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 font-bold text-gray-700'
+            className='border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink'
           >
             {level.title}
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

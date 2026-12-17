@@ -1,12 +1,14 @@
-import React, { useState, useMemo } from 'react'
+'use client'
+
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Search } from 'lucide-react'
+import { ArrowRight, GraduationCap, Search } from 'lucide-react'
 import {
   Dialog,
-  DialogHeader,
-  DialogTitle,
+  DialogClose,
   DialogContent,
-  DialogClose
+  DialogHeader,
+  DialogTitle
 } from '@/ui/shadcn/dialog'
 import { Input } from '@/ui/shadcn/input'
 
@@ -20,109 +22,122 @@ const ProgramSection = ({ university }) => {
   const displayedPrograms = programs.slice(0, 4)
 
   const filteredPrograms = useMemo(() => {
-    if (!searchQuery.trim()) return programs
-    return programs.filter((p) =>
-      p?.program?.title?.toLowerCase().includes(searchQuery.toLowerCase())
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return programs
+    return programs.filter((item) =>
+      item?.program?.title?.toLowerCase().includes(query)
     )
   }, [programs, searchQuery])
 
   if (programs.length === 0) return null
 
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
-      <div className='flex items-center justify-between mb-8'>
-        <div className='flex items-center gap-3'>
-          <div className='w-1.5 h-6 bg-[#C45A2C] rounded-full' />
-          <h2 className='text-xl font-bold text-gray-900'>Programs Offered</h2>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <div className='flex flex-wrap items-end justify-between gap-4'>
+        <div>
+          <p className='eyebrow'>Find your course</p>
+          <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+            Programs offered
+          </h2>
         </div>
-        <span className='text-sm font-medium bg-[#C45A2C]/10 text-[#C45A2C] px-4 py-1.5 rounded-full border border-[#C45A2C]/20'>
-          {programs.length} Program{programs.length > 1 && 's'}
+        <span className='border border-line bg-paper px-3 py-2 text-xs font-semibold text-muted-foreground'>
+          {programs.length} {programs.length === 1 ? 'program' : 'programs'}
         </span>
       </div>
 
-      <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6'>
-        {displayedPrograms.map((item, idx) => (
-          <Link
-            key={item.id || idx}
-            href={`/programs/${item?.program?.slug}`}
-            className='group flex min-h-[68px] items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 px-5 py-4 transition-all duration-200 hover:border-[#C45A2C]/30 hover:bg-white hover:shadow-md'
+      <div className='mt-5 grid gap-3 sm:grid-cols-2'>
+        {displayedPrograms.map((item, index) => (
+          <article
+            key={item.id || index}
+            className='flex min-h-[120px] flex-col border border-line bg-paper p-4 transition-colors hover:border-brand/50 sm:p-5'
           >
-            <div className='flex items-center gap-3'>
-              <span className='h-1.5 w-1.5 rounded-full bg-[#C45A2C]/60 group-hover:bg-[#C45A2C] transition-colors shadow-sm' />
-              <span className='text-sm font-bold text-gray-700 group-hover:text-[#1E7167] transition-colors'>
-                {item?.program?.title || 'N/A'}
+            <div className='flex items-start gap-3'>
+              <span className='grid h-10 w-10 shrink-0 place-items-center bg-brand/10 text-brand'>
+                <GraduationCap className='h-5 w-5' aria-hidden />
               </span>
+              <div className='min-w-0 flex-1'>
+                <p className='text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                  Program {String(index + 1).padStart(2, '0')}
+                </p>
+                <Link
+                  href={`/programs/${item?.program?.slug || ''}`}
+                  className='mt-1 block text-base font-semibold leading-6 text-ink transition-colors hover:text-brand'
+                >
+                  {item?.program?.title || 'Program details'}
+                </Link>
+              </div>
             </div>
-            <ArrowRight className='w-3.5 h-3.5 text-[#C45A2C] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all' />
-          </Link>
+            <Link
+              href={`/programs/${item?.program?.slug || ''}`}
+              className='mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
+            >
+              View program
+              <ArrowRight className='h-4 w-4' aria-hidden />
+            </Link>
+          </article>
         ))}
       </div>
 
       {programs.length > 4 && (
-        <div className='mt-8 flex justify-center'>
+        <div className='mt-5 border-t border-line pt-4'>
           <button
+            type='button'
             onClick={() => setIsDialogOpen(true)}
-            className='text-sm font-bold text-[#C45A2C] hover:text-[#A44924] flex items-center gap-2 transition-colors uppercase tracking-wider'
+            className='inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
           >
-            View all Programs
-            <ArrowRight className='w-4 h-4' />
+            View all {programs.length} programs
+            <ArrowRight className='h-4 w-4' aria-hidden />
           </button>
         </div>
       )}
 
-      {/* View All Dialog */}
       <Dialog
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         className='max-w-2xl'
       >
         <DialogHeader>
-          <DialogTitle className='flex items-center gap-3 text-[#C45A2C]'>
-            <div className='w-1.5 h-5 bg-[#C45A2C] rounded-full' />
-            All Offered Programs
-          </DialogTitle>
+          <DialogTitle>Programs offered</DialogTitle>
           <DialogClose onClick={() => setIsDialogOpen(false)} />
         </DialogHeader>
-
-        <DialogContent className='p-6'>
-          <div className='relative mb-6'>
-            <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400' />
-            <Input
-              placeholder='Search programs...'
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className='pl-10 h-11 border-gray-200 focus-visible:ring-[#C45A2C] rounded-xl'
+        <DialogContent className='p-5 sm:p-6'>
+          <label className='relative mb-4 block'>
+            <span className='sr-only'>Search programs</span>
+            <Search
+              className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground'
+              aria-hidden
             />
-          </div>
+            <Input
+              placeholder='Search programs'
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              className='h-11 pl-10'
+            />
+          </label>
 
-          <div className='flex flex-col gap-3 h-[400px] md:h-[500px] overflow-y-auto px-1 pb-4 no-scrollbar'>
-            {filteredPrograms?.length > 0 ? (
-              filteredPrograms?.map((item, idx) => (
+          <div className='max-h-[55vh] space-y-2 overflow-y-auto pr-1'>
+            {filteredPrograms.length > 0 ? (
+              filteredPrograms.map((item, index) => (
                 <Link
-                  key={item.id || idx}
-                  href={`/programs/${item?.program?.slug}`}
-                  className='group flex items-center justify-between rounded-xl bg-gray-50/50 px-4 py-3 border border-transparent hover:border-[#C45A2C]/30 hover:bg-white hover:shadow-md transition-all duration-200'
+                  key={item.id || index}
+                  href={`/programs/${item?.program?.slug || ''}`}
+                  className='flex min-h-11 items-center justify-between gap-3 border border-line bg-paper p-3 text-sm font-semibold text-ink transition-colors hover:border-brand/40 hover:text-brand sm:px-4'
                 >
-                  <div className='flex items-center gap-3'>
-                    <span className='h-1.5 w-1.5 rounded-full bg-[#C45A2C]/60 group-hover:bg-[#C45A2C] transition-colors shadow-sm' />
-                    <span className='text-sm font-bold text-gray-700 group-hover:text-[#1E7167] transition-colors'>
-                      {item?.program?.title || 'N/A'}
-                    </span>
-                  </div>
-                  <ArrowRight className='w-3 h-3 text-[#C45A2C] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all' />
+                  <span className='min-w-0 flex-1'>
+                    {item?.program?.title || 'Program details'}
+                  </span>
+                  <ArrowRight className='h-4 w-4 shrink-0' aria-hidden />
                 </Link>
               ))
             ) : (
-              <div className='col-span-full py-12 text-center'>
-                <p className='text-gray-400 text-sm font-medium'>
-                  No programs found matching your search.
-                </p>
-              </div>
+              <p className='py-10 text-center text-sm text-muted-foreground'>
+                No programs match that search.
+              </p>
             )}
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   )
 }
 

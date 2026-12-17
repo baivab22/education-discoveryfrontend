@@ -26,7 +26,7 @@ const EmptyState = ({
         )}
       </div>
 
-      <h3 className='font-serif text-[26px] leading-tight text-ink md:text-[30px]'>
+      <h3 className='font-display text-[26px] leading-tight tracking-[-0.025em] text-ink md:text-[30px]'>
         {title}
       </h3>
 

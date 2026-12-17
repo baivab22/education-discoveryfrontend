@@ -38,12 +38,13 @@ const Banner = () => {
   const displayBanners = [1, 2, 3].map((position) =>
     banners.find((banner) => banner.display_position === position)
   )
+
   return (
-    <div className='flex flex-col sm:flex-row gap-4 md:gap-3 lg:gap-3 justify-center sm:flex-nowrap xl:flex-nowrap'>
+    <div className='flex flex-col justify-center gap-3 sm:flex-row'>
       {displayBanners.map((banner, index) => (
         <div
           key={index}
-          className={`w-full sm:w-[350px] lg:w-[340px] xl:w-full rounded-md overflow-hidden shadow-md ${!banner ? 'bg-gray-100' : ''}`}
+          className='w-full overflow-hidden rounded-xl border border-line bg-card sm:w-auto sm:flex-1'
         >
           {banner ? (
             banner.website_url?.trim() ? (
@@ -57,29 +58,31 @@ const Banner = () => {
                 rel='noopener noreferrer'
                 className='block h-full'
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={banner.banner_image}
                   onError={(e) => {
                     e.target.src = '/images/collegekhoj-banner.gif'
                   }}
                   alt={`Banner ${banner.title}`}
-                  className='w-full h-[44px] md:h-[58px] lg:h-[70px] object-cover'
+                  className='h-11 w-full object-cover md:h-14 lg:h-16'
                 />
               </a>
             ) : (
               <div className='block h-full'>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={banner.banner_image}
                   onError={(e) => {
                     e.target.src = '/images/collegekhoj-banner.gif'
                   }}
                   alt={`Banner ${banner.title}`}
-                  className='w-full h-[44px] md:h-[58px] lg:h-[70px] object-cover'
+                  className='h-11 w-full object-cover md:h-14 lg:h-16'
                 />
               </div>
             )
           ) : (
-            <div className='w-full h-[44px] md:h-[58px] lg:h-[70px] flex items-center justify-center text-gray-500'>
+            <div className='flex h-11 w-full items-center justify-center text-xs font-semibold text-muted-foreground md:h-14 lg:h-16'>
               Contact for Ads
             </div>
           )}
@@ -88,4 +91,4 @@ const Banner = () => {
     </div>
   )
 }
-export default Banner;
+export default Banner

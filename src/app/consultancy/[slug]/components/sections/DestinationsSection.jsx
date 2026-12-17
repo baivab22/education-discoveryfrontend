@@ -1,14 +1,15 @@
 'use client'
 
-import React from 'react'
-import { Globe } from 'lucide-react'
+import { Globe2 } from 'lucide-react'
+import { DetailChip } from '@/ui/organisms/detail'
 
 const parseJsonField = (field) => {
   if (!field) return null
   if (typeof field === 'string') {
     try {
       return JSON.parse(field)
-    } catch {
+    } catch (error) {
+      console.error('Unable to parse consultancy destinations:', error)
       return field
     }
   }
@@ -18,27 +19,25 @@ const parseJsonField = (field) => {
 const DestinationsSection = ({ consultancy }) => {
   const destinations = parseJsonField(consultancy?.destination) || []
 
-  if (destinations.length === 0) {
-    return null
-  }
+  if (destinations.length === 0) return null
 
   return (
-    <div className='max-w-4xl'>
-      <h2 className='text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2'>
-        <Globe className='w-5 h-5 text-[#C45A2C]' />
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Where we guide you</p>
+      <h2 className='mt-2 flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        <Globe2 className='h-5 w-5 text-brand' aria-hidden />
         Destinations
       </h2>
-      <div className='flex flex-wrap gap-2'>
-        {destinations.map((d, i) => (
-          <span
-            key={i}
-            className='inline-flex px-3 py-1.5 rounded-md bg-gray-50 border border-gray-100 text-sm text-gray-700'
-          >
-            {typeof d === 'object' && d?.country ? d.country : String(d)}
-          </span>
+      <div className='mt-5 flex flex-wrap gap-2'>
+        {destinations.map((item, index) => (
+          <DetailChip key={index} tone='brand'>
+            {typeof item === 'object' && item?.country
+              ? item.country
+              : String(item)}
+          </DetailChip>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

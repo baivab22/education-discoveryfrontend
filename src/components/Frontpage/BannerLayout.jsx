@@ -16,14 +16,8 @@ const BannerLayout = ({ banners = [], positions = [1, 2, 3] }) => {
   if (displayBanners.length === 0) return null
 
   return (
-    <section aria-label='Featured partners' className='py-4 md:py-6'>
+    <section aria-label='Banners' className='py-2'>
       <div className='u-container'>
-        <div className='mb-3 flex items-center justify-between gap-4'>
-          <p className='text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
-            Featured partners
-          </p>
-          <span className='hidden h-px flex-1 bg-line sm:block' aria-hidden />
-        </div>
         <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4'>
           {displayBanners.map((banner, index) => {
             const image = (

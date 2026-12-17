@@ -1,174 +1,276 @@
 'use client'
+
 import React from 'react'
 import { useRouter } from 'next/navigation'
 import {
-    ArrowLeft,
-    Award,
-    Calendar,
-    Clock,
-    MapPin,
-    Users,
-    Building2,
-    CheckCircle,
-    Crown,
-    Lock
+  ArrowRight,
+  Award,
+  Building2,
+  Calendar,
+  CheckCircle,
+  Clock,
+  Crown,
+  Lock,
+  MapPin,
+  Users
 } from 'lucide-react'
-import Image from 'next/image'
 import { formatDate } from '@/utils/date.util'
 import { Button } from '@/ui/shadcn/button'
-import { THEME_BLUE } from '@/constants/constants'
+import HTMLRenderer from '@/ui/HTMLRenderer'
+import {
+  DetailChip,
+  DetailColumns,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard
+} from '@/ui/organisms/detail'
 
 const ShortTermCourseContent = ({ course, error }) => {
-    const router = useRouter()
+  const router = useRouter()
+  const isLocked =
+    course?.is_premium && (course?.is_locked || course?.has_access === false)
 
-    const isLocked = course?.is_premium && (course?.is_locked || course?.has_access === false)
-
-    if (error || !course) {
-        return (
-            <div className='bg-white min-h-screen'>
-                <div className='min-h-[60vh] flex items-center justify-center px-6 font-sans'>
-                    <div className='text-center'>
-                        <Award className='w-16 h-16 text-gray-200 mx-auto mb-4' />
-                        <h2 className='text-2xl font-bold text-gray-900 mb-2'>Course Not Found</h2>
-                        <p className='text-gray-500 mb-6'>{error || 'The course you are looking for does not exist.'}</p>
-                        <Button
-                            onClick={() => router.push('/short-term-courses')}
-                            style={{ backgroundColor: THEME_BLUE }}
-                        >
-                            Back to Courses
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        )
-    }
-
-    const DetailItem = ({ icon, label, value }) => (
-        <div className='flex items-center gap-4 py-4 border-b border-gray-100 last:border-0'>
-            <div className='w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-50'>
-                {React.cloneElement(icon, { className: 'w-5 h-5', style: { color: THEME_BLUE } })}
-            </div>
-            <div className='flex flex-col'>
-                <span className='text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5'>{label}</span>
-                <span className='text-sm font-bold text-gray-800 tracking-tight'>{value}</span>
-            </div>
-        </div>
-    )
-
+  if (error || !course) {
     return (
-        <div className='bg-white min-h-screen font-sans'>
-
-            <main className='max-w-7xl mx-auto px-6 py-12'>
-                <div className='mb-8'>
-                    <button
-                        onClick={() => router.push('/short-term-courses')}
-                        className='inline-flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors'
-                    >
-                        <ArrowLeft className='w-4 h-4' />
-                        <span>Back to Skill Courses</span>
-                    </button>
-                </div>
-
-                <div className='flex flex-col lg:flex-row gap-12'>
-                    <div className='flex-1'>
-                        <div className='mb-8'>
-                            <div className='flex items-start gap-4 mb-6'>
-                                <div className='p-4 rounded-2xl' style={{ backgroundColor: `${THEME_BLUE}15` }}>
-                                    <Award className='w-8 h-8' style={{ color: THEME_BLUE }} />
-                                </div>
-                                <div className='flex-1'>
-                                    <h1 className='text-3xl md:text-5xl font-black text-gray-900 mb-3 tracking-tight'> {course.title} </h1>
-                                    <div className='flex flex-wrap items-center gap-4'>
-                                        {course.institution_name && (
-                                            <div className='flex items-center gap-1.5 font-bold text-gray-900 bg-gray-100 px-3 py-1.5 rounded-lg'>
-                                                <Building2 className='w-4 h-4' style={{ color: THEME_BLUE }} />
-                                                <span className='text-xs'>{course.institution_name}</span>
-                                                <CheckCircle className='w-3.5 h-3.5 text-blue-500 fill-blue-50' />
-                                            </div>
-                                        )}
-                                        <div className='flex gap-2'>
-                                            <span className='inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-[10px] font-black border border-blue-100 uppercase tracking-wider'> {course.course_type || 'Skill Certification'} </span>
-                                            {course.is_featured && ( <span className='inline-block px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[10px] font-black border border-amber-100 uppercase tracking-wider'> Featured </span> )}
-                                            {course.is_premium && ( <span className='inline-flex items-center gap-1 px-3 py-1 bg-violet-50 text-violet-700 rounded-full text-[10px] font-black border border-violet-100 uppercase tracking-wider'><Crown className='w-3 h-3' /> Premium </span> )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {course.thumbnail_image && (
-                            <div className='mb-12 relative aspect-video rounded-[2rem] overflow-hidden border-8 border-gray-50 bg-gray-50 shadow-sm'>
-                                <Image src={course.thumbnail_image} alt={course.title} fill className='object-cover' priority />
-                            </div>
-                        )}
-
-                        <div className='space-y-12'>
-                            {isLocked ? (
-                                <div className='relative overflow-hidden rounded-[2rem] border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-10 text-center shadow-sm'>
-                                    <div className='absolute -top-10 -right-10 w-40 h-40 bg-violet-100/40 rounded-full blur-3xl' />
-                                    <div className='absolute -bottom-12 -left-10 w-44 h-44 bg-blue-100/30 rounded-full blur-3xl' />
-                                    <div className='relative z-10 flex flex-col items-center gap-4'>
-                                        <div className='w-16 h-16 rounded-2xl bg-white shadow-lg shadow-violet-100 flex items-center justify-center border border-violet-100'>
-                                            <Lock className='w-7 h-7 text-violet-600' />
-                                        </div>
-                                        <div>
-                                            <h2 className='text-2xl md:text-3xl font-black text-gray-900 mb-2 tracking-tight'>This is a Premium Course</h2>
-                                            <p className='text-gray-600 max-w-2xl mx-auto leading-relaxed'>This course is only accessible to verified (approved) members. Please log in with a verified membership account to view the full course details.</p>
-                                        </div>
-                                        <div className='flex flex-wrap items-center justify-center gap-3'>
-                                            <Button onClick={() => router.push('/membership')} style={{ backgroundColor: THEME_BLUE }}>
-                                                Become a Verified Member
-                                            </Button>
-                                            <Button variant='outline' onClick={() => router.push('/login')}>
-                                                Login
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    {course.description && (
-                                        <div>
-                                            <h2 className='text-2xl font-bold text-gray-900 mb-6'>About This Course</h2>
-                                            <p className='text-gray-600 leading-relaxed text-lg whitespace-pre-line'> {course.description} </p>
-                                        </div>
-                                    )}
-                                    {course.content && (
-                                        <div>
-                                            <h2 className='text-2xl font-bold text-gray-900 mb-6'>Curriculum & Requirements</h2>
-                                            <div className='prose prose-blue max-w-none text-gray-600 leading-relaxed text-lg' dangerouslySetInnerHTML={{ __html: course.content }} />
-                                        </div>
-                                    )}
-                                </>
-                            )}
-                        </div>
-                    </div>
-
-                    <aside className='lg:w-80 space-y-6'>
-                        <div className='bg-gray-50 rounded-2xl p-8 sticky top-24'>
-                            <h3 className='text-sm font-bold text-gray-900 uppercase tracking-widest mb-6 border-b border-gray-200 pb-4'> Course Logistics </h3>
-                            <div className='space-y-4'>
-                                <div className='flex flex-col border-b border-gray-100 pb-4'>
-                                    <span className='text-xs font-bold text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2'> Investment </span>
-                                    <span className='text-2xl font-bold text-green-700'> {course.price ? `Rs. ${parseFloat(course.price).toLocaleString()}` : 'Free'} </span>
-                                    {course.is_premium && (
-                                        <span className='mt-2 inline-flex items-center gap-1 text-xs font-semibold text-violet-700'>
-                                            <Crown className='w-3.5 h-3.5' /> Premium - Verified members only
-                                        </span>
-                                    )}
-                                </div>
-                                <DetailItem icon={<Clock className='w-3 h-3' />} label="Duration" value={course.duration || 'Flexible'} />
-                                {course.class_time && <DetailItem icon={<Clock className='w-3 h-3' />} label="Time" value={course.class_time} />}
-                                {course.start_date && <DetailItem icon={<Calendar className='w-3 h-3' />} label="Starts From" value={formatDate(course.start_date)} />}
-                                {course.location && <DetailItem icon={<MapPin className='w-3 h-3' />} label="Location" value={course.location} />}
-                                {course.seats_available && <DetailItem icon={<Users className='w-3 h-3' />} label="Availability" value={`${course.seats_available} Seats Available`} />}
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </main>
+      <DetailPage>
+        <div className='u-container flex min-h-[50vh] w-full items-center justify-center py-16'>
+          <div className='max-w-md text-center'>
+            <div className='mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-sand text-muted-foreground'>
+              <Award className='h-8 w-8' aria-hidden />
+            </div>
+            <h2 className='font-display text-2xl font-semibold text-ink'>
+              Course not found
+            </h2>
+            <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+              {error || 'The course you are looking for does not exist.'}
+            </p>
+            <Button
+              onClick={() => router.push('/short-term-courses')}
+              className='btn btn-primary mt-6 min-h-11 px-5'
+            >
+              Back to courses
+            </Button>
+          </div>
         </div>
+      </DetailPage>
     )
+  }
+
+  const badges = (
+    <>
+      <DetailChip tone='brand'>
+        {course.course_type || 'Skill certification'}
+      </DetailChip>
+      {course.is_featured ? (
+        <DetailChip tone='accent'>Featured</DetailChip>
+      ) : null}
+      {course.is_premium ? (
+        <DetailChip tone='neutral'>
+          <span className='inline-flex items-center gap-1'>
+            <Crown className='h-3 w-3' aria-hidden />
+            Premium
+          </span>
+        </DetailChip>
+      ) : null}
+    </>
+  )
+
+  const facts = [
+    course.duration && {
+      label: 'Duration',
+      value: course.duration,
+      icon: Clock
+    },
+    course.class_time && {
+      label: 'Class time',
+      value: course.class_time,
+      icon: Clock
+    },
+    course.start_date && {
+      label: 'Starts from',
+      value: formatDate(course.start_date),
+      icon: Calendar
+    },
+    course.location && {
+      label: 'Location',
+      value: course.location,
+      icon: MapPin
+    }
+  ].filter(Boolean)
+
+  return (
+    <DetailPage>
+      <DetailHero
+        backHref='/short-term-courses'
+        backLabel='Skill courses'
+        eyebrow='Short-term course'
+        image={course.thumbnail_image || '/images/degreeHero.webp'}
+        imageAlt={course.title || 'Course'}
+        name={course.title}
+        badges={badges}
+        facts={facts}
+        actions={
+          course.price ? (
+            <div className='inline-flex min-h-11 items-center rounded-xl border border-line bg-sand px-4 text-sm font-semibold text-ink'>
+              Rs. {parseFloat(course.price).toLocaleString()}
+            </div>
+          ) : (
+            <div className='inline-flex min-h-11 items-center rounded-xl border border-brand/20 bg-brand/5 px-4 text-sm font-semibold text-brand'>
+              Free
+            </div>
+          )
+        }
+      >
+        {course.institution_name ? (
+          <div className='mt-5 inline-flex items-center gap-2 rounded-xl border border-line bg-background px-3 py-2 text-sm font-semibold text-ink'>
+            <Building2 className='h-4 w-4 text-brand' aria-hidden />
+            <span>{course.institution_name}</span>
+            <CheckCircle className='h-4 w-4 text-brand' aria-hidden />
+          </div>
+        ) : null}
+      </DetailHero>
+
+      <div className='u-container w-full pb-16 pt-2 md:pt-4'>
+        <DetailColumns
+          aside={
+            <DetailSideCard title='Course logistics' eyebrow='At a glance'>
+              <dl className='space-y-4 text-sm'>
+                <div className='border-b border-line/70 pb-4'>
+                  <dt className='text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+                    Investment
+                  </dt>
+                  <dd className='mt-1 font-display text-2xl font-semibold text-brand'>
+                    {course.price
+                      ? `Rs. ${parseFloat(course.price).toLocaleString()}`
+                      : 'Free'}
+                  </dd>
+                  {course.is_premium ? (
+                    <p className='mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand'>
+                      <Crown className='h-3.5 w-3.5' aria-hidden />
+                      Premium - Verified members only
+                    </p>
+                  ) : null}
+                </div>
+                {course.duration ? (
+                  <div className='flex items-start justify-between gap-4'>
+                    <dt className='flex items-center gap-2 text-muted-foreground'>
+                      <Clock className='h-4 w-4 text-brand' aria-hidden />
+                      Duration
+                    </dt>
+                    <dd className='text-right font-semibold text-ink'>
+                      {course.duration}
+                    </dd>
+                  </div>
+                ) : null}
+                {course.class_time ? (
+                  <div className='flex items-start justify-between gap-4'>
+                    <dt className='flex items-center gap-2 text-muted-foreground'>
+                      <Clock className='h-4 w-4 text-brand' aria-hidden />
+                      Time
+                    </dt>
+                    <dd className='text-right font-semibold text-ink'>
+                      {course.class_time}
+                    </dd>
+                  </div>
+                ) : null}
+                {course.start_date ? (
+                  <div className='flex items-start justify-between gap-4'>
+                    <dt className='flex items-center gap-2 text-muted-foreground'>
+                      <Calendar className='h-4 w-4 text-brand' aria-hidden />
+                      Starts from
+                    </dt>
+                    <dd className='text-right font-semibold text-ink'>
+                      {formatDate(course.start_date)}
+                    </dd>
+                  </div>
+                ) : null}
+                {course.location ? (
+                  <div className='flex items-start justify-between gap-4'>
+                    <dt className='flex items-center gap-2 text-muted-foreground'>
+                      <MapPin className='h-4 w-4 text-brand' aria-hidden />
+                      Location
+                    </dt>
+                    <dd className='text-right font-semibold text-ink'>
+                      {course.location}
+                    </dd>
+                  </div>
+                ) : null}
+                {course.seats_available ? (
+                  <div className='flex items-start justify-between gap-4'>
+                    <dt className='flex items-center gap-2 text-muted-foreground'>
+                      <Users className='h-4 w-4 text-brand' aria-hidden />
+                      Availability
+                    </dt>
+                    <dd className='text-right font-semibold text-ink'>
+                      {course.seats_available} seats available
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+            </DetailSideCard>
+          }
+        >
+          {isLocked ? (
+            <div className='rounded-2xl border border-brand/15 bg-brand/5 p-8 text-center sm:p-10'>
+              <div className='mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-line bg-card text-brand shadow-card'>
+                <Lock className='h-7 w-7' aria-hidden />
+              </div>
+              <p className='eyebrow mt-6 justify-center'>Premium access</p>
+              <h2 className='mt-3 font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl'>
+                This is a premium course
+              </h2>
+              <p className='mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base'>
+                This course is only accessible to verified (approved) members.
+                Please log in with a verified membership account to view the
+                full course details.
+              </p>
+              <div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
+                <Button
+                  onClick={() => router.push('/membership')}
+                  className='btn btn-primary min-h-11 px-5'
+                >
+                  Become a verified member
+                  <ArrowRight className='h-4 w-4' aria-hidden />
+                </Button>
+                <Button
+                  variant='outline'
+                  onClick={() => router.push('/login')}
+                  className='btn btn-outline min-h-11 px-5'
+                >
+                  Login
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {course.description ? (
+                <DetailSection
+                  id='about'
+                  eyebrow='Overview'
+                  title='About this course'
+                >
+                  <p className='whitespace-pre-line text-base leading-7 text-muted-foreground'>
+                    {course.description}
+                  </p>
+                </DetailSection>
+              ) : null}
+
+              {course.content ? (
+                <DetailSection
+                  id='curriculum'
+                  eyebrow='What you will learn'
+                  title='Curriculum & requirements'
+                >
+                  <HTMLRenderer html={course.content} />
+                </DetailSection>
+              ) : null}
+            </>
+          )}
+        </DetailColumns>
+      </div>
+    </DetailPage>
+  )
 }
 
 export default ShortTermCourseContent

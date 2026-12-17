@@ -2,50 +2,47 @@ import Link from 'next/link'
 import RelatedCard from './RelatedCard'
 import { formatDate } from '@/utils/date.util'
 import { stripHtml } from '@/lib/string.utils'
+import { RelatedBand } from '@/ui/organisms/detail'
 
 const SmallCardList = ({ news = [] }) => {
+  if (!news.length) return null
+
   const truncateString = (str, maxLength) => {
     if (!str) return ''
-    const cleanedStr = stripHtml(str)
-    if (cleanedStr.length > maxLength) {
-      return cleanedStr.slice(0, maxLength) + '...'
+    const cleaned = stripHtml(str)
+    if (cleaned.length > maxLength) {
+      return `${cleaned.slice(0, maxLength)}...`
     }
-    return cleanedStr
+    return cleaned
   }
 
   return (
-    <div className='pb-20'>
-      {news.length > 0 && (
-        <div className='flex flex-col items-center mb-12'>
-          <h2 className='text-3xl md:text-4xl font-black text-gray-900 mb-4 text-center'>
-            Related News
-          </h2>
-          <div className='w-24 h-1.5 bg-[#1E7167] rounded-full'></div>
-        </div>
-      )}
-      <div className='w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
-        {news.map((item) => (
-          <Link
-            href={`/news/${item.slug || item.slug}`}
-            key={item.id}
-            className='group'
-          >
-            <RelatedCard
-              image={
-                item.image ||
-                item.featured_image ||
-                item.featuredImage ||
-                'https://placehold.co/600x400'
-              }
-              date={formatDate(item.createdAt || item.published_at)}
-              description={truncateString(item.description, 100)}
-              title={truncateString(item.title, 60)}
-              slug={item.slug || item.slug}
-            />
-          </Link>
-        ))}
+    <RelatedBand
+      eyebrow='Keep exploring'
+      title='Related News'
+      description='More notices and announcements for students and colleges.'
+    >
+      <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+        {news.map((item) => {
+          const date = item.createdAt || item.published_at
+          return (
+            <Link href={`/news/${item.slug}`} key={item.id} className='group'>
+              <RelatedCard
+                image={
+                  item.image ||
+                  item.featured_image ||
+                  item.featuredImage ||
+                  '/images/cover-placeholder.svg'
+                }
+                date={date ? formatDate(date) : ''}
+                description={truncateString(item.description, 100)}
+                title={truncateString(item.title, 60)}
+              />
+            </Link>
+          )
+        })}
       </div>
-    </div>
+    </RelatedBand>
   )
 }
 export default SmallCardList

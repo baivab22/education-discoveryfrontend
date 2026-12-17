@@ -1,7 +1,8 @@
 'use client'
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FaGraduationCap, FaArrowRight } from 'react-icons/fa'
+
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, GraduationCap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 const StickyCTA = ({ college }) => {
@@ -9,16 +10,10 @@ const StickyCTA = ({ college }) => {
   const router = useRouter()
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show sticky CTA after user scrolls past the hero section (approx 600px)
-      if (window.scrollY > 600) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
-    }
+    const handleScroll = () => setIsVisible(window.scrollY > 600)
 
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -30,56 +25,60 @@ const StickyCTA = ({ college }) => {
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible ? (
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className='fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6 pointer-events-none'
+          className='pointer-events-none fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6'
         >
-          <div className='max-w-7xl mx-auto pointer-events-auto'>
-            <div className='bg-white/80 backdrop-blur-xl border border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-[2rem] p-3 md:px-8 md:py-4 flex items-center justify-between gap-4'>
-              {/* Left Side: Logo/Info */}
-              <div className='flex items-center gap-3 md:gap-4 min-w-0'>
-                <div className='hidden xs:flex w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#1E7167] to-[#C45A2C] items-center justify-center text-white shadow-lg flex-shrink-0'>
-                  <FaGraduationCap className='w-5 h-5 md:w-6 md:h-6' />
+          <div className='u-container pointer-events-auto'>
+            <div className='flex items-center justify-between gap-4 rounded-2xl border border-line bg-card/95 p-3 shadow-lift backdrop-blur-xl md:px-8 md:py-4'>
+              <div className='flex min-w-0 items-center gap-3 md:gap-4'>
+                <div className='hidden h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-brand/10 text-brand md:grid md:h-12 md:w-12'>
+                  <GraduationCap
+                    className='h-5 w-5 md:h-6 md:w-6'
+                    aria-hidden
+                  />
                 </div>
                 <div className='min-w-0'>
-                  <h4 className='text-xs md:text-sm font-bold text-gray-900 truncate max-w-[150px] sm:max-w-[300px]'>
+                  <h4 className='max-w-[150px] truncate text-xs font-semibold text-ink sm:max-w-[300px] md:text-sm'>
                     {college?.name}
                   </h4>
-                  <div className='flex items-center gap-2 mt-0.5'>
-                     <span className='w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse'></span>
-                     <p className='text-[10px] md:text-xs text-emerald-600 font-medium'>Applications Open</p>
+                  <div className='mt-0.5 flex items-center gap-2'>
+                    <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-brand' />
+                    <p className='text-[10px] font-medium text-brand md:text-xs'>
+                      Applications Open
+                    </p>
                   </div>
                 </div>
               </div>
 
-              {/* Right Side: Actions */}
-              <div className='flex items-center gap-2 md:gap-3 flex-shrink-0'>
-                {college?.website_url && (
+              <div className='flex shrink-0 items-center gap-2 md:gap-3'>
+                {college?.website_url ? (
                   <a
                     href={college.website_url}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='hidden sm:flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-gray-600 hover:text-[#1E7167] hover:bg-gray-50 rounded-xl transition-all'
+                    className='hidden min-h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-muted-foreground transition-colors hover:bg-sand hover:text-brand sm:inline-flex'
                   >
                     Visit Website
                   </a>
-                )}
+                ) : null}
                 <button
+                  type='button'
                   onClick={handleApplyClick}
-                  className='flex items-center gap-2 px-5 md:px-8 py-2.5 md:py-3.5 bg-[#1E7167] hover:bg-[#175A52] text-white text-xs md:text-sm font-bold rounded-xl md:rounded-2xl shadow-[0_8px_20px_rgba(10,111,167,0.3)] hover:shadow-[0_12px_25px_rgba(10,111,167,0.4)] transition-all active:scale-95 group'
+                  className='btn btn-primary min-h-10 px-5 text-xs md:px-8 md:text-sm'
                 >
-                  <span>Apply Now</span>
-                  <FaArrowRight className='w-3 h-3 md:w-3.5 md:h-3.5 group-hover:translate-x-1 transition-transform' />
+                  Apply Now
+                  <ArrowRight className='h-3.5 w-3.5' aria-hidden />
                 </button>
               </div>
             </div>
           </div>
         </motion.div>
-      )}
+      ) : null}
     </AnimatePresence>
   )
 }

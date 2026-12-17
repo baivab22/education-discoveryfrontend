@@ -1,39 +1,35 @@
-import React from 'react'
 import EventCard from '@/ui/molecules/cards/EventCard'
 import Link from 'next/link'
-import { FaArrowRight } from 'react-icons/fa'
+import { ArrowRight } from 'lucide-react'
+import { RelatedBand } from '@/ui/organisms/detail'
 
 const Cardlist = ({ events }) => {
   if (!events || events.length === 0) return null
 
   return (
-    <div className='bg-gray-50 border-t border-gray-100 mt-0 py-20'>
-      <div className='max-w-[1200px] mx-auto px-6'>
-        <div className='flex items-center justify-between mb-12'>
-          <h2 className='text-2xl font-bold text-gray-900 flex items-center gap-3'>
-            <span className='w-1.5 h-8 bg-[#1E7167] rounded-full'></span>
-            Related Events
-          </h2>
+    <RelatedBand
+      eyebrow='Keep exploring'
+      title='Related Events'
+      description='More workshops, fairs and sessions from across the community.'
+      actions={
+        <Link href='/events' className='btn btn-outline min-h-11'>
+          View All Events
+          <ArrowRight className='h-4 w-4' aria-hidden />
+        </Link>
+      }
+    >
+      <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4'>
+        {events.slice(0, 4).map((event) => (
           <Link
-            href='/events'
-            className='group flex items-center gap-2 text-sm font-bold text-[#1E7167] hover:text-[#2A8C80] transition-colors'
+            href={`/events/${event.slug}`}
+            key={event.id}
+            className='group block h-full'
           >
-            <span>View All Events</span>
-            <FaArrowRight className='w-3 h-3 transition-transform group-hover:translate-x-1' />
+            <EventCard event={event} />
           </Link>
-        </div>
-
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'>
-          {events.slice(0, 4).map((event) => (
-            <Link href={`/events/${event.slug}`} key={event.id} className='group h-full block'>
-              <div className='h-full transition-transform duration-300 group-hover:-translate-y-1'>
-                <EventCard event={event} />
-              </div>
-            </Link>
-          ))}
-        </div>
+        ))}
       </div>
-    </div>
+    </RelatedBand>
   )
 }
 

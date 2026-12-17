@@ -172,7 +172,7 @@ export default function DatabaseExportPage() {
                             </p>
                             <div className="flex items-center gap-2">
                                 <span className="text-[10px] font-bold text-[#1E7167] uppercase tracking-wider bg-blue-50 px-1.5 py-0.5 rounded leading-none border border-blue-100/50">
-                                    {item.downloadType || 'SQL'}
+                                    {item.downloadType || 'mongo_backup'}
                                 </span>
                                 <span className="text-[10px] font-medium text-slate-400">Production Backup</span>
                             </div>

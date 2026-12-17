@@ -1,133 +1,237 @@
 'use client'
-import { THEME_BLUE } from '@/constants/constants'
-import ActionCard from '@/ui/molecules/ActionCard'
-import { Button } from '@/ui/shadcn/button'
-import { formatDate } from '@/utils/date.util'
-import { Briefcase, Calendar, CheckCircle2, ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
+
 import { useState } from 'react'
+import Link from 'next/link'
 import { useSelector } from 'react-redux'
+import { Briefcase, CalendarDays, CheckCircle2 } from 'lucide-react'
+import HTMLRenderer from '@/ui/HTMLRenderer'
+import ShareSection from '@/ui/organisms/common/ShareSection'
+import {
+  DetailChip,
+  DetailColumns,
+  DetailContainer,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard,
+  DetailSubNav
+} from '@/ui/organisms/detail'
+import { formatDate } from '@/utils/date.util'
 import ApplyCareerModal from '../components/ApplyCareerModal'
 
 const CareerContent = ({ data }) => {
   const [applyModalOpen, setApplyModalOpen] = useState(false)
   const user = useSelector((state) => state.user?.data)
 
-  const processContent = (html) => {
-    if (!html) return ''
-    return html.replace(
-      /<table([^>]*)>([\s\S]*?)<\/table>/g,
-      '<div class="table-wrapper"><table$1>$2</table></div>'
-    )
-  }
+  const isInactive = data?.status === 'inactive'
+  const isOpen = data?.status === 'open'
+  const hasApplied = Boolean(data?.hasApplied)
+  const statusLabel = isOpen ? 'Open Position' : 'Closed Position'
+  const postedDate = formatDate(data?.createdAt)
+
+  const facts = [
+    {
+      label: 'Status',
+      value: statusLabel,
+      icon: Briefcase
+    },
+    postedDate && {
+      label: 'Posted',
+      value: postedDate,
+      icon: CalendarDays
+    }
+  ].filter(Boolean)
+
+  const sections = [
+    data?.description && { id: 'overview', label: 'Overview' },
+    data?.content && { id: 'details', label: 'Role details' },
+    { id: 'application', label: 'Application' }
+  ].filter(Boolean)
+
+  const aside = (
+    <DetailSideCard title='Apply for this role' eyebrow='Take action'>
+      <div className='space-y-4'>
+        <div className='flex items-center justify-between gap-3 border-b border-line pb-3'>
+          <span className='text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+            Status
+          </span>
+          <DetailChip tone={isOpen ? 'brand' : 'neutral'}>
+            {statusLabel}
+          </DetailChip>
+        </div>
+        {postedDate ? (
+          <div className='flex items-center justify-between gap-3 border-b border-line pb-3'>
+            <span className='text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+              Posted
+            </span>
+            <span className='text-right text-sm font-semibold text-ink'>
+              {postedDate}
+            </span>
+          </div>
+        ) : null}
+        {isInactive ? (
+          <button type='button' disabled className='btn btn-outline w-full'>
+            Expired
+          </button>
+        ) : hasApplied ? (
+          <button type='button' disabled className='btn btn-outline w-full'>
+            Already Applied
+          </button>
+        ) : user ? (
+          <button
+            type='button'
+            onClick={() => setApplyModalOpen(true)}
+            className='btn btn-primary w-full'
+          >
+            Apply Now
+          </button>
+        ) : (
+          <Link href='/sign-in' className='btn btn-primary w-full'>
+            Sign in to Apply
+          </Link>
+        )}
+      </div>
+    </DetailSideCard>
+  )
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col pt-12">
+    <DetailPage>
+      <DetailHero
+        backHref='/career'
+        backLabel='Back to Careers'
+        eyebrow='Career opportunity'
+        image={data?.featuredImage}
+        name={data?.title ?? ''}
+        badges={
+          <>
+            <DetailChip tone={isOpen ? 'brand' : 'neutral'}>
+              {statusLabel}
+            </DetailChip>
+            {postedDate ? (
+              <DetailChip tone='neutral'>Posted {postedDate}</DetailChip>
+            ) : null}
+          </>
+        }
+        facts={facts}
+      />
 
-      <main className="flex-1 pb-20">
-        <div className="max-w-3xl mx-auto px-4 py-8">
-          <Link
-            href="/career"
-            className="inline-flex items-center text-gray-500 hover:text-[#1E7167] mb-6 transition-colors text-sm font-semibold bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm"
+      <DetailContainer className='space-y-5 pb-16 pt-2 md:space-y-6 md:pt-4'>
+        <DetailSubNav items={sections} />
+
+        <DetailColumns aside={aside}>
+          {data?.description ? (
+            <DetailSection
+              id='overview'
+              eyebrow='Role'
+              title='Position Overview'
+            >
+              <HTMLRenderer html={data.description} />
+            </DetailSection>
+          ) : null}
+
+          {data?.content ? (
+            <DetailSection
+              id='details'
+              eyebrow='Role details'
+              title='What you will do'
+            >
+              <HTMLRenderer html={data.content} />
+            </DetailSection>
+          ) : null}
+
+          <DetailSection
+            id='application'
+            eyebrow='Next step'
+            title='Application'
           >
-            <ChevronLeft className="w-4 h-4 mr-1" />
-            Back to Careers
-          </Link>
-
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="p-6 md:p-8 border-b border-gray-50 bg-gray-50/50">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                <div className="flex-1">
-                  <span className="inline-block px-3 py-1 bg-[#1E7167]/10 text-[#1E7167] text-[10px] font-bold rounded-full mb-3 uppercase tracking-widest">
-                    {data?.status === 'open' ? 'Open Position' : 'Closed Position'}
-                  </span>
-                  <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 tracking-tight">
-                    {data?.title ?? ''}
-                  </h1>
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500 font-medium">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-gray-400" />
-                      <span>Posted {formatDate(data?.createdAt)}</span>
-                    </div>
+            <div className='rounded-xl border border-line bg-sand p-5 text-center sm:p-7'>
+              {isInactive ? (
+                <div className='mx-auto max-w-xl'>
+                  <CheckCircle2
+                    className='mx-auto h-10 w-10 text-brand'
+                    aria-hidden
+                  />
+                  <h3 className='mt-4 font-display text-xl font-semibold text-ink'>
+                    Position Closed
+                  </h3>
+                  <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+                    We are no longer accepting applications for{' '}
+                    <span className='font-semibold text-ink'>
+                      {data?.title || 'this role'}
+                    </span>
+                    .
+                  </p>
+                </div>
+              ) : hasApplied ? (
+                <div className='mx-auto max-w-xl'>
+                  <CheckCircle2
+                    className='mx-auto h-10 w-10 text-brand'
+                    aria-hidden
+                  />
+                  <h3 className='mt-4 font-display text-xl font-semibold text-ink'>
+                    Application Submitted
+                  </h3>
+                  <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+                    You have already submitted an application for{' '}
+                    <span className='font-semibold text-ink'>
+                      {data?.title || 'this role'}
+                    </span>
+                    .
+                  </p>
+                </div>
+              ) : user ? (
+                <div className='mx-auto max-w-xl'>
+                  <div className='mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-card'>
+                    <Briefcase className='h-6 w-6 text-brand' aria-hidden />
                   </div>
+                  <h3 className='mt-4 font-display text-xl font-semibold text-ink'>
+                    Ready to join our team?
+                  </h3>
+                  <p className='mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground'>
+                    If you think you’re a good fit for this position, we’d love
+                    to hear from you.
+                  </p>
+                  <button
+                    type='button'
+                    onClick={() => setApplyModalOpen(true)}
+                    className='btn btn-primary mt-5'
+                  >
+                    Submit Application
+                  </button>
                 </div>
-
-                <div className="flex-shrink-0 mt-2 md:mt-0 flex flex-col md:flex-row gap-3 min-w-max">
-                  {data?.status === 'inactive' ? (
-                    <button disabled className="px-6 py-2.5 bg-gray-200 text-gray-500 rounded-lg font-semibold text-sm cursor-not-allowed">
-                      Expired
-                    </button>
-                  ) : data?.hasApplied ? (
-                    <button disabled className="px-6 py-2.5 bg-green-50 text-green-600 border border-green-200 rounded-lg font-semibold text-sm cursor-not-allowed">
-                      Already Applied
-                    </button>
-                  ) : user && (
-                    <button onClick={() => setApplyModalOpen(true)} className="px-6 py-2.5 bg-[#1E7167] text-white rounded-lg font-semibold text-sm hover:bg-[#1E7167]/90 hover:shadow shadow-sm transition-all">
-                      Apply Now
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 md:p-8">
-              {data.featuredImage && (
-                <div className="mb-10 rounded-xl overflow-hidden border border-gray-100 shadow-sm bg-gray-50 flex items-center justify-center">
-                  <img src={data.featuredImage} alt={data.title || 'Career'} className="w-full max-h-[300px] object-cover" />
+              ) : (
+                <div className='mx-auto max-w-xl'>
+                  <CheckCircle2
+                    className='mx-auto h-10 w-10 text-brand'
+                    aria-hidden
+                  />
+                  <h3 className='mt-4 font-display text-xl font-semibold text-ink'>
+                    Sign in to Apply
+                  </h3>
+                  <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+                    Please login or create an account to submit your application
+                    for{' '}
+                    <span className='font-semibold text-ink'>
+                      {data?.title || 'this role'}
+                    </span>
+                    .
+                  </p>
+                  <div className='mt-5 flex flex-wrap justify-center gap-2.5'>
+                    <Link href='/sign-in' className='btn btn-outline'>
+                      Login
+                    </Link>
+                    <Link href='/sign-in' className='btn btn-primary'>
+                      Sign Up
+                    </Link>
+                  </div>
                 </div>
               )}
-
-              {data?.description && (
-                <div className="mb-10 pb-10 border-b border-gray-100">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4 tracking-tight"> Position Overview </h2>
-                  <p className="text-gray-600 leading-relaxed text-base"> {data.description} </p>
-                </div>
-              )}
-
-              <div className="prose prose-base max-w-none text-gray-600 prose-headings:text-gray-900 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-4 prose-a:text-[#1E7167] prose-a:no-underline hover:prose-a:underline prose-li:marker:text-[#1E7167] prose-ul:pt-1 [&_.table-wrapper]:overflow-x-auto [&_.table-wrapper]:my-6 [&_.table-wrapper]:w-full [&_.table-wrapper]:rounded-lg [&_.table-wrapper]:border [&_.table-wrapper]:border-gray-200 [&_table]:min-w-full [&_table]:border-collapse [&_th]:bg-gray-50 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-sm [&_th]:text-gray-900 [&_th]:border-b [&_th]:border-gray-200 [&_td]:p-3 [&_td]:text-sm [&_td]:border-b [&_td]:border-gray-200 [&_tr:last-child_td]:border-0 [&_tr:nth-child(even)]:bg-gray-50/50"
-                dangerouslySetInnerHTML={{ __html: processContent(data?.content) }}
-              />
-
-              <div className="mt-12 pt-10 border-t border-gray-100 flex flex-col items-center text-center bg-gray-50/50 -mx-6 md:-mx-8 -mb-6 md:-mb-8 p-6 md:p-8 rounded-b-2xl">
-                {data?.status === 'inactive' ? (
-                  <div className="w-full max-w-2xl mx-auto py-4">
-                    <ActionCard variant='centered' icon={<CheckCircle2 className='w-full h-full text-gray-400' />} title='Position Closed'
-                      description={<> We are no longer accepting applications for <span className='font-semibold text-gray-900'> {data?.title || 'this role'} </span> . </>} />
-                  </div>
-                ) : data?.hasApplied ? (
-                  <div className="w-full max-w-2xl mx-auto py-4">
-                    <ActionCard variant='centered' icon={<CheckCircle2 className='w-full h-full text-green-500' />} title='Application Submitted'
-                      description={<> You have already submitted an application for <span className='font-semibold text-gray-900'> {data?.title || 'this role'} </span> . </>} />
-                  </div>
-                ) : user ? (
-                  <>
-                    <div className="w-12 h-12 bg-white border border-gray-100 shadow-sm rounded-full flex items-center justify-center mb-4">
-                      <Briefcase className="w-6 h-6 text-[#1E7167]" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3 tracking-tight"> Ready to join our team? </h3>
-                    <p className="text-gray-500 mb-6 text-sm max-w-md mx-auto"> If you think you're a good fit for this position, we'd love to hear from you. </p>
-                    <button onClick={() => setApplyModalOpen(true)} className="px-8 py-3 bg-[#1E7167] text-white rounded-lg font-semibold text-sm hover:bg-[#1E7167]/90 shadow-sm transition-all">
-                      Submit Application
-                    </button>
-                  </>
-                ) : (
-                  <div className="w-full max-w-2xl mx-auto py-4">
-                    <ActionCard variant='centered' icon={<CheckCircle2 className='w-full h-full text-blue-500' />} title='Sign in to Apply'
-                      description={<> Please login or create an account to submit your application for <span className='font-semibold text-gray-900'> {data?.title || 'this role'} </span> . </>}>
-                      <Link href='/sign-in'>
-                        <Button variant='outline' className='min-w-[160px] h-12 text-base font-medium'> Login </Button>
-                      </Link>
-                      <Link href='/sign-in'>
-                        <Button className='min-w-[160px] h-12 text-base font-medium text-white shadow-md' style={{ backgroundColor: THEME_BLUE }} > Sign Up </Button>
-                      </Link>
-                    </ActionCard>
-                  </div>
-                )}
-              </div>
             </div>
-          </div>
-        </div>
-      </main>
+          </DetailSection>
+
+          <div className='space-y-4 xl:hidden'>{aside}</div>
+        </DetailColumns>
+      </DetailContainer>
 
       <ApplyCareerModal
         isOpen={applyModalOpen}
@@ -135,7 +239,9 @@ const CareerContent = ({ data }) => {
         careerId={data.id}
         careerTitle={data.title}
       />
-    </div>
+
+      <ShareSection title={data?.title} type='career' />
+    </DetailPage>
   )
 }
 

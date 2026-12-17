@@ -7,6 +7,7 @@ import ImageSection from './components/upperSection'
 import CollegeOverview from './components/NewCollegeOverview'
 import RelatedColleges from './components/RelatedColleges'
 import ShareSection from '@/ui/organisms/common/ShareSection'
+import { DetailPage } from '@/ui/organisms/detail'
 
 const CollegeContent = ({
   college,
@@ -39,7 +40,7 @@ const CollegeContent = ({
   }, [])
 
   return (
-    <div className='relative min-h-screen bg-paper'>
+    <DetailPage>
       <Header />
       <Navbar />
       <ImageSection
@@ -61,7 +62,7 @@ const CollegeContent = ({
       />
 
       <Footer />
-    </div>
+    </DetailPage>
   )
 }
 

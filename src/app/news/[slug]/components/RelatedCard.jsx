@@ -1,30 +1,45 @@
-import React from 'react'
+import { ArrowUpRight, CalendarDays } from 'lucide-react'
 
 const RelatedCard = ({ image, date, description, title }) => {
-    return (
-        <div className='bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-[#1E7167]/10 transition-all duration-500 flex flex-col h-full group'>
-            <div className='relative aspect-[4/3] overflow-hidden'>
-                <img
-                    src={image}
-                    alt={title}
-                    className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-                />
-                <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
-            </div>
-            <div className='p-6 flex flex-col flex-1 bg-white group-hover:bg-[#1E7167]/5 transition-colors duration-500'>
-                <div className='flex items-center gap-2 mb-4'>
-                    <div className='w-1 h-4 bg-[#1E7167] rounded-full'></div>
-                    <span className='text-[11px] font-black uppercase tracking-widest text-[#1E7167]'>{date}</span>
-                </div>
-                <h3 className='font-black text-gray-900 line-clamp-2 leading-tight mb-3 group-hover:text-[#1E7167] transition-colors text-sm md:text-base'>
-                    {title}
-                </h3>
-                <p className='text-[13px] text-gray-500 line-clamp-3 leading-relaxed'>
-                    {description}
-                </p>
-            </div>
-        </div>
-    )
+  return (
+    <article className='group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-brand/40'>
+      <div className='aspect-[16/10] overflow-hidden bg-sand'>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image || '/images/cover-placeholder.svg'}
+          alt={title}
+          className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]'
+        />
+      </div>
+
+      <div className='flex flex-1 flex-col p-5'>
+        {date ? (
+          <p className='mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground'>
+            <CalendarDays
+              className='h-3.5 w-3.5 shrink-0 text-brand'
+              aria-hidden
+            />
+            {date}
+          </p>
+        ) : null}
+
+        <h3 className='font-display text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand'>
+          {title}
+        </h3>
+
+        {description ? (
+          <p className='mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground'>
+            {description}
+          </p>
+        ) : null}
+
+        <span className='mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand'>
+          Read Story
+          <ArrowUpRight className='h-4 w-4' aria-hidden />
+        </span>
+      </div>
+    </article>
+  )
 }
 
 export default RelatedCard

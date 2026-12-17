@@ -1,9 +1,11 @@
+'use client'
+
 import React from 'react'
-import he from 'he'
 import Link from 'next/link'
+import HTMLRenderer from '@/ui/HTMLRenderer'
+import { DetailSection } from '@/ui/organisms/detail'
 
 const Syllabus = ({ degree }) => {
-  // Group syllabus by year and semester
   const groupedSyllabus = degree?.syllabus?.reduce((acc, course) => {
     const year = course.year
     const semester = course.semester
@@ -20,50 +22,45 @@ const Syllabus = ({ degree }) => {
     return acc
   }, {})
 
+  if (!groupedSyllabus || Object.keys(groupedSyllabus).length === 0) {
+    return null
+  }
+
   return (
-    <section className='bg-white pt-10 mt-12 overflow-hidden'>
-      <div className='max-w-4xl mx-auto'>
-        <h2 className='text-2xl font-bold text-gray-900 mb-10 border-l-4 border-[#C45A2C] pl-4'>
-          Syllabus
-        </h2>
+    <DetailSection id='syllabus' eyebrow='Academic structure' title='Syllabus'>
+      <div className='space-y-10'>
+        {Object.entries(groupedSyllabus)
+          .sort(([a], [b]) => Number(a) - Number(b))
+          .map(([year, semesters]) => (
+            <div key={year} className='relative border-l-2 border-line pl-6'>
+              <div className='absolute -left-[9px] top-0 h-4 w-4 rounded-full border-4 border-card bg-brand shadow-sm' />
+              <h3 className='font-display text-lg font-semibold text-ink'>
+                Year {year}
+              </h3>
 
-        {groupedSyllabus &&
-          Object.entries(groupedSyllabus)
-            .sort(([a], [b]) => a - b)
-            .map(([year, semesters]) => (
-              <div
-                key={year}
-                className='mb-12 pb-8 border-b border-gray-300 last:border-none'
-              >
-                {/* Year heading */}
-                <p className='text-xl font-bold text-center text-[#1E7167] mb-8'>
-                  Year {year}
-                </p>
-
-                {/* Yearly courses */}
-                {semesters.yearly && (
-                  <div className='mb-10'>
-                    <h3 className='text-lg font-semibold text-gray-700 mb-6 text-center md:text-left'>
-                      📖 Yearly Courses
-                    </h3>
-                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+              <div className='mt-5 space-y-6'>
+                {semesters.yearly ? (
+                  <div>
+                    <h4 className='mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                      Yearly courses
+                    </h4>
+                    <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
                       {semesters.yearly.map((course) => (
                         <CourseCard key={course.id} course={course} />
                       ))}
                     </div>
                   </div>
-                )}
+                ) : null}
 
-                {/* Semesters */}
                 {Object.entries(semesters)
                   .filter(([key]) => key !== 'yearly')
-                  .sort(([a], [b]) => a - b)
+                  .sort(([a], [b]) => Number(a) - Number(b))
                   .map(([semester, courses]) => (
-                    <div key={semester} className='mb-10'>
-                      <h3 className='text-lg font-semibold text-gray-700 mb-6 text-center md:text-left'>
-                        📚 Semester {semester}
-                      </h3>
-                      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+                    <div key={semester}>
+                      <h4 className='mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                        Semester {semester}
+                      </h4>
+                      <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
                         {courses.map((course) => (
                           <CourseCard key={course.id} course={course} />
                         ))}
@@ -71,41 +68,54 @@ const Syllabus = ({ degree }) => {
                     </div>
                   ))}
               </div>
-            ))}
+            </div>
+          ))}
       </div>
-    </section>
+    </DetailSection>
   )
 }
 
 const CourseCard = ({ course }) => {
-  // Decode + truncate description
-  const decodedContent = course?.programCourse?.description
-    ? he.decode(course.programCourse.description.slice(0, 140) + '...')
-    : ''
+  const title = course?.programCourse?.title || 'Untitled course'
+  const credits = course?.programCourse?.credits
+  const slug = course?.programCourse?.slug
+  const description = course?.programCourse?.description
 
-  return (
-    <Link href={`/degree/single-subject/${course?.programCourse.slug}`}>
-      <div className='bg-white p-5 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group'>
-        {/* Title */}
-        <h2 className='text-lg font-semibold text-gray-800 mb-1 group-hover:text-[#1E7167] transition'>
-          {course?.programCourse?.title}
-        </h2>
-        <p className='text-sm text-gray-600 mb-3'>
-          Credits:{' '}
-          <span className='font-medium'>
-            {course?.programCourse?.credits || 'N/A'}
-          </span>
-        </p>
-
-        {/* Elective badge */}
-        {course.is_elective && (
-          <span className='inline-block mt-4 px-3 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded-full'>
+  const content = (
+    <div className='group h-full rounded-xl border border-line bg-background p-4 transition-all hover:border-brand/25 hover:bg-sand/60'>
+      <div className='flex items-start justify-between gap-3'>
+        <h4 className='font-display text-base font-semibold leading-6 text-ink transition-colors group-hover:text-brand'>
+          {title}
+        </h4>
+        {course.is_elective ? (
+          <span className='shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent-foreground'>
             Elective
           </span>
-        )}
+        ) : null}
       </div>
-    </Link>
+
+      <p className='mt-2 text-sm text-muted-foreground'>
+        Credits:{' '}
+        <span className='font-medium text-ink'>{credits || 'N/A'}</span>
+      </p>
+
+      {description ? (
+        <div className='mt-3 line-clamp-2 text-sm text-muted-foreground [&_*]:m-0 [&_*]:inline [&_*]:text-sm [&_*]:font-normal [&_*]:leading-6 [&_*]:text-muted-foreground'>
+          <HTMLRenderer html={description} className='[&_p]:mb-0' />
+        </div>
+      ) : null}
+    </div>
   )
+
+  if (slug) {
+    return (
+      <Link href={`/degree/single-subject/${slug}`} className='block h-full'>
+        {content}
+      </Link>
+    )
+  }
+
+  return content
 }
 
 export default Syllabus

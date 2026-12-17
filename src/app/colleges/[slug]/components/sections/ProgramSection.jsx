@@ -11,6 +11,7 @@ import {
   DialogTitle
 } from '@/ui/shadcn/dialog'
 import { Input } from '@/ui/shadcn/input'
+import { DetailChip, DetailSection } from '@/ui/organisms/detail'
 
 const ProgramSection = ({ college }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -35,27 +36,23 @@ const ProgramSection = ({ college }) => {
     `/colleges/apply/${college?.slug || ''}/${item?.id || ''}`
 
   return (
-    <section className='border border-line bg-card p-5 sm:p-7'>
-      <div className='flex flex-wrap items-end justify-between gap-4'>
-        <div>
-          <p className='eyebrow'>Find your course</p>
-          <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
-            Programs offered
-          </h2>
-        </div>
-        <span className='border border-line bg-paper px-3 py-2 text-xs font-semibold text-muted-foreground'>
+    <DetailSection
+      eyebrow='Find your course'
+      title='Programs offered'
+      action={
+        <DetailChip tone='neutral'>
           {programs.length} {programs.length === 1 ? 'program' : 'programs'}
-        </span>
-      </div>
-
-      <div className='mt-5 grid gap-3 sm:grid-cols-2'>
+        </DetailChip>
+      }
+    >
+      <div className='grid gap-3 sm:grid-cols-2'>
         {displayedPrograms.map((item, index) => (
           <article
             key={item.id || index}
-            className='flex min-h-[148px] flex-col border border-line bg-paper p-4 transition-colors hover:border-brand/50 sm:p-5'
+            className='flex min-h-[148px] flex-col rounded-xl border border-line bg-paper p-4 transition-colors hover:border-brand/50 sm:p-5'
           >
             <div className='flex items-start gap-3'>
-              <span className='grid h-10 w-10 shrink-0 place-items-center bg-brand/10 text-brand'>
+              <span className='grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand'>
                 <GraduationCap className='h-5 w-5' aria-hidden />
               </span>
               <div className='min-w-0 flex-1'>
@@ -82,7 +79,7 @@ const ProgramSection = ({ college }) => {
         ))}
       </div>
 
-      {programs.length > 4 && (
+      {programs.length > 4 ? (
         <div className='mt-5 border-t border-line pt-4'>
           <button
             type='button'
@@ -93,7 +90,7 @@ const ProgramSection = ({ college }) => {
             <ArrowRight className='h-4 w-4' aria-hidden />
           </button>
         </div>
-      )}
+      ) : null}
 
       <Dialog
         isOpen={isDialogOpen}
@@ -124,7 +121,7 @@ const ProgramSection = ({ college }) => {
               filteredPrograms.map((item, index) => (
                 <article
                   key={item.id || index}
-                  className='flex flex-wrap items-center justify-between gap-3 border border-line bg-paper p-3 sm:px-4'
+                  className='flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-paper p-3 sm:px-4'
                 >
                   <Link
                     href={getProgramHref(item)}
@@ -148,7 +145,7 @@ const ProgramSection = ({ college }) => {
           </div>
         </DialogContent>
       </Dialog>
-    </section>
+    </DetailSection>
   )
 }
 

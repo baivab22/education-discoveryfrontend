@@ -1,52 +1,44 @@
-import React, { useState } from 'react'
+'use client'
+
+import { useState } from 'react'
 import HTMLRenderer from '@/ui/HTMLRenderer'
 import he from 'he'
 
 const OverviewSection = ({ university }) => {
   const [isExpanded, setIsExpanded] = useState(false)
-
-  const truncateDescription = (text, wordLimit = 30) => {
-    if (!text) return ''
-    const words = text.split(/\s+/)
-    if (words.length <= wordLimit) return text
-    return words.slice(0, wordLimit).join(' ') + '...'
-  }
-
   const fullDescription = university?.description || ''
-  const truncatedDescription = truncateDescription(fullDescription, 30)
-  const shouldTruncate = fullDescription.split(/\s+/).length > 30
+  const words = fullDescription.trim().split(/\s+/).filter(Boolean)
+  const shouldTruncate = words.length > 54
+  const visibleDescription =
+    shouldTruncate && !isExpanded
+      ? `${words.slice(0, 54).join(' ')}…`
+      : fullDescription
 
-  if (!university?.description) return null
+  if (!fullDescription) return null
 
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
-      <div className='flex items-center gap-3 mb-6'>
-        <div className='w-1.5 h-6 bg-[#1E7167] rounded-full' />
-        <h2 className='text-xl font-bold text-gray-900'>About {university?.fullname}</h2>
-      </div>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>About the university</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Overview
+      </h2>
 
-      <div className='mb-0'>
-        {/* Mobile view - with truncation */}
-        <div className='md:hidden'>
-          <div className='text-gray-600 leading-relaxed text-sm text-justify'>
-            <HTMLRenderer html={he.decode(isExpanded ? fullDescription : truncatedDescription)} />
-          </div>
-          {shouldTruncate && (
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className='mt-3 text-[#1E7167] hover:text-[#175A52] font-bold text-sm flex items-center gap-1 transition-colors'
-            >
-              {isExpanded ? 'Read less ↑' : 'Read more ↓'}
-            </button>
-          )}
+      <div className='mt-4 max-w-[70ch]'>
+        <div className='text-[15px] leading-7 text-muted-foreground'>
+          <HTMLRenderer html={he.decode(visibleDescription)} className='mt-0' />
         </div>
-
-        {/* Desktop view - full description */}
-        <div className='hidden md:block text-gray-600 leading-relaxed text-base'>
-          <HTMLRenderer html={he.decode(fullDescription)} />
-        </div>
+        {shouldTruncate && (
+          <button
+            type='button'
+            onClick={() => setIsExpanded((expanded) => !expanded)}
+            aria-expanded={isExpanded}
+            className='mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-brand transition-colors hover:text-brand-dark'
+          >
+            {isExpanded ? 'Show less' : 'Read full overview'}
+          </button>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 

@@ -1,98 +1,137 @@
 import { getVideoBySlug } from '../../(dashboard)/dashboard/videos/action'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
+import { CalendarDays } from 'lucide-react'
 import { formatDate } from '@/utils/date.util'
 import { stripHtml } from '@/lib/string.utils'
+import HTMLRenderer from '@/ui/HTMLRenderer'
+import {
+  BackLink,
+  DetailChip,
+  DetailContainer,
+  DetailHero,
+  DetailPage,
+  DetailSection
+} from '@/ui/organisms/detail'
+
+const getVideoThumbnail = (link) => {
+  if (!link) return null
+  const id =
+    link.split('v=')[1]?.split('&')[0] || link.split('/').filter(Boolean).pop()
+  return id ? `https://img.youtube.com/vi/${id}/maxresdefault.jpg` : null
+}
 
 export async function generateMetadata({ params }) {
-    const { slug } = await params
-    try {
-        const video = await getVideoBySlug(slug)
-        if (!video) return { title: 'Video' }
+  const { slug } = await params
+  try {
+    const video = await getVideoBySlug(slug)
+    if (!video) return { title: 'Video' }
 
-        const title = video.title
-        const description = (
-            video.meta_description?.trim() ||
-            stripHtml(video.description || '')
-        ).substring(0, 160)
-        
-        // Extract video ID for thumbnail if possible, or use a default
-        let ogImage = null
-        if (video.yt_video_link) {
-            const videoId = video.yt_video_link.split('v=')[1]?.split('&')[0] || video.yt_video_link.split('/').pop()
-            if (videoId) ogImage = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
-        }
+    const title = video.title
+    const description = (
+      video.meta_description?.trim() || stripHtml(video.description || '')
+    ).substring(0, 160)
 
-        return {
-            title: `${title}`,
-            description: description,
-            openGraph: {
-                title: title,
-                description: description,
-                url: `https://merouni.com/watch/${slug}`,
-                images: ogImage ? [{ url: ogImage }] : [],
-                type: 'video.other',
-                siteName: 'CollegeKhoj'
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: title,
-                description: description,
-                images: ogImage ? [ogImage] : [],
-            }
-        }
-    } catch (error) {
-        return { title: 'Video' }
+    // Extract video ID for thumbnail if possible, or use a default
+    const ogImage = getVideoThumbnail(video.yt_video_link)
+
+    return {
+      title: `${title}`,
+      description: description,
+      openGraph: {
+        title: title,
+        description: description,
+        url: `https://kuncollege.com/watch/${slug}`,
+        images: ogImage ? [{ url: ogImage }] : [],
+        type: 'video.other',
+        siteName: 'CollegeKhoj'
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: title,
+        description: description,
+        images: ogImage ? [ogImage] : []
+      }
     }
+  } catch (error) {
+    return { title: 'Video' }
+  }
 }
 
 export default async function VideoDetailPage({ params }) {
-    const { slug } = await params
-    let video = null
-    try {
-        video = await getVideoBySlug(slug)
-    } catch (error) {
-        console.error('Error fetching video:', error)
-    }
+  const { slug } = await params
+  let video = null
+  try {
+    video = await getVideoBySlug(slug)
+  } catch (error) {
+    console.error('Error fetching video:', error)
+  }
 
-    if (!video) {
-        return (
-            <div className="container mx-auto px-4 py-8 text-center">
-                <h1 className="text-2xl font-bold mb-4">Video Not Found</h1>
-                <Link href="/watch" className="text-blue-600 hover:underline">Return to Watch Page</Link>
-            </div>
-        )
-    }
-
+  if (!video) {
     return (
-        <div className='container mx-auto px-4 py-8'>
-            <Link href='/watch' className='inline-flex items-center text-blue-600 hover:text-blue-800 mb-6'>
-                <ChevronLeft className="w-4 h-4 mr-1" /> Back to Videos
+      <DetailPage>
+        <DetailContainer className='pb-16 pt-6'>
+          <BackLink href='/watch'>Back to Videos</BackLink>
+          <div className='mt-5 border border-line bg-card p-7 text-center'>
+            <h1 className='font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+              Video Not Found
+            </h1>
+            <Link href='/watch' className='btn btn-outline mt-5'>
+              Return to Watch Page
             </Link>
-
-            <div className='max-w-4xl mx-auto'>
-                <div className='aspect-video w-full bg-black rounded-md overflow-hidden shadow-2xl mb-8'>
-                    <iframe
-                        width="100%"
-                        height="100%"
-                        src={video.yt_video_link?.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/')}
-                        title={video.title}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                    ></iframe>
-                </div>
-
-                <h1 className='text-3xl md:text-4xl font-bold mb-4 text-gray-900'>{video.title}</h1>
-
-                <div className='flex items-center text-gray-500 mb-6 border-b pb-6'>
-                    <span className='mr-4'>Published on {formatDate(video.createdAt)}</span>
-                </div>
-
-                <div className='prose max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap'>
-                    {video.description}
-                </div>
-            </div>
-        </div>
+          </div>
+        </DetailContainer>
+      </DetailPage>
     )
+  }
+
+  const published = video.createdAt ? formatDate(video.createdAt) : ''
+
+  return (
+    <DetailPage>
+      <DetailHero
+        backHref='/watch'
+        backLabel='Back to Videos'
+        eyebrow='Watch'
+        image={getVideoThumbnail(video.yt_video_link)}
+        imageAlt={`${video.title || 'Video'} thumbnail`}
+        name={video.title || 'Video'}
+        badges={
+          published ? (
+            <DetailChip tone='neutral'>
+              <CalendarDays className='h-3.5 w-3.5' aria-hidden />
+              Published {published}
+            </DetailChip>
+          ) : null
+        }
+      />
+
+      <DetailContainer className='pb-16 pt-2 md:pt-4'>
+        <div className='space-y-5 md:space-y-6'>
+          <div className='aspect-video w-full overflow-hidden rounded-2xl border border-line bg-ink shadow-card'>
+            <iframe
+              width='100%'
+              height='100%'
+              src={video.yt_video_link
+                ?.replace('watch?v=', 'embed/')
+                .replace('youtu.be/', 'youtube.com/embed/')}
+              title={video.title}
+              frameBorder='0'
+              allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+              allowFullScreen
+              className='h-full w-full'
+            />
+          </div>
+
+          {video.description ? (
+            <DetailSection eyebrow='Video notes' title='About this video'>
+              <HTMLRenderer
+                html={video.description}
+                className='whitespace-pre-wrap'
+              />
+            </DetailSection>
+          ) : null}
+        </div>
+      </DetailContainer>
+    </DetailPage>
+  )
 }

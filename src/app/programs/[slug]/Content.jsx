@@ -1,21 +1,21 @@
 'use client'
-import React from 'react'
+
+import React, { useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import {
+  ArrowRight,
+  ArrowUpRight,
   BookOpen,
-  GraduationCap,
+  Briefcase,
+  Building2,
   Clock,
   DollarSign,
-  Building2,
   FileText,
-  Target,
-  ListOrdered,
-  ChevronLeft,
-  ArrowRight,
+  GraduationCap,
   Info,
-  Briefcase
+  ListOrdered,
+  Target
 } from 'lucide-react'
 
 import Footer from '../../../components/Frontpage/Footer'
@@ -24,210 +24,369 @@ import Navbar from '../../../components/Frontpage/Navbar'
 import EmptyState from '@/ui/shadcn/EmptyState'
 import HTMLRenderer from '@/ui/HTMLRenderer'
 import ShareSection from '@/ui/organisms/common/ShareSection'
+import {
+  DetailChip,
+  DetailColumns,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard,
+  DetailSubNav,
+  RelatedBand
+} from '@/ui/organisms/detail'
 
 const ProgramContent = ({ program, error }) => {
   const router = useRouter()
+
+  const groupedSyllabus = useMemo(() => {
+    if (!program?.syllabus || !Array.isArray(program.syllabus)) return null
+    return program.syllabus.reduce((acc, item) => {
+      const year = item.year
+      const semester = item.semester
+      if (!acc[year]) acc[year] = {}
+      if (semester === 0) {
+        if (!acc[year].yearly) acc[year].yearly = []
+        acc[year].yearly.push(item)
+      } else {
+        if (!acc[year][semester]) acc[year][semester] = []
+        acc[year][semester].push(item)
+      }
+      return acc
+    }, {})
+  }, [program?.syllabus])
+
   if (error || !program) {
     return (
       <>
         <Header />
         <Navbar />
-        <div className='container mx-auto px-4 py-20'>
-          <EmptyState
-            icon={BookOpen}
-            title='Program Not Found'
-            description={error || "The program you're looking for doesn't exist or was moved."}
-            action={{
-              label: 'Browse Programs',
-              onClick: () => (window.location.href = '/programs')
-            }}
-          />
-        </div>
+        <DetailPage>
+          <div className='u-container w-full py-16 md:py-24'>
+            <EmptyState
+              icon={BookOpen}
+              title='Program Not Found'
+              description={
+                error ||
+                "The program you're looking for doesn't exist or was moved."
+              }
+              action={{
+                label: 'Browse Programs',
+                onClick: () => (window.location.href = '/programs')
+              }}
+            />
+          </div>
+        </DetailPage>
         <Footer />
       </>
     )
   }
 
-  const groupedSyllabus = program?.syllabus?.reduce((acc, item) => {
-    const year = item.year
-    const semester = item.semester
-    if (!acc[year]) acc[year] = {}
-    if (semester === 0) {
-      if (!acc[year].yearly) acc[year].yearly = []
-      acc[year].yearly.push(item)
-    } else {
-      if (!acc[year][semester]) acc[year][semester] = []
-      acc[year][semester].push(item)
+  const badges = (
+    <>
+      {program.code ? (
+        <DetailChip tone='brand'>{program.code}</DetailChip>
+      ) : null}
+      {(program.degrees || []).map((deg) => (
+        <DetailChip key={deg.id} tone='neutral'>
+          {deg.short_name || deg.title}
+        </DetailChip>
+      ))}
+      {program.programlevel?.title ? (
+        <DetailChip tone='accent'>{program.programlevel.title}</DetailChip>
+      ) : null}
+    </>
+  )
+
+  const facts = [
+    program.duration && {
+      label: 'Duration',
+      value: program.duration,
+      icon: Clock
+    },
+    program.delivery_mode && {
+      label: 'Mode',
+      value: program.delivery_mode,
+      icon: GraduationCap
+    },
+    program.delivery_type && {
+      label: 'Delivery',
+      value: program.delivery_type,
+      icon: Building2
+    },
+    program.credits && {
+      label: 'Credits',
+      value: String(program.credits),
+      icon: FileText
     }
-    return acc
-  }, {})
+  ].filter(Boolean)
+
+  const sections = [
+    {
+      id: 'outcomes',
+      label: 'Outcomes',
+      icon: Target,
+      title: 'Learning outcomes',
+      content: program.learning_outcomes
+    },
+    {
+      id: 'eligibility',
+      label: 'Eligibility',
+      icon: Info,
+      title: 'Eligibility criteria',
+      content: program.eligibility_criteria
+    },
+    {
+      id: 'curriculum',
+      label: 'Curriculum',
+      icon: ListOrdered,
+      title: 'Curriculum overview',
+      content: program.curriculum
+    },
+    {
+      id: 'careers',
+      label: 'Careers',
+      icon: Briefcase,
+      title: 'Career opportunities',
+      content: program.careers
+    },
+    {
+      id: 'fee',
+      label: 'Fees',
+      icon: DollarSign,
+      title: 'Fee structure',
+      content: program.fee
+    }
+  ].filter(
+    (section) => section.content && String(section.content).trim() !== ''
+  )
+
+  const hasSyllabus = groupedSyllabus && Object.keys(groupedSyllabus).length > 0
+  const navItems = [
+    ...sections.map((s) => ({ id: s.id, label: s.label })),
+    ...(hasSyllabus ? [{ id: 'syllabus', label: 'Syllabus' }] : [])
+  ]
+
+  const colleges = Array.isArray(program.colleges) ? program.colleges : []
+
+  const aside = (
+    <>
+      {colleges.length > 0 ? (
+        <DetailSideCard title='Associated colleges' eyebrow='Where to study'>
+          <div className='space-y-2'>
+            {colleges.map((college) => (
+              <div key={college.id || college.slug || college.name}>
+                {college.slug ? (
+                  <Link
+                    href={`/colleges/${encodeURIComponent(college.slug)}`}
+                    className='group flex items-center justify-between gap-3 rounded-xl border border-line bg-background px-3 py-3 text-sm font-semibold text-ink transition-all hover:border-brand/30 hover:bg-sand hover:text-brand'
+                  >
+                    <span className='min-w-0 truncate'>{college.name}</span>
+                    <ArrowUpRight
+                      className='h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand'
+                      aria-hidden
+                    />
+                  </Link>
+                ) : (
+                  <div className='rounded-xl border border-line bg-background px-3 py-3 text-sm font-semibold text-ink'>
+                    {college.name}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </DetailSideCard>
+      ) : null}
+
+      <DetailSideCard title='Explore more' eyebrow='Next step'>
+        <p className='text-sm leading-6 text-muted-foreground'>
+          Compare colleges offering this program and find the right fit for your
+          goals.
+        </p>
+        <Link
+          href='/colleges'
+          className='btn btn-outline mt-4 min-h-10 w-full px-4 text-sm'
+        >
+          Browse colleges
+          <ArrowRight className='h-4 w-4' aria-hidden />
+        </Link>
+      </DetailSideCard>
+    </>
+  )
 
   return (
     <>
       <Header />
       <Navbar />
+      <DetailPage>
+        <DetailHero
+          backHref='/programs'
+          backLabel='All programs'
+          eyebrow='Program profile'
+          image='/images/degreeHero.webp'
+          imageAlt={`${program.title} program`}
+          name={program.title}
+          badges={badges}
+          facts={facts}
+          actions={
+            colleges.length > 0 ? (
+              <Link
+                href={`/colleges/${encodeURIComponent(colleges[0].slug || '')}`}
+                className='btn btn-primary min-h-11 px-5'
+              >
+                View a college
+                <ArrowUpRight className='h-4 w-4' aria-hidden />
+              </Link>
+            ) : null
+          }
+        />
 
-      <main className='bg-white min-h-screen pb-20'>
-        <section className='relative w-full bg-[#1E7167]/5 border-b border-[#1E7167]/10 overflow-hidden'>
-          <div className='absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#1E7167]/10 to-transparent pointer-events-none' />
-          <div className='container mx-auto px-4 py-16 md:py-24 relative z-10'>
-            <div className='max-w-4xl'>
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className='flex items-center gap-2 mb-8' >
-                <button onClick={() => router.back()} className='group flex items-center gap-2 text-sm font-bold text-[#1E7167] hover:text-[#175A52] transition-all bg-white px-4 py-2 rounded-full shadow-sm border border-[#1E7167]/10' >
-                  <ChevronLeft className='w-4 h-4 group-hover:-translate-x-1 transition-transform' />
-                  Go Back
-                </button>
-              </motion.div>
+        <div className='u-container w-full pb-16 pt-2 md:pt-4'>
+          {navItems.length > 1 ? <DetailSubNav items={navItems} /> : null}
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} >
-                <div className='flex flex-wrap items-center gap-3 mb-6'>
-                  {program.code && (
-                    <span className='px-3 py-1 bg-[#1E7167] text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg shadow-[#1E7167]/20'> {program.code} </span>
-                  )}
-                  {(program.degrees || []).map((deg) => (
-                    <span
-                      key={deg.id}
-                      className='bg-white px-3 py-1 rounded-md text-[#1E7167] text-xs font-bold border border-[#1E7167]/10 shadow-sm'
-                    >
-                      {deg.short_name || deg.title}
-                    </span>
-                  ))}
-                  {program.programlevel?.title && (
-                    <span className='text-gray-400 text-xs font-medium bg-gray-100/50 px-2 py-1 rounded'> {program.programlevel.title} </span>
-                  )}
-                </div>
+          <DetailColumns aside={aside}>
+            {sections.map((section) => (
+              <DetailSection
+                key={section.id}
+                id={section.id}
+                eyebrow='Program details'
+                title={section.title}
+              >
+                <HTMLRenderer html={section.content} />
+              </DetailSection>
+            ))}
 
-                <h1 className='text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-8 leading-tight tracking-tight'> {program.title} </h1>
+            {hasSyllabus ? (
+              <DetailSection
+                id='syllabus'
+                eyebrow='Academic structure'
+                title='Syllabus structure'
+              >
+                <div className='space-y-10'>
+                  {Object.entries(groupedSyllabus)
+                    .sort(([a], [b]) => Number(a) - Number(b))
+                    .map(([year, semesters]) => (
+                      <div
+                        key={year}
+                        className='relative border-l-2 border-line pl-6 last:pb-0'
+                      >
+                        <div className='absolute -left-[9px] top-0 h-4 w-4 rounded-full border-4 border-card bg-brand shadow-sm' />
+                        <h3 className='font-display text-lg font-semibold text-ink'>
+                          Year {year}
+                        </h3>
 
-                <div className='grid grid-cols-2 sm:grid-cols-4 gap-6'>
-                  {[
-                    { icon: Clock, label: 'Duration', value: program.duration },
-                    { icon: GraduationCap, label: 'Mode', value: program.delivery_mode },
-                    { icon: Building2, label: 'Delivery', value: program.delivery_type },
-                    { icon: FileText, label: 'Credits', value: program.credits }
-                  ].map((stat, idx) => stat.value && (
-                    <div key={idx} className='flex flex-col gap-1'>
-                      <div className='flex items-center gap-2 text-gray-400'>
-                        <stat.icon className='w-4 h-4 text-[#1E7167]' />
-                        <span className='text-[10px] font-bold uppercase tracking-widest'>{stat.label}</span>
-                      </div>
-                      <p className='text-gray-900 font-bold'>{stat.value}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+                        <div className='mt-5 grid grid-cols-1 gap-6 md:grid-cols-2'>
+                          {semesters.yearly ? (
+                            <div className='col-span-full'>
+                              <h4 className='mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                                Yearly courses
+                              </h4>
+                              <div className='space-y-2'>
+                                {semesters.yearly.map((item) => (
+                                  <div
+                                    key={item.id}
+                                    className='flex items-center justify-between gap-3 rounded-xl border border-line bg-background px-4 py-3'
+                                  >
+                                    <span className='text-sm font-medium text-ink'>
+                                      {item.programCourse?.title ?? '—'}
+                                    </span>
+                                    {item.is_elective ? (
+                                      <span className='shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent-foreground'>
+                                        Elective
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ) : null}
 
-        <div className='container mx-auto px-4 py-16'>
-          <div className='grid grid-cols-1 lg:grid-cols-3 gap-16'>
-            <div className='lg:col-span-2 space-y-16'>
-              {[
-                { id: 'outcomes', icon: Target, title: 'Learning outcomes', content: program.learning_outcomes },
-                { id: 'eligibility', icon: Info, title: 'Eligibility criteria', content: program.eligibility_criteria },
-                { id: 'curriculum', icon: ListOrdered, title: 'Curriculum overview', content: program.curriculum },
-                { id: 'careers', icon: Briefcase, title: 'Career Opportunities', content: program.careers },
-                { id: 'fee', icon: DollarSign, title: 'Fee structure', content: program.fee }
-              ].map((section) => section.content && String(section.content).trim() !== '' && (
-                <motion.section key={section.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className='bg-white' >
-                  <div className='flex items-center gap-3 mb-6'>
-                    <div className='w-12 h-12 rounded-2xl bg-[#1E7167]/5 flex items-center justify-center text-[#1E7167]'>
-                      <section.icon className='w-6 h-6' />
-                    </div>
-                    <h2 className='text-2xl font-black text-gray-900 tracking-tight'>{section.title}</h2>
-                  </div>
-                  <HTMLRenderer html={section.content} />
-                </motion.section>
-              ))}
-
-              {groupedSyllabus && Object.keys(groupedSyllabus).length > 0 && (
-                <section className='bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100'>
-                  <div className='flex items-center gap-3 mb-10'>
-                    <div className='w-12 h-12 rounded-2xl bg-[#1E7167] flex items-center justify-center text-white shadow-lg shadow-[#1E7167]/20'>
-                      <GraduationCap className='w-6 h-6' />
-                    </div>
-                    <h2 className='text-2xl font-black text-gray-900 tracking-tight'>Syllabus structure</h2>
-                  </div>
-
-                  <div className='space-y-12'>
-                    {Object.entries(groupedSyllabus)
-                      .sort(([a], [b]) => Number(a) - Number(b))
-                      .map(([year, semesters]) => (
-                        <div key={year} className='relative pl-8 border-l-2 border-[#1E7167]/10 pb-4 last:pb-0'>
-                          <div className='absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#1E7167] border-4 border-white shadow-sm' />
-                          <h3 className='text-xl font-black text-[#1E7167] mb-8'> Year {year} </h3>
-                          <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
-                            {semesters.yearly && (
-                              <div className='col-span-full'>
-                                <div className='space-y-3'>
-                                  {semesters.yearly.map((item) => (
-                                    <div key={item.id} className='bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex justify-between items-center group hover:border-[#1E7167]/30 transition-all'>
-                                      <span className='font-bold text-gray-800'>{item.programCourse?.title ?? '—'}</span>
-                                      {item.is_elective && <span className='text-[10px] bg-amber-50 text-amber-600 px-2 py-1 rounded font-bold uppercase tracking-wider'>Elective</span>}
+                          {Object.entries(semesters)
+                            .filter(([k]) => k !== 'yearly')
+                            .sort(([a], [b]) => Number(a) - Number(b))
+                            .map(([semester, items]) => (
+                              <div key={semester} className='space-y-3'>
+                                <h4 className='text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground'>
+                                  Semester {semester}
+                                </h4>
+                                <div className='space-y-2'>
+                                  {items.map((item) => (
+                                    <div
+                                      key={item.id}
+                                      className='flex items-center justify-between gap-3 rounded-xl border border-line bg-background px-4 py-3'
+                                    >
+                                      <span className='text-sm font-medium text-ink'>
+                                        {item.programCourse?.title ?? '—'}
+                                      </span>
+                                      {item.is_elective ? (
+                                        <span className='shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent-foreground'>
+                                          Elective
+                                        </span>
+                                      ) : null}
                                     </div>
                                   ))}
                                 </div>
                               </div>
-                            )}
-
-                            {Object.entries(semesters)
-                              .filter(([k]) => k !== 'yearly')
-                              .sort(([a], [b]) => Number(a) - Number(b))
-                              .map(([semester, items]) => (
-                                <div key={semester} className='space-y-4'>
-                                  <h4 className='text-xs font-black text-gray-400 uppercase tracking-[0.2em] px-1'> Semester {semester} </h4>
-                                  <div className='space-y-2'>
-                                    {items.map((item) => (
-                                      <div key={item.id} className='flex justify-between items-center p-4 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-[#1E7167]/20 transition-all group' >
-                                        <span className='font-bold text-gray-700 group-hover:text-gray-900 transition-colors'> {item.programCourse?.title ?? '—'} </span>
-                                        {item.is_elective && ( <span className='text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded font-black uppercase'> Elective </span> )}
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))}
-                          </div>
+                            ))}
                         </div>
-                      ))}
-                  </div>
-                </section>
-              )}
-            </div>
-
-            <div className='space-y-8'>
-              <div className='sticky top-24 space-y-8'>
-                {program.colleges && program.colleges.length > 0 && (
-                  <div className='bg-white rounded-3xl p-8 border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(3,105,161,0.08)] transition-all duration-500'>
-                    <div className='flex items-center gap-3 mb-8'>
-                      <div className='w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-violet-600'>
-                        <Building2 className='w-5 h-5' />
                       </div>
-                      <h3 className='text-xl font-black text-gray-900 tracking-tight'>Associated Colleges</h3>
-                    </div>
-                    <div className='space-y-3'>
-                      {program.colleges.map((college) => (
-                        <div key={college.id} className='group'>
-                          {college.slug ? (
-                            <Link href={`/colleges/${encodeURIComponent(college.slug)}`} className='flex items-center justify-between py-3 px-4 rounded-xl border border-gray-50 bg-gray-50/50 hover:bg-white hover:border-[#1E7167] hover:shadow-xl hover:shadow-[#1E7167]/5 transition-all text-gray-800' >
-                              <span className='font-bold text-sm line-clamp-1 group-hover:text-[#1E7167] transition-colors'>{college.name}</span>
-                              <ArrowRight className='w-4 h-4 text-[#1E7167] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all' />
-                            </Link>
-                          ) : (
-                            <div className='py-3 px-4 rounded-xl border border-gray-50 bg-gray-50/50 text-gray-800 font-bold text-sm'> {college.name} </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
+                    ))}
+                </div>
+              </DetailSection>
+            ) : null}
 
-      <ShareSection title={program.title} type='program' />
+            {aside ? <div className='space-y-4 xl:hidden'>{aside}</div> : null}
+          </DetailColumns>
+        </div>
+
+        <RelatedBand
+          eyebrow='Keep exploring'
+          title='Find the right college for this program.'
+          description='Browse colleges, compare options, and take the next step with confidence.'
+          actions={
+            <Link href='/colleges' className='btn btn-primary min-h-11 px-5'>
+              Browse colleges
+              <ArrowRight className='h-4 w-4' aria-hidden />
+            </Link>
+          }
+        >
+          <div className='grid gap-4 sm:grid-cols-3'>
+            {[
+              {
+                title: 'Compare colleges',
+                text: 'See how colleges stack up side by side.',
+                href: '/colleges/compare'
+              },
+              {
+                title: 'Explore degrees',
+                text: 'Understand the degree path behind this program.',
+                href: '/degree'
+              },
+              {
+                title: 'Browse programs',
+                text: 'Discover more programs across disciplines.',
+                href: '/programs'
+              }
+            ].map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className='group rounded-2xl border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-card'
+              >
+                <p className='font-display text-lg font-semibold text-ink group-hover:text-brand'>
+                  {item.title}
+                </p>
+                <p className='mt-2 text-sm leading-6 text-muted-foreground'>
+                  {item.text}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </RelatedBand>
+
+        <div className='u-container w-full pb-6'>
+          <ShareSection title={program.title} type='program' />
+        </div>
+      </DetailPage>
       <Footer />
     </>
   )

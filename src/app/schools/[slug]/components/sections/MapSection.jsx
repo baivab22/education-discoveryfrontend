@@ -1,53 +1,56 @@
-import React from 'react'
+import { ExternalLink, MapPin } from 'lucide-react'
 
 const MapSection = ({ college }) => {
-    if (!college?.google_map_url) return null
+  if (!college?.google_map_url) return null
 
-    // Use map_type to decide rendering strategy - defaults to embed (iframe) if null
-    const isEmbed = college?.map_type !== 'google_map_url'
-
-    const getMapUrl = (rawUrl) => {
-        if (!rawUrl) return ''
-        // If it's an iframe tag, extract the src
-        if (rawUrl.includes('<iframe')) {
-            const match = rawUrl.match(/src="([^"]+)"/)
-            return match ? match[1] : ''
-        }
-        return rawUrl
+  const isEmbed = college?.map_type !== 'google_map_url'
+  const getMapUrl = (rawUrl) => {
+    if (!rawUrl) return ''
+    if (rawUrl.includes('<iframe')) {
+      const match = rawUrl.match(/src="([^"]+)"/)
+      return match ? match[1] : ''
     }
+    return rawUrl
+  }
+  const mapUrl = getMapUrl(college.google_map_url)
 
-    const mapUrl = getMapUrl(college?.google_map_url)
+  return (
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Find us</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        Location on map
+      </h2>
 
-    return (
-        <div className='bg-white rounded-md border p-6'>
-            <h2 className='text-xl font-bold text-gray-900 mb-6'>Location on Map</h2>
-            <div className='w-full h-[400px] rounded-md overflow-hidden border border-gray-100 shadow-sm'>
-                {isEmbed && mapUrl ? (
-                    <iframe
-                        src={mapUrl}
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0 }}
-                        allowFullScreen=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                    ></iframe>
-                ) : !isEmbed && mapUrl ? (
-                    <div className="flex flex-col items-center justify-center h-full bg-gray-50 gap-4">
-                        <p className="text-gray-600 font-medium">View the location on Google Maps</p>
-                        <a
-                            href={college.google_map_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-6 py-2.5 bg-[#1E7167] text-white rounded-md hover:bg-[#175A52] transition-all font-medium text-sm shadow-md"
-                        >
-                            Open Google Maps
-                        </a>
-                    </div>
-                ) : null}
-            </div>
-        </div>
-    )
+      <div className='mt-5 h-[400px] overflow-hidden border border-line bg-sand'>
+        {isEmbed && mapUrl ? (
+          <iframe
+            src={mapUrl}
+            title='School location'
+            className='h-full w-full border-0'
+            allowFullScreen=''
+            loading='lazy'
+            referrerPolicy='no-referrer-when-downgrade'
+          />
+        ) : !isEmbed && mapUrl ? (
+          <div className='flex h-full flex-col items-center justify-center gap-4 p-6 text-center'>
+            <MapPin className='h-8 w-8 text-brand' aria-hidden />
+            <p className='text-sm font-semibold text-ink'>
+              View the location on Google Maps
+            </p>
+            <a
+              href={college.google_map_url}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='btn btn-primary min-h-11'
+            >
+              Open Google Maps
+              <ExternalLink className='h-4 w-4' aria-hidden />
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
 }
 
 export default MapSection

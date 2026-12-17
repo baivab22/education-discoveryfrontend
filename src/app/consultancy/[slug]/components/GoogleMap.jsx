@@ -1,11 +1,11 @@
 'use client'
 
-import React from 'react'
-
 const GoogleMap = ({ mapUrl }) => {
+  if (!mapUrl) return null
+
   return (
     <div
-      className='w-full h-full [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0 rounded-md'
+      className='h-full w-full overflow-hidden [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0'
       dangerouslySetInnerHTML={{ __html: mapUrl }}
     />
   )

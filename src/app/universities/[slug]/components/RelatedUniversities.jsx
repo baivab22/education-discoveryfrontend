@@ -1,130 +1,150 @@
 'use client'
 
-import React, { useEffect, useState, useRef } from 'react'
-import { fetchUniversities } from '../../actions'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
+import { fetchUniversities } from '../../actions'
 
 const RelatedUniversities = ({ university }) => {
   const [universities, setUniversities] = useState([])
   const [isLoading, setIsLoading] = useState(false)
   const scrollContainerRef = useRef(null)
 
+  const scroll = (direction) => {
+    if (!scrollContainerRef.current) return
+    scrollContainerRef.current.scrollBy({
+      left:
+        direction === 'left'
+          ? -scrollContainerRef.current.clientWidth * 0.8
+          : scrollContainerRef.current.clientWidth * 0.8,
+      behavior: 'smooth'
+    })
+  }
+
   useEffect(() => {
-    if (university) {
-      getUniversities()
+    if (!university) return undefined
+
+    let mounted = true
+    const getUniversities = async () => {
+      setIsLoading(true)
+      try {
+        const response = await fetchUniversities()
+        const data = response?.items || []
+        const filtered = data.filter(
+          (item) => String(item.id) !== String(university?.id)
+        )
+        if (mounted) setUniversities(filtered)
+      } catch (error) {
+        console.error('Error fetching universities:', error)
+        if (mounted) setUniversities([])
+      } finally {
+        if (mounted) setIsLoading(false)
+      }
+    }
+
+    getUniversities()
+    return () => {
+      mounted = false
     }
   }, [university])
 
-  const getUniversities = async () => {
-    setIsLoading(true)
-    try {
-      const response = await fetchUniversities()
-      console.log(response,"responseresponse")
-      const data = response.items || []
-
-      const filteredUniversities = data.filter((d) => {
-        return String(d.id) !== String(university?.id)
-      })
-
-      setUniversities(filteredUniversities)
-    } catch (error) {
-      console.error('Error fetching universities:', error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: -400,
-        behavior: 'smooth'
-      })
-    }
-  }
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: 400,
-        behavior: 'smooth'
-      })
-    }
-  }
-
-  if (!isLoading && !universities.length) {
-    return null
-  }
+  if (!isLoading && universities.length === 0) return null
 
   return (
-    <div className='flex flex-col max-w-[1600px] mx-auto mb-10 sm:mb-20 px-4 sm:px-8 md:px-16 lg:px-24'>
-      <h2 className='text-lg font-semibold text-gray-900 m-2 sm:m-4 text-center sm:text-left'>
-        Universities you may like
-      </h2>
-      <div className='relative'>
-        {/* Left Arrow */}
-        <button
-          onClick={scrollLeft}
-          className='absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block'
-          aria-label='Scroll left'
-        >
-          <ChevronLeft className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
-
-        {/* Scrollable Container */}
-        <div
-          ref={scrollContainerRef}
-          className='flex overflow-x-auto gap-3 sm:gap-4 px-8 sm:px-12 scroll-smooth no-scrollbar'
-        >
-          {isLoading ? (
-            <div className='flex justify-center items-center w-full py-8'>
-              <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900'></div>
-            </div>
-          ) : (
-            universities.map((uni, index) => (
-              <Link
-                href={`/universities/${uni?.slug}`}
-                key={index}
-                className='flex-shrink-0'
-              >
-                <div className='cursor-pointer p-2 sm:p-4 w-48 sm:w-56 md:w-64'>
-                  <div className='flex justify-center border-2 rounded-2xl sm:rounded-3xl items-center overflow-hidden mb-2 p-2 sm:p-4'>
-                    <img
-                      src={
-                        uni?.logo ||
-                        `https://placehold.co/600x400?text=${uni.fullname}`
-                      }
-                      alt={uni.fullname}
-                      className='w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 object-cover'
-                    />
-                  </div>
-                  <div className='px-2 sm:px-4 pb-2 sm:pb-4 flex flex-col'>
-                    <h3 className='text-sm font-medium text-center line-clamp-2 text-gray-900'>
-                      {uni.fullname}
-                    </h3>
-                    <p className='text-xs text-gray-500 text-center line-clamp-1 mt-1'>
-                      {uni.city && uni.state ? `${uni.city}, ${uni.state}` : uni.city || uni.state || ''}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))
-          )}
+    <section className='border-y border-line bg-sand py-10 md:py-14'>
+      <div className='u-container'>
+        <div className='mb-5 flex items-end justify-between gap-4 sm:mb-7'>
+          <div>
+            <p className='eyebrow'>Keep exploring</p>
+            <h2 className='mt-2 font-display text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-3xl'>
+              Universities to consider
+            </h2>
+            <p className='mt-2 max-w-xl text-sm leading-6 text-muted-foreground'>
+              Explore more institutions and find the right fit for your goals.
+            </p>
+          </div>
+          <div className='hidden shrink-0 gap-2 sm:flex'>
+            <button
+              type='button'
+              onClick={() => scroll('left')}
+              aria-label='Scroll universities left'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronLeft className='h-5 w-5' aria-hidden />
+            </button>
+            <button
+              type='button'
+              onClick={() => scroll('right')}
+              aria-label='Scroll universities right'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronRight className='h-5 w-5' aria-hidden />
+            </button>
+          </div>
         </div>
 
-        {/* Right Arrow */}
-        <button
-          onClick={scrollRight}
-          className='absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block'
-          aria-label='Scroll right'
-        >
-          <ChevronRight className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
+        {isLoading ? (
+          <div className='flex min-h-48 items-center justify-center border border-line bg-card text-sm font-semibold text-muted-foreground'>
+            Loading universities…
+          </div>
+        ) : (
+          <div
+            ref={scrollContainerRef}
+            className='no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:gap-4'
+          >
+            {universities.map((item, index) => {
+              const location = [item.city, item.state || item.country]
+                .filter(Boolean)
+                .join(', ')
+              return (
+                <article
+                  key={item.id || item.slug || index}
+                  className='group w-[82vw] max-w-[320px] shrink-0 snap-start overflow-hidden border border-line bg-card transition-colors hover:border-brand/40'
+                >
+                  <Link
+                    href={`/universities/${item?.slug}`}
+                    aria-label={`View ${item.fullname}`}
+                    className='block'
+                  >
+                    <div className='relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-sand p-6'>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          item?.logo ||
+                          `https://placehold.co/600x400?text=${encodeURIComponent(item?.fullname || 'University')}`
+                        }
+                        alt={item.fullname}
+                        loading='lazy'
+                        className='h-24 w-24 object-contain transition-transform duration-500 group-hover:scale-[1.03]'
+                      />
+                    </div>
+                    <div className='p-4'>
+                      <h3 className='line-clamp-2 font-display text-base font-semibold leading-5 text-ink transition-colors group-hover:text-brand'>
+                        {item.fullname}
+                      </h3>
+                      {location && (
+                        <p className='mt-2 flex items-center gap-1.5 text-sm text-muted-foreground'>
+                          <MapPin
+                            className='h-4 w-4 shrink-0 text-brand'
+                            aria-hidden
+                          />
+                          <span className='truncate'>{location}</span>
+                        </p>
+                      )}
+                      <span className='mt-4 inline-flex min-h-9 items-center gap-2 border-t border-line pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand'>
+                        View profile{' '}
+                        <ArrowRight className='h-4 w-4' aria-hidden />
+                      </span>
+                    </div>
+                  </Link>
+                </article>
+              )
+            })}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 
 export default RelatedUniversities
-

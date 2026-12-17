@@ -1,4 +1,4 @@
-const BASE_URL = 'https://merouni.com'
+const BASE_URL = 'https://kuncollege.com'
 const API_BASE = process.env.baseUrl
 
 /**

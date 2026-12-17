@@ -1,10 +1,9 @@
 'use client'
 
-import React, { useEffect, useState, useRef } from 'react'
-import { getConsultancies } from '../../actions'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
+import { getConsultancies } from '../../actions'
 
 const RelatedConsultancies = ({ consultancy }) => {
   const [consultancies, setConsultancies] = useState([])
@@ -12,120 +11,148 @@ const RelatedConsultancies = ({ consultancy }) => {
   const scrollContainerRef = useRef(null)
 
   useEffect(() => {
+    let mounted = true
+    const getRelatedConsultancies = async () => {
+      setIsLoading(true)
+      try {
+        const data = await getConsultancies(1, '')
+        const filtered = (data.items || []).filter(
+          (item) => item.id !== consultancy?.id
+        )
+        if (mounted) setConsultancies(filtered.slice(0, 12))
+      } catch (error) {
+        console.error('Error fetching consultancies:', error)
+        if (mounted) setConsultancies([])
+      } finally {
+        if (mounted) setIsLoading(false)
+      }
+    }
+
     getRelatedConsultancies()
-  }, [])
-
-  const getRelatedConsultancies = async () => {
-    setIsLoading(true)
-    try {
-      const data = await getConsultancies(1, '')
-      const filtered = data.items?.filter((c) => c.id !== consultancy.id) || []
-      setConsultancies(filtered.slice(0, 12))
-    } catch (error) {
-      console.error('Error fetching consultancies:', error)
-      setConsultancies([])
-    } finally {
-      setIsLoading(false)
+    return () => {
+      mounted = false
     }
+  }, [consultancy?.id])
+
+  const scroll = (direction) => {
+    if (!scrollContainerRef.current) return
+    scrollContainerRef.current.scrollBy({
+      left:
+        direction === 'left'
+          ? -scrollContainerRef.current.clientWidth * 0.8
+          : scrollContainerRef.current.clientWidth * 0.8,
+      behavior: 'smooth'
+    })
   }
 
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -400, behavior: 'smooth' })
-    }
-  }
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' })
-    }
-  }
-
-  if (isLoading || consultancies.length === 0) {
-    return null
-  }
+  if (isLoading || consultancies.length === 0) return null
 
   return (
-    <div className='flex flex-col max-w-[1600px] mx-auto mb-10 sm:mb-20 px-4 sm:px-8 md:px-16 lg:px-24'>
-      <h2 className='text-lg font-semibold text-gray-900 m-2 sm:m-4 text-center sm:text-left'>
-        Consultancies you may like
-      </h2>
-      <div className='relative'>
-        <button
-          onClick={scrollLeft}
-          className='absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block border border-gray-100'
-          aria-label='Scroll left'
-        >
-          <ChevronLeft className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
+    <section className='border-y border-line bg-sand py-10 md:py-14'>
+      <div className='u-container'>
+        <div className='mb-5 flex items-end justify-between gap-4 sm:mb-7'>
+          <div>
+            <p className='eyebrow'>Keep exploring</p>
+            <h2 className='mt-2 font-display text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-3xl'>
+              Consultancies to consider
+            </h2>
+            <p className='mt-2 max-w-xl text-sm leading-6 text-muted-foreground'>
+              Find more guidance partners for your international study plans.
+            </p>
+          </div>
+          <div className='hidden shrink-0 gap-2 sm:flex'>
+            <button
+              type='button'
+              onClick={() => scroll('left')}
+              aria-label='Scroll consultancies left'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronLeft className='h-5 w-5' aria-hidden />
+            </button>
+            <button
+              type='button'
+              onClick={() => scroll('right')}
+              aria-label='Scroll consultancies right'
+              className='inline-flex h-11 w-11 items-center justify-center border border-line bg-card text-ink transition-colors hover:border-brand hover:text-brand'
+            >
+              <ChevronRight className='h-5 w-5' aria-hidden />
+            </button>
+          </div>
+        </div>
 
         <div
           ref={scrollContainerRef}
-          className='flex overflow-x-auto gap-3 sm:gap-4 px-8 sm:px-12 scroll-smooth no-scrollbar'
+          className='no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:gap-4'
         >
           {consultancies.map((item) => {
-            const address = item?.address
-              ? typeof item.address === 'string'
+            const address =
+              typeof item?.address === 'string'
                 ? (() => {
-                  try {
-                    return JSON.parse(item.address)
-                  } catch {
-                    return {}
-                  }
-                })()
-                : item.address || {}
-              : {}
+                    try {
+                      return JSON.parse(item.address)
+                    } catch (error) {
+                      console.error(
+                        'Unable to parse consultancy address:',
+                        error
+                      )
+                      return {}
+                    }
+                  })()
+                : item?.address || {}
             const location = [address?.street, address?.city]
               .filter(Boolean)
               .join(', ')
 
             return (
-              <Link
-                href={`/consultancy/${item.slug}`}
+              <article
                 key={item.id}
-                className='flex-shrink-0'
+                className='group w-[82vw] max-w-[320px] shrink-0 snap-start overflow-hidden border border-line bg-card transition-colors hover:border-brand/40'
               >
-                <div className='cursor-pointer p-2 sm:p-4 w-48 sm:w-56 md:w-64'>
-                  <div className='flex justify-center border-2 border-gray-100 rounded-2xl sm:rounded-3xl items-center overflow-hidden mb-2 p-2 sm:p-4 bg-white'>
+                <Link
+                  href={`/consultancy/${item.slug}`}
+                  aria-label={`View ${item.title}`}
+                  className='block'
+                >
+                  <div className='relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-sand p-6'>
                     {item?.logo ? (
-                      <Image
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
                         src={item.logo}
                         alt={item.title || ''}
-                        width={192}
-                        height={192}
-                        className='w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 object-contain'
+                        loading='lazy'
+                        className='max-h-24 max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]'
                       />
                     ) : (
-                      <div className='w-36 h-36 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-gray-50 flex items-center justify-center rounded-md'>
-                        <span className='text-gray-400 text-sm'>No logo</span>
-                      </div>
+                      <span className='text-sm font-semibold text-muted-foreground'>
+                        No logo
+                      </span>
                     )}
                   </div>
-                  <div className='px-2 sm:px-4 pb-2 sm:pb-4 flex flex-col'>
-                    <h3 className='text-sm font-medium text-center line-clamp-2 text-gray-900'>
+                  <div className='p-4'>
+                    <h3 className='line-clamp-2 font-display text-base font-semibold leading-5 text-ink transition-colors group-hover:text-brand'>
                       {item.title}
                     </h3>
                     {location && (
-                      <p className='text-xs text-gray-500 text-center line-clamp-1 mt-1'>
-                        {location}
+                      <p className='mt-2 flex items-center gap-1.5 text-sm text-muted-foreground'>
+                        <MapPin
+                          className='h-4 w-4 shrink-0 text-brand'
+                          aria-hidden
+                        />
+                        <span className='truncate'>{location}</span>
                       </p>
                     )}
+                    <span className='mt-4 inline-flex min-h-9 items-center gap-2 border-t border-line pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-brand'>
+                      View profile{' '}
+                      <ArrowRight className='h-4 w-4' aria-hidden />
+                    </span>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </article>
             )
           })}
         </div>
-
-        <button
-          onClick={scrollRight}
-          className='absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-1.5 sm:p-2 shadow-lg hover:bg-gray-100 transition-colors hidden sm:block border border-gray-100'
-          aria-label='Scroll right'
-        >
-          <ChevronRight className='w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-gray-700' />
-        </button>
       </div>
-    </div>
+    </section>
   )
 }
 

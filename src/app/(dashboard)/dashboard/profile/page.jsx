@@ -114,7 +114,7 @@ const ProfileUpdate = () => {
     setIsAcademicLoading(true)
     try {
       const response = await fetch(
-        `${process.env.mediaUrl}${process.env.version}/media/gallery?authorId=${userData.id}&mediaType=ACADEMIC`
+        `${process.env.baseUrl}/media/gallery?authorId=${userData.id}&mediaType=ACADEMIC`
       )
       if (!response.ok) throw new Error('Failed to fetch academic documents')
       const data = await response.json()
@@ -245,7 +245,7 @@ const ProfileUpdate = () => {
 
     try {
       const response = await fetch(
-        `${process.env.mediaUrl}${process.env.version}/media/delete/${id}`,
+        `${process.env.baseUrl}/media/delete/${id}`,
         { method: 'DELETE' }
       )
       if (!response.ok) throw new Error('Failed to delete document')

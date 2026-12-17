@@ -27,7 +27,7 @@ export const viewport = {
 }
 
 export const metadata = {
-  metadataBase: new URL('https://merouni.com'),
+  metadataBase: new URL('https://kuncollege.com'),
   title: {
     default: 'Colleges, Courses & Scholarships in Nepal',
     template: '%s | CollegeKhoj'
@@ -46,11 +46,11 @@ export const metadata = {
     title: 'Search Colleges, Courses and Scholarships in Nepal',
     description:
       'Find colleges, universities, schools, degree programs, scholarships and admission information across Nepal.',
-    url: 'https://merouni.com',
+    url: 'https://kuncollege.com',
     siteName: 'CollegeKhoj',
     images: [
       {
-        url: 'https://merouni.com/images/og-collegekhoj.png',
+        url: 'https://kuncollege.com/images/og-collegekhoj.png',
         width: 1200,
         height: 630,
         alt: 'CollegeKhoj — Find the college that fits the life you want'
@@ -64,7 +64,7 @@ export const metadata = {
     title: 'Education Directory for Nepal',
     description:
       'Search colleges, courses, scholarships and education opportunities across Nepal with CollegeKhoj.',
-    images: ['https://merouni.com/images/og-collegekhoj.png']
+    images: ['https://kuncollege.com/images/og-collegekhoj.png']
   },
   icons: {
     icon: '/faviconnew.png'
@@ -77,22 +77,22 @@ export default function RootLayout({ children }) {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://merouni.com/#organization',
+        '@id': 'https://kuncollege.com/#organization',
         name: 'CollegeKhoj',
-        url: 'https://merouni.com',
+        url: 'https://kuncollege.com',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://merouni.com/images/collegekhoj-logo.svg'
+          url: 'https://kuncollege.com/images/collegekhoj-logo.svg'
         },
         description:
           'Explore colleges, courses, scholarships and education opportunities across Nepal.'
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://merouni.com/#website',
+        '@id': 'https://kuncollege.com/#website',
         name: 'CollegeKhoj',
-        url: 'https://merouni.com',
-        publisher: { '@id': 'https://merouni.com/#organization' },
+        url: 'https://kuncollege.com',
+        publisher: { '@id': 'https://kuncollege.com/#organization' },
         inLanguage: 'en'
       }
     ]

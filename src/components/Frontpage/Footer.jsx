@@ -249,10 +249,10 @@ const Footer = () => {
                     Email
                   </p>
                   <a
-                    href={`mailto:${contactInfo.email || 'info@merouni.com'}`}
+                    href={`mailto:${contactInfo.email || 'info@kuncollege.com'}`}
                     className='mt-1 block text-[13.5px] leading-6 text-ink/80 transition-colors hover:text-brand'
                   >
-                    {contactInfo.email || 'info@merouni.com'}
+                    {contactInfo.email || 'info@kuncollege.com'}
                   </a>
                 </div>
               </div>
@@ -262,7 +262,7 @@ const Footer = () => {
 
         <div className='mt-12 flex flex-col gap-4 border-t border-line py-6 text-[13px] text-muted-foreground md:flex-row md:items-center md:justify-between'>
           <p>
-            © {new Date().getFullYear()} CollegeKhoj · merouni.com. All rights
+            © {new Date().getFullYear()} CollegeKhoj · kuncollege.com. All rights
             reserved.
           </p>
           <div className='flex flex-wrap items-center gap-x-6 gap-y-2'>

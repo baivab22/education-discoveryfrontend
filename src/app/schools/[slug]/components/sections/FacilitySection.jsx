@@ -1,108 +1,76 @@
-import React from 'react'
+'use client'
+
 import { motion } from 'framer-motion'
 
 const FacilityIcon = ({ icon, title }) => {
-  if (!icon) return null;
-  const isUrl = typeof icon === 'string' && (icon.startsWith('http') || icon.startsWith('/'));
+  if (!icon) return null
+  const isUrl =
+    typeof icon === 'string' &&
+    (icon.startsWith('http') || icon.startsWith('/'))
 
   if (isUrl) {
     return (
-      <div className="relative w-full h-full flex items-center justify-center">
-        <img
-          src={icon}
-          alt={title || 'Facility'}
-          className="w-full h-full object-contain"
-          onError={(e) => {
-            e.target.style.display = 'none';
-          }}
-        />
-      </div>
-    );
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={icon}
+        alt={title || 'Facility'}
+        className='h-full w-full object-contain'
+        onError={(event) => {
+          event.currentTarget.style.display = 'none'
+        }}
+      />
+    )
   }
-  return <div className="text-[#C45A2C]">{icon}</div>;
-};
-
-const FacilitySection = ({ college }) => {
-  if (!college?.facilities || college.facilities.length === 0) {
-    return null
-  }
-
-  return (
-    <div className='bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm overflow-hidden'>
-      <div className='flex items-center gap-3 mb-8'>
-        <div className='w-1.5 h-8 bg-[#C45A2C] rounded-full' />
-        <h2 className='text-2xl font-bold text-gray-900'>School Facilities</h2>
-      </div>
-
-      <div className='grid grid-cols-2 gap-4 sm:gap-6 pb-4 -mx-2 px-2 md:mx-0 md:px-0'>
-        {college.facilities.map((item, index) => (
-          <FacilityCard key={index} item={item} />
-        ))}
-      </div>
-    </div>
-  )
+  return <span className='text-brand'>{icon}</span>
 }
 
-const FacilityCard = ({ item }) => {
-  return (
-    <div className='w-full min-h-full'>
-      <motion.div
-        initial="initial"
-        whileHover="hover"
-        className='group relative bg-gray-50 border border-gray-100 rounded-2xl p-6 h-full overflow-hidden transition-all duration-500 hover:border-[#C45A2C]/30 hover:shadow-xl'
-      >
-        {/* Mobile Layout (Static) */}
-        <div className='lg:hidden flex flex-col gap-3'>
-          <div className='w-12 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center p-2.5 shadow-sm flex-shrink-0'>
-            <FacilityIcon icon={item?.icon} title={item?.title} />
-          </div>
-          <h3 className='text-base font-bold text-gray-900 leading-tight break-words overflow-hidden'>
-            {item?.title}
-          </h3>
-          <p className='text-[13px] text-gray-500 leading-relaxed break-words line-clamp-4 mt-1'>
-            {item?.description}
-          </p>
-        </div>
+const FacilitySection = ({ college }) => {
+  if (!college?.facilities || college.facilities.length === 0) return null
 
-        {/* Desktop Layout (Animated Overlay) */}
-        <div className='hidden lg:block h-full'>
-          <motion.div
-            className='flex flex-col items-center justify-center h-full gap-5 text-center px-2'
-            variants={{
-              initial: { y: 0, opacity: 1 },
-              hover: { y: -20, opacity: 0 }
-            }}
-            transition={{ duration: 0.4, ease: "backOut" }}
+  return (
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Campus life</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        School facilities
+      </h2>
+
+      <div className='mt-5 grid grid-cols-2 gap-3 sm:gap-4'>
+        {college.facilities.map((item, index) => (
+          <motion.article
+            key={item.id || index}
+            initial='initial'
+            whileHover='hover'
+            className='group relative min-h-[150px] overflow-hidden border border-line bg-paper p-4 sm:p-5'
           >
-            <div className='w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center p-4 shadow-sm group-hover:scale-110 transition-transform flex-shrink-0'>
+            <div className='flex h-12 w-12 items-center justify-center border border-line bg-card p-2.5'>
               <FacilityIcon icon={item?.icon} title={item?.title} />
             </div>
-            <h3 className='text-lg font-bold text-gray-800 group-hover:text-[#C45A2C] transition-colors leading-tight break-words'>
+            <h3 className='mt-3 text-sm font-semibold leading-snug text-ink sm:text-base'>
               {item?.title}
             </h3>
-          </motion.div>
-
-          <motion.div
-            className='absolute inset-0 p-8 flex flex-col bg-white/95 backdrop-blur-[4px]'
-            variants={{
-              initial: { y: '100%', opacity: 0 },
-              hover: { y: 0, opacity: 1 }
-            }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-          >
-            <div className='flex items-center gap-3 mb-4 flex-shrink-0 min-w-0'>
-              <div className='w-1.5 h-4 bg-[#C45A2C] rounded-full flex-shrink-0' />
-              <span className='text-xs uppercase tracking-[0.2em] font-black text-[#C45A2C] break-words overflow-hidden'>
-                {item?.title}
-              </span>
-            </div>
-            <p className='text-sm text-gray-600 leading-relaxed text-left overflow-y-auto pr-2 no-scrollbar break-words'>
+            <p className='mt-2 line-clamp-4 text-sm leading-6 text-muted-foreground'>
               {item?.description}
             </p>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
+
+            <motion.div
+              className='absolute inset-0 flex flex-col justify-center bg-card/95 p-5'
+              variants={{
+                initial: { y: '100%', opacity: 0 },
+                hover: { y: 0, opacity: 1 }
+              }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+            >
+              <p className='text-xs font-semibold uppercase tracking-[0.12em] text-brand'>
+                {item?.title}
+              </p>
+              <p className='mt-3 overflow-y-auto text-sm leading-6 text-muted-foreground'>
+                {item?.description}
+              </p>
+            </motion.div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
   )
 }
 

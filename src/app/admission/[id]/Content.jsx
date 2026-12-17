@@ -1,157 +1,183 @@
 'use client'
-import { ArrowLeft, Building2, ChevronRight, FileText, GraduationCap } from 'lucide-react'
+
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { ArrowUpRight, Building2, FileText, GraduationCap } from 'lucide-react'
+import HTMLRenderer from '@/ui/HTMLRenderer'
 import Footer from '../../../components/Frontpage/Footer'
 import Header from '../../../components/Frontpage/Header'
 import Navbar from '../../../components/Frontpage/Navbar'
+import ShareSection from '@/ui/organisms/common/ShareSection'
+import {
+  BackLink,
+  DetailChip,
+  DetailColumns,
+  DetailContainer,
+  DetailHero,
+  DetailPage,
+  DetailSection,
+  DetailSideCard,
+  DetailSubNav
+} from '@/ui/organisms/detail'
+
+const requiredDocuments = [
+  'Academic Certificates',
+  'Citizenship / ID Proof',
+  'Passport Size Photos',
+  'Migration Certificate'
+]
 
 const AdmissionContent = ({ admission }) => {
   const router = useRouter()
 
   if (!admission) {
     return (
-      <>
+      <DetailPage>
         <Header />
         <Navbar />
-        <div className="min-h-screen flex items-center justify-center bg-gray-50/50">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Admission Details Not Found</h1>
-            <button onClick={() => router.back()} className="flex items-center gap-2 text-[#1E7167] font-semibold hover:underline mx-auto" >
-              <ArrowLeft size={18} /> Back to Admissions
-            </button>
-          </div>
-        </div>
+        <DetailContainer className='flex min-h-[70vh] flex-col items-center justify-center gap-4 py-12 text-center'>
+          <h1 className='font-display text-2xl font-semibold text-ink'>
+            Admission Details Not Found
+          </h1>
+          <BackLink onClick={router.back}>Back to Admissions</BackLink>
+        </DetailContainer>
         <Footer />
-      </>
+      </DetailPage>
     )
   }
 
-  return (
+  const college = admission.collegeAdmissionCollege
+  const collegeName = college?.name
+  const collegeHref = college?.slug ? `/colleges/${college.slug}` : null
+  const programTitle = admission.program?.title || 'Admission Detail'
+
+  const sections = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'eligibility', label: 'Eligibility' },
+    { id: 'process', label: 'Process' }
+  ]
+
+  const aside = (
     <>
-      <Header />
-      <Navbar />
-      <main className="min-h-screen bg-gray-50/50 py-12 px-6 font-sans">
-        <div className="max-w-5xl mx-auto">
-          <button onClick={() => router.back()} className="group flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#1E7167] transition-colors mb-8" >
-            <div className="p-2 rounded-full bg-white shadow-sm border border-gray-100 group-hover:border-[#1E7167]/20 group-hover:bg-[#1E7167]/5 transition-all">
-              <ArrowLeft size={16} />
-            </div>
-            Back to Admissions
-          </button>
-
-          <div className="bg-white rounded-[40px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden mb-10 relative">
-            <div className="absolute inset-0 z-0">
-              <img src={admission.collegeAdmissionCollege?.featured_img || '/images/cover-placeholder.svg'} alt="College background" className="w-full h-full object-cover opacity-10" />
-              <div className="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-blue-50/50" />
-            </div>
-
-            <div className="relative p-8 md:p-12 lg:p-16 z-10">
-              <div className="absolute top-0 right-0 p-12 opacity-[0.05] pointer-events-none hidden md:block">
-                <GraduationCap size={240} className="text-[#1E7167]" />
-              </div>
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-[#1E7167] text-xs font-bold uppercase tracking-widest mb-6">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1E7167] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E7167]"></span>
-                  </span>
-                  Admission Open
-                </div>
-
-                <h1 className="text-2xl md:text-1xl lg:text-2xl font-extrabold text-gray-900 leading-tight mb-6 max-w-3xl"> {admission.program?.title} </h1>
-
-                <div className="flex flex-wrap items-center gap-y-4 gap-x-8">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-gray-50 rounded-md text-gray-400"> <Building2 size={20} /> </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold text-gray-400 tracking-widest">College</p>
-                      <Link href={`/colleges/${admission.collegeAdmissionCollege?.slug}`} className="text-base font-bold text-[#1E7167] hover:underline" >
-                        {admission.collegeAdmissionCollege?.name}
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-gray-50 rounded-md text-gray-400"> <GraduationCap size={20} /> </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Program</p>
-                      <p className="text-base font-bold text-gray-700"> {admission.program?.title || 'Not Specified'} </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="bg-gray-50/80 border-t border-gray-100 px-8 py-6 md:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"> </div>
+      <DetailSideCard title='College profile' eyebrow='Explore'>
+        <div className='flex items-start gap-3'>
+          <div className='grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-sand'>
+            <Building2 className='h-5 w-5 text-brand' aria-hidden />
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8 space-y-10">
-              <section className="bg-white rounded-[32px] p-8 md:p-10 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="h-10 w-1 bg-[#1E7167] rounded-full" />
-                  <h2 className="text-2xl font-bold text-gray-900">Program Overview</h2>
-                </div>
-                <div className="prose prose-blue max-w-none text-gray-600 leading-relaxed font-medium">
-                  {admission.description ? ( <div dangerouslySetInnerHTML={{ __html: admission.description }} /> ) : (
-                    <p>No detailed description provided for this program's admission. Please contact the college for more comprehensive information regarding the course structure and curriculum.</p>
-                  )}
-                </div>
-              </section>
-
-              <section className="bg-white rounded-[32px] p-8 md:p-10 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="h-10 w-1 bg-[#1E7167] rounded-full" />
-                  <h2 className="text-2xl font-bold text-gray-900">Eligibility Criteria</h2>
-                </div>
-                <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-50">
-                  <div className="flex gap-4">
-                    <div className="p-3 bg-white rounded-md text-[#1E7167] shadow-sm shrink-0 h-fit"> <FileText size={24} /> </div>
-                    <p className="text-gray-700 leading-relaxed font-medium"> {admission.eligibility_criteria || 'Eligibility criteria vary by program. Generally requires completion of higher secondary education or equivalent with specific grade requirements.'} </p>
-                  </div>
-                </div>
-              </section>
-
-              <section className="bg-white rounded-[32px] p-8 md:p-10 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="h-10 w-1 bg-[#1E7167] rounded-full" />
-                  <h2 className="text-2xl font-bold text-gray-900">Admission Process</h2>
-                </div>
-                <div className="space-y-6">
-                  <p className="text-gray-600 font-medium leading-relaxed"> {admission.admission_process || 'Applicants must follow the standard application procedure conducted by the college.'} </p>
-                </div>
-              </section>
-            </div>
-
-            <div className="lg:col-span-4 space-y-8">
-              <div className="bg-[#1E7167] rounded-[32px] p-8 text-white shadow-xl shadow-blue-900/10 relative overflow-hidden group">
-                <div className="absolute -bottom-10 -right-10 opacity-10 group-hover:scale-110 transition-transform duration-700"> <Building2 size={180} /> </div>
-                <h3 className="text-lg font-bold mb-2">Interested in this College?</h3>
-                <p className="text-blue-100/80 text-sm mb-8 font-medium">Get in touch with the college administration for more details on this program.</p>
-                <Link href={`/colleges/${admission.collegeAdmissionCollege?.slug}`} className="w-full bg-white text-[#1E7167] py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-blue-50 transition-colors" >
-                  View College Profile
-                  <ChevronRight size={18} />
-                </Link>
-              </div>
-
-              <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                <h3 className="text-sm font-bold text-gray-900 uppercase tracking-widest mb-6 border-b border-gray-50 pb-4">Required Documents</h3>
-                <ul className="space-y-4">
-                  {['Academic Certificates', 'Citizenship / ID Proof', 'Passport Size Photos', 'Migration Certificate'].map((doc, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-sm font-semibold text-gray-600">
-                      <div className="h-1.5 w-1.5 rounded-full bg-[#1E7167]" />
-                      {doc}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          <div className='min-w-0'>
+            <p className='text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground'>
+              College
+            </p>
+            <p className='mt-1 break-words text-sm font-semibold text-ink'>
+              {collegeName || 'Not specified'}
+            </p>
           </div>
         </div>
-      </main>
-      <Footer />
+        {collegeHref ? (
+          <Link href={collegeHref} className='btn btn-primary mt-4 w-full'>
+            View College Profile
+            <ArrowUpRight className='h-4 w-4' aria-hidden />
+          </Link>
+        ) : null}
+      </DetailSideCard>
+
+      <DetailSideCard title='Required documents' eyebrow='Checklist'>
+        <ul className='space-y-3'>
+          {requiredDocuments.map((document) => (
+            <li
+              key={document}
+              className='flex items-start gap-2.5 text-sm text-muted-foreground'
+            >
+              <FileText
+                className='mt-0.5 h-4 w-4 shrink-0 text-brand'
+                aria-hidden
+              />
+              {document}
+            </li>
+          ))}
+        </ul>
+      </DetailSideCard>
     </>
+  )
+
+  return (
+    <DetailPage>
+      <Header />
+      <Navbar />
+
+      <DetailContainer className='pb-0 pt-4'>
+        <BackLink onClick={router.back}>Back to Admissions</BackLink>
+      </DetailContainer>
+
+      <DetailHero
+        backLabel=''
+        eyebrow='Admission details'
+        image={college?.featured_img}
+        name={programTitle}
+        badges={<DetailChip tone='brand'>Admission Open</DetailChip>}
+        facts={[
+          collegeName && {
+            label: 'College',
+            value: collegeName,
+            href: collegeHref,
+            icon: Building2
+          },
+          {
+            label: 'Program',
+            value: admission.program?.title || 'Not Specified',
+            icon: GraduationCap
+          }
+        ].filter(Boolean)}
+      />
+
+      <DetailContainer className='space-y-5 pb-16 pt-2 md:space-y-6 md:pt-4'>
+        <DetailSubNav items={sections} />
+
+        <DetailColumns aside={aside}>
+          <DetailSection id='overview' eyebrow='About' title='Program Overview'>
+            {admission.description ? (
+              <HTMLRenderer html={admission.description} />
+            ) : (
+              <HTMLRenderer html="No detailed description provided for this program's admission. Please contact the college for more comprehensive information regarding the course structure and curriculum." />
+            )}
+          </DetailSection>
+
+          <DetailSection
+            id='eligibility'
+            eyebrow='Requirements'
+            title='Eligibility Criteria'
+          >
+            <div className='flex items-start gap-3 rounded-xl border border-line bg-sand p-4'>
+              <div className='grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line bg-card'>
+                <FileText className='h-4 w-4 text-brand' aria-hidden />
+              </div>
+              <p className='text-sm leading-6 text-muted-foreground'>
+                {admission.eligibility_criteria ||
+                  'Eligibility criteria vary by program. Generally requires completion of higher secondary education or equivalent with specific grade requirements.'}
+              </p>
+            </div>
+          </DetailSection>
+
+          <DetailSection
+            id='process'
+            eyebrow='How to apply'
+            title='Admission Process'
+          >
+            <div className='rounded-xl border border-line bg-sand p-4'>
+              <p className='text-sm leading-6 text-muted-foreground'>
+                {admission.admission_process ||
+                  'Applicants must follow the standard application procedure conducted by the college.'}
+              </p>
+            </div>
+          </DetailSection>
+
+          <div className='space-y-4 xl:hidden'>{aside}</div>
+        </DetailColumns>
+      </DetailContainer>
+
+      <ShareSection title={programTitle} type='admission' />
+      <Footer />
+    </DetailPage>
   )
 }
 

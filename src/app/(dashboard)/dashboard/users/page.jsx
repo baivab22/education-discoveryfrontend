@@ -34,7 +34,7 @@ const EMPTY_FORM = {
   lastName: '',
   email: '',
   emailUsername: '',
-  emailDomain: '@merouni.com',
+  emailDomain: '@kuncollege.com',
   password: '',
   phoneNo: '',
   roles: {
@@ -286,14 +286,14 @@ export default function UsersManager() {
     }
 
     let emailUsername = ''
-    let emailDomain = '@merouni.com'
-    if (user.email?.includes('@merouni.com')) {
-      emailUsername = user.email.replace('@merouni.com', '')
+    let emailDomain = '@kuncollege.com'
+    if (user.email?.includes('@kuncollege.com')) {
+      emailUsername = user.email.replace('@kuncollege.com', '')
     } else if (user.email) {
       emailUsername = user.email.split('@')[0] || ''
       emailDomain = user.email.includes('@')
         ? `@${user.email.split('@')[1]}`
-        : '@merouni.com'
+        : '@kuncollege.com'
     }
 
     setFormData({
@@ -544,7 +544,7 @@ export default function UsersManager() {
                       className='flex-1'
                     />
                     <span className='shrink-0 text-sm text-gray-500 px-3 py-2 bg-gray-50 border border-gray-200 rounded-md font-medium'>
-                      @merouni.com
+                      @kuncollege.com
                     </span>
                   </div>
                 </div>

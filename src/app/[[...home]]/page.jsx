@@ -2,8 +2,8 @@ import React, { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 import BannerLayout from '@/components/Frontpage/BannerLayout'
 import FeaturedAdmission from '@/components/Frontpage/FeaturedAdmission'
+import Colleges from '@/components/Frontpage/Colleges'
 import Header from '@/components/Frontpage/Header'
-import HomeHero from '@/components/Frontpage/HomeHero'
 import Navbar from '@/components/Frontpage/Navbar'
 import ScrollReveal from '@/components/Frontpage/ScrollReveal'
 import TrustStrip from '@/components/Frontpage/TrustStrip'
@@ -38,12 +38,12 @@ export const metadata = {
     title: 'CollegeKhoj: Colleges, Courses & Scholarships in Nepal',
     description:
       'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
-    url: 'https://merouni.com',
+    url: 'https://kuncollege.com',
     type: 'website',
     siteName: 'CollegeKhoj',
     images: [
       {
-        url: 'https://merouni.com/images/og-collegekhoj.png',
+        url: 'https://kuncollege.com/images/og-collegekhoj.png',
         width: 1200,
         height: 630,
         alt: 'CollegeKhoj — Find the college that fits the life you want'
@@ -55,7 +55,7 @@ export const metadata = {
     title: 'Colleges, Courses & Scholarships in Nepal',
     description:
       'Compare colleges and courses in Nepal, explore admissions and find scholarships by study level and subject.',
-    images: ['https://merouni.com/images/og-collegekhoj.png']
+    images: ['https://kuncollege.com/images/og-collegekhoj.png']
   }
 }
 
@@ -87,7 +87,7 @@ const Page = async () => {
       <BannerLayout banners={banners} positions={topBannerPositions} />
 
       <main id='main' className='min-w-0'>
-        <HomeHero />
+        <Colleges />
         <TrustStrip />
 
         <ScrollReveal as='section' className='section'>

@@ -1,6 +1,6 @@
-import React from 'react'
-import { FaPhoneAlt, FaBriefcase } from 'react-icons/fa'
-import { MdEmail } from 'react-icons/md'
+'use client'
+
+import { Briefcase, Mail, Phone, User } from 'lucide-react'
 
 const MemberSection = ({ university }) => {
   const members = Array.isArray(university?.members)
@@ -13,56 +13,60 @@ const MemberSection = ({ university }) => {
   if (members.length === 0) return null
 
   return (
-    <div className='bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm'>
-      <div className='flex items-center gap-3 mb-8'>
-        <div className='w-1.5 h-6 bg-pink-500 rounded-full' />
-        <h2 className='text-xl font-bold text-gray-900'>University Leadership</h2>
-      </div>
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>People</p>
+      <h2 className='mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        University leadership
+      </h2>
 
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+      <div className='mt-5 grid gap-3 sm:grid-cols-2'>
         {members.map((member, idx) => (
-          <div
+          <article
             key={member.id || idx}
-            className='group bg-gray-50/50 rounded-2xl p-6 border border-transparent hover:border-pink-100 hover:bg-white hover:shadow-xl transition-all duration-300'
+            className='min-w-0 border border-line bg-paper p-4 sm:p-5'
           >
-            <div className='flex items-center gap-4 mb-4'>
-              <div className='w-14 h-14 rounded-full bg-pink-50 flex items-center justify-center text-pink-500 font-bold text-base group-hover:scale-105 transition'>
-                <FaBriefcase size={22} />
+            <div className='flex items-center gap-4 border-b border-line pb-4'>
+              <div className='grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-line bg-card text-brand'>
+                <User className='h-6 w-6' aria-hidden />
               </div>
               <div className='min-w-0'>
-                <h3 className='font-bold text-gray-900 text-base truncate'>
-                  {member?.salutation && `${member.salutation}. `}{member?.name || 'Member'}
+                <h3 className='text-base font-semibold leading-snug text-ink'>
+                  {member?.salutation ? `${member.salutation}. ` : ''}
+                  {member?.name || 'Team member'}
                 </h3>
                 {member?.role && (
-                  <span className='inline-block mt-1 text-[10px] px-2 py-0.5 rounded-md bg-pink-100/50 text-pink-600 font-bold uppercase tracking-wider'>
+                  <p className='mt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground'>
+                    <Briefcase className='h-3.5 w-3.5 text-brand' aria-hidden />
                     {member.role}
-                  </span>
+                  </p>
                 )}
               </div>
             </div>
 
-            <div className='space-y-2 text-sm text-gray-600'>
+            <div className='mt-4 space-y-2 text-sm'>
               {member?.phone && (
-                <div className='flex items-center gap-2'>
-                  <FaPhoneAlt className='text-pink-400 w-3.5 h-3.5' />
-                  <a href={`tel:${member.phone}`} className='hover:text-[#1E7167] transition-colors'>
-                    {member.phone}
-                  </a>
-                </div>
+                <a
+                  href={`tel:${member.phone}`}
+                  className='flex items-center gap-2 text-muted-foreground transition-colors hover:text-brand'
+                >
+                  <Phone className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                  <span className='truncate'>{member.phone}</span>
+                </a>
               )}
               {member?.email && (
-                <div className='flex items-center gap-2'>
-                  <MdEmail className='text-pink-400 w-4 h-4' />
-                  <a href={`mailto:${member.email}`} className='hover:text-[#1E7167] transition-colors break-all'>
-                    {member.email}
-                  </a>
-                </div>
+                <a
+                  href={`mailto:${member.email}`}
+                  className='flex items-center gap-2 text-muted-foreground transition-colors hover:text-brand'
+                >
+                  <Mail className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                  <span className='truncate'>{member.email}</span>
+                </a>
               )}
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

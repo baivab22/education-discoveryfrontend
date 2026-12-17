@@ -1,53 +1,53 @@
-import { FaMapMarkerAlt } from 'react-icons/fa'
+import { MapPin } from 'lucide-react'
 
 const MapSection = ({ university, className }) => {
-    const mapValue = university?.map
+  const mapValue = university?.map
+  if (!mapValue) return null
 
-    if (!mapValue) return null
-
-    // Helper to extract URL if the input is an iframe string
-    const getMapUrl = (val) => {
-        if (typeof val !== 'string') return null
-        if (val.includes('<iframe')) {
-            const match = val.match(/src="([^"]+)"/)
-            return match ? match[1] : null
-        }
-        return val
+  const getMapUrl = (value) => {
+    if (typeof value !== 'string') return null
+    if (value.includes('<iframe')) {
+      const match = value.match(/src="([^"]+)"/)
+      return match ? match[1] : null
     }
+    return value
+  }
 
-    const mapUrl = getMapUrl(mapValue)
+  const mapUrl = getMapUrl(mapValue)
 
-    return (
-        <div className={className}>
-            <div className='bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden p-2'>
-                <div className='relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-50'>
-                    {mapUrl ? (
-                        <iframe
-                            src={mapUrl}
-                            className='absolute inset-0 w-full h-full border-0 grayscale-[0.2] contrast-[1.1]'
-                            allowFullScreen=''
-                            loading='lazy'
-                            title='University Location'
-                        />
-                    ) : (
-                        <div className='absolute inset-0 flex flex-col items-center justify-center gap-2'>
-                            <FaMapMarkerAlt className='text-slate-300' size={24} />
-                            <p className='text-[10px] font-bold text-slate-400 uppercase tracking-widest'>Map View</p>
-                        </div>
-                    )}
-                </div>
-                <div className='p-4 pt-3'>
-                    <div className='flex items-center gap-2 mb-1'>
-                        <div className='w-1.5 h-1.5 rounded-full bg-[#C45A2C]' />
-                        <h3 className='text-xs font-bold text-slate-800 uppercase tracking-tight'>Campus Location</h3>
-                    </div>
-                    <p className='text-[10px] text-slate-500 leading-relaxed line-clamp-2'>
-                        {university?.street}, {university?.city}
-                    </p>
-                </div>
+  return (
+    <div className={className}>
+      <div className='overflow-hidden border border-line bg-card p-2'>
+        <div className='relative aspect-square w-full overflow-hidden border border-line bg-sand'>
+          {mapUrl ? (
+            <iframe
+              src={mapUrl}
+              className='absolute inset-0 h-full w-full border-0'
+              allowFullScreen=''
+              loading='lazy'
+              title='University location'
+            />
+          ) : (
+            <div className='absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground'>
+              <MapPin className='h-6 w-6 text-brand' aria-hidden />
+              <p className='text-xs font-semibold uppercase tracking-[0.12em]'>
+                Map view
+              </p>
             </div>
+          )}
         </div>
-    )
+        <div className='p-4 pt-3'>
+          <p className='flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink'>
+            <span className='h-1.5 w-1.5 rounded-full bg-brand' />
+            Campus location
+          </p>
+          <p className='mt-1 text-sm leading-6 text-muted-foreground'>
+            {[university?.street, university?.city].filter(Boolean).join(', ')}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default MapSection

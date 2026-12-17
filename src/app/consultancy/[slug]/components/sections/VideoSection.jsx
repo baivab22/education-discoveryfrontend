@@ -1,14 +1,11 @@
 'use client'
 
-import React from 'react'
 import { Video } from 'lucide-react'
 
 const VideoSection = ({ consultancy }) => {
   const videoUrl = consultancy?.video_url || ''
 
-  if (!videoUrl) {
-    return null
-  }
+  if (!videoUrl) return null
 
   const getEmbedUrl = () => {
     if (videoUrl.includes('youtube.com/watch?v=')) {
@@ -19,30 +16,29 @@ const VideoSection = ({ consultancy }) => {
       const videoId = videoUrl.split('youtu.be/')[1]?.split('?')[0]
       return `https://www.youtube.com/embed/${videoId}`
     }
-    if (videoUrl.includes('youtube.com/embed/')) {
-      return videoUrl
-    }
+    if (videoUrl.includes('youtube.com/embed/')) return videoUrl
     return videoUrl
   }
 
-  const embedUrl = getEmbedUrl()
-
   return (
-    <div className='max-w-4xl'>
-      <h2 className='text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2'>
-        <Video className='w-5 h-5 text-[#C45A2C]' />
-        Video
+    <section className='border border-line bg-card p-5 sm:p-7'>
+      <p className='eyebrow'>Watch</p>
+      <h2 className='mt-2 flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.025em] text-ink sm:text-2xl'>
+        <Video className='h-5 w-5 text-brand' aria-hidden />
+        Consultancy video
       </h2>
-      <div className='w-full aspect-video rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)]'>
-        <iframe
-          src={embedUrl}
-          className='w-full h-full'
-          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-          allowFullScreen
-          title='Consultancy Video'
-        />
+      <div className='mt-5 overflow-hidden border border-line bg-sand'>
+        <div className='relative w-full pt-[56.25%]'>
+          <iframe
+            src={getEmbedUrl()}
+            title='Consultancy video'
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+            allowFullScreen
+            className='absolute left-0 top-0 h-full w-full'
+          />
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
 
