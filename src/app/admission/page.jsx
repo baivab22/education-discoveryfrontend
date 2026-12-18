@@ -6,6 +6,7 @@ import Body from './components/Body'
 
 export const metadata = {
   title: 'College Admissions in Nepal: Open Applications',
+  alternates: { canonical: '/admission' },
   description:
     'Browse college and university admission notices in Nepal. Search opportunities by institution or course and review the application dates, eligibility and contact details provided in each listing.'
 }

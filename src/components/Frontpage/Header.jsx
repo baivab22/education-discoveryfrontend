@@ -159,9 +159,9 @@ const Header = () => {
             className='flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
             aria-label='CollegeKhoj home'
           >
-            <span className='relative block h-9 w-[132px] md:h-10 md:w-[152px]'>
+            <span className='relative block h-12 w-[180px] md:h-16 md:w-[228px]'>
               <Image
-                src='/images/logo.png'
+                src='/images/collegekhojlogo.webp'
                 alt='CollegeKhoj'
                 fill
                 priority

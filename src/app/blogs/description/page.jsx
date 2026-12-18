@@ -6,6 +6,10 @@ import Hero from './components/Hero'
 import Description from './components/Description'
 import Cardlist from './components/Cardlist'
 
+export const metadata = {
+  robots: { index: false, follow: true }
+}
+
 const page = () => {
   return (
     <div>

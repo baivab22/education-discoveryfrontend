@@ -4,6 +4,7 @@ import Navbar from '@/components/Frontpage/Navbar'
 
 export const metadata = {
   title: 'Education Videos on Colleges, Courses and Careers',
+  alternates: { canonical: '/watch' },
   description:
     'Watch videos about colleges, degree programs, careers and student guidance in Nepal. Explore visual explainers and education content from CollegeKhoj.'
 }

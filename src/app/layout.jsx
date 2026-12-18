@@ -33,6 +33,17 @@ export const metadata = {
     template: '%s | CollegeKhoj'
   },
   applicationName: 'CollegeKhoj',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
   description:
     'Search colleges, universities, schools, courses, scholarships and admissions in Nepal. Compare study options by location, program and institution with CollegeKhoj.',
   keywords: [
@@ -82,7 +93,7 @@ export default function RootLayout({ children }) {
         url: 'https://kuncollege.com',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://kuncollege.com/images/collegekhoj-logo.svg'
+          url: 'https://kuncollege.com/images/collegekhojlogo.webp'
         },
         description:
           'Explore colleges, courses, scholarships and education opportunities across Nepal.'

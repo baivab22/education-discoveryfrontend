@@ -5,6 +5,7 @@ import VacanciesContent from './components/VacanciesContent'
 
 export const metadata = {
   title: 'Jobs and Vacancies in Nepal: Education Careers',
+  alternates: { canonical: '/vacancies' },
   description:
     'Browse job vacancies and career opportunities in Nepal’s education sector. Search openings by role or organization and review the responsibilities and application details in each listing.'
 }

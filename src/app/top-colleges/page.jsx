@@ -9,6 +9,7 @@ import { Trophy, ChevronRight, GraduationCap, Building2 } from 'lucide-react'
 
 export const metadata = {
   title: 'College Rankings in Nepal',
+  alternates: { canonical: '/top-colleges' },
   description:
     'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.',
   openGraph: {

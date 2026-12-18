@@ -6,6 +6,7 @@ import Body from './components/Body'
 
 export const metadata = {
   title: 'Courses and Degree Programs in Nepal',
+  alternates: { canonical: '/programs' },
   description:
     'Search academic programs offered in Nepal by subject, degree and discipline. Review course details and discover colleges or universities associated with each program.'
 }

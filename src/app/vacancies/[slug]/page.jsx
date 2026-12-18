@@ -17,12 +17,16 @@ export async function generateMetadata({ params }) {
 
         const title = vacancy.title
         
-        const description = stripHtml(vacancy.description || '').substring(0, 160)
+        const description = (
+            stripHtml(vacancy.description || '').trim() ||
+            `${title}: review the role, requirements, location and application details.`
+        ).substring(0, 160)
         const ogImage = vacancy.image
 
         return {
             title: `${title}`,
             description: description,
+            alternates: { canonical: `/vacancies/${slug}` },
             openGraph: {
                 title: title,
                 description: description,

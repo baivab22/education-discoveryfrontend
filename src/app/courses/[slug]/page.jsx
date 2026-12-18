@@ -7,7 +7,8 @@ import { ArrowRight, BookOpen } from 'lucide-react'
 
 export const metadata = {
   title: 'Courses',
-  description: 'Browse courses on CollegeKhoj.'
+  description: 'Browse courses on CollegeKhoj.',
+  robots: { index: false, follow: true }
 }
 
 export default function CourseSlugPage() {

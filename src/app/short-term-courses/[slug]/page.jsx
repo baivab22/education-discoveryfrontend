@@ -11,14 +11,16 @@ export async function generateMetadata({ params }) {
     if (!course) return { title: 'Skill Course' }
 
     const title = course.title
-    const description = stripHtml(
-      course.description || course.content || ''
+    const description = (
+      stripHtml(course.description || course.content || '').trim() ||
+      `Explore ${title}, including its subject, duration, provider and enrollment details in Nepal.`
     ).substring(0, 160)
     const ogImage = course.thumbnail_image
 
     return {
       title: `${title}`,
       description: description,
+      alternates: { canonical: `/short-term-courses/${slug}` },
       openGraph: {
         title: title,
         description: description,

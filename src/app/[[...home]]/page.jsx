@@ -8,6 +8,7 @@ import Navbar from '@/components/Frontpage/Navbar'
 import ScrollReveal from '@/components/Frontpage/ScrollReveal'
 import TrustStrip from '@/components/Frontpage/TrustStrip'
 import ScrollToTop from '@/ui/molecules/common/ScrollToTop'
+import { notFound } from 'next/navigation'
 
 const ExploreLevels = dynamic(
   () => import('@/components/Frontpage/ExploreLevels')
@@ -59,7 +60,10 @@ export const metadata = {
   }
 }
 
-const Page = async () => {
+const Page = async ({ params }) => {
+  const { home } = await params
+  if (home?.length) notFound()
+
   let banners = []
 
   try {

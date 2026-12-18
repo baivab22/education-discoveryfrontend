@@ -3,7 +3,7 @@ export default function robots() {
         rules: {
             userAgent: '*',
             allow: '/',
-            disallow: ['/dashboard/', '/api/'],
+            disallow: ['/api/'],
         },
         sitemap: 'https://kuncollege.com/sitemap.xml',
     }

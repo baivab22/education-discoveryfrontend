@@ -111,11 +111,11 @@ const Footer = () => {
           <div>
             <Link href='/' className='inline-flex' aria-label='CollegeKhoj home'>
               <Image
-                src='/images/logo.png'
-                width={180}
-                height={64}
+                src='/images/collegekhojlogo.webp'
+                width={1728}
+                height={576}
                 alt='CollegeKhoj'
-                className='h-11 w-auto object-contain'
+                className='h-16 w-auto object-contain'
               />
             </Link>
             <p className='mt-5 max-w-sm text-[15px] leading-7 text-muted-foreground'>

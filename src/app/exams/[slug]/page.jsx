@@ -12,6 +12,7 @@ export async function generateMetadata({ params }) {
       description: exam.description
         ? exam.description.replace(/<[^>]+>/g, '').substring(0, 160)
         : `Details for ${exam.title}`,
+      alternates: { canonical: `/exams/${slug}` },
       openGraph: {
         title: exam.title,
         description: exam.description

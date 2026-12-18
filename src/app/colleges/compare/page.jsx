@@ -10,7 +10,8 @@ export async function generateMetadata({ searchParams }) {
     return {
       title: 'Compare Colleges in Nepal',
       description:
-        'Compare college profiles side by side, including available programs, locations and other details provided for each institution. Use the comparison to shortlist colleges for further research.'
+        'Compare college profiles side by side, including available programs, locations and other details provided for each institution. Use the comparison to shortlist colleges for further research.',
+      robots: { index: false, follow: true }
     }
   }
 
@@ -25,6 +26,7 @@ export async function generateMetadata({ searchParams }) {
   return {
     title: `Compare ${slugs.length} Colleges`,
     description: description.substring(0, 160),
+    robots: { index: false, follow: true },
     openGraph: {
       title: `Compare ${names}`,
       description: description.substring(0, 160),

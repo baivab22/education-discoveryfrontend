@@ -1,5 +1,6 @@
 export const metadata = {
   title: 'About the Nepal Education Directory',
+  alternates: { canonical: '/about-us' },
   description:
     'Learn about CollegeKhoj, an education directory for finding colleges, schools, universities, courses and scholarships across Nepal.'
 }

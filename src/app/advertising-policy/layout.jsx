@@ -1,5 +1,6 @@
 export const metadata = {
   title: 'Advertising Policy',
+  alternates: { canonical: '/advertising-policy' },
   description:
     'Read the CollegeKhoj advertising policy to understand how sponsored placements and promotional listings are presented on the website.'
 }

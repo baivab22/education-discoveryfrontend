@@ -10,12 +10,16 @@ export async function generateMetadata({ params }) {
         if (!consultancy) return { title: 'Consultancy' }
 
         const title = consultancy.title || consultancy.name
-        const description = stripHtml(consultancy.description || '').substring(0, 160)
+        const description = (
+            stripHtml(consultancy.description || '').trim() ||
+            `Review ${title}, its education services, location and contact information in Nepal.`
+        ).substring(0, 160)
         const ogImage = consultancy.logo || consultancy.image
 
         return {
             title: `${title}`,
             description: description,
+            alternates: { canonical: `/consultancy/${slug}` },
             openGraph: {
                 title: title,
                 description: description,

@@ -45,6 +45,11 @@ const nextConfig = {
       source: '/membership/apply',
       destination: '/membership',
       permanent: true
+    },
+    {
+      source: '/vacancy/:slug',
+      destination: '/vacancies/:slug',
+      permanent: true
     }
   ]
 }

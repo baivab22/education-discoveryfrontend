@@ -10,12 +10,16 @@ export async function generateMetadata({ params }) {
         if (!discipline) return { title: 'Discipline' }
 
         const title = discipline.title
-        const description = stripHtml(discipline.description || '').substring(0, 160)
+        const description = (
+            stripHtml(discipline.description || '').trim() ||
+            `Explore ${title}, related degree programs and institutions offering courses in Nepal.`
+        ).substring(0, 160)
         const ogImage = discipline.featured_image
 
         return {
             title: `${title}`,
             description: description,
+            alternates: { canonical: `/disciplines/${slug}` },
             openGraph: {
                 title: title,
                 description: description,

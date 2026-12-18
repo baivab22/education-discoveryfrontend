@@ -42,6 +42,7 @@ export async function generateMetadata({ params }) {
     return {
       title: title,
       description: description,
+      alternates: { canonical: `/top-colleges/${slug}` },
       openGraph: {
         title: title,
         description: description,

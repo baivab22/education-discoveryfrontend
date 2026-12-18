@@ -28,7 +28,9 @@ export async function generateMetadata({ params }) {
 
     const title = video.title
     const description = (
-      video.meta_description?.trim() || stripHtml(video.description || '')
+      video.meta_description?.trim() ||
+      stripHtml(video.description || '').trim() ||
+      `Watch ${title} on CollegeKhoj for education news, guidance and student resources.`
     ).substring(0, 160)
 
     // Extract video ID for thumbnail if possible, or use a default
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }) {
     return {
       title: `${title}`,
       description: description,
+      alternates: { canonical: `/watch/${slug}` },
       openGraph: {
         title: title,
         description: description,
