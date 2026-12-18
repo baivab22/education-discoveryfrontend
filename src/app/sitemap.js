@@ -144,7 +144,6 @@ export default async function sitemap() {
         degrees,
         careers,
         shortTermCourses,
-        materialCategories,
         exams,
         admissions,
         videos,
@@ -164,11 +163,42 @@ export default async function sitemap() {
         getDynamicRoutes('degree', 'degree', 'slug'),
         getDynamicRoutes('career', 'career', 'slug'),
         getDynamicRoutes('short-term-courses', 'short-term-courses', 'slug'),
-        getDynamicRoutes('category', 'materials/category', 'id'),
         getDynamicRoutes('exam', 'exams', 'slug'),
         getDynamicRoutes('college/admission', 'admission', 'id'),
         getDynamicRoutes('video', 'watch', 'slug'),
     ])
+
+    // Material browser paths come from the backend taxonomy so every level,
+    // course, semester/year and resource type page is discoverable by crawlers.
+    let materialRoutes = []
+    try {
+        if (API_BASE) {
+            const response = await fetch(`${API_BASE}/materials/sitemap`, {
+                next: { revalidate: 3600 },
+            })
+            if (response?.ok) {
+                const data = await response.json()
+                materialRoutes = (Array.isArray(data?.data) ? data.data : []).flatMap(
+                    (entry) => {
+                        if (!entry?.path) return []
+                        const lastModified = entry.lastModified
+                            ? new Date(entry.lastModified)
+                            : null
+                        return [{
+                            url: `${BASE_URL}${entry.path}`,
+                            ...(lastModified && !Number.isNaN(lastModified.getTime())
+                                ? { lastModified }
+                                : {}),
+                            changeFrequency: 'weekly',
+                            priority: entry.type === 'level' ? 0.7 : 0.6,
+                        }]
+                    }
+                )
+            }
+        }
+    } catch (error) {
+        console.error('Sitemap: Error fetching material browse paths:', error)
+    }
 
     const routes = [
         ...staticRoutes,
@@ -187,7 +217,7 @@ export default async function sitemap() {
         ...degrees,
         ...careers,
         ...shortTermCourses,
-        ...materialCategories,
+        ...materialRoutes,
         ...exams,
         ...admissions,
         ...videos,

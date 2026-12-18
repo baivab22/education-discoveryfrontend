@@ -282,6 +282,8 @@ export default function MaterialDashboard() {
             title: '',
             file_url: '',
             description: '',
+            period: '',
+            resource_type: 'NOTES',
             is_premium: false
         }
     })
@@ -472,8 +474,6 @@ export default function MaterialDashboard() {
     }
 
     const onMaterialSubmit = async (data) => {
-        console.log("onMaterialSubmit: Initializing...", { data, selectedL2 });
-
         if (!selectedL2?.id) {
             console.warn("onMaterialSubmit: Missing selectedL2.id");
             toast.error("Subject ID is missing. Please re-select a subject.");
@@ -486,21 +486,18 @@ export default function MaterialDashboard() {
                 file_url: data.file_url,
                 description: (data.description || '').trim(),
                 category_id: selectedL2.id,
+                period: (data.period || '').trim() || null,
+                resource_type: data.resource_type || 'NOTES',
                 is_premium: Boolean(data.is_premium)
             }
-            console.log("onMaterialSubmit: Prepared Payload:", payload);
-
             const base = (process.env.baseUrl || '').replace(/\/+$/, '');
             const url = editingItem ? `${base}/materials/${editingItem.id}` : `${base}/materials`
-            console.log("onMaterialSubmit: Fetching URL:", url, "Method:", editingItem ? 'PUT' : 'POST');
 
             const res = await authFetch(url, {
                 method: editingItem ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             })
-
-            console.log("onMaterialSubmit: Server Raw Response:", res);
 
             let result = {};
             try {
@@ -677,6 +674,8 @@ export default function MaterialDashboard() {
                 title: item.title,
                 file_url: item.file_url || '',
                 description: item.description || '',
+                period: item.period || '',
+                resource_type: item.resource_type || 'NOTES',
                 is_premium: Boolean(item.is_premium)
             })
             setIsAddingL3(true)
@@ -896,7 +895,7 @@ export default function MaterialDashboard() {
                                 onClick={() => {
                                     setIsAddingL3(true)
                                     setEditingItem(null)
-                                    reset({ title: '', file_url: '', description: '', is_premium: false })
+                                    reset({ title: '', file_url: '', description: '', period: '', resource_type: 'NOTES', is_premium: false })
                                 }}
                                 className="flex items-center gap-2 bg-[#1E7167] text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-[#2A8C80] transition-all shadow-lg shadow-blue-500/10 active:scale-95"
                             >
@@ -940,6 +939,32 @@ export default function MaterialDashboard() {
                                                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none bg-white min-h-[80px]"
                                                 placeholder="Brief description (optional)..."
                                             />
+                                        </div>
+                                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                            <div>
+                                                <Label>Semester / year</Label>
+                                                <Input
+                                                    {...register('period')}
+                                                    placeholder="e.g. Semester 3 or Year 2"
+                                                    className="mt-1"
+                                                />
+                                                <p className="text-[10px] text-gray-400 mt-1 ml-1 font-medium">Used to group this file on the public browser.</p>
+                                            </div>
+                                            <div>
+                                                <Label>Resource type</Label>
+                                                <select
+                                                    {...register('resource_type')}
+                                                    className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                                                >
+                                                    <option value="NOTES">Notes</option>
+                                                    <option value="SYLLABUS">Syllabus</option>
+                                                    <option value="QUESTION_PAPER">Question paper</option>
+                                                    <option value="SOLUTION">Solution</option>
+                                                    <option value="TEXTBOOK">Textbook</option>
+                                                    <option value="OTHER">Other</option>
+                                                </select>
+                                                <p className="text-[10px] text-gray-400 mt-1 ml-1 font-medium">Notes, syllabus and so on for this course.</p>
+                                            </div>
                                         </div>
                                         <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 bg-white">
                                             <div className="flex items-start gap-2">

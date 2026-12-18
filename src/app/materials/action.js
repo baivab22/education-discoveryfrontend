@@ -71,6 +71,63 @@ export async function getMaterialsByCategory(page, search, categoryId, isPremium
   return getMaterials(page, search, categoryId, isPremium)
 }
 
+// ---- SEO-friendly hierarchical browser -------------------------------------
+// These calls are cached (unlike the legacy no-store actions) so browse pages
+// can be statically generated / revalidated instead of rendered per visitor.
+
+const fetchBrowseData = async (path) => {
+  const response = await fetch(`${process.env.baseUrl}/materials/${path}`, {
+    method: 'GET',
+    headers: await getAuthHeaders(),
+    next: { revalidate: 300, tags: ['materials'] }
+  })
+
+  if (!response.ok) throw new Error(`Failed to fetch ${path}`)
+  const result = await response.json()
+  return result.data
+}
+
+export async function getMaterialBrowseTree() {
+  try {
+    return await fetchBrowseData('browse')
+  } catch (error) {
+    console.error('Error fetching material browse tree:', error)
+    return []
+  }
+}
+
+export async function getMaterialBrowseNode(segments) {
+  try {
+    const path = (Array.isArray(segments) ? segments : [])
+      .filter(Boolean)
+      .map((segment) => encodeURIComponent(String(segment)))
+      .join('/')
+
+    if (!path) return null
+    return await fetchBrowseData(`browse/${path}`)
+  } catch (error) {
+    console.error('Error fetching material browse node:', error)
+    return null
+  }
+}
+
+export async function getMaterialBrowseSitemap() {
+  try {
+    const response = await fetch(`${process.env.baseUrl}/materials/sitemap`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      next: { revalidate: 3600, tags: ['materials'] }
+    })
+
+    if (!response.ok) return []
+    const result = await response.json()
+    return Array.isArray(result.data) ? result.data : []
+  } catch (error) {
+    console.error('Error fetching material sitemap paths:', error)
+    return []
+  }
+}
+
 export async function getMaterialCategories() {
   try {
     const response = await fetch(
@@ -162,13 +219,6 @@ export async function toggleMaterialHeart(materialId) {
   try {
     const cookieStore = await cookies()
     const token = cookieStore.get('token')?.value
-
-    console.log('--- Material Heart Debug ---')
-    console.log('Action: toggleMaterialHeart')
-    console.log('MaterialId:', materialId)
-    console.log('Token Present:', !!token)
-    if (token) console.log('Token Preview:', token.substring(0, 10) + '...')
-    console.log('---------------------------')
 
     if (!token) {
       throw new Error('Please login to heart materials')
