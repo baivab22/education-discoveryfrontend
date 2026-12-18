@@ -7,6 +7,7 @@ import Navbar from '../../components/Frontpage/Navbar'
 import Footer from '../../components/Frontpage/Footer'
 import Header from '../../components/Frontpage/Header'
 import Shimmer from '../../ui/molecules/Shimmer'
+import EmptyState from '@/ui/shadcn/EmptyState'
 
 import { getBanners } from '../action'
 import AdLayout from '../../components/Frontpage/AdLayout'
