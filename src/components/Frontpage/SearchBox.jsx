@@ -45,8 +45,13 @@ const quickLinks = [
 const resolveImage = (image) => {
   if (!image) return null
   if (image.startsWith('http')) return encodeURI(image)
-  const base = (process.env.mediaUrl || '').replace(/\/+$/, '')
-  return `${base}${image.startsWith('/') ? '' : '/'}${image}`
+  const clean = String(image).replace(/^\/+/, '')
+  const uploadsBase = (process.env.mediaUrl || '').replace(/\/+$/, '') // https://api.../uploads
+  // Legacy values may already include "uploads/..." or be a bare filename.
+  if (clean.startsWith('uploads/')) {
+    return `${uploadsBase.replace(/\/uploads$/, '')}/${clean}`
+  }
+  return `${uploadsBase}/${clean}`
 }
 
 const ResultSection = ({ title, items, icon: Icon, path, onClose }) => {

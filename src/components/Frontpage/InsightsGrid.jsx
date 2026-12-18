@@ -51,8 +51,12 @@ const readEventMeta = (event) => {
 const resolveImage = (image) => {
   if (!image) return null
   if (image.startsWith('http')) return encodeURI(image)
-  const base = (process.env.mediaUrl || '').replace(/\/+$/, '')
-  return `${base}${image.startsWith('/') ? '' : '/'}${image}`
+  const clean = String(image).replace(/^\/+/, '')
+  const uploadsBase = (process.env.mediaUrl || '').replace(/\/+$/, '') // https://api.../uploads
+  if (clean.startsWith('uploads/')) {
+    return `${uploadsBase.replace(/\/uploads$/, '')}/${clean}`
+  }
+  return `${uploadsBase}/${clean}`
 }
 
 const InsightsGrid = async () => {
