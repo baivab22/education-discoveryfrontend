@@ -1,5 +1,5 @@
 import { getMaterialBrowseTree } from './action'
-import BrowserHome from './components/BrowserHome'
+import MaterialFinder from './MaterialFinder'
 import {
   buildMaterialMetadata,
   describeMaterials,
@@ -32,7 +32,7 @@ export default async function MaterialsPage() {
           itemListJsonLd({ name: 'Academic levels', items: tree, breadcrumb })
         )}
       />
-      <BrowserHome tree={tree} breadcrumb={breadcrumb} />
+      <MaterialFinder tree={tree} />
     </>
   )
 }
