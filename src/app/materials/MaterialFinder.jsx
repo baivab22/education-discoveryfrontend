@@ -18,16 +18,22 @@ import { toggleMaterialHeart } from './action'
 import { getMaterialFileUrl, getMaterialOpenUrl } from './materialAccess'
 import { useToast } from '@/hooks/use-toast'
 import { useSelector } from 'react-redux'
+import {
+  RESOURCE_TABS,
+  normalizeResourceType,
+  resourceLabel
+} from '@/constants/materialTaxonomy'
 
 // Student-first study material finder.
-// Every resource is visible by default; the filters simply narrow that list.
+// All resources load at once. Level/course/term, search and the category tabs
+// simply narrow that one list, so filters always show exact results.
 
 const ALL = '__all__'
 
 const materialMatches = (material, term) =>
   !term ||
   `${material.title || ''} ${material.description || ''} ${
-    material.resource_label || ''
+    resourceLabel(material.resource_type, material) || ''
   }`
     .toLowerCase()
     .includes(term)
@@ -66,14 +72,7 @@ function StepHeader({ number, title, subtitle, active, complete }) {
   )
 }
 
-function FilterSelect({
-  label,
-  value,
-  onChange,
-  options,
-  placeholder,
-  disabled
-}) {
+function FilterSelect({ label, value, onChange, options, placeholder }) {
   return (
     <label className='block'>
       <span className='mb-2 block text-[11px] font-bold uppercase tracking-wide text-gray-500'>
@@ -83,9 +82,8 @@ function FilterSelect({
         <select
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          disabled={disabled}
           aria-label={label}
-          className='h-12 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400'
+          className='h-12 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
         >
           <option value=''>{placeholder}</option>
           {options.map((option) => (
@@ -107,6 +105,7 @@ function FilterSelect({
 function ResourceCard({ material, onOpen, onHeart, hearted, hearts }) {
   const url = getMaterialFileUrl(material)
   const type = fileTypeLabel(url)
+  const category = resourceLabel(material.resource_type, material)
 
   return (
     <article className='group flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_1px_2px_rgba(12,38,44,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_14px_34px_-24px_rgba(12,38,44,0.35)] sm:flex-row sm:items-center sm:justify-between'>
@@ -125,11 +124,9 @@ function ResourceCard({ material, onOpen, onHeart, hearted, hearts }) {
             <span className='rounded-md bg-gray-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-gray-500'>
               {type}
             </span>
-            {material.resource_label ? (
-              <span className='rounded-md bg-ochre/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-ochre'>
-                {material.resource_label}
-              </span>
-            ) : null}
+            <span className='rounded-md bg-ochre/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-ochre'>
+              {category}
+            </span>
           </div>
           {material.description ? (
             <p className='mt-1 line-clamp-2 text-xs text-gray-500'>
@@ -192,12 +189,12 @@ export default function MaterialFinder({ tree = [] }) {
   const [levelSlug, setLevelSlug] = useState('')
   const [courseSlug, setCourseSlug] = useState('')
   const [termSlug, setTermSlug] = useState('')
-  const [typeFilter, setTypeFilter] = useState(ALL)
+  const [activeTab, setActiveTab] = useState(ALL)
   const [query, setQuery] = useState('')
   const [heartOverrides, setHeartOverrides] = useState({})
 
-  // The browse tree already contains every material, grouped under its level →
-  // course → semester/year. Flatten it once so the page has content on load.
+  // Flatten the browse tree once. Each resource keeps its exact level, course,
+  // semester/year and normalized category so every filter matches precisely.
   const allResources = useMemo(() => {
     const items = []
     const walk = (node, ancestors = {}) => {
@@ -219,7 +216,8 @@ export default function MaterialFinder({ tree = [] }) {
             levelSlug: path.level?.slug || '',
             courseSlug: path.course?.slug || '',
             termSlug: path.period?.slug || material.period_slug || '',
-            contextLabel: context || material.period || ''
+            contextLabel: context || material.period || '',
+            resourceKey: normalizeResourceType(material.resource_type, material)
           })
         })
       })
@@ -229,127 +227,124 @@ export default function MaterialFinder({ tree = [] }) {
     return items
   }, [tree])
 
-  const levels = useMemo(
-    () =>
-      tree.map((node) => ({
-        value: node.slug,
-        label: node.title,
-        node
-      })),
-    [tree]
-  )
+  // Options come from every resource so each filter works on its own.
+  const levels = useMemo(() => {
+    const byValue = new Map()
+    tree.forEach((node) => byValue.set(node.slug, node.title))
+    return [...byValue.entries()].map(([value, label]) => ({ value, label }))
+  }, [tree])
 
-  const selectedLevel = useMemo(
-    () => levels.find((item) => item.value === levelSlug)?.node || null,
-    [levels, levelSlug]
-  )
-
-  const courses = useMemo(
-    () =>
-      (selectedLevel?.children || [])
-        .filter((child) => child.type === 'course')
-        .map((node) => ({ value: node.slug, label: node.title, node })),
-    [selectedLevel]
-  )
-
-  const selectedCourse = useMemo(
-    () => courses.find((item) => item.value === courseSlug)?.node || null,
-    [courses, courseSlug]
-  )
-
-  // Resources narrowed by the chosen level and course. Period and type options
-  // are derived from this set so they never offer empty filters.
-  const scopedResources = useMemo(
-    () =>
-      allResources.filter(
-        (item) =>
-          (!levelSlug || item.levelSlug === levelSlug) &&
-          (!courseSlug || item.courseSlug === courseSlug)
-      ),
-    [allResources, levelSlug, courseSlug]
-  )
+  const courses = useMemo(() => {
+    const byValue = new Map()
+    tree.forEach((level) => {
+      ;(level.children || []).forEach((course) => {
+        if (course.type !== 'course') return
+        if (levelSlug && level.slug !== levelSlug) return
+        byValue.set(course.slug, course.title)
+      })
+    })
+    return [...byValue.entries()].map(([value, label]) => ({ value, label }))
+  }, [tree, levelSlug])
 
   const terms = useMemo(() => {
     const byValue = new Map()
-    const walk = (node) => {
-      if (node.type === 'period') {
-        byValue.set(node.slug, { value: node.slug, label: node.title })
-      }
-      ;(node.children || []).forEach(walk)
-    }
-    ;(selectedCourse?.children || []).forEach(walk)
-    scopedResources.forEach((item) => {
+    allResources.forEach((item) => {
+      if (courseSlug && item.courseSlug !== courseSlug) return
       if (item.termSlug && item.period) {
-        byValue.set(item.termSlug, {
-          value: item.termSlug,
-          label: item.period
-        })
+        byValue.set(item.termSlug, item.period)
       }
     })
-    return [...byValue.values()].sort((a, b) => a.label.localeCompare(b.label))
-  }, [selectedCourse, scopedResources])
+    return [...byValue.entries()]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  }, [allResources, courseSlug])
 
-  const selectedTerm = useMemo(
-    () => terms.find((item) => item.value === termSlug)?.label || '',
-    [terms, termSlug]
-  )
-
-  const resourceOptions = useMemo(() => {
-    const byValue = new Map()
-    scopedResources.forEach((item) => {
-      const value = item.resource_slug || 'other'
-      byValue.set(value, { value, label: item.resource_label || 'Other' })
-    })
-    return [...byValue.values()].sort((a, b) => a.label.localeCompare(b.label))
-  }, [scopedResources])
-
-  const visibleMaterials = useMemo(() => {
+  // Level, course, term and search narrow the pool. Tabs then pick the exact
+  // category from that pool — never the default "all" list.
+  const baseResources = useMemo(() => {
     const term = query.trim().toLowerCase()
-    return scopedResources.filter((item) => {
-      const matchesTerm =
-        !termSlug || item.termSlug === termSlug || item.period === selectedTerm
-      const matchesType =
-        typeFilter === ALL || (item.resource_slug || 'other') === typeFilter
-      return matchesTerm && matchesType && materialMatches(item, term)
+    return allResources.filter((item) => {
+      if (levelSlug && item.levelSlug !== levelSlug) return false
+      if (courseSlug && item.courseSlug !== courseSlug) return false
+      if (
+        termSlug &&
+        item.termSlug !== termSlug &&
+        item.period_slug !== termSlug
+      )
+        return false
+      return materialMatches(item, term)
     })
-  }, [scopedResources, termSlug, selectedTerm, typeFilter, query])
+  }, [allResources, levelSlug, courseSlug, termSlug, query])
 
-  const groupedMaterials = useMemo(() => {
-    const groups = new Map()
-    visibleMaterials.forEach((material) => {
-      const key = material.resource_label || 'Other resources'
-      if (!groups.has(key)) groups.set(key, [])
-      groups.get(key).push(material)
+  const tabCounts = useMemo(() => {
+    const counts = {}
+    RESOURCE_TABS.forEach((tab) => {
+      counts[tab.value] = baseResources.filter(
+        (item) => item.resourceKey === tab.value
+      ).length
     })
-    return [...groups.entries()].map(([label, items]) => ({ label, items }))
-  }, [visibleMaterials])
+    return counts
+  }, [baseResources])
 
-  const hasFilters = Boolean(
-    levelSlug || courseSlug || termSlug || typeFilter !== ALL || query
+  const visibleMaterials = useMemo(
+    () =>
+      activeTab === ALL
+        ? baseResources
+        : baseResources.filter((item) => item.resourceKey === activeTab),
+    [activeTab, baseResources]
   )
+
+  const activeTabLabel = RESOURCE_TABS.find(
+    (tab) => tab.value === activeTab
+  )?.label
+
+  const activeFilters = useMemo(() => {
+    const chips = []
+    if (levelSlug)
+      chips.push({
+        key: 'level',
+        label:
+          levels.find((item) => item.value === levelSlug)?.label || 'Level',
+        clear: () => {
+          setLevelSlug('')
+          setCourseSlug('')
+          setTermSlug('')
+        }
+      })
+    if (courseSlug)
+      chips.push({
+        key: 'course',
+        label:
+          courses.find((item) => item.value === courseSlug)?.label || 'Course',
+        clear: () => {
+          setCourseSlug('')
+          setTermSlug('')
+        }
+      })
+    if (termSlug)
+      chips.push({
+        key: 'term',
+        label: terms.find((item) => item.value === termSlug)?.label || 'Term',
+        clear: () => setTermSlug('')
+      })
+    if (query.trim())
+      chips.push({
+        key: 'query',
+        label: `“${query.trim()}”`,
+        clear: () => setQuery('')
+      })
+    return chips
+  }, [levelSlug, courseSlug, termSlug, query, levels, courses, terms])
+
+  const hasFilters = Boolean(activeFilters.length || activeTab !== ALL)
 
   const reset = useCallback(() => {
     setLevelSlug('')
     setCourseSlug('')
     setTermSlug('')
-    setTypeFilter(ALL)
+    setActiveTab(ALL)
     setQuery('')
   }, [])
-
-  const selectLevel = (value) => {
-    setLevelSlug(value)
-    setCourseSlug('')
-    setTermSlug('')
-    setTypeFilter(ALL)
-    setQuery('')
-  }
-
-  const selectCourse = (value) => {
-    setCourseSlug(value)
-    setTermSlug('')
-    setTypeFilter(ALL)
-    setQuery('')
-  }
 
   const openMaterial = (material) => {
     const url = getMaterialOpenUrl(material)
@@ -417,15 +412,21 @@ export default function MaterialFinder({ tree = [] }) {
     }
   }
 
-  const heading = selectedCourse
-    ? `${selectedCourse.title} materials`
-    : selectedLevel
-      ? `${selectedLevel.title} materials`
+  const heading = activeTabLabel
+    ? `${activeTabLabel} materials`
+    : hasFilters
+      ? 'Filtered study materials'
       : 'All study materials'
 
   const countLabel = `${visibleMaterials.length} resource${
     visibleMaterials.length === 1 ? '' : 's'
-  }${hasFilters ? ' matching your filters' : ' available'}`
+  }${
+    hasFilters
+      ? activeTabLabel
+        ? ` in ${activeTabLabel} matching your filters`
+        : ' matching all filters'
+      : ' available'
+  }`
 
   return (
     <main className='min-h-[70vh] bg-[#F7FAF9] pb-20 pt-8'>
@@ -436,7 +437,7 @@ export default function MaterialFinder({ tree = [] }) {
           </h1>
         </header>
 
-        {/* Filter panel — all three filters live on this single page */}
+        {/* Filter panel — level, course and term live on this single page */}
         <section
           aria-label='Find study materials'
           className='rounded-2xl border border-gray-100 bg-white p-5 shadow-card sm:p-6'
@@ -473,7 +474,11 @@ export default function MaterialFinder({ tree = [] }) {
               <FilterSelect
                 label='Select level'
                 value={levelSlug}
-                onChange={selectLevel}
+                onChange={(value) => {
+                  setLevelSlug(value)
+                  setCourseSlug('')
+                  setTermSlug('')
+                }}
                 options={levels}
                 placeholder='All levels'
               />
@@ -484,16 +489,18 @@ export default function MaterialFinder({ tree = [] }) {
                 number='2'
                 title='Course'
                 subtitle='Subject you are studying'
-                active={Boolean(levelSlug) && !courseSlug}
+                active={!courseSlug}
                 complete={Boolean(courseSlug)}
               />
               <FilterSelect
                 label='Select course'
                 value={courseSlug}
-                onChange={selectCourse}
+                onChange={(value) => {
+                  setCourseSlug(value)
+                  setTermSlug('')
+                }}
                 options={courses}
-                placeholder={levelSlug ? 'All courses' : 'Choose a level first'}
-                disabled={!levelSlug}
+                placeholder='All courses'
               />
             </div>
 
@@ -502,65 +509,83 @@ export default function MaterialFinder({ tree = [] }) {
                 number='3'
                 title='Semester / Year'
                 subtitle='Filter to your current term'
-                active={Boolean(courseSlug) && !termSlug}
+                active={!termSlug}
                 complete={Boolean(termSlug)}
               />
               <FilterSelect
                 label='Select semester or year'
                 value={termSlug}
-                onChange={(value) => {
-                  setTermSlug(value)
-                  setQuery('')
-                }}
+                onChange={setTermSlug}
                 options={terms}
-                placeholder={courseSlug ? 'All terms' : 'Choose a course first'}
-                disabled={!courseSlug}
+                placeholder='All terms'
               />
             </div>
           </div>
 
-          {/* Breadcrumb of the current selection */}
-          {hasFilters ? (
-            <div className='mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4 text-[11px] font-semibold text-gray-500'>
-              <LibraryBig size={13} className='text-brand' />
-              <button
-                type='button'
-                onClick={() => {
-                  setLevelSlug('')
-                  setCourseSlug('')
-                  setTermSlug('')
-                }}
-                className='hover:text-brand'
-              >
-                {selectedLevel?.title || 'All levels'}
-              </button>
-              {selectedCourse ? (
-                <>
-                  <ChevronRight size={12} />
-                  <button
-                    type='button'
-                    onClick={() => {
-                      setCourseSlug('')
-                      setTermSlug('')
-                    }}
-                    className='hover:text-brand'
-                  >
-                    {selectedCourse.title}
-                  </button>
-                </>
-              ) : null}
-              {selectedTerm ? (
-                <>
-                  <ChevronRight size={12} />
-                  <span className='text-brand'>{selectedTerm}</span>
-                </>
-              ) : null}
+          {activeFilters.length ? (
+            <div className='mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4'>
+              <span className='text-[11px] font-bold text-gray-400'>
+                Active filters:
+              </span>
+              {activeFilters.map((chip) => (
+                <button
+                  key={chip.key}
+                  type='button'
+                  onClick={chip.clear}
+                  className='inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white'
+                >
+                  {chip.label}
+                  <X size={12} aria-hidden />
+                </button>
+              ))}
             </div>
           ) : null}
         </section>
 
         {/* Results */}
         <section className='mt-6' aria-label='Study materials'>
+          {/* Category tabs — each tab shows only its own materials */}
+          <div
+            role='tablist'
+            aria-label='Material categories'
+            className='no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1'
+          >
+            {[{ value: ALL, label: 'All resources' }, ...RESOURCE_TABS].map(
+              (tab) => {
+                const active = activeTab === tab.value
+                const count =
+                  tab.value === ALL
+                    ? baseResources.length
+                    : tabCounts[tab.value] || 0
+                return (
+                  <button
+                    key={tab.value}
+                    type='button'
+                    role='tab'
+                    aria-selected={active}
+                    onClick={() => setActiveTab(tab.value)}
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition ${
+                      active
+                        ? 'border-brand bg-brand text-white shadow-card'
+                        : 'border-gray-200 bg-white text-gray-600 hover:border-brand/40 hover:text-brand'
+                    }`}
+                  >
+                    {tab.label}
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-gray-100 text-gray-500'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                )
+              }
+            )}
+          </div>
+
           <div className='mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
             <div>
               <h2 className='text-lg font-extrabold text-gray-900'>
@@ -571,81 +596,42 @@ export default function MaterialFinder({ tree = [] }) {
               </p>
             </div>
 
-            <div className='flex flex-col gap-2 sm:flex-row sm:items-center'>
-              <div className='relative w-full sm:w-56'>
-                <Search
-                  size={14}
-                  className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'
-                  aria-hidden
-                />
-                <input
-                  type='search'
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder='Search resources…'
-                  aria-label='Search resources'
-                  className='h-10 w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-xs outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
-                />
-              </div>
-              {resourceOptions.length > 1 ? (
-                <div className='relative w-full sm:w-44'>
-                  <select
-                    value={typeFilter}
-                    onChange={(event) => setTypeFilter(event.target.value)}
-                    aria-label='Filter by resource type'
-                    className='h-10 w-full appearance-none rounded-xl border border-gray-200 bg-white px-3 pr-8 text-xs font-semibold text-gray-700 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
-                  >
-                    <option value={ALL}>All types</option>
-                    {resourceOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    size={14}
-                    className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'
-                    aria-hidden
-                  />
-                </div>
-              ) : null}
+            <div className='relative w-full sm:w-64'>
+              <Search
+                size={14}
+                className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'
+                aria-hidden
+              />
+              <input
+                type='search'
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder='Search resources…'
+                aria-label='Search resources'
+                className='h-10 w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-xs outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
+              />
             </div>
           </div>
 
           {visibleMaterials.length ? (
-            <div className='space-y-6'>
-              {groupedMaterials.map((group) => (
-                <div key={group.label}>
-                  <div className='mb-2 flex items-center gap-2'>
-                    <h3 className='text-xs font-bold uppercase tracking-wide text-gray-500'>
-                      {group.label}
-                    </h3>
-                    <span className='rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500'>
-                      {group.items.length}
-                    </span>
-                    <div className='h-px flex-1 bg-gray-100' />
-                  </div>
-                  <div className='space-y-2.5'>
-                    {group.items.map((material) => {
-                      const override = heartOverrides[material.id]
-                      return (
-                        <ResourceCard
-                          key={material.id}
-                          material={material}
-                          onOpen={openMaterial}
-                          onHeart={toggleHeart}
-                          hearted={
-                            override?.is_hearted ?? Boolean(material.is_hearted)
-                          }
-                          hearts={
-                            override?.hearts_count ?? material.hearts_count ?? 0
-                          }
-                        />
-                      )
-                    })}
-                  </div>
-                </div>
-              ))}
+            <div className='space-y-2.5'>
+              {visibleMaterials.map((material) => {
+                const override = heartOverrides[material.id]
+                return (
+                  <ResourceCard
+                    key={material.id}
+                    material={material}
+                    onOpen={openMaterial}
+                    onHeart={toggleHeart}
+                    hearted={
+                      override?.is_hearted ?? Boolean(material.is_hearted)
+                    }
+                    hearts={
+                      override?.hearts_count ?? material.hearts_count ?? 0
+                    }
+                  />
+                )
+              })}
             </div>
           ) : (
             <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-14 text-center'>
@@ -654,12 +640,14 @@ export default function MaterialFinder({ tree = [] }) {
               </span>
               <h3 className='text-sm font-bold text-gray-800'>
                 {allResources.length
-                  ? 'No resources match these filters'
+                  ? activeTabLabel
+                    ? `No ${activeTabLabel.toLowerCase()} resources found`
+                    : 'No resources match these filters'
                   : 'No study materials yet'}
               </h3>
               <p className='mx-auto mt-1 max-w-sm text-xs text-gray-500'>
                 {allResources.length
-                  ? 'Try a different level, course, term or keyword.'
+                  ? 'Try another category or change the level, course, term or keyword.'
                   : 'Resources will appear here once they are uploaded.'}
               </p>
               {hasFilters ? (

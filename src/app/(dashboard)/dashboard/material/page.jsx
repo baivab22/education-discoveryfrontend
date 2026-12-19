@@ -92,7 +92,7 @@ function SortableResource({ item, onEdit, onDelete }) {
             {item.title}
           </p>
           <span className='shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-gray-500'>
-            {resourceLabel(item.resource_type)}
+            {resourceLabel(item.resource_type, item)}
           </span>
           {item.is_premium ? (
             <span className='inline-flex shrink-0 items-center gap-1 rounded bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-600'>
@@ -241,7 +241,7 @@ export default function MaterialDashboard() {
       title: '',
       file_url: '',
       description: '',
-      resource_type: 'NOTES',
+      resource_type: 'CHAPTERS',
       is_premium: false
     }
   })
@@ -496,7 +496,7 @@ export default function MaterialDashboard() {
         description: formData.description?.trim() || '',
         category_id: selectedCourseId,
         period: selectedPeriod,
-        resource_type: formData.resource_type || 'NOTES',
+        resource_type: formData.resource_type || 'CHAPTERS',
         is_premium: Boolean(formData.is_premium)
       }
       const base = (process.env.baseUrl || '').replace(/\/+$/, '')
@@ -549,7 +549,7 @@ export default function MaterialDashboard() {
       title: item.title || '',
       file_url: item.file_url || '',
       description: item.description || '',
-      resource_type: item.resource_type || 'NOTES',
+      resource_type: item.resource_type || 'CHAPTERS',
       is_premium: Boolean(item.is_premium)
     })
     setShowMaterialForm(true)
@@ -1045,7 +1045,7 @@ export default function MaterialDashboard() {
                   />
                 </div>
                 <div>
-                  <Label>Resource type</Label>
+                  <Label>Material category</Label>
                   <div className='relative'>
                     <select
                       {...register('resource_type')}
