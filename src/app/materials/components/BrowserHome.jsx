@@ -31,8 +31,8 @@ export default function BrowserHome({ tree = [] }) {
             type='search'
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder='Search classes'
-            aria-label='Search classes'
+            placeholder='Search levels'
+            aria-label='Search levels'
             className='w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-10 pr-10 text-sm text-gray-800 outline-none transition focus:border-[#1E7167]/40 focus:ring-2 focus:ring-[#1E7167]/10'
           />
           {query ? (
@@ -49,7 +49,7 @@ export default function BrowserHome({ tree = [] }) {
       </header>
 
       <div className='mb-3'>
-        <h2 className='text-lg font-bold text-gray-900'>Classes</h2>
+        <h2 className='text-lg font-bold text-gray-900'>Levels</h2>
       </div>
 
       {levels.length ? (
@@ -72,8 +72,8 @@ export default function BrowserHome({ tree = [] }) {
       ) : (
         <p className='border-y border-gray-100 py-8 text-center text-sm text-gray-500'>
           {query
-            ? 'No classes match your search.'
-            : 'No classes have been added yet.'}
+            ? 'No levels match your search.'
+            : 'No levels have been added yet.'}
         </p>
       )}
 

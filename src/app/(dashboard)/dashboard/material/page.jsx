@@ -303,7 +303,7 @@ export default function MaterialDashboard() {
         } catch (error) {
             toast({
                 title: 'Error',
-                description: 'Failed to load classes',
+                description: 'Failed to load levels',
                 variant: 'destructive'
             })
         } finally {
@@ -460,7 +460,7 @@ export default function MaterialDashboard() {
                 setInlineInput('')
                 toast({
                     title: 'Success',
-                    description: `${type === 'L1' ? 'Class' : 'Subject'} added successfully`
+                    description: `${type === 'L1' ? 'Level' : 'Subject'} added successfully`
                 })
             } catch (error) {
                 console.log(error, "DONDONE")
@@ -479,6 +479,11 @@ export default function MaterialDashboard() {
             toast.error("Subject ID is missing. Please re-select a subject.");
             return;
         }
+        const period = (data.period || '').trim()
+        if (!period) {
+            toast.error('Choose the semester or year for this material.')
+            return
+        }
 
         try {
             const payload = {
@@ -486,7 +491,7 @@ export default function MaterialDashboard() {
                 file_url: data.file_url,
                 description: (data.description || '').trim(),
                 category_id: selectedL2.id,
-                period: (data.period || '').trim() || null,
+                period,
                 resource_type: data.resource_type || 'NOTES',
                 is_premium: Boolean(data.is_premium)
             }
@@ -568,7 +573,14 @@ export default function MaterialDashboard() {
             const successStatus = editingItem ? 'updated' : 'added';
             setIsAddingL3(false)
             setEditingItem(null)
-            reset({ title: '', file_url: '', description: '', is_premium: false })
+            reset({
+                title: '',
+                file_url: '',
+                description: '',
+                period: '',
+                resource_type: 'NOTES',
+                is_premium: false
+            })
             toast({
                 title: 'Success',
                 description: `Material ${successStatus} successfully`
@@ -674,7 +686,7 @@ export default function MaterialDashboard() {
                 title: item.title,
                 file_url: item.file_url || '',
                 description: item.description || '',
-                period: item.period || '',
+                period: item.period || 'General',
                 resource_type: item.resource_type || 'NOTES',
                 is_premium: Boolean(item.is_premium)
             })
@@ -747,16 +759,16 @@ export default function MaterialDashboard() {
                 {/* Main 3-Column Content */}
                 <div className="flex-1 flex gap-4 px-6 pb-6 overflow-hidden">
 
-                    {/* Column 1 — Classes */}
+                    {/* Column 1 — Levels */}
                     <div className="flex-1 flex flex-col min-w-[300px] bg-[#F8FAFA] rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <div className="p-4 border-b border-gray-100">
                             <div className="flex items-center justify-between mb-1">
-                                <h3 className="text-[#1E7167] font-extrabold text-sm uppercase tracking-wider">Classes</h3>
+                                <h3 className="text-[#1E7167] font-extrabold text-sm uppercase tracking-wider">Levels</h3>
                                 <span className="px-2 py-0.5 rounded-full bg-[#1E7167]/10 text-[#1E7167] text-[10px] font-bold">
                                     {l1List.length}
                                 </span>
                             </div>
-                            <p className="text-[10px] text-gray-400 font-medium">Level 1 Hierarchy</p>
+                            <p className="text-[10px] text-gray-400 font-medium">Top-level hierarchy</p>
                         </div>
 
                         <div className="flex-1 overflow-y-auto p-4 custom-scrollbar" onMouseEnter={() => setActiveType('L1')}>
@@ -790,7 +802,7 @@ export default function MaterialDashboard() {
                                     <input
                                         autoFocus
                                         className="w-full px-3 py-2 text-sm outline-none bg-transparent"
-                                        placeholder="Class name..."
+                                        placeholder="Level name..."
                                         value={inlineInput}
                                         onChange={(e) => setInlineInput(e.target.value)}
                                         onKeyDown={(e) => {
@@ -808,7 +820,7 @@ export default function MaterialDashboard() {
                                     onClick={() => { setIsAddingL1(true); setIsAddingL2(false); setInlineInput(''); }}
                                     className="w-full mt-2 py-3 border-2 border-dashed border-gray-200 rounded-xl flex items-center justify-center gap-2 text-gray-400 hover:border-blue-300 hover:text-blue-500 hover:bg-blue-50/50 transition-all text-sm font-medium"
                                 >
-                                    <Plus size={16} /> Add Class
+                                    <Plus size={16} /> Add Level
                                 </button>
                             )}
                         </div>
@@ -942,13 +954,14 @@ export default function MaterialDashboard() {
                                         </div>
                                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                             <div>
-                                                <Label>Semester / year</Label>
+                                                <Label required>Semester / year</Label>
                                                 <Input
-                                                    {...register('period')}
+                                                    {...register('period', { required: 'Semester or year is required' })}
                                                     placeholder="e.g. Semester 3 or Year 2"
                                                     className="mt-1"
                                                 />
-                                                <p className="text-[10px] text-gray-400 mt-1 ml-1 font-medium">Used to group this file on the public browser.</p>
+                                                {errors.period && <p className="text-[10px] text-red-500 mt-1 ml-1 font-medium">{errors.period.message}</p>}
+                                                <p className="text-[10px] text-gray-400 mt-1 ml-1 font-medium">Choose the semester or year this resource belongs to.</p>
                                             </div>
                                             <div>
                                                 <Label>Resource type</Label>

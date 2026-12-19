@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Search } from 'lucide-react'
 import Breadcrumbs from './Breadcrumbs'
 import MaterialRow from './MaterialRow'
 
@@ -13,28 +14,10 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
 
+  const kind = node?.kind || node?.type || 'root'
   const title = breadcrumb[breadcrumb.length - 1]?.title || 'Study materials'
 
-  const groups = useMemo(() => {
-    const groupsBySlug = new Map()
-    const collectGroups = (currentNode) => {
-      for (const group of currentNode?.groups || []) {
-        const existing = groupsBySlug.get(group.slug)
-        if (existing) {
-          existing.materials.push(...group.materials)
-        } else {
-          groupsBySlug.set(group.slug, {
-            ...group,
-            materials: [...group.materials]
-          })
-        }
-      }
-      for (const child of currentNode?.children || []) collectGroups(child)
-    }
-
-    collectGroups(node)
-    return [...groupsBySlug.values()]
-  }, [node])
+  const groups = useMemo(() => node?.groups || [], [node])
 
   const typeOptions = useMemo(
     () => [
@@ -59,6 +42,14 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
   }, [groups, typeFilter, query])
 
   const hasGroups = groups.length > 0
+  const children = node?.children || []
+  const basePath = node?.path ? `/materials/${node.path}` : '/materials'
+  const childHeading =
+    kind === 'level'
+      ? 'Subjects'
+      : kind === 'course'
+        ? 'Semester / year'
+        : 'Sections'
 
   return (
     <main className='mx-auto max-w-5xl px-5 pb-24 pt-6 sm:px-8'>
@@ -70,8 +61,35 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </h1>
       </header>
 
+      {children.length ? (
+        <section aria-label={childHeading}>
+          <h2 className='mb-3 text-lg font-bold text-gray-900'>
+            {childHeading}
+          </h2>
+          <div className='divide-y divide-gray-100 border-y border-gray-100'>
+            {children.map((child) => (
+              <Link
+                key={child.slug || child.id}
+                href={`${basePath}/${encodeURIComponent(child.slug)}`}
+                className='group flex items-center justify-between gap-4 py-4 text-sm font-semibold text-gray-800 transition-colors hover:text-[#1E7167]'
+              >
+                <span>{child.title}</span>
+                <ArrowRight
+                  size={16}
+                  className='shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-[#1E7167]'
+                  aria-hidden
+                />
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {hasGroups ? (
-        <section aria-labelledby='browse-resources'>
+        <section
+          className={children.length ? 'mt-8' : ''}
+          aria-labelledby='browse-resources'
+        >
           <h2
             id='browse-resources'
             className='mb-4 text-lg font-bold text-gray-900'
@@ -165,7 +183,7 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </section>
       ) : null}
 
-      {!hasGroups ? (
+      {!hasGroups && !children.length ? (
         <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-16 text-center'>
           <h2 className='text-base font-bold text-gray-800'>
             No resources yet
