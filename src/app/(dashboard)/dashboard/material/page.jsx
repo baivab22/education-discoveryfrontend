@@ -672,7 +672,10 @@ export default function MaterialDashboard() {
   }
 
   return (
-    <main className='min-h-[calc(100vh-100px)] bg-[#F7FAF9] px-4 py-6 text-gray-800 sm:px-7'>
+    <main
+      className='min-h-[calc(100vh-100px)] bg-[#F7FAF9] px-4 py-6 text-gray-800 sm:px-7'
+      style={{ fontFamily: '"__siteFont_cba734","__siteFont_Fallback_cba734"' }}
+    >
       <div className='mx-auto max-w-6xl'>
         <header className='mb-6 flex flex-wrap items-end justify-between gap-3'>
           <div>
