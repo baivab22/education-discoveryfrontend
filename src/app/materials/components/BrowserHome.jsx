@@ -1,8 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Search, X } from 'lucide-react'
-import BrowseGrid from './BrowseGrid'
+import Link from 'next/link'
+import { ArrowRight, Search, X } from 'lucide-react'
 
 export default function BrowserHome({ tree = [] }) {
   const [query, setQuery] = useState('')
@@ -48,23 +48,34 @@ export default function BrowserHome({ tree = [] }) {
         </div>
       </header>
 
-      <div className='mb-4 flex items-center justify-between'>
+      <div className='mb-3'>
         <h2 className='text-lg font-bold text-gray-900'>Classes</h2>
-        <span className='text-xs font-semibold text-gray-400'>
-          {levels.length} {levels.length === 1 ? 'class' : 'classes'}
-        </span>
       </div>
 
-      <BrowseGrid
-        items={levels}
-        type='level'
-        basePath='/materials'
-        emptyMessage={
-          query
+      {levels.length ? (
+        <div className='divide-y divide-gray-100 border-y border-gray-100'>
+          {levels.map((level) => (
+            <Link
+              key={level.slug || level.id}
+              href={`/materials/${encodeURIComponent(level.slug)}`}
+              className='group flex items-center justify-between gap-4 py-4 text-sm font-semibold text-gray-800 transition-colors hover:text-[#1E7167]'
+            >
+              <span>{level.title}</span>
+              <ArrowRight
+                size={16}
+                className='shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-[#1E7167]'
+                aria-hidden
+              />
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className='border-y border-gray-100 py-8 text-center text-sm text-gray-500'>
+          {query
             ? 'No classes match your search.'
-            : 'No classes have been added yet.'
-        }
-      />
+            : 'No classes have been added yet.'}
+        </p>
+      )}
 
       {query && !levels.length ? (
         <div className='mt-4 text-center'>

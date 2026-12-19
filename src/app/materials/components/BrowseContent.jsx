@@ -1,16 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import Breadcrumbs from './Breadcrumbs'
-import BrowseGrid from './BrowseGrid'
 import MaterialRow from './MaterialRow'
-
-const CHILD_TYPES = {
-  level: 'course',
-  course: 'period',
-  period: 'resource'
-}
 
 const matches = (material, term) =>
   !term ||
@@ -19,11 +12,8 @@ const matches = (material, term) =>
 export default function BrowseContent({ node, breadcrumb = [] }) {
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
-  const [collapsed, setCollapsed] = useState({})
 
-  const kind = node?.kind || 'root'
   const title = breadcrumb[breadcrumb.length - 1]?.title || 'Study materials'
-  const basePath = node?.path ? `/materials/${node.path}` : '/materials'
 
   const groups = useMemo(() => {
     const groupsBySlug = new Map()
@@ -43,26 +33,18 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
     }
 
     collectGroups(node)
-    return [...groupsBySlug.values()].map((group) => ({
-      ...group,
-      count: group.materials.length
-    }))
+    return [...groupsBySlug.values()]
   }, [node])
-  const allMaterials = useMemo(
-    () => groups.flatMap((group) => group.materials),
-    [groups]
-  )
 
   const typeOptions = useMemo(
     () => [
-      { slug: 'all', label: 'All resources', count: allMaterials.length },
+      { slug: 'all', label: 'All resources' },
       ...groups.map((group) => ({
         slug: group.slug,
-        label: group.label,
-        count: group.materials.length
+        label: group.label
       }))
     ],
-    [groups, allMaterials]
+    [groups]
   )
 
   const visibleGroups = useMemo(() => {
@@ -76,15 +58,6 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
       .filter((group) => group.materials.length > 0)
   }, [groups, typeFilter, query])
 
-  const visibleCount = visibleGroups.reduce(
-    (total, group) => total + group.materials.length,
-    0
-  )
-
-  const toggleGroup = (slug) =>
-    setCollapsed((previous) => ({ ...previous, [slug]: !previous[slug] }))
-
-  const children = node?.children || []
   const hasGroups = groups.length > 0
 
   return (
@@ -97,43 +70,16 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </h1>
       </header>
 
-      {children.length > 0 ? (
-        <section aria-labelledby='browse-children'>
+      {hasGroups ? (
+        <section aria-labelledby='browse-resources'>
           <h2
-            id='browse-children'
+            id='browse-resources'
             className='mb-4 text-lg font-bold text-gray-900'
           >
-            {kind === 'level'
-              ? 'Subjects'
-              : kind === 'course'
-                ? 'Choose a semester or year'
-                : 'Browse resources'}
+            Resources
           </h2>
-          <BrowseGrid
-            items={children}
-            type={CHILD_TYPES[node?.type] || 'level'}
-            basePath={basePath}
-            emptyMessage='No sections have been added here yet.'
-          />
-        </section>
-      ) : null}
 
-      {hasGroups ? (
-        <section className='mt-8' aria-labelledby='browse-resources'>
-          <div className='mb-4 flex flex-wrap items-baseline justify-between gap-2'>
-            <h2
-              id='browse-resources'
-              className='text-lg font-bold text-gray-900'
-            >
-              Resources
-            </h2>
-            <span className='text-xs font-semibold text-gray-400'>
-              {visibleCount} {visibleCount === 1 ? 'resource' : 'resources'}{' '}
-              available
-            </span>
-          </div>
-
-          <div className='mb-5 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between'>
+          <div className='mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
             <div className='relative w-full sm:max-w-xs'>
               <Search
                 size={15}
@@ -171,13 +117,6 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
                       }`}
                     >
                       {option.label}
-                      <span
-                        className={
-                          active ? 'ml-1 opacity-80' : 'ml-1 text-gray-400'
-                        }
-                      >
-                        {option.count}
-                      </span>
                     </button>
                   )
                 })}
@@ -185,51 +124,24 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
             ) : null}
           </div>
 
-          <div className='space-y-3'>
+          <div className='space-y-6'>
             {visibleGroups.map((group) => {
-              const isCollapsed = Boolean(collapsed[group.slug])
-
               return (
-                <div
-                  key={group.slug}
-                  className='overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm'
-                >
-                  <button
-                    type='button'
-                    onClick={() => toggleGroup(group.slug)}
-                    aria-expanded={!isCollapsed}
-                    className='flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-gray-50/60'
-                  >
-                    <span className='flex items-center gap-3'>
-                      <ChevronDown
-                        size={16}
-                        className={`text-gray-400 transition-transform ${
-                          isCollapsed ? '-rotate-90' : ''
-                        }`}
-                        aria-hidden
-                      />
-                      <span className='text-sm font-bold text-gray-800'>
-                        {group.label}
-                      </span>
-                    </span>
-                    <span className='rounded-full bg-[#1E7167]/10 px-2.5 py-1 text-[10px] font-bold text-[#1E7167]'>
-                      {group.materials.length}
-                    </span>
-                  </button>
-
-                  {!isCollapsed ? (
-                    <div className='divide-y divide-gray-100 border-t border-gray-100 px-3 py-1 sm:px-4'>
-                      {group.materials.map((material) => (
-                        <MaterialRow key={material.id} material={material} />
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
+                <section key={group.slug} aria-label={group.label}>
+                  <h3 className='mb-2 border-b border-gray-100 pb-2 text-sm font-bold text-gray-700'>
+                    {group.label}
+                  </h3>
+                  <div className='divide-y divide-gray-100'>
+                    {group.materials.map((material) => (
+                      <MaterialRow key={material.id} material={material} />
+                    ))}
+                  </div>
+                </section>
               )
             })}
           </div>
 
-          {!visibleCount ? (
+          {!visibleGroups.length ? (
             <div className='mt-4 rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-10 text-center'>
               <p className='text-sm font-bold text-gray-700'>
                 {query ? `No resources match “${query}”` : 'Nothing here yet'}
@@ -237,7 +149,7 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
               <p className='mt-1 text-xs text-gray-400'>
                 {query
                   ? 'Try a shorter keyword, or clear the search to see everything in this section.'
-                  : 'Check back after the next update, or pick another section from the breadcrumb above.'}
+                  : 'Check back after the next update.'}
               </p>
               {query ? (
                 <button
@@ -253,7 +165,7 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </section>
       ) : null}
 
-      {!children.length && !hasGroups ? (
+      {!hasGroups ? (
         <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-16 text-center'>
           <h2 className='text-base font-bold text-gray-800'>
             No resources yet
