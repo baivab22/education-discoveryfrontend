@@ -530,6 +530,46 @@
     animation: fade-up var(--dur-slow) var(--ease-out-soft) both;
   }
 
+  /* Scroll reveals are opted in at runtime, so content is visible without JS. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(5px);
+    transition:
+      opacity 760ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+      transform 760ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+      filter 760ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+
+  .reveal.reveal-left {
+    transform: translate3d(-26px, 0, 0);
+  }
+
+  .reveal.reveal-right {
+    transform: translate3d(26px, 0, 0);
+  }
+
+  .reveal.reveal-scale {
+    transform: scale(0.965);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.reveal-left,
+    .reveal.reveal-right,
+    .reveal.reveal-scale {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
   .text-gradient {
     background: linear-gradient(
       100deg,

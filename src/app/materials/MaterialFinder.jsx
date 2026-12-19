@@ -439,7 +439,7 @@ export default function MaterialFinder({ tree = [] }) {
 
         <div className='grid items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]'>
           {/* Left sidebar: every filter stays together */}
-          <aside className='lg:sticky lg:top-6'>
+          <aside data-reveal='left' className='lg:sticky lg:top-6'>
             <section
               aria-label='Find study materials'
               className='rounded-2xl border border-gray-100 bg-white p-5 shadow-card'

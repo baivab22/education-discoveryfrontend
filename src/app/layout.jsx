@@ -6,6 +6,7 @@ import ReduxProvider from '../ui/molecules/ReduxProvider'
 import ReactQueryContainer from '@/container/HOC/ReactQueryContainer'
 import BProgressProvider from '../ui/molecules/BProgressProvider'
 import StickyBottomAd from '@/components/Frontpage/StickyBottomAd'
+import ScrollMotionProvider from '@/components/motion/ScrollMotionProvider'
 
 const dmSans = DM_Sans({
   variable: '--font-dm-sans',
@@ -115,6 +116,7 @@ export default function RootLayout({ children }) {
         className={`${dmSans.variable} ${bricolage.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
+        <ScrollMotionProvider />
         <a
           href='#page-content'
           className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-card focus:px-4 focus:py-3 focus:text-ink focus:shadow-panel focus:ring-2 focus:ring-brand'

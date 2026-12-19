@@ -29,6 +29,7 @@ const ScrollReveal = ({ as = 'div', className, children }) => {
   return (
     <MotionElement
       ref={ref}
+      data-motion-managed=''
       className={className}
       style={
         prefersReducedMotion
