@@ -65,7 +65,7 @@ const HomeCTA = () => (
         >
           <span className='inline-flex items-center gap-2'>
             <Phone className='h-4 w-4 text-marigold' aria-hidden />
-            +977 984 074 7576
+            +977 9867072373
           </span>
           <span className='text-[11px] font-medium uppercase tracking-wide text-paper/50'>
             Call

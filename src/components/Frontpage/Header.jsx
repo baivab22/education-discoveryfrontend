@@ -137,7 +137,7 @@ const Header = () => {
               className='inline-flex items-center gap-2 border-l border-white/15 pl-5 text-paper/90 transition-colors hover:text-marigold'
             >
               <Phone className='h-3.5 w-3.5 text-marigold' aria-hidden />
-              +977 984 074 7576
+              +977 9867072373
             </a>
           </div>
         </div>

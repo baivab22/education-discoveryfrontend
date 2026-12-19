@@ -206,7 +206,7 @@ const Navbar = () => {
               href='tel:+9779867072373'
               className='mt-1.5 block font-display text-lg font-semibold text-ink'
             >
-              +977 984 074 7576
+              +977 9867072373
             </a>
             <a
               href='mailto:info@kuncollege.com'

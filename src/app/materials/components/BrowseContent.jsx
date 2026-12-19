@@ -6,13 +6,6 @@ import Breadcrumbs from './Breadcrumbs'
 import BrowseGrid from './BrowseGrid'
 import MaterialRow from './MaterialRow'
 
-const STEPS = [
-  { key: 'level', label: 'Level' },
-  { key: 'course', label: 'Course' },
-  { key: 'period', label: 'Semester / year' },
-  { key: 'resource', label: 'Resources' }
-]
-
 const CHILD_TYPES = {
   level: 'course',
   course: 'period',
@@ -29,13 +22,32 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
   const [collapsed, setCollapsed] = useState({})
 
   const kind = node?.kind || 'root'
-  const currentStep = kind === 'resource' ? 'resource' : node?.type || 'level'
-  const currentStepIndex = STEPS.findIndex((step) => step.key === currentStep)
   const title = breadcrumb[breadcrumb.length - 1]?.title || 'Study materials'
-  const description = node?.description || ''
   const basePath = node?.path ? `/materials/${node.path}` : '/materials'
 
-  const groups = useMemo(() => node?.groups || [], [node])
+  const groups = useMemo(() => {
+    const groupsBySlug = new Map()
+    const collectGroups = (currentNode) => {
+      for (const group of currentNode?.groups || []) {
+        const existing = groupsBySlug.get(group.slug)
+        if (existing) {
+          existing.materials.push(...group.materials)
+        } else {
+          groupsBySlug.set(group.slug, {
+            ...group,
+            materials: [...group.materials]
+          })
+        }
+      }
+      for (const child of currentNode?.children || []) collectGroups(child)
+    }
+
+    collectGroups(node)
+    return [...groupsBySlug.values()].map((group) => ({
+      ...group,
+      count: group.materials.length
+    }))
+  }, [node])
   const allMaterials = useMemo(
     () => groups.flatMap((group) => group.materials),
     [groups]
@@ -73,60 +85,26 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
     setCollapsed((previous) => ({ ...previous, [slug]: !previous[slug] }))
 
   const children = node?.children || []
-  const hasOwnGroups = groups.length > 0
+  const hasGroups = groups.length > 0
 
   return (
-    <main className='mx-auto max-w-5xl px-5 pb-24 pt-10 sm:px-8'>
+    <main className='mx-auto max-w-5xl px-5 pb-24 pt-6 sm:px-8'>
       <Breadcrumbs breadcrumb={breadcrumb} />
 
-      <ol className='mb-8 flex flex-wrap items-center gap-2' aria-label='Browse progress'>
-        {STEPS.map((step, index) => {
-          const isActive = index === currentStepIndex
-          const isDone = index < currentStepIndex
-          return (
-            <li key={step.key} className='flex items-center gap-2'>
-              <span
-                className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold ${
-                  isActive
-                    ? 'bg-[#1E7167] text-white'
-                    : isDone
-                      ? 'bg-[#1E7167]/10 text-[#1E7167]'
-                      : 'bg-gray-100 text-gray-400'
-                }`}
-                aria-current={isActive ? 'step' : undefined}
-              >
-                {isDone ? '✓' : index + 1}
-              </span>
-              <span
-                className={`text-[11px] font-semibold ${
-                  isActive ? 'text-[#1E7167]' : 'text-gray-400'
-                }`}
-              >
-                {step.label}
-              </span>
-              {index < STEPS.length - 1 ? (
-                <span className='mx-1 hidden h-px w-6 bg-gray-200 sm:block' />
-              ) : null}
-            </li>
-          )
-        })}
-      </ol>
-
-      <header className='mb-8'>
+      <header className='mb-6'>
         <h1 className='text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl'>
           {title}
         </h1>
-        <p className='mt-3 max-w-2xl text-sm leading-relaxed text-gray-500'>
-          {description ||
-            'Pick the section you need — every note, syllabus and question paper below opens straight from this page.'}
-        </p>
       </header>
 
       {children.length > 0 ? (
         <section aria-labelledby='browse-children'>
-          <h2 id='browse-children' className='mb-4 text-lg font-bold text-gray-900'>
+          <h2
+            id='browse-children'
+            className='mb-4 text-lg font-bold text-gray-900'
+          >
             {kind === 'level'
-              ? 'Choose a course'
+              ? 'Subjects'
               : kind === 'course'
                 ? 'Choose a semester or year'
                 : 'Browse resources'}
@@ -140,14 +118,18 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </section>
       ) : null}
 
-      {hasOwnGroups ? (
-        <section className='mt-10' aria-labelledby='browse-resources'>
+      {hasGroups ? (
+        <section className='mt-8' aria-labelledby='browse-resources'>
           <div className='mb-4 flex flex-wrap items-baseline justify-between gap-2'>
-            <h2 id='browse-resources' className='text-lg font-bold text-gray-900'>
+            <h2
+              id='browse-resources'
+              className='text-lg font-bold text-gray-900'
+            >
               Resources
             </h2>
             <span className='text-xs font-semibold text-gray-400'>
-              {visibleCount} {visibleCount === 1 ? 'resource' : 'resources'} available
+              {visibleCount} {visibleCount === 1 ? 'resource' : 'resources'}{' '}
+              available
             </span>
           </div>
 
@@ -189,7 +171,11 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
                       }`}
                     >
                       {option.label}
-                      <span className={active ? 'ml-1 opacity-80' : 'ml-1 text-gray-400'}>
+                      <span
+                        className={
+                          active ? 'ml-1 opacity-80' : 'ml-1 text-gray-400'
+                        }
+                      >
                         {option.count}
                       </span>
                     </button>
@@ -267,9 +253,11 @@ export default function BrowseContent({ node, breadcrumb = [] }) {
         </section>
       ) : null}
 
-      {!children.length && !hasOwnGroups ? (
+      {!children.length && !hasGroups ? (
         <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-16 text-center'>
-          <h2 className='text-base font-bold text-gray-800'>No resources yet</h2>
+          <h2 className='text-base font-bold text-gray-800'>
+            No resources yet
+          </h2>
           <p className='mt-2 text-xs text-gray-400'>
             Nothing has been uploaded to this section yet — check back soon.
           </p>
