@@ -437,157 +437,183 @@ export default function MaterialFinder({ tree = [] }) {
           </h1>
         </header>
 
-        {/* Filter panel — level, course and term live on this single page */}
-        <section
-          aria-label='Find study materials'
-          className='rounded-2xl border border-gray-100 bg-white p-5 shadow-card sm:p-6'
-        >
-          <div className='mb-5 flex flex-wrap items-center justify-between gap-3'>
-            <div className='flex items-center gap-2.5'>
-              <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand'>
-                <SlidersHorizontal size={17} />
-              </span>
-              <h2 className='text-sm font-bold text-gray-900'>
-                Find your materials
-              </h2>
-            </div>
-            {hasFilters ? (
-              <button
-                type='button'
-                onClick={reset}
-                className='inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-[11px] font-bold text-gray-500 transition hover:border-brand/40 hover:text-brand'
-              >
-                <RotateCcw size={13} /> Reset all
-              </button>
-            ) : null}
-          </div>
-
-          <div className='grid gap-5 lg:grid-cols-3'>
-            <div className='space-y-3'>
-              <StepHeader
-                number='1'
-                title='Level'
-                subtitle='Your program or class'
-                active={!levelSlug}
-                complete={Boolean(levelSlug)}
-              />
-              <FilterSelect
-                label='Select level'
-                value={levelSlug}
-                onChange={(value) => {
-                  setLevelSlug(value)
-                  setCourseSlug('')
-                  setTermSlug('')
-                }}
-                options={levels}
-                placeholder='All levels'
-              />
-            </div>
-
-            <div className='space-y-3'>
-              <StepHeader
-                number='2'
-                title='Course'
-                subtitle='Subject you are studying'
-                active={!courseSlug}
-                complete={Boolean(courseSlug)}
-              />
-              <FilterSelect
-                label='Select course'
-                value={courseSlug}
-                onChange={(value) => {
-                  setCourseSlug(value)
-                  setTermSlug('')
-                }}
-                options={courses}
-                placeholder='All courses'
-              />
-            </div>
-
-            <div className='space-y-3'>
-              <StepHeader
-                number='3'
-                title='Semester / Year'
-                subtitle='Filter to your current term'
-                active={!termSlug}
-                complete={Boolean(termSlug)}
-              />
-              <FilterSelect
-                label='Select semester or year'
-                value={termSlug}
-                onChange={setTermSlug}
-                options={terms}
-                placeholder='All terms'
-              />
-            </div>
-          </div>
-
-          {activeFilters.length ? (
-            <div className='mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4'>
-              <span className='text-[11px] font-bold text-gray-400'>
-                Active filters:
-              </span>
-              {activeFilters.map((chip) => (
-                <button
-                  key={chip.key}
-                  type='button'
-                  onClick={chip.clear}
-                  className='inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white'
-                >
-                  {chip.label}
-                  <X size={12} aria-hidden />
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </section>
-
-        {/* Results */}
-        <section className='mt-6' aria-label='Study materials'>
-          {/* Category tabs — each tab shows only its own materials */}
-          <div
-            role='tablist'
-            aria-label='Material categories'
-            className='no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1'
-          >
-            {[{ value: ALL, label: 'All resources' }, ...RESOURCE_TABS].map(
-              (tab) => {
-                const active = activeTab === tab.value
-                const count =
-                  tab.value === ALL
-                    ? baseResources.length
-                    : tabCounts[tab.value] || 0
-                return (
+        <div className='grid items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]'>
+          {/* Left sidebar: every filter stays together */}
+          <aside className='lg:sticky lg:top-6'>
+            <section
+              aria-label='Find study materials'
+              className='rounded-2xl border border-gray-100 bg-white p-5 shadow-card'
+            >
+              <div className='mb-5 flex flex-wrap items-center justify-between gap-3'>
+                <div className='flex items-center gap-2.5'>
+                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand'>
+                    <SlidersHorizontal size={17} />
+                  </span>
+                  <h2 className='text-sm font-bold text-gray-900'>
+                    Find your materials
+                  </h2>
+                </div>
+                {hasFilters ? (
                   <button
-                    key={tab.value}
                     type='button'
-                    role='tab'
-                    aria-selected={active}
-                    onClick={() => setActiveTab(tab.value)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition ${
-                      active
-                        ? 'border-brand bg-brand text-white shadow-card'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-brand/40 hover:text-brand'
-                    }`}
+                    onClick={reset}
+                    className='inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-[11px] font-bold text-gray-500 transition hover:border-brand/40 hover:text-brand'
                   >
-                    {tab.label}
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    <RotateCcw size={13} /> Reset all
+                  </button>
+                ) : null}
+              </div>
+
+              <div className='mt-5 space-y-5'>
+                <div className='space-y-3'>
+                  <StepHeader
+                    number='1'
+                    title='Level'
+                    subtitle='Your program or class'
+                    active={!levelSlug}
+                    complete={Boolean(levelSlug)}
+                  />
+                  <FilterSelect
+                    label='Select level'
+                    value={levelSlug}
+                    onChange={(value) => {
+                      setLevelSlug(value)
+                      setCourseSlug('')
+                      setTermSlug('')
+                    }}
+                    options={levels}
+                    placeholder='All levels'
+                  />
+                </div>
+
+                <div className='space-y-3'>
+                  <StepHeader
+                    number='2'
+                    title='Course'
+                    subtitle='Subject you are studying'
+                    active={!courseSlug}
+                    complete={Boolean(courseSlug)}
+                  />
+                  <FilterSelect
+                    label='Select course'
+                    value={courseSlug}
+                    onChange={(value) => {
+                      setCourseSlug(value)
+                      setTermSlug('')
+                    }}
+                    options={courses}
+                    placeholder='All courses'
+                  />
+                </div>
+
+                <div className='space-y-3'>
+                  <StepHeader
+                    number='3'
+                    title='Semester / Year'
+                    subtitle='Filter to your current term'
+                    active={!termSlug}
+                    complete={Boolean(termSlug)}
+                  />
+                  <FilterSelect
+                    label='Select semester or year'
+                    value={termSlug}
+                    onChange={setTermSlug}
+                    options={terms}
+                    placeholder='All terms'
+                  />
+                </div>
+              </div>
+
+              <div className='mt-5'>
+                <label
+                  htmlFor='material-search'
+                  className='mb-2 block text-[11px] font-bold uppercase tracking-wide text-gray-500'
+                >
+                  Search resources
+                </label>
+                <div className='relative'>
+                  <Search
+                    size={14}
+                    className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'
+                    aria-hidden
+                  />
+                  <input
+                    id='material-search'
+                    type='search'
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder='Search resources…'
+                    className='h-11 w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-xs outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
+                  />
+                </div>
+              </div>
+
+              {activeFilters.length ? (
+                <div className='mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4'>
+                  <span className='text-[11px] font-bold text-gray-400'>
+                    Active filters:
+                  </span>
+                  {activeFilters.map((chip) => (
+                    <button
+                      key={chip.key}
+                      type='button'
+                      onClick={chip.clear}
+                      className='inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-bold text-brand transition hover:bg-brand hover:text-white'
+                    >
+                      {chip.label}
+                      <X size={12} aria-hidden />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          </aside>
+
+          {/* Right side: category tabs and matching resources */}
+          <section className='min-w-0' aria-label='Study materials'>
+            {/* Category tabs — each tab shows only its own materials */}
+            <div
+              role='tablist'
+              aria-label='Material categories'
+              className='no-scrollbar -mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1'
+            >
+              {[{ value: ALL, label: 'All resources' }, ...RESOURCE_TABS].map(
+                (tab) => {
+                  const active = activeTab === tab.value
+                  const count =
+                    tab.value === ALL
+                      ? baseResources.length
+                      : tabCounts[tab.value] || 0
+                  return (
+                    <button
+                      key={tab.value}
+                      type='button'
+                      role='tab'
+                      aria-selected={active}
+                      onClick={() => setActiveTab(tab.value)}
+                      className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition ${
                         active
-                          ? 'bg-white/20 text-white'
-                          : 'bg-gray-100 text-gray-500'
+                          ? 'border-brand bg-brand text-white shadow-card'
+                          : 'border-gray-200 bg-white text-gray-600 hover:border-brand/40 hover:text-brand'
                       }`}
                     >
-                      {count}
-                    </span>
-                  </button>
-                )
-              }
-            )}
-          </div>
+                      {tab.label}
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                          active
+                            ? 'bg-white/20 text-white'
+                            : 'bg-gray-100 text-gray-500'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  )
+                }
+              )}
+            </div>
 
-          <div className='mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
-            <div>
+            <div className='mb-4'>
               <h2 className='text-lg font-extrabold text-gray-900'>
                 {heading}
               </h2>
@@ -596,72 +622,56 @@ export default function MaterialFinder({ tree = [] }) {
               </p>
             </div>
 
-            <div className='relative w-full sm:w-64'>
-              <Search
-                size={14}
-                className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'
-                aria-hidden
-              />
-              <input
-                type='search'
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder='Search resources…'
-                aria-label='Search resources'
-                className='h-10 w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-xs outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
-              />
-            </div>
-          </div>
-
-          {visibleMaterials.length ? (
-            <div className='space-y-2.5'>
-              {visibleMaterials.map((material) => {
-                const override = heartOverrides[material.id]
-                return (
-                  <ResourceCard
-                    key={material.id}
-                    material={material}
-                    onOpen={openMaterial}
-                    onHeart={toggleHeart}
-                    hearted={
-                      override?.is_hearted ?? Boolean(material.is_hearted)
-                    }
-                    hearts={
-                      override?.hearts_count ?? material.hearts_count ?? 0
-                    }
-                  />
-                )
-              })}
-            </div>
-          ) : (
-            <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-14 text-center'>
-              <span className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand'>
-                <LibraryBig size={24} />
-              </span>
-              <h3 className='text-sm font-bold text-gray-800'>
-                {allResources.length
-                  ? activeTabLabel
-                    ? `No ${activeTabLabel.toLowerCase()} resources found`
-                    : 'No resources match these filters'
-                  : 'No study materials yet'}
-              </h3>
-              <p className='mx-auto mt-1 max-w-sm text-xs text-gray-500'>
-                {allResources.length
-                  ? 'Try another category or change the level, course, term or keyword.'
-                  : 'Resources will appear here once they are uploaded.'}
-              </p>
-              {hasFilters ? (
-                <button
-                  type='button'
-                  onClick={reset}
-                  className='mt-5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-dark'
-                >
-                  <X size={13} /> Clear filters
-                </button>
-              ) : null}
-            </div>
-          )}
-        </section>
+            {visibleMaterials.length ? (
+              <div className='space-y-2.5'>
+                {visibleMaterials.map((material) => {
+                  const override = heartOverrides[material.id]
+                  return (
+                    <ResourceCard
+                      key={material.id}
+                      material={material}
+                      onOpen={openMaterial}
+                      onHeart={toggleHeart}
+                      hearted={
+                        override?.is_hearted ?? Boolean(material.is_hearted)
+                      }
+                      hearts={
+                        override?.hearts_count ?? material.hearts_count ?? 0
+                      }
+                    />
+                  )
+                })}
+              </div>
+            ) : (
+              <div className='rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-14 text-center'>
+                <span className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand'>
+                  <LibraryBig size={24} />
+                </span>
+                <h3 className='text-sm font-bold text-gray-800'>
+                  {allResources.length
+                    ? activeTabLabel
+                      ? `No ${activeTabLabel.toLowerCase()} resources found`
+                      : 'No resources match these filters'
+                    : 'No study materials yet'}
+                </h3>
+                <p className='mx-auto mt-1 max-w-sm text-xs text-gray-500'>
+                  {allResources.length
+                    ? 'Try another category or change the level, course, term or keyword.'
+                    : 'Resources will appear here once they are uploaded.'}
+                </p>
+                {hasFilters ? (
+                  <button
+                    type='button'
+                    onClick={reset}
+                    className='mt-5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-dark'
+                  >
+                    <X size={13} /> Clear filters
+                  </button>
+                ) : null}
+              </div>
+            )}
+          </section>
+        </div>
       </div>
     </main>
   )
