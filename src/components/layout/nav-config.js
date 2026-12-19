@@ -16,11 +16,13 @@ import {
   Users
 } from 'lucide-react'
 
+// Primary navigation is intentionally short: one entry per high-intent student
+// task. Exams lives inside the "More" menu so Study Materials can stay visible.
 export const primaryNav = [
   { href: '/colleges', label: 'Colleges', icon: Building2 },
   { href: '/courses', label: 'Courses', icon: BookOpen },
   { href: '/degree', label: 'Degrees', icon: GraduationCap },
-  { href: '/exams', label: 'Exams', icon: FileText },
+  { href: '/materials', label: 'Study Materials', icon: LibraryBig },
   { href: '/scholarship', label: 'Scholarships', icon: Award }
 ]
 
@@ -43,7 +45,7 @@ export const megaGroups = [
   {
     title: 'Prepare',
     links: [
-      { href: '/materials', label: 'Study materials', icon: LibraryBig },
+      { href: '/exams', label: 'Entrance exams', icon: FileText },
       { href: '/consultancy', label: 'Consultancy', icon: Users },
       { href: '/career-guidance', label: 'Career guidance', icon: Compass },
       { href: '/vacancies', label: 'Vacancies', icon: BriefcaseBusiness }

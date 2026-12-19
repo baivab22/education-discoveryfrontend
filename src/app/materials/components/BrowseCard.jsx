@@ -14,8 +14,7 @@ const ICONS = {
   resource: FileText
 }
 
-const countOf = (item) =>
-  item.count ?? item.counts?.materials ?? 0
+const countOf = (item) => item.count ?? item.counts?.materials ?? 0
 
 export default function BrowseCard({ item, type = 'level', href }) {
   const Icon = ICONS[type] || FileText

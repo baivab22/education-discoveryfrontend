@@ -60,7 +60,7 @@ const HomeCTA = () => (
           <ArrowRight className='h-4 w-4' aria-hidden />
         </Link>
         <a
-          href='tel:+9779840747576'
+          href='tel:+9779867072373'
           className='btn btn-lg w-full justify-between rounded-2xl border border-white/20 bg-white/5 text-paper transition-colors hover:bg-white/10'
         >
           <span className='inline-flex items-center gap-2'>

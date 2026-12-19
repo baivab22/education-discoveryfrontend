@@ -75,8 +75,8 @@ const FooterMobileAccordion = ({ sections, contactInfo, linkClass, headingClass 
             </li>
             <li className='flex items-center gap-3'>
               <Phone className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-              <a href={`tel:${contactInfo.phone || '+9779840747576'}`} className={linkClass}>
-                {contactInfo.phone || '+977 9840747576'}
+              <a href={`tel:${contactInfo.phone || '+9779867072373'}`} className={linkClass}>
+                {contactInfo.phone || '+977 9867072373'}
               </a>
             </li>
             <li className='flex items-center gap-3'>

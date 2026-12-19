@@ -233,10 +233,10 @@ const Footer = () => {
                     Call
                   </p>
                   <a
-                    href={`tel:${contactInfo.phone || '+9779840747576'}`}
+                    href={`tel:${contactInfo.phone || '+9779867072373'}`}
                     className='mt-1 block text-[13.5px] leading-6 text-ink/80 transition-colors hover:text-brand'
                   >
-                    {contactInfo.phone || '+977 9840747576'}
+                    {contactInfo.phone || '+977 9867072373'}
                   </a>
                 </div>
               </div>

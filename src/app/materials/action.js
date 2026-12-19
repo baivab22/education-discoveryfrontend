@@ -67,19 +67,24 @@ export async function getMaterials(
 }
 
 // Kept for backward compatibility if needed, but getMaterials covers it
-export async function getMaterialsByCategory(page, search, categoryId, isPremium = null) {
+export async function getMaterialsByCategory(
+  page,
+  search,
+  categoryId,
+  isPremium = null
+) {
   return getMaterials(page, search, categoryId, isPremium)
 }
 
 // ---- SEO-friendly hierarchical browser -------------------------------------
-// These calls are cached (unlike the legacy no-store actions) so browse pages
-// can be statically generated / revalidated instead of rendered per visitor.
+// Premium visibility is resolved per viewer from the auth cookie, so these
+// requests must never be cached and accidentally reuse another user's file URLs.
 
 const fetchBrowseData = async (path) => {
   const response = await fetch(`${process.env.baseUrl}/materials/${path}`, {
     method: 'GET',
     headers: await getAuthHeaders(),
-    next: { revalidate: 300, tags: ['materials'] }
+    cache: 'no-store'
   })
 
   if (!response.ok) throw new Error(`Failed to fetch ${path}`)
@@ -116,7 +121,7 @@ export async function getMaterialBrowseSitemap() {
     const response = await fetch(`${process.env.baseUrl}/materials/sitemap`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      next: { revalidate: 3600, tags: ['materials'] }
+      cache: 'no-store'
     })
 
     if (!response.ok) return []
@@ -164,17 +169,14 @@ export async function getMaterialHierarchy(isPremium = null) {
       url += `&is_premium=${isPremium ? 'true' : 'false'}`
     }
 
-    const response = await fetch(
-      url,
-      {
-        method: 'GET',
-        headers: { 
-          'Content-Type': 'application/json',
-          ...(token && { Authorization: `Bearer ${token}` })
-        },
-        cache: 'no-store'
-      }
-    )
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` })
+      },
+      cache: 'no-store'
+    })
     if (!response.ok) throw new Error('Failed to fetch hierarchy')
     const result = await response.json()
     return result.data || []
@@ -195,17 +197,14 @@ export async function getMaterialsBySubject(subjectId, isPremium = null) {
       url += `?is_premium=${isPremium ? 'true' : 'false'}`
     }
 
-    const response = await fetch(
-      url,
-      {
-        method: 'GET',
-        headers: { 
-          'Content-Type': 'application/json',
-          ...(token && { Authorization: `Bearer ${token}` })
-        },
-        cache: 'no-store'
-      }
-    )
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` })
+      },
+      cache: 'no-store'
+    })
     if (!response.ok) throw new Error('Failed to fetch materials')
     const result = await response.json()
     return result.data || result.materials || result.items || []
@@ -230,7 +229,7 @@ export async function toggleMaterialHeart(materialId) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          Authorization: `Bearer ${token}`
         }
       }
     )

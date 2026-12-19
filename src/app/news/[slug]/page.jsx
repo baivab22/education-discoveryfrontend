@@ -1,6 +1,7 @@
 import services from '@/app/apiService'
 import NewsContent from './Content'
 import { stripHtml } from '@/lib/string.utils'
+import { serializeStructuredData } from '@/lib/structuredData'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
@@ -53,11 +54,39 @@ export default async function NewsPage({ params }) {
     console.error('Error fetching news:', error)
   }
 
+  const structuredData = news
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://kuncollege.com/news/${slug}`
+        },
+        headline: news.title,
+        description: stripHtml(news.description || '').trim() || undefined,
+        image: news.featured_image ? [news.featured_image] : undefined,
+        datePublished: news.createdAt || undefined,
+        dateModified: news.updatedAt || news.createdAt || undefined,
+        author: { '@type': 'Organization', name: 'CollegeKhoj' },
+        publisher: { '@id': 'https://kuncollege.com/#organization' }
+      }
+    : null
+
   return (
-    <NewsContent
-      initialNews={news}
-      initialSimilarNews={similarNews}
-      slug={slug}
-    />
+    <>
+      {structuredData ? (
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: serializeStructuredData(structuredData)
+          }}
+        />
+      ) : null}
+      <NewsContent
+        initialNews={news}
+        initialSimilarNews={similarNews}
+        slug={slug}
+      />
+    </>
   )
 }

@@ -14,7 +14,9 @@ export default function BrowseGrid({
           <FolderOpen size={26} aria-hidden />
         </div>
         <p className='text-sm font-semibold text-gray-700'>{emptyMessage}</p>
-        <p className='mt-1 text-xs text-gray-400'>Please check back after the next update.</p>
+        <p className='mt-1 text-xs text-gray-400'>
+          Please check back after the next update.
+        </p>
       </div>
     )
   }

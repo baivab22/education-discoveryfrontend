@@ -1,6 +1,7 @@
 import services from '@/app/apiService'
 import BlogContent from './Content'
 import { stripHtml } from '@/lib/string.utils'
+import { serializeStructuredData } from '@/lib/structuredData'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
@@ -51,5 +52,37 @@ export default async function BlogPage({ params }) {
     console.error('Error fetching blog:', error)
   }
 
-  return <BlogContent initialBlog={blog} slug={slug} />
+  const structuredData = blog
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://kuncollege.com/blogs/${slug}`
+        },
+        headline: blog.title,
+        description:
+          stripHtml(blog.description || blog.content || '').trim() ||
+          undefined,
+        image: blog.featured_image ? [blog.featured_image] : undefined,
+        datePublished: blog.createdAt || undefined,
+        dateModified: blog.updatedAt || blog.createdAt || undefined,
+        author: { '@type': 'Organization', name: 'CollegeKhoj' },
+        publisher: { '@id': 'https://kuncollege.com/#organization' }
+      }
+    : null
+
+  return (
+    <>
+      {structuredData ? (
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: serializeStructuredData(structuredData)
+          }}
+        />
+      ) : null}
+      <BlogContent initialBlog={blog} slug={slug} />
+    </>
+  )
 }

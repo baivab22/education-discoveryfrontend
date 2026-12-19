@@ -37,9 +37,9 @@ const ContactSidebar = () => {
         {
             icon: Phone,
             label: 'Phone',
-            value: contactInfo.phone || '(+977) 9840747576',
+            value: contactInfo.phone || '(+977) 9867072373',
             sub: 'Mon-Fri from 9am to 6pm',
-            link: `tel:${contactInfo.phone || '+9779840747576'}`
+            link: `tel:${contactInfo.phone || '+9779867072373'}`
         },
         {
             icon: Mail,

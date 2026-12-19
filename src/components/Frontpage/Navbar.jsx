@@ -203,7 +203,7 @@ const Navbar = () => {
               Need help?
             </p>
             <a
-              href='tel:+9779840747576'
+              href='tel:+9779867072373'
               className='mt-1.5 block font-display text-lg font-semibold text-ink'
             >
               +977 984 074 7576

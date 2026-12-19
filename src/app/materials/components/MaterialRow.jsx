@@ -2,7 +2,16 @@
 
 import { useMemo, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Crown, ExternalLink, File, Heart, Lock } from 'lucide-react'
+import {
+  Crown,
+  ExternalLink,
+  FileArchive,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  Heart,
+  Lock
+} from 'lucide-react'
 import { motion } from 'framer-motion'
 import { toggleMaterialHeart } from '../action'
 import {
@@ -11,6 +20,58 @@ import {
   isMaterialLocked
 } from '../materialAccess'
 import { useToast } from '@/hooks/use-toast'
+
+const FILE_TYPES = [
+  { test: /\.(pdf)$/i, label: 'PDF', color: 'bg-rose-50 text-rose-600', Icon: FileText },
+  {
+    test: /\.(doc|docx|rtf|odt)$/i,
+    label: 'DOC',
+    color: 'bg-blue-50 text-blue-600',
+    Icon: FileText
+  },
+  {
+    test: /\.(ppt|pptx|key)$/i,
+    label: 'Slides',
+    color: 'bg-orange-50 text-orange-600',
+    Icon: FileText
+  },
+  {
+    test: /\.(xls|xlsx|csv)$/i,
+    label: 'Sheet',
+    color: 'bg-emerald-50 text-emerald-600',
+    Icon: FileSpreadsheet
+  },
+  {
+    test: /\.(png|jpg|jpeg|gif|webp)$/i,
+    label: 'Image',
+    color: 'bg-violet-50 text-violet-600',
+    Icon: FileImage
+  },
+  {
+    test: /\.(zip|rar|7z)$/i,
+    label: 'Archive',
+    color: 'bg-slate-100 text-slate-600',
+    Icon: FileArchive
+  }
+]
+
+const DEFAULT_FILE_TYPE = {
+  label: 'File',
+  color: 'bg-gray-100 text-gray-500',
+  Icon: FileText
+}
+
+const resolveFileType = (material) => {
+  const url = getMaterialFileUrl(material)
+  const match = FILE_TYPES.find((type) => type.test.test(url || ''))
+  if (match) return match
+
+  const label = String(material?.resource_label || '').toLowerCase()
+  if (label.includes('syllabus')) return { ...DEFAULT_FILE_TYPE, label: 'Syllabus' }
+  if (label.includes('question')) return { ...DEFAULT_FILE_TYPE, label: 'Question paper' }
+  if (label.includes('textbook')) return { ...DEFAULT_FILE_TYPE, label: 'Textbook' }
+  return DEFAULT_FILE_TYPE
+}
 
 export default function MaterialRow({ material }) {
   const { toast } = useToast()
@@ -30,6 +91,8 @@ export default function MaterialRow({ material }) {
   const isStudent = role?.student === true
   const fileUrl = getMaterialFileUrl(material)
   const locked = isMaterialLocked(material, { isLoggedIn: Boolean(user) })
+  const openUrl = getMaterialOpenUrl(material)
+  const fileType = resolveFileType(material)
 
   const [isHearted, setIsHearted] = useState(Boolean(material.is_hearted))
   const [heartsCount, setHeartsCount] = useState(material.hearts_count || 0)
@@ -37,6 +100,7 @@ export default function MaterialRow({ material }) {
 
   const handleToggleHeart = async (event) => {
     event.preventDefault()
+    event.stopPropagation()
 
     if (!user) {
       toast({
@@ -80,7 +144,7 @@ export default function MaterialRow({ material }) {
   }
 
   const handleOpen = () => {
-    if (locked || !fileUrl) {
+    if (locked) {
       toast({
         variant: 'destructive',
         title: 'Members only',
@@ -88,39 +152,53 @@ export default function MaterialRow({ material }) {
       })
       return
     }
-    const openUrl = getMaterialOpenUrl(material)
-    if (openUrl) window.open(openUrl, '_blank', 'noopener,noreferrer')
+    if (!fileUrl || !openUrl) {
+      toast({
+        title: 'File not ready',
+        description: 'This resource has not been uploaded yet. Check back soon.'
+      })
+      return
+    }
+    window.open(openUrl, '_blank', 'noopener,noreferrer')
   }
 
   return (
     <motion.div
       id={`material-${material.id}`}
-      initial={{ opacity: 0, x: -8 }}
-      animate={{ opacity: 1, x: 0 }}
-      className='flex flex-col gap-3 rounded-xl border border-transparent p-3 transition-all hover:border-gray-100 hover:bg-gray-50/80 sm:flex-row sm:items-center sm:justify-between'
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18 }}
+      className='group flex flex-col gap-3 rounded-xl border border-transparent p-3 transition-all hover:border-gray-100 hover:bg-gray-50/80 sm:flex-row sm:items-center sm:justify-between'
     >
-      <div className='flex min-w-0 items-start gap-3'>
-        <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600'>
-          <File size={16} aria-hidden />
+      <div className='flex min-w-0 flex-1 items-start gap-3'>
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${fileType.color}`}
+          aria-hidden
+        >
+          <fileType.Icon size={17} />
         </span>
-        <div className='min-w-0'>
+
+        <div className='min-w-0 flex-1'>
           <div className='flex flex-wrap items-center gap-2'>
-            <h4 className='truncate text-sm font-bold text-gray-800'>
+            <button
+              type='button'
+              onClick={handleOpen}
+              className='truncate text-left text-sm font-bold text-gray-800 underline-offset-2 transition-colors hover:text-[#1E7167] hover:underline'
+              title={material.title}
+            >
               {material.title}
-            </h4>
-            {material.is_premium ? (
-              <span
-                className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                  locked
-                    ? 'border-amber-200 bg-amber-50 text-amber-700'
-                    : 'border-violet-200 bg-violet-50 text-violet-700'
-                }`}
-              >
-                <Crown size={10} aria-hidden />
-                Premium
+            </button>
+            <span className='shrink-0 rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-gray-500'>
+              {fileType.label}
+            </span>
+            {material.resource_label &&
+            material.resource_label.toLowerCase() !== fileType.label.toLowerCase() ? (
+              <span className='shrink-0 rounded-md bg-[#1E7167]/5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#1E7167]'>
+                {material.resource_label}
               </span>
             ) : null}
           </div>
+
           {material.description ? (
             <p className='mt-0.5 line-clamp-1 text-[11px] text-gray-400'>
               {material.description}
@@ -158,25 +236,18 @@ export default function MaterialRow({ material }) {
           </span>
         </div>
 
-        {locked ? (
-          <a
-            href='/membership'
-            title='Become a member to unlock this material'
-            className='flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-[10px] font-bold text-white shadow-sm transition-all active:scale-95 hover:bg-amber-600'
-          >
-            <Lock size={12} aria-hidden />
-            Members only
-          </a>
-        ) : fileUrl ? (
-          <button
-            type='button'
-            onClick={handleOpen}
-            className='flex items-center gap-1.5 rounded-lg bg-[#1E7167] px-3 py-1.5 text-[10px] font-bold text-white shadow-sm transition-all active:scale-95 hover:bg-[#175A52]'
-          >
-            <ExternalLink size={12} aria-hidden />
-            Open
-          </button>
-        ) : null}
+        <button
+          type='button'
+          onClick={handleOpen}
+          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[11px] font-bold shadow-sm transition-all active:scale-95 ${
+            openUrl
+              ? 'bg-[#1E7167] text-white hover:bg-[#175A52]'
+              : 'cursor-not-allowed bg-gray-100 text-gray-400'
+          }`}
+        >
+          <ExternalLink size={12} aria-hidden />
+          {openUrl ? 'Open' : 'Coming soon'}
+        </button>
       </div>
     </motion.div>
   )

@@ -26,7 +26,9 @@ export async function generateMetadata({ params }) {
     }
   }
 
-  const labels = node.breadcrumb.slice(1).map((item) => item.title || item.label)
+  const labels = node.breadcrumb
+    .slice(1)
+    .map((item) => item.title || item.label)
   const suffix = node.counts?.materials
     ? `${node.counts.materials} resources available.`
     : ''
@@ -44,9 +46,10 @@ export default async function MaterialBrowsePage({ params }) {
 
   if (!node) notFound()
 
-  const listItems = node.kind === 'period' || node.kind === 'resource'
-    ? []
-    : node.children || []
+  const listItems =
+    node.kind === 'period' || node.kind === 'resource'
+      ? []
+      : node.children || []
 
   return (
     <>

@@ -7,7 +7,10 @@ import { getMaterialBrowseTree } from '../../action'
 const findCategoryPath = (nodes, id, parents = []) => {
   for (const node of nodes || []) {
     if (String(node.id) === String(id)) return [...parents, node.slug]
-    const nested = findCategoryPath(node.children || [], id, [...parents, node.slug])
+    const nested = findCategoryPath(node.children || [], id, [
+      ...parents,
+      node.slug
+    ])
     if (nested) return nested
   }
   return null

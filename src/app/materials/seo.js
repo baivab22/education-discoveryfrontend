@@ -77,8 +77,8 @@ export function itemListJsonLd({ name, items = [], breadcrumb = [] }) {
   }
 }
 
-// Rich result markup for the actual resources listed on a page. File URLs are
-// deliberately omitted: premium files stay behind the server-side access gate.
+// Rich result markup for the actual resources listed on a page. File URLs stay
+// out of the structured data — the link target is the canonical section URL.
 export function learningResourcesJsonLd(materials = [], breadcrumb = []) {
   if (!materials.length) return null
 
@@ -97,7 +97,7 @@ export function learningResourcesJsonLd(materials = [], breadcrumb = []) {
         url: `${SITE_URL}${materialPath(breadcrumb)}#material-${material.id}`,
         learningResourceType: material.resource_label || 'Study notes',
         educationalLevel: material.period || undefined,
-        isAccessibleForFree: material.is_premium ? false : true
+        isAccessibleForFree: true
       }
     }))
   }

@@ -133,7 +133,7 @@ const Header = () => {
               <ArrowUpRight className='h-3.5 w-3.5' aria-hidden />
             </Link>
             <a
-              href='tel:+9779840747576'
+              href='tel:+9779867072373'
               className='inline-flex items-center gap-2 border-l border-white/15 pl-5 text-paper/90 transition-colors hover:text-marigold'
             >
               <Phone className='h-3.5 w-3.5 text-marigold' aria-hidden />

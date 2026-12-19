@@ -1,21 +1,14 @@
 'use client'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
-import { FaDownload, FaEye, FaFileAlt } from 'react-icons/fa'
-import { Loader2, Lock, Crown } from 'lucide-react'
-import { getMaterialFileUrl, getMaterialOpenUrl, isMaterialLocked } from '../materialAccess'
+import { FaDownload, FaFileAlt } from 'react-icons/fa'
+import { Loader2 } from 'lucide-react'
+import { getMaterialOpenUrl } from '../materialAccess'
 
 const MaterialItem = ({ material }) => {
   const [downloading, setDownloading] = useState(false)
-  const user = useSelector((state) => state.user?.data)
+  const openUrl = getMaterialOpenUrl(material)
 
-  const fileUrl = getMaterialFileUrl(material)
-  const isLocked = isMaterialLocked(material, { isLoggedIn: Boolean(user) })
-
-  const handleDownload = async (e) => {
-    e.preventDefault()
-    if (isLocked || !fileUrl) return
-    const openUrl = getMaterialOpenUrl(material)
+  const handleDownload = () => {
     if (!openUrl) return
     setDownloading(true)
     try {
@@ -26,69 +19,55 @@ const MaterialItem = ({ material }) => {
   }
 
   return (
-    <div className='group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden h-full'>
-      {/* Image / Preview */}
-      <div className='relative h-48 bg-gray-50 overflow-hidden'>
+    <div className='group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl'>
+      {/* Preview */}
+      <div className='relative h-44 overflow-hidden bg-gray-50'>
         {material?.image ? (
           <img
             src={material.image}
             alt={material.title}
-            className='w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
+            className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
             onError={(e) => {
               e.target.style.display = 'none'
             }}
           />
         ) : (
-          <div className='w-full h-full flex items-center justify-center text-gray-200'>
+          <div className='flex h-full w-full items-center justify-center text-gray-200'>
             <FaFileAlt size={48} />
           </div>
         )}
 
-        {material?.is_premium && (
-          <span
-            className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide shadow-sm ${
-              isLocked ? 'bg-amber-500 text-white' : 'bg-violet-600 text-white'
-            }`}
-          >
-            <Crown size={11} />
-            Premium
+        {material?.resource_label ? (
+          <span className='absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1E7167] shadow-sm backdrop-blur'>
+            {material.resource_label}
           </span>
-        )}
-
-        {/* Overlay Actions on Image (optional, or keep below) */}
-        <div className='absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors' />
+        ) : null}
       </div>
 
-      <div className='p-5 flex flex-col flex-1'>
-        <h3 className='text-base font-bold text-gray-900 line-clamp-2 mb-4 flex-1' title={material.title}>
+      <div className='flex flex-1 flex-col p-5'>
+        <h3
+          className='mb-4 flex-1 line-clamp-2 text-base font-bold text-gray-900'
+          title={material.title}
+        >
           {material.title}
         </h3>
 
-        <div className='flex items-center gap-3 pt-4 border-t border-gray-50'>
-
-          {isLocked ? (
-            <a
-              href='/membership'
-              title='Become a member to unlock this material'
-              className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-amber-500 text-white font-semibold text-sm hover:bg-amber-600 active:scale-95 transition-all'
-            >
-              <Lock size={14} />
-              <span>Members only</span>
-            </a>
-          ) : (
-            <button
-              onClick={handleDownload}
-              disabled={downloading}
-              className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#1E7167] text-white font-semibold text-sm hover:bg-[#175A52] active:scale-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed'
-            >
-              {downloading ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <FaDownload size={14} />
-              )}
-              <span>{downloading ? 'Opening...' : 'Download'}</span>
-            </button>
-          )}
+        <div className='flex items-center gap-3 border-t border-gray-50 pt-4'>
+          <button
+            type='button'
+            onClick={handleDownload}
+            disabled={downloading || !openUrl}
+            className='flex flex-1 items-center justify-center gap-2 rounded-md bg-[#1E7167] px-4 py-2.5 text-sm font-semibold text-white transition-all active:scale-95 hover:bg-[#175A52] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400'
+          >
+            {downloading ? (
+              <Loader2 size={14} className='animate-spin' />
+            ) : (
+              <FaDownload size={14} />
+            )}
+            <span>
+              {downloading ? 'Opening...' : openUrl ? 'Open file' : 'Coming soon'}
+            </span>
+          </button>
         </div>
       </div>
     </div>
