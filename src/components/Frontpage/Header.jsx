@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation'
 import {
   ArrowUpRight,
   ChevronDown,
-  Heart,
   Menu,
   Phone,
   Search,
@@ -310,14 +309,6 @@ const Header = () => {
             >
               <Search className='h-4 w-4' />
             </button>
-
-            <Link
-              href='/wishlist'
-              className='hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-brand/35 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:inline-flex'
-              aria-label='Saved colleges'
-            >
-              <Heart className='h-4 w-4' />
-            </Link>
 
             <Usericon />
           </div>
