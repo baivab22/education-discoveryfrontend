@@ -1,8 +1,8 @@
 'use server'
 import { cookies } from 'next/headers'
 
-// Forwards the signed-in user's token so the API can decide whether a premium
-// material's file URL should be unlocked for an approved member.
+// Forwards the signed-in user's token so personalised data (hearts, profile)
+// comes back with the response. Materials themselves are public.
 const getAuthHeaders = async () => {
   const cookieStore = await cookies()
   const token = cookieStore.get('token')?.value
@@ -77,8 +77,8 @@ export async function getMaterialsByCategory(
 }
 
 // ---- SEO-friendly hierarchical browser -------------------------------------
-// Premium visibility is resolved per viewer from the auth cookie, so these
-// requests must never be cached and accidentally reuse another user's file URLs.
+// These requests are not cached so counts and uploaded files always reflect the
+// latest state for the student viewing the page.
 
 const fetchBrowseData = async (path) => {
   const response = await fetch(`${process.env.baseUrl}/materials/${path}`, {

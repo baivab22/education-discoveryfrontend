@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   Bookmark,
   Check,
@@ -103,12 +104,33 @@ function FilterSelect({ label, value, onChange, options, placeholder }) {
 }
 
 function ResourceCard({ material, onOpen, onHeart, hearted, hearts }) {
-  const url = getMaterialFileUrl(material)
-  const type = fileTypeLabel(url)
+  const fileUrl = getMaterialFileUrl(material)
+  const openUrl = getMaterialOpenUrl(material)
+  const type = fileTypeLabel(fileUrl)
   const category = resourceLabel(material.resource_type, material)
 
+  const handleCardClick = (event) => {
+    if (event.target.closest('button,a')) return
+    onOpen(material)
+  }
+
   return (
-    <article className='group flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_1px_2px_rgba(12,38,44,0.03)] transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_14px_34px_-24px_rgba(12,38,44,0.35)] sm:flex-row sm:items-center sm:justify-between'>
+    <article
+      onClick={handleCardClick}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onOpen(material)
+        }
+      }}
+      role='button'
+      tabIndex={0}
+      className={`group flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_1px_2px_rgba(12,38,44,0.03)] transition-all sm:flex-row sm:items-center sm:justify-between ${
+        openUrl
+          ? 'cursor-pointer hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-[0_14px_34px_-24px_rgba(12,38,44,0.35)]'
+          : 'opacity-90'
+      }`}
+    >
       <div className='flex min-w-0 gap-3.5'>
         <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand'>
           <FileText size={19} aria-hidden />
@@ -151,7 +173,10 @@ function ResourceCard({ material, onOpen, onHeart, hearted, hearts }) {
       <div className='flex shrink-0 items-center gap-2 self-end sm:self-center'>
         <button
           type='button'
-          onClick={() => onHeart(material)}
+          onClick={(event) => {
+            event.stopPropagation()
+            onHeart(material)
+          }}
           aria-pressed={hearted}
           aria-label={hearted ? 'Remove bookmark' : 'Bookmark resource'}
           className={`flex items-center gap-1 rounded-lg border px-2.5 py-2 text-[11px] font-bold transition ${
@@ -165,11 +190,17 @@ function ResourceCard({ material, onOpen, onHeart, hearted, hearts }) {
         </button>
         <button
           type='button'
-          onClick={() => onOpen(material)}
-          disabled={!url}
-          className='inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-[11px] font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500'
+          onClick={(event) => {
+            event.stopPropagation()
+            onOpen(material)
+          }}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[11px] font-bold text-white transition ${
+            openUrl
+              ? 'bg-brand hover:bg-brand-dark'
+              : 'cursor-not-allowed bg-gray-200 text-gray-500'
+          }`}
         >
-          {url ? (
+          {openUrl ? (
             <>
               <Download size={13} /> Open
             </>
@@ -350,8 +381,9 @@ export default function MaterialFinder({ tree = [] }) {
     const url = getMaterialOpenUrl(material)
     if (!url) {
       toast({
-        title: 'File not ready',
-        description: 'This resource has not been uploaded yet.'
+        title: 'File not ready yet',
+        description:
+          'This resource has not been uploaded yet. Please check back soon.'
       })
       return
     }
@@ -435,7 +467,42 @@ export default function MaterialFinder({ tree = [] }) {
           <h1 className='text-2xl font-extrabold tracking-tight text-gray-900'>
             Study materials
           </h1>
+          <p className='mt-1.5 text-sm text-gray-500'>
+            Filter to your class below, or open a class to browse it section by
+            section. Every file opens instantly — nothing is locked.
+          </p>
         </header>
+
+        {/* Quick entry: clicking a class opens its own browsable section page */}
+        {levels.length ? (
+          <section aria-label='Browse by class' className='mb-6'>
+            <div className='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
+              <h2 className='text-sm font-bold text-gray-900'>
+                Browse by class / level
+              </h2>
+              <span className='text-[11px] font-semibold text-gray-400'>
+                {levels.length} {levels.length === 1 ? 'level' : 'levels'} ·
+                opens notes, syllabus and question papers
+              </span>
+            </div>
+            <div className='flex flex-wrap gap-2'>
+              {levels.map(({ value, label }) => (
+                <Link
+                  key={value}
+                  href={`/materials/${encodeURIComponent(value)}`}
+                  className='group inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs font-bold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-card'
+                >
+                  {label}
+                  <ChevronRight
+                    size={14}
+                    className='text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand'
+                    aria-hidden
+                  />
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <div className='grid items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)]'>
           {/* Left sidebar: every filter stays together */}

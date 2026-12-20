@@ -65,7 +65,11 @@ const MaterialItem = ({ material }) => {
               <FaDownload size={14} />
             )}
             <span>
-              {downloading ? 'Opening...' : openUrl ? 'Open file' : 'Coming soon'}
+              {downloading
+                ? 'Opening...'
+                : openUrl
+                  ? 'Open file'
+                  : 'Coming soon'}
             </span>
           </button>
         </div>

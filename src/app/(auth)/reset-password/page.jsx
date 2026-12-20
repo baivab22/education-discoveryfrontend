@@ -106,107 +106,126 @@ const ResetPassword = () => {
     }
   }
 
+  const inputBase = 'w-full rounded-xl border bg-white/90 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#1E7167] focus:ring-4 focus:ring-[#1E7167]/10 border-slate-200 hover:border-slate-300'
+
   return (
-    <div className='min-h-screen flex flex-col items-center justify-center bg-gray-50 py-12 px-4'>
-      <div className='w-full max-w-md mb-4 text-left'>
-        <Link
-          href='/sign-in'
-          className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#1E7167] transition-colors font-medium'
-        >
-          <FaArrowLeft className='w-3 h-3' />
-          <span>Back to Login</span>
-        </Link>
+    <div className='relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#f6faf9_0%,#f3f7f6_45%,#eef4f2_100%)] px-4 py-6 sm:px-6 sm:py-10'>
+      <div className='pointer-events-none absolute inset-0'>
+        <div className='absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#1E7167]/10 blur-3xl' />
+        <div className='absolute top-1/3 -right-16 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl' />
+        <div className='absolute inset-0 opacity-[0.35]' style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(30,113,103,0.10) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
       </div>
 
-      <div className='max-w-md w-full bg-white p-10 rounded-2xl shadow-xl border border-gray-100'>
-        <div className='mb-6'>
-          <h2 className='text-3xl font-extrabold text-gray-900'>
-            Reset Password
-          </h2>
-          <p className='mt-2 text-sm text-gray-500 font-medium'>
-            Enter your OTP and new password
-          </p>
+      <div className='relative mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-lg flex-col justify-center'>
+        <div className='mb-5 flex items-center justify-between'>
+          <Link
+            href='/sign-in'
+            className='inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/70 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur transition hover:border-[#1E7167]/30 hover:text-[#1E7167]'
+          >
+            <FaArrowLeft className='h-3 w-3' />
+            <span>Back to sign in</span>
+          </Link>
+          <Link href='/' className='hidden sm:inline-flex items-baseline gap-1.5'>
+            <span className='text-lg font-extrabold tracking-tight text-[#0f3f3a]'>College</span>
+            <span className='text-lg font-extrabold tracking-tight text-[#1E7167]'>Khoj</span>
+          </Link>
         </div>
 
-        <form onSubmit={handleSubmit} className='space-y-4'>
-          <div className='space-y-1.5'>
-            <label className='text-xs font-bold text-gray-700 uppercase tracking-widest ml-1'>Email</label>
-            <input
-              type='email'
-              name='email'
-              value={formData.email}
-              readOnly
-              className='w-full px-4 py-3 border bg-gray-50 rounded-md focus:outline-none cursor-not-allowed text-sm text-gray-500'
-            />
-          </div>
-
-          <div className='space-y-1.5'>
-            <label className='text-xs font-bold text-gray-700 uppercase tracking-widest ml-1'>OTP</label>
-            <input
-              type='text'
-              name='otp'
-              value={formData.otp}
-              onChange={handleChange}
-              required
-              maxLength={6}
-              placeholder='XXXXXX'
-              className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm'
-            />
-          </div>
-
-          <div className='space-y-1.5'>
-            <label className='text-xs font-bold text-gray-700 uppercase tracking-widest ml-1'>New Password</label>
-            <div className='relative'>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name='newPassword'
-                placeholder='••••••••'
-                value={formData.newPassword}
-                onChange={handleChange}
-                className='w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm'
-              />
-              <button
-                type='button'
-                onClick={togglePassword}
-                className='absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
+        <div className='rounded-[28px] border border-white/70 bg-white/80 p-6 shadow-[0_20px_70px_-20px_rgba(15,63,58,0.30)] backdrop-blur-xl sm:p-8 md:p-10'>
+          <div className='mb-7'>
+            <div className='inline-flex items-center gap-2 rounded-full bg-[#1E7167]/8 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1E7167]'>
+              <span className='h-1.5 w-1.5 rounded-full bg-amber-400' />
+              Account recovery
             </div>
+            <h2 className='mt-4 text-3xl font-extrabold tracking-tight text-slate-900'>Set a new password</h2>
+            <p className='mt-2 text-sm leading-relaxed text-slate-500'>Enter the code from your email and choose a new password for your account.</p>
           </div>
 
-          <div className='space-y-1.5'>
-            <label className='text-xs font-bold text-gray-700 uppercase tracking-widest ml-1'>Confirm Password</label>
-            <div className='relative'>
+          <form onSubmit={handleSubmit} className='space-y-4'>
+            <div className='space-y-1.5'>
+              <label className='block text-sm font-semibold text-slate-700'>Email address</label>
               <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                name='confirmPassword'
-                placeholder='••••••••'
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E7167] transition-all text-sm ${passwordError ? 'border-red-500 bg-red-50/20' : ''}`}
+                type='email'
+                name='email'
+                value={formData.email}
+                readOnly
+                className='w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500 outline-none cursor-not-allowed'
               />
-              <button
-                type='button'
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className='absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
-              >
-                {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
             </div>
-            {passwordError && (
-              <p className='text-red-500 text-[10px] ml-1'>{passwordError}</p>
-            )}
-          </div>
 
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-full py-3.5 px-6 bg-[#1E7167] text-white rounded-md font-bold hover:bg-[#175A52] transition-all shadow-md active:scale-[0.98] disabled:opacity-50 mt-4 text-sm'
-          >
-            {loading ? 'Resetting...' : 'Reset Password'}
-          </button>
-        </form>
+            <div className='space-y-1.5'>
+              <label className='block text-sm font-semibold text-slate-700'>Verification code (OTP)</label>
+              <input
+                type='text'
+                name='otp'
+                value={formData.otp}
+                onChange={handleChange}
+                required
+                maxLength={6}
+                placeholder='Enter 6-digit code'
+                className={inputBase}
+              />
+            </div>
+
+            <div className='space-y-1.5'>
+              <label className='block text-sm font-semibold text-slate-700'>New password</label>
+              <div className='relative'>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  name='newPassword'
+                  placeholder='At least 8 characters'
+                  value={formData.newPassword}
+                  onChange={handleChange}
+                  className={`${inputBase} pr-11`}
+                />
+                <button
+                  type='button'
+                  onClick={togglePassword}
+                  className='absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700'
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <FaEyeSlash className='h-4 w-4' /> : <FaEye className='h-4 w-4' />}
+                </button>
+              </div>
+            </div>
+
+            <div className='space-y-1.5'>
+              <label className='block text-sm font-semibold text-slate-700'>Confirm new password</label>
+              <div className='relative'>
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  name='confirmPassword'
+                  placeholder='Re-enter your password'
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  className={`w-full rounded-xl border bg-white/90 px-4 py-3 pr-11 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:ring-4 ${passwordError ? 'border-red-400 bg-red-50/40 focus:border-red-400 focus:ring-red-100' : 'border-slate-200 hover:border-slate-300 focus:border-[#1E7167] focus:ring-[#1E7167]/10'}`}
+                />
+                <button
+                  type='button'
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className='absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700'
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showConfirmPassword ? <FaEyeSlash className='h-4 w-4' /> : <FaEye className='h-4 w-4' />}
+                </button>
+              </div>
+              {passwordError && <p className='text-xs text-red-600'>{passwordError}</p>}
+            </div>
+
+            <button
+              type='submit'
+              disabled={loading}
+              className='mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E7167] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(30,113,103,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#175f57] hover:shadow-[0_16px_30px_-12px_rgba(30,113,103,0.75)] focus:outline-none focus:ring-4 focus:ring-[#1E7167]/15 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60'
+            >
+              {loading ? 'Resetting password...' : 'Reset password'}
+            </button>
+          </form>
+
+          <p className='mt-6 text-center text-sm text-slate-500'>
+            Remembered your password?{' '}
+            <Link href='/sign-in' className='font-semibold text-[#1E7167] underline decoration-[#1E7167]/30 underline-offset-4 hover:decoration-[#1E7167]'>Sign in</Link>
+          </p>
+        </div>
       </div>
     </div>
   )

@@ -10,9 +10,9 @@ import {
   structuredDataScript
 } from '../seo'
 
-// Free/Premium visibility depends on the signed-in viewer, so these pages are
-// rendered per request. Metadata, canonicals and structured data are server
-// generated, so search engines still see the full section hierarchy.
+// Section pages are rendered per request so counts stay fresh. Metadata,
+// canonicals and structured data are server generated, so search engines still
+// see the full section hierarchy.
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {

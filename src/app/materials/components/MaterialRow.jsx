@@ -3,26 +3,25 @@
 import { useMemo, useState } from 'react'
 import { useSelector } from 'react-redux'
 import {
-  Crown,
   ExternalLink,
   FileArchive,
   FileImage,
   FileSpreadsheet,
   FileText,
-  Heart,
-  Lock
+  Heart
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { toggleMaterialHeart } from '../action'
-import {
-  getMaterialFileUrl,
-  getMaterialOpenUrl,
-  isMaterialLocked
-} from '../materialAccess'
+import { getMaterialFileUrl, getMaterialOpenUrl } from '../materialAccess'
 import { useToast } from '@/hooks/use-toast'
 
 const FILE_TYPES = [
-  { test: /\.(pdf)$/i, label: 'PDF', color: 'bg-rose-50 text-rose-600', Icon: FileText },
+  {
+    test: /\.(pdf)$/i,
+    label: 'PDF',
+    color: 'bg-rose-50 text-rose-600',
+    Icon: FileText
+  },
   {
     test: /\.(doc|docx|rtf|odt)$/i,
     label: 'DOC',
@@ -67,9 +66,13 @@ const resolveFileType = (material) => {
   if (match) return match
 
   const label = String(material?.resource_label || '').toLowerCase()
-  if (label.includes('syllabus')) return { ...DEFAULT_FILE_TYPE, label: 'Syllabus' }
-  if (label.includes('question')) return { ...DEFAULT_FILE_TYPE, label: 'Question paper' }
-  if (label.includes('textbook')) return { ...DEFAULT_FILE_TYPE, label: 'Textbook' }
+  if (label.includes('syllabus'))
+    return { ...DEFAULT_FILE_TYPE, label: 'Syllabus' }
+  if (label.includes('question'))
+    return { ...DEFAULT_FILE_TYPE, label: 'Question paper' }
+  if (label.includes('textbook'))
+    return { ...DEFAULT_FILE_TYPE, label: 'Textbook' }
+  if (label.includes('note')) return { ...DEFAULT_FILE_TYPE, label: 'Notes' }
   return DEFAULT_FILE_TYPE
 }
 
@@ -89,10 +92,9 @@ export default function MaterialRow({ material }) {
   }, [user])
 
   const isStudent = role?.student === true
-  const fileUrl = getMaterialFileUrl(material)
-  const locked = isMaterialLocked(material, { isLoggedIn: Boolean(user) })
   const openUrl = getMaterialOpenUrl(material)
   const fileType = resolveFileType(material)
+  const Icon = fileType.Icon
 
   const [isHearted, setIsHearted] = useState(Boolean(material.is_hearted))
   const [heartsCount, setHeartsCount] = useState(material.hearts_count || 0)
@@ -104,15 +106,15 @@ export default function MaterialRow({ material }) {
 
     if (!user) {
       toast({
-        title: 'Login Required',
-        description: 'Please login to heart materials.'
+        title: 'Login required',
+        description: 'Please log in to save this resource.'
       })
       return
     }
     if (!isStudent) {
       toast({
-        title: 'Permission Denied',
-        description: 'Only students can heart materials.'
+        title: 'Students only',
+        description: 'Only student accounts can save resources.'
       })
       return
     }
@@ -135,8 +137,8 @@ export default function MaterialRow({ material }) {
       setHeartsCount(previousCount)
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to toggle heart'
+        title: 'Could not save',
+        description: error.message || 'Please try again.'
       })
     } finally {
       setIsToggling(false)
@@ -144,22 +146,20 @@ export default function MaterialRow({ material }) {
   }
 
   const handleOpen = () => {
-    if (locked) {
+    if (!openUrl) {
       toast({
-        variant: 'destructive',
-        title: 'Members only',
-        description: 'Become a verified member to open this material.'
-      })
-      return
-    }
-    if (!fileUrl || !openUrl) {
-      toast({
-        title: 'File not ready',
-        description: 'This resource has not been uploaded yet. Check back soon.'
+        title: 'File not ready yet',
+        description:
+          'This resource has not been uploaded yet. Please check back soon.'
       })
       return
     }
     window.open(openUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  const handleRowClick = (event) => {
+    if (event.target.closest('button,a,input')) return
+    handleOpen()
   }
 
   return (
@@ -168,14 +168,19 @@ export default function MaterialRow({ material }) {
       initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18 }}
-      className='group flex flex-col gap-3 rounded-xl border border-transparent p-3 transition-all hover:border-gray-100 hover:bg-gray-50/80 sm:flex-row sm:items-center sm:justify-between'
+      onClick={handleRowClick}
+      className={`group flex flex-col gap-3 rounded-xl border border-transparent p-3 transition-all sm:flex-row sm:items-center sm:justify-between ${
+        openUrl
+          ? 'cursor-pointer hover:border-[#1E7167]/15 hover:bg-[#1E7167]/[0.03]'
+          : 'hover:border-gray-100 hover:bg-gray-50/80'
+      }`}
     >
       <div className='flex min-w-0 flex-1 items-start gap-3'>
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${fileType.color}`}
           aria-hidden
         >
-          <fileType.Icon size={17} />
+          <Icon size={17} />
         </span>
 
         <div className='min-w-0 flex-1'>
@@ -192,7 +197,8 @@ export default function MaterialRow({ material }) {
               {fileType.label}
             </span>
             {material.resource_label &&
-            material.resource_label.toLowerCase() !== fileType.label.toLowerCase() ? (
+            material.resource_label.toLowerCase() !==
+              fileType.label.toLowerCase() ? (
               <span className='shrink-0 rounded-md bg-[#1E7167]/5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#1E7167]'>
                 {material.resource_label}
               </span>
@@ -207,11 +213,11 @@ export default function MaterialRow({ material }) {
         </div>
       </div>
 
-      <div className='flex shrink-0 items-center gap-4 self-end sm:self-auto'>
+      <div className='flex shrink-0 items-center gap-3 self-end sm:self-auto'>
         <div className='flex flex-col items-center gap-0.5'>
           <button
             type='button'
-            aria-label={isHearted ? 'Remove from favourites' : 'Add to favourites'}
+            aria-label={isHearted ? 'Remove from saved' : 'Save resource'}
             aria-pressed={isHearted}
             onClick={handleToggleHeart}
             disabled={isToggling}
@@ -239,7 +245,7 @@ export default function MaterialRow({ material }) {
         <button
           type='button'
           onClick={handleOpen}
-          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[11px] font-bold shadow-sm transition-all active:scale-95 ${
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[11px] font-bold shadow-sm transition-all active:scale-95 ${
             openUrl
               ? 'bg-[#1E7167] text-white hover:bg-[#175A52]'
               : 'cursor-not-allowed bg-gray-100 text-gray-400'

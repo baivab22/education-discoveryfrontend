@@ -16,10 +16,10 @@ export const materialPath = (breadcrumb = []) => {
 export const describeMaterials = (labels, suffix = '') => {
   const context = labels.filter(Boolean).join(' — ')
   const base = context
-    ? `${context} study materials, notes and syllabus on CollegeKhoj.`
-    : 'Browse study materials, notes and syllabuses by level, course and semester or year on CollegeKhoj.'
+    ? `Browse ${context} study materials on CollegeKhoj: notes, syllabus, question papers, solutions and textbooks.`
+    : 'Browse study materials on CollegeKhoj by level, course, semester or year. Find notes, syllabus, question papers, solutions and textbooks.'
 
-  return `${base}${suffix ? ` ${suffix}` : ''}`.slice(0, 180)
+  return `${base}${suffix ? ` ${suffix}` : ''}`.slice(0, 185)
 }
 
 export function buildMaterialMetadata({ title, description, path }) {
@@ -97,7 +97,8 @@ export function learningResourcesJsonLd(materials = [], breadcrumb = []) {
         url: `${SITE_URL}${materialPath(breadcrumb)}#material-${material.id}`,
         learningResourceType: material.resource_label || 'Study notes',
         educationalLevel: material.period || undefined,
-        isAccessibleForFree: true
+        isAccessibleForFree: true,
+        inLanguage: 'en'
       }
     }))
   }

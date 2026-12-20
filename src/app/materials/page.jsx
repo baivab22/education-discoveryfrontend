@@ -7,8 +7,8 @@ import {
   structuredDataScript
 } from './seo'
 
-// Premium visibility is resolved per viewer, so the hub is server-rendered on
-// request. Crawlers still receive complete, indexable HTML.
+// The hub is server-rendered on request so counts are always current.
+// Crawlers still receive complete, indexable HTML.
 export const dynamic = 'force-dynamic'
 
 const breadcrumb = [{ title: 'Study materials', slug: '' }]
