@@ -160,7 +160,7 @@ const Header = () => {
           >
             <span className='relative block h-12 w-[180px] md:h-16 md:w-[228px]'>
               <Image
-                src='/images/collegekhojlogo.webp'
+                src='/images/collegekhojlogo.jpeg'
                 alt='CollegeKhoj'
                 fill
                 priority

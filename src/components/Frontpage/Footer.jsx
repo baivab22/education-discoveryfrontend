@@ -111,7 +111,7 @@ const Footer = () => {
           <div>
             <Link href='/' className='inline-flex' aria-label='CollegeKhoj home'>
               <Image
-                src='/images/collegekhojlogo.webp'
+                src='/images/collegekhojlogo.jpeg'
                 width={1728}
                 height={576}
                 alt='CollegeKhoj'
