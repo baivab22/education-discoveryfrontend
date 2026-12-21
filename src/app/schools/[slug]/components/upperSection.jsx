@@ -58,7 +58,7 @@ const ImageSection = ({ college }) => {
       eyebrow='School profile'
       image={college?.featured_img || '/images/degreeHero.webp'}
       imageAlt={`${college?.name || 'School'} campus`}
-      logo={college?.college_logo || '/images/collegekhoj-mark.png'}
+      logo={college?.college_logo || '/images/collegepaila-mark.png'}
       name={college?.name}
       verified={college?.is_verified}
       subtitle={location}

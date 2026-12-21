@@ -41,7 +41,7 @@ const SchoolCard = ({
     collegeProp?.university?.name ??
     universityNameProp
   const logo =
-    logoProp ?? collegeProp?.college_logo ?? '/images/collegekhoj-mark.png'
+    logoProp ?? collegeProp?.college_logo ?? '/images/collegepaila-mark.png'
   const tags = tagsProp ?? []
   const isVerified = isVerifiedProp ?? collegeProp?.is_verified
 

@@ -25,7 +25,7 @@ const SideBanner = ({ banners = [], positions = [4, 5, 6, 7] }) => {
         const inner = (
           <>
             <Image
-              src={banner.banner_image || '/images/collegekhoj-banner.gif'}
+              src={banner.banner_image || '/images/collegepaila-banner.gif'}
               alt={banner.title || 'Sponsored partner'}
               fill
               unoptimized

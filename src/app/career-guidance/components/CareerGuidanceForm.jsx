@@ -158,7 +158,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
           >
             <div className='lg:pt-20'>
               <h2 className='text-2xl font-bold text-gray-900 md:text-3xl'>
-                Why choose CollegeKhoj guidance?
+                Why choose CollegePaila guidance?
               </h2>
               <p className='mt-3 text-gray-500'>
                 Explore course options that relate to your interests and
@@ -390,7 +390,7 @@ export default function CareerGuidanceForm({ initialCourse = '' }) {
 
       {/* Floating WhatsApp */}
       <a
-        href='https://wa.me/9779810212223?text=Hi%20CollegeKhoj%2C%20I%20would%20like%20to%20get%20connected%20regarding%20career%20guidance.'
+        href='https://wa.me/9779810212223?text=Hi%20CollegePaila%2C%20I%20would%20like%20to%20get%20connected%20regarding%20career%20guidance.'
         target='_blank'
         rel='noopener noreferrer'
         aria-label='Chat with us on WhatsApp'

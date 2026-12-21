@@ -35,7 +35,7 @@ const RelatedSchools = ({ school }) => {
             .join(', '),
           slug: item.slug,
           image: item.featured_img || '/images/degreeHero.webp',
-          logo: item.college_logo || '/images/collegekhoj-mark.png'
+          logo: item.college_logo || '/images/collegepaila-mark.png'
         }))
 
         if (mounted) {

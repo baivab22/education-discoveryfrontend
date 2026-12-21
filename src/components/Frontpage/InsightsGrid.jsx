@@ -138,7 +138,7 @@ const InsightsGrid = async () => {
                           'en-US',
                           { day: 'numeric', month: 'short', year: 'numeric' }
                         )
-                      : 'CollegeKhoj desk'}
+                      : 'CollegePaila desk'}
                   </span>
                   <span className='inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-brand transition-all group-hover:border-brand group-hover:bg-brand group-hover:text-primary-foreground'>
                     <ArrowUpRight className='h-4 w-4' aria-hidden />

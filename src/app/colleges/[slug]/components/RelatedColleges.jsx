@@ -139,7 +139,7 @@ const RelatedColleges = ({ college }) => {
                     <span className='absolute bottom-3 left-3 grid h-12 w-12 place-items-center border border-line bg-card p-1.5'>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={item.logo || '/images/collegekhoj-mark.png'}
+                        src={item.logo || '/images/collegepaila-mark.png'}
                         alt=''
                         className='h-full w-full object-contain'
                         loading='lazy'

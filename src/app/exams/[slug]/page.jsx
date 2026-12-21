@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
           : '',
         url: `https://kuncollege.com/exams/${slug}`,
         type: 'article',
-        siteName: 'CollegeKhoj',
+        siteName: 'CollegePaila',
       },
     }
   } catch {

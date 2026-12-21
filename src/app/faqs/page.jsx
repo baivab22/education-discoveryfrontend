@@ -39,11 +39,11 @@ const FAQs = () => {
         <div className='max-w-[850px] mx-auto px-6 py-16 lg:py-24'>
           <div className='mb-12 border-b border-gray-100 pb-8'>
             <h1 className='text-3xl lg:text-4xl font-black text-gray-900 mb-4'>
-              CollegeKhoj FAQs
+              CollegePaila FAQs
             </h1>
             <p className='text-gray-500 text-lg'>
               Answers about searching colleges, exploring courses, using
-              CollegeKhoj features and getting support.
+              CollegePaila features and getting support.
             </p>
           </div>
 

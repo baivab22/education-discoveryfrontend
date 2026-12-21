@@ -52,7 +52,7 @@ const CollegeCard = ({
     logoProp ??
     collegeProp?.college_logo ??
     collegeProp?.logo ??
-    '/images/collegekhoj-mark.png'
+    '/images/collegepaila-mark.png'
   const degrees = degreesProp ?? collegeProp?.degrees ?? []
   const isVerified = isVerifiedProp ?? collegeProp?.is_verified
 

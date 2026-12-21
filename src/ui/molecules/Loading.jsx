@@ -8,7 +8,7 @@ const Loader = ({ fullPage = true }) => {
       <div className='relative w-24 h-12 md:w-32 md:h-16 animate-pulse'>
         <Image 
           src='/images/logo.png' 
-          alt='CollegeKhoj' 
+          alt='CollegePaila'
           fill 
           className='object-contain' 
           priority

@@ -36,18 +36,18 @@ export const metadata = {
   description:
     'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
   openGraph: {
-    title: 'CollegeKhoj: Colleges, Courses & Scholarships in Nepal',
+    title: 'CollegePaila: Colleges, Courses & Scholarships in Nepal',
     description:
       'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
     url: 'https://kuncollege.com',
     type: 'website',
-    siteName: 'CollegeKhoj',
+    siteName: 'CollegePaila',
     images: [
       {
-        url: 'https://kuncollege.com/images/og-collegekhoj.png',
+        url: 'https://kuncollege.com/images/og-collegepaila.png',
         width: 1200,
         height: 630,
-        alt: 'CollegeKhoj — Find the college that fits the life you want'
+        alt: 'CollegePaila — Find the college that fits the life you want'
       }
     ]
   },
@@ -56,7 +56,7 @@ export const metadata = {
     title: 'Colleges, Courses & Scholarships in Nepal',
     description:
       'Compare colleges and courses in Nepal, explore admissions and find scholarships by study level and subject.',
-    images: ['https://kuncollege.com/images/og-collegekhoj.png']
+    images: ['https://kuncollege.com/images/og-collegepaila.png']
   }
 }
 

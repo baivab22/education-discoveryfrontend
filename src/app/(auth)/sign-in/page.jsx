@@ -196,7 +196,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
           </Link>
           <Link href='/' className='hidden sm:inline-flex items-baseline gap-1.5'>
             <span className='text-lg font-extrabold tracking-tight text-[#0f3f3a]'>College</span>
-            <span className='text-lg font-extrabold tracking-tight text-[#1E7167]'>Khoj</span>
+            <span className='text-lg font-extrabold tracking-tight text-[#1E7167]'>Paila</span>
           </Link>
         </div>
 
@@ -248,14 +248,14 @@ const SignInPage = ({ defaultMode = 'login' }) => {
               <div className='mb-7'>
                 <div className='mb-5 inline-flex items-center gap-2 rounded-full bg-[#1E7167]/8 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1E7167] lg:hidden'>
                   <span className='h-1.5 w-1.5 rounded-full bg-amber-400' />
-                  CollegeKhoj
+                  CollegePaila
                 </div>
                 <p className='text-sm font-semibold text-[#1E7167]'>{isLogin ? 'Welcome back' : 'Get started'}</p>
                 <h2 className='mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[2rem]'>
                   {isLogin ? 'Sign in to your account' : 'Create your account'}
                 </h2>
                 <p className='mt-2 text-sm leading-relaxed text-slate-500'>
-                  {isLogin ? 'Enter your details to continue to CollegeKhoj.' : 'Join CollegeKhoj and take the next step in your education.'}
+                  {isLogin ? 'Enter your details to continue to CollegePaila.' : 'Join CollegePaila and take the next step in your education.'}
                 </p>
               </div>
 
@@ -479,7 +479,7 @@ const SignInPage = ({ defaultMode = 'login' }) => {
               </p>
 
               <p className='mt-6 text-center text-[11px] leading-relaxed text-slate-400'>
-                By continuing, you agree to CollegeKhoj&apos;s platform terms and privacy practices.
+                By continuing, you agree to CollegePaila&apos;s platform terms and privacy practices.
               </p>
             </div>
           </div>

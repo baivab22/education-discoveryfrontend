@@ -81,10 +81,10 @@ export default function DashboardLayout({ children }) {
                 <Image
                   src={
                     isCollapsed
-                      ? '/images/collegekhoj-mark.png'
+                      ? '/images/collegepaila-mark.png'
                       : '/images/logo.png'
                   }
-                  alt='CollegeKhoj'
+                  alt='CollegePaila'
                   width={isCollapsed ? 44 : 200}
                   height={isCollapsed ? 44 : 80}
                   className='object-contain transition-all duration-300 scale-110'

@@ -69,7 +69,7 @@ const OfferedColleges = ({ colleges }) => {
             const logo =
               college.college_logo ||
               college.logo ||
-              '/images/collegekhoj-mark.png'
+              '/images/collegepaila-mark.png'
 
             return (
               <Link
@@ -86,11 +86,11 @@ const OfferedColleges = ({ colleges }) => {
                     onError={(event) => {
                       if (
                         event.currentTarget.src.endsWith(
-                          '/images/collegekhoj-mark.png'
+                          '/images/collegepaila-mark.png'
                         )
                       )
                         return
-                      event.currentTarget.src = '/images/collegekhoj-mark.png'
+                      event.currentTarget.src = '/images/collegepaila-mark.png'
                     }}
                   />
                 </div>

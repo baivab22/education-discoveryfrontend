@@ -55,7 +55,7 @@ export const menuItems = [
       },
       {
         icon: <FaGlobe className='text-xl' />,
-        label: 'CollegeKhoj',
+        label: 'CollegePaila',
         href: null,
         visible: ['admin', 'editor'],
         submenus: [

@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://kuncollege.com'
 
-const OG_IMAGE = '/images/og-collegekhoj.png'
+const OG_IMAGE = '/images/og-collegepaila.png'
 
 const labelOf = (item) => item?.title || item?.label || ''
 
@@ -16,8 +16,8 @@ export const materialPath = (breadcrumb = []) => {
 export const describeMaterials = (labels, suffix = '') => {
   const context = labels.filter(Boolean).join(' — ')
   const base = context
-    ? `Browse ${context} study materials on CollegeKhoj: notes, syllabus, question papers, solutions and textbooks.`
-    : 'Browse study materials on CollegeKhoj by level, course, semester or year. Find notes, syllabus, question papers, solutions and textbooks.'
+    ? `Browse ${context} study materials on CollegePaila: notes, syllabus, question papers, solutions and textbooks.`
+    : 'Browse study materials on CollegePaila by level, course, semester or year. Find notes, syllabus, question papers, solutions and textbooks.'
 
   return `${base}${suffix ? ` ${suffix}` : ''}`.slice(0, 185)
 }
@@ -35,7 +35,7 @@ export function buildMaterialMetadata({ title, description, path }) {
       description,
       url,
       type: 'website',
-      siteName: 'CollegeKhoj',
+      siteName: 'CollegePaila',
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }]
     },
     twitter: {

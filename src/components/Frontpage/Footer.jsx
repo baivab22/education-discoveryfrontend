@@ -109,12 +109,12 @@ const Footer = () => {
         <div className='grid gap-12 lg:grid-cols-[1.15fr_1.85fr] lg:gap-16'>
           {/* Brand + newsletter */}
           <div>
-            <Link href='/' className='inline-flex' aria-label='CollegeKhoj home'>
+            <Link href='/' className='inline-flex' aria-label='CollegePaila home'>
               <Image
-                src='/images/collegekhojlogo.png'
+                src='/images/collegepailalogo.png'
                 width={1728}
                 height={576}
-                alt='CollegeKhoj'
+                alt='CollegePaila'
                 className='h-16 w-auto object-contain'
               />
             </Link>
@@ -262,7 +262,7 @@ const Footer = () => {
 
         <div className='mt-12 flex flex-col gap-4 border-t border-line py-6 text-[13px] text-muted-foreground md:flex-row md:items-center md:justify-between'>
           <p>
-            © {new Date().getFullYear()} CollegeKhoj · kuncollege.com. All rights
+            © {new Date().getFullYear()} CollegePaila · kuncollege.com. All rights
             reserved.
           </p>
           <div className='flex flex-wrap items-center gap-x-6 gap-y-2'>

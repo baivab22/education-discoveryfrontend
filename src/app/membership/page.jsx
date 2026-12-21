@@ -9,7 +9,7 @@ import MembershipForm from './components/MembershipForm'
 export const metadata = {
   title: 'Membership Application',
   description:
-    'Apply for CollegeKhoj membership by choosing a level and sharing your study interests. Review membership pricing and the benefits listed for each available option.',
+    'Apply for CollegePaila membership by choosing a level and sharing your study interests. Review membership pricing and the benefits listed for each available option.',
   alternates: {
     canonical: '/membership'
   }
@@ -18,7 +18,7 @@ export const metadata = {
 const HIGHLIGHTS = [
   {
     icon: ShieldCheck,
-    title: 'Verified by CollegeKhoj',
+    title: 'Verified by CollegePaila',
     text: 'Reviewed by our team before activation — no spam, no random trainers.'
   },
   {
@@ -65,10 +65,10 @@ const MembershipPage = () => {
         <div className='mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-16'>
           <div className='mb-10 text-center'>
             <p className='mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#175A52]'>
-              CollegeKhoj Membership
+              CollegePaila Membership
             </p>
             <h1 className='mx-auto max-w-3xl font-poppins text-3xl font-bold tracking-tight text-slate-900 lg:text-[42px] lg:leading-tight'>
-              Apply for CollegeKhoj{' '}
+              Apply for CollegePaila{' '}
               <span className='text-[#1E7167]'>membership</span>
             </h1>
             <p className='mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500'>

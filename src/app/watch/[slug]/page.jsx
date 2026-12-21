@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
     const description = (
       video.meta_description?.trim() ||
       stripHtml(video.description || '').trim() ||
-      `Watch ${title} on CollegeKhoj for education news, guidance and student resources.`
+      `Watch ${title} on CollegePaila for education news, guidance and student resources.`
     ).substring(0, 160)
 
     // Extract video ID for thumbnail if possible, or use a default
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
         url: `https://kuncollege.com/watch/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'video.other',
-        siteName: 'CollegeKhoj'
+        siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary_large_image',

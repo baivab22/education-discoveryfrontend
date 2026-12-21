@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }) {
   } catch {}
 
   const names = colleges.map((c) => c.name).join(' vs ')
-  const description = `Compare ${names} side by side on CollegeKhoj. Programs, facilities, fees, and more.`
+  const description = `Compare ${names} side by side on CollegePaila. Programs, facilities, fees, and more.`
 
   return {
     title: `Compare ${slugs.length} Colleges`,
@@ -32,7 +32,7 @@ export async function generateMetadata({ searchParams }) {
       description: description.substring(0, 160),
       url: `https://kuncollege.com/colleges/compare?slugs=${slugs.join(',')}`,
       type: 'website',
-      siteName: 'CollegeKhoj'
+      siteName: 'CollegePaila'
     }
   }
 }

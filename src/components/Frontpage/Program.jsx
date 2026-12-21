@@ -72,7 +72,7 @@ const Program = () => {
                   src={'/images/exam.png'}
                   width={50}
                   height={50}
-                  alt='CollegeKhoj logo'
+                  alt='CollegePaila logo'
                 />
                 <div className='font-extrabold text-2xl px-2'>Exams</div>
               </div>
@@ -124,7 +124,7 @@ const Program = () => {
                   src={'/images/courses.png'}
                   width={50}
                   height={50}
-                  alt='CollegeKhoj logo'
+                  alt='CollegePaila logo'
                 />
                 <div className='font-extrabold text-2xl px-2'>Courses</div>
               </div>

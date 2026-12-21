@@ -102,7 +102,7 @@ const Navbar = () => {
             <div>
               <p className='eyebrow'>Menu</p>
               <p className='mt-1.5 font-display text-xl font-semibold text-ink'>
-                Explore CollegeKhoj
+                Explore CollegePaila
               </p>
             </div>
             <button

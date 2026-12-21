@@ -18,7 +18,7 @@ const SmallCardList = ({ blogs = [] }) => {
     <RelatedBand
       eyebrow='Keep exploring'
       title='Related Blogs'
-      description='More guides, stories and updates from the CollegeKhoj team.'
+      description='More guides, stories and updates from the CollegePaila team.'
     >
       <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
         {blogs.map((blog) => (

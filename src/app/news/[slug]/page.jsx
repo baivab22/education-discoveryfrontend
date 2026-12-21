@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
         url: `https://kuncollege.com/news/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'article',
-        siteName: 'CollegeKhoj'
+        siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary_large_image',
@@ -67,7 +67,7 @@ export default async function NewsPage({ params }) {
         image: news.featured_image ? [news.featured_image] : undefined,
         datePublished: news.createdAt || undefined,
         dateModified: news.updatedAt || news.createdAt || undefined,
-        author: { '@type': 'Organization', name: 'CollegeKhoj' },
+        author: { '@type': 'Organization', name: 'CollegePaila' },
         publisher: { '@id': 'https://kuncollege.com/#organization' }
       }
     : null

@@ -229,7 +229,7 @@ export default function UserDropdown() {
         Sign in
       </Link>
       <Link href='/sign-in?mode=signup' className='btn btn-primary h-9 px-3.5 text-[11px]'>
-        Join CollegeKhoj
+        Join CollegePaila
       </Link>
     </div>
   )

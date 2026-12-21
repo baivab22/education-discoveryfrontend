@@ -67,11 +67,11 @@ const Sponsors = () => {
                     <img
                       src={
                         banner.banner_image ||
-                        '/images/collegekhoj-banner.gif'
+                        '/images/collegepaila-banner.gif'
                       }
                       onError={(e) => {
                         e.target.onerror = null
-                        e.target.src = '/images/collegekhoj-banner.gif'
+                        e.target.src = '/images/collegepaila-banner.gif'
                       }}
                       alt={`Banner position ${banner.display_position}`}
                       className='h-16 md:h-20 lg:h-36 rounded-md shadow-lg'
@@ -82,11 +82,11 @@ const Sponsors = () => {
                     <img
                       src={
                         banner.banner_image ||
-                        '/images/collegekhoj-banner.gif'
+                        '/images/collegepaila-banner.gif'
                       }
                       onError={(e) => {
                         e.target.onerror = null
-                        e.target.src = '/images/collegekhoj-banner.gif'
+                        e.target.src = '/images/collegepaila-banner.gif'
                       }}
                       alt={`Banner position ${banner.display_position}`}
                       className='h-16 md:h-20 lg:h-36 rounded-md shadow-lg'

@@ -17,7 +17,7 @@ const UniversityCard = ({ university }) => {
     type_of_institute
   } = university
 
-  const logo = logoProp || '/images/collegekhoj-mark.png'
+  const logo = logoProp || '/images/collegepaila-mark.png'
 
   const location = [city, state].filter(Boolean).join(', ')
   const image = featured_image || '/images/cover-placeholder.svg'

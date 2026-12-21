@@ -22,7 +22,7 @@ const BannerLayout = ({ banners = [], positions = [1, 2, 3] }) => {
           {displayBanners.map((banner, index) => {
             const image = (
               <Image
-                src={banner.banner_image || '/images/collegekhoj-banner.gif'}
+                src={banner.banner_image || '/images/collegepaila-banner.gif'}
                 alt={banner.title || 'Featured partner'}
                 fill
                 unoptimized

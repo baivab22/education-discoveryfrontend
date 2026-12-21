@@ -33,7 +33,7 @@ const Disclaimer = () => {
       <div className='min-h-screen bg-white'>
         <div className='max-w-[800px] mx-auto px-6 py-16 lg:py-24'>
           <h1 className='text-3xl lg:text-4xl font-black text-gray-900 mb-8'>
-            CollegeKhoj Disclaimer
+            CollegePaila Disclaimer
           </h1>
 
           {loading ? (

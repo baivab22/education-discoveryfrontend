@@ -1,8 +1,8 @@
-# CollegeKhoj design system
+# CollegePaila design system
 
 ## Product and visual direction
 
-CollegeKhoj is an education discovery directory for students in Nepal. Prioritize quick search, clear comparison, verified college identity, useful program details, and direct next steps. Use a bright editorial directory layout with warm paper surfaces, forest green actions, and restrained marigold accents. Keep the interface distinctive through its Nepal education context, confident typography, clear section labels, and disciplined card layouts.
+CollegePaila is an education discovery directory for students in Nepal. Prioritize quick search, clear comparison, verified college identity, useful program details, and direct next steps. Use a bright editorial directory layout with warm paper surfaces, forest green actions, and restrained marigold accents. Keep the interface distinctive through its Nepal education context, confident typography, clear section labels, and disciplined card layouts.
 
 ## Existing design tokens
 

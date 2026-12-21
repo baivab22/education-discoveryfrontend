@@ -44,7 +44,7 @@ export function HomeStaticBanner({ className = '' }) {
       className={`group relative block aspect-[4/1] w-full overflow-hidden border border-line bg-card ${className}`}
     >
       <Image
-        src='/images/collegekhoj-sticky.gif'
+        src='/images/collegepaila-sticky.gif'
         alt='Padmashree College'
         fill
         sizes='(max-width: 640px) 50vw, 180px'

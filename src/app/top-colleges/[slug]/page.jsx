@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
         description: description,
         url: `https://kuncollege.com/top-colleges/${slug}`,
         type: 'website',
-        siteName: 'CollegeKhoj'
+        siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary_large_image',

@@ -29,18 +29,18 @@ const CollegeTeach = ({ degree }) => {
                 src={
                   college.college_logo ||
                   college.logo ||
-                  '/images/collegekhoj-mark.png'
+                  '/images/collegepaila-mark.png'
                 }
                 alt={college.name || 'College'}
                 className='h-full w-full object-contain'
                 onError={(event) => {
                   if (
                     event.currentTarget.src.endsWith(
-                      '/images/collegekhoj-mark.png'
+                      '/images/collegepaila-mark.png'
                     )
                   )
                     return
-                  event.currentTarget.src = '/images/collegekhoj-mark.png'
+                  event.currentTarget.src = '/images/collegepaila-mark.png'
                 }}
               />
             </div>

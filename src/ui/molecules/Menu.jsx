@@ -78,7 +78,7 @@ const SubMenu = ({
         item.label === 'Colleges/Schools' ||
         item.label === 'University' ||
         item.label === 'Consultancy' ||
-        item.label === 'CollegeKhoj') &&
+        item.label === 'CollegePaila') &&
       !isExpanded &&
       firstSubmenu
 
@@ -95,7 +95,7 @@ const SubMenu = ({
       item.label !== 'Colleges/Schools' &&
       item.label !== 'University' &&
       item.label !== 'Consultancy' &&
-      item.label !== 'CollegeKhoj'
+      item.label !== 'CollegePaila'
     ) {
       // Preserve previous behavior for other menus when collapsed
       router.push(firstSubmenu.href)
@@ -135,7 +135,7 @@ const SubMenu = ({
             <span className='text-sm flex-1 text-left whitespace-nowrap overflow-hidden text-ellipsis'>
               {item.label}
             </span>
-            {item.label === 'CollegeKhoj' && unreadCount > 0 && (
+            {item.label === 'CollegePaila' && unreadCount > 0 && (
               <span className='mr-2 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold text-white bg-red-500 rounded-full animate-in zoom-in'>
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>

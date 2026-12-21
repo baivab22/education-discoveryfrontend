@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
         url: `https://kuncollege.com/events/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'article',
-        siteName: 'CollegeKhoj'
+        siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary_large_image',

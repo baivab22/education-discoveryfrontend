@@ -211,7 +211,7 @@ const SearchBox = ({ onClose, initialQuery = '' }) => {
     <div
       role='dialog'
       aria-modal='true'
-      aria-label='Search CollegeKhoj'
+      aria-label='Search CollegePaila'
       className='flex h-[100dvh] flex-col overflow-hidden bg-background sm:h-auto sm:max-h-[82vh] sm:rounded-[1.75rem] sm:border sm:border-line sm:shadow-panel'
     >
       <div className='flex items-center gap-3 border-b border-line bg-card/70 px-4 sm:px-6'>

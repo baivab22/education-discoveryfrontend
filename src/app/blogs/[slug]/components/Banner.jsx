@@ -62,7 +62,7 @@ const Banner = () => {
                 <img
                   src={banner.banner_image}
                   onError={(e) => {
-                    e.target.src = '/images/collegekhoj-banner.gif'
+                    e.target.src = '/images/collegepaila-banner.gif'
                   }}
                   alt={`Banner ${banner.title}`}
                   className='h-11 w-full object-cover md:h-14 lg:h-16'
@@ -74,7 +74,7 @@ const Banner = () => {
                 <img
                   src={banner.banner_image}
                   onError={(e) => {
-                    e.target.src = '/images/collegekhoj-banner.gif'
+                    e.target.src = '/images/collegepaila-banner.gif'
                   }}
                   alt={`Banner ${banner.title}`}
                   className='h-11 w-full object-cover md:h-14 lg:h-16'

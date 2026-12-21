@@ -73,7 +73,7 @@ const StudentMembershipPricing = () => {
         <div className='max-w-6xl mx-auto px-6 py-16 lg:py-24 text-center'>
           <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#175A52] mb-4 flex items-center justify-center gap-2'>
             <span className='w-6 h-px bg-[#175A52]' />
-            CollegeKhoj Membership
+            CollegePaila Membership
             <span className='w-6 h-px bg-[#175A52]' />
           </p>
           <h1 className='text-3xl lg:text-5xl font-black text-gray-900 mb-4 font-poppins tracking-tight'>
@@ -83,7 +83,7 @@ const StudentMembershipPricing = () => {
           </h1>
           <p className='text-gray-500 text-lg max-w-2xl mx-auto mb-14'>
             Free Grade 12 exam preparation for every member, then hands-on
-            professional training in your chosen field — delivered by CollegeKhoj's
+            professional training in your chosen field — delivered by CollegePaila's
             partner colleges, at zero training cost to you.
           </p>
 

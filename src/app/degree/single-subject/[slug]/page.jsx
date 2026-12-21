@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
         description: description,
         url: `https://kuncollege.com/degree/single-subject/${slug}`,
         type: 'website',
-        siteName: 'CollegeKhoj'
+        siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary',

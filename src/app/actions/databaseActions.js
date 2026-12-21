@@ -24,7 +24,7 @@ export async function exportDatabase() {
 
         // Suggest a filename
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
-        const fileName = `collegekhoj-backup-${timestamp}.archive.gz`
+        const fileName = `collegepaila-backup-${timestamp}.archive.gz`
         link.setAttribute('download', fileName)
 
         document.body.appendChild(link)

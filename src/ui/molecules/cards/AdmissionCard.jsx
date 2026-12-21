@@ -16,7 +16,7 @@ const AdmissionCard = ({ admis }) => {
         .join(', ')
     : ''
 
-  const logo = college?.college_logo || '/images/collegekhoj-mark.png'
+  const logo = college?.college_logo || '/images/collegepaila-mark.png'
 
   const rawLevel = college?.institute_level
   let levelArr = rawLevel

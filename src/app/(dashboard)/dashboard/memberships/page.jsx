@@ -1533,7 +1533,7 @@ const MembershipsPage = () => {
                           onChange={(e) =>
                             handleOptionChange('account_name', e.target.value)
                           }
-                          placeholder='CollegeKhojversity Pvt. Ltd.'
+                          placeholder='CollegePailaversity Pvt. Ltd.'
                           className='h-10'
                         />
                       </div>

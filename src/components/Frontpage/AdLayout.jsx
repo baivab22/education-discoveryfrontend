@@ -40,7 +40,7 @@ const AdLayout = ({ banners = [], size = '', number = 1, loading = false, positi
             'block w-full h-full relative p-0.5'
           const img = (
             <Image
-              src={banner.banner_image || '/images/collegekhoj-banner.gif'}
+              src={banner.banner_image || '/images/collegepaila-banner.gif'}
               alt={`Banner ${banner.title}`}
               fill
               unoptimized

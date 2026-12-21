@@ -6,7 +6,7 @@ export const metadata = {
   title: 'Contact: Support and Partnerships',
   alternates: { canonical: '/contact' },
   description:
-    'Contact CollegeKhoj with questions about college listings, education resources, partnerships or website support. Use the contact details and enquiry form on this page.'
+    'Contact CollegePaila with questions about college listings, education resources, partnerships or website support. Use the contact details and enquiry form on this page.'
 }
 
 export default function ContactLayout({ children }) {

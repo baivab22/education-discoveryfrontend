@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================
-   CollegeKhoj — design tokens
+   CollegePaila — design tokens
    A balanced education brand: editorial warmth, product clarity.
    Deep pine-teal for trust, marigold for momentum, warm paper.
    ============================================================ */
@@ -61,7 +61,7 @@
     --shadow-card: 0 1px 2px rgba(12, 38, 44, 0.04),
       0 12px 30px -20px rgba(12, 38, 44, 0.18);
     --shadow-lift: 0 26px 60px -28px rgba(12, 38, 44, 0.28);
-    --header-h: 68px;
+    --header-h: 80px;
   }
 
   .dark {

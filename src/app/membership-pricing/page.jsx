@@ -34,7 +34,7 @@ const MembershipPricing = () => {
         <div className='max-w-[800px] mx-auto px-6 py-16 lg:py-24 text-center'>
           {/* <p className='text-[11px] font-mono uppercase tracking-[0.15em] text-[#175A52] mb-4 flex items-center justify-center gap-2'>
             <span className='w-6 h-px bg-[#175A52]' />
-            CollegeKhoj Membership
+            CollegePaila Membership
             <span className='w-6 h-px bg-[#175A52]' />
           </p>
           <h1 className='text-3xl lg:text-4xl font-black text-gray-900 mb-10 font-poppins tracking-tight'>

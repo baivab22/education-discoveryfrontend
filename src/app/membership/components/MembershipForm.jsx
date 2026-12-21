@@ -1005,7 +1005,7 @@ const MembershipForm = () => {
             <CheckCircle2 className='h-9 w-9 text-emerald-600' />
           </div>
           <h2 className='mb-3 font-poppins text-2xl font-bold tracking-tight text-slate-900 md:text-3xl'>
-            Welcome to CollegeKhoj Membership
+            Welcome to CollegePaila Membership
           </h2>
           <p className='mb-7 max-w-lg text-[15px] leading-relaxed text-slate-500'>
             {selectedLevel?.name} membership request and payment proof
@@ -1123,7 +1123,7 @@ const MembershipForm = () => {
           <div className='flex flex-wrap items-center justify-between gap-3'>
             <span className='inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white'>
               <Sparkles size={13} className='text-[#E6A52E]' />
-              CollegeKhoj Membership
+              CollegePaila Membership
             </span>
             <span className='inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white/90'>
               <Clock size={13} className='text-[#E6A52E]' />

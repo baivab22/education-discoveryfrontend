@@ -18,7 +18,7 @@ export const metadata = {
       'Browse college rankings in Nepal by academic program. View the institutions listed in each ranking and open college profiles to review available programs and location details.',
     url: 'https://kuncollege.com/top-colleges',
     type: 'website',
-    siteName: 'CollegeKhoj'
+    siteName: 'CollegePaila'
   },
   twitter: {
     card: 'summary_large_image',

@@ -127,7 +127,7 @@ const ResetPassword = () => {
           </Link>
           <Link href='/' className='hidden sm:inline-flex items-baseline gap-1.5'>
             <span className='text-lg font-extrabold tracking-tight text-[#0f3f3a]'>College</span>
-            <span className='text-lg font-extrabold tracking-tight text-[#1E7167]'>Khoj</span>
+            <span className='text-lg font-extrabold tracking-tight text-[#1E7167]'>Paila</span>
           </Link>
         </div>
 
