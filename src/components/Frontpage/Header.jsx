@@ -155,16 +155,16 @@ const Header = () => {
 
           <Link
             href='/'
-            className='flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+            className='flex min-w-0 shrink items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
             aria-label='CollegePaila home'
           >
-            <span className='relative block h-14 w-[210px] md:h-[72px] md:w-[270px]'>
+            <span className='relative block h-12 w-[170px] sm:h-14 sm:w-[210px] md:h-[72px] md:w-[270px]'>
               <Image
                 src='/images/collegepailalogo.png'
                 alt='CollegePaila'
                 fill
                 priority
-                sizes='(max-width: 768px) 210px, 270px'
+                sizes='(max-width: 640px) 170px, (max-width: 768px) 210px, 270px'
                 className='object-contain object-left'
               />
             </span>

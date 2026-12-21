@@ -221,15 +221,19 @@ export default function UserDropdown() {
   if (isApplyPage) return null
 
   return (
-    <div className='flex items-center gap-1 sm:gap-3'>
+    <div className='flex shrink-0 items-center gap-1 sm:gap-3'>
       <Link
         href='/sign-in'
-        className='hidden px-3 py-2 text-[12px] font-semibold text-ink transition-colors hover:text-brand sm:inline-flex'
+        className='hidden whitespace-nowrap px-3 py-2 text-[12px] font-semibold text-ink transition-colors hover:text-brand sm:inline-flex'
       >
         Sign in
       </Link>
-      <Link href='/sign-in?mode=signup' className='btn btn-primary h-9 px-3.5 text-[11px]'>
-        Join CollegePaila
+      <Link
+        href='/sign-in?mode=signup'
+        className='btn btn-primary h-9 shrink-0 whitespace-nowrap px-2.5 text-[11px] sm:px-3.5'
+      >
+        <span className='sm:hidden'>Join</span>
+        <span className='hidden sm:inline'>Join CollegePaila</span>
       </Link>
     </div>
   )
