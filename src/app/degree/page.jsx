@@ -132,7 +132,8 @@ const DegreePage = () => {
           newParams.delete(key)
         }
       })
-      router.push(`${pathname}?${newParams.toString()}`, { scroll: false })
+      const query = newParams.toString()
+      router.push(query ? `${pathname}?${query}` : pathname, { scroll: false })
     },
     [searchParams, pathname, router]
   )

@@ -82,26 +82,61 @@ export const fetchLevels = async () => {
 }
 
 export const getDegreeBySlug = async (slug) => {
-  try {
-    const response = await fetch(
-      `${process.env.baseUrl}/degree/${encodeURIComponent(slug)}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        cache: 'no-store'
-      }
-    )
-    if (!response.ok) {
-      throw new Error('Failed to fetch degree')
+  const response = await fetch(
+    `${process.env.baseUrl}/degree/${encodeURIComponent(slug)}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      cache: 'no-store'
     }
+  )
+
+  if (response.ok) {
     const data = await response.json()
-    return data?.item ?? data
-  } catch (error) {
-    console.error('Error fetching degree:', error)
-    throw error
+    const degree = data?.item ?? data
+    if (degree?.title) return degree
   }
+
+  console.warn(
+    `Degree detail lookup failed for "${slug}" (HTTP ${response.status}); falling back to the degree index.`
+  )
+
+  const indexUrl = new URL(`${process.env.baseUrl}/degree`)
+  indexUrl.searchParams.set('limit', '100')
+  indexUrl.searchParams.set('page', '1')
+
+  const indexResponse = await fetch(indexUrl, { cache: 'no-store' })
+  if (!indexResponse.ok) {
+    throw new Error(
+      `Failed to fetch degree index (HTTP ${indexResponse.status}) while looking up "${slug}".`
+    )
+  }
+
+  const indexData = await indexResponse.json()
+  const degrees = indexData.items || []
+  const degree = degrees.find((item) => item.slug === slug)
+  if (degree) return degree
+
+  const totalPages = Number(indexData.pagination?.totalPages) || 1
+  for (let page = 2; page <= totalPages; page += 1) {
+    const pageUrl = new URL(indexUrl)
+    pageUrl.searchParams.set('page', String(page))
+
+    const pageResponse = await fetch(pageUrl, { cache: 'no-store' })
+    if (!pageResponse.ok) {
+      throw new Error(
+        `Failed to fetch degree index page ${page} (HTTP ${pageResponse.status}) while looking up "${slug}".`
+      )
+    }
+
+    const pageData = await pageResponse.json()
+    const match = pageData.items?.find((item) => item.slug === slug)
+    if (match) return match
+  }
+
+  return null
 }
 export const getDisciplineBySlug = async (slug) => {
   try {
