@@ -249,7 +249,7 @@ const Footer = () => {
                     Email
                   </p>
                   <a
-                    href={`mailto:${contactInfo.email || 'info@kuncollege.com'}`}
+                    href={`mailto:${contactInfo.email || 'info@collegepaila.com'}`}
                     className='mt-1 block text-[13.5px] leading-6 text-ink/80 transition-colors hover:text-brand'
                   >
                     {contactInfo.email || 'info@kuncollege.com'}
