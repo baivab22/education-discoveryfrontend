@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://kuncollege.com'
+export const SITE_URL = 'https://www.collegepaila.com'
 
 const OG_IMAGE = '/images/og-collegepaila.png'
 

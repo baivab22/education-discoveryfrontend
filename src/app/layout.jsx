@@ -8,7 +8,7 @@ import BProgressProvider from '../ui/molecules/BProgressProvider'
 import StickyBottomAd from '@/components/Frontpage/StickyBottomAd'
 import ScrollMotionProvider from '@/components/motion/ScrollMotionProvider'
 
-// TODO: fill the URL / ID fields below later (domain: https://www.collegepaila.com/).
+const SITE_URL = 'https://www.collegepaila.com'
 const GA_MEASUREMENT_ID = ''
 
 const dmSans = DM_Sans({
@@ -25,13 +25,13 @@ const bricolage = Bricolage_Grotesque({
 })
 
 export const viewport = {
-  themeColor: '',
+  themeColor: '#0d4f48',
   width: 'device-width',
   initialScale: 1
 }
 
 export const metadata = {
-  // TODO: metadataBase: new URL('https://www.collegepaila.com/'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Colleges, Courses & Scholarships in Nepal',
     template: '%s | CollegePaila'
@@ -62,11 +62,11 @@ export const metadata = {
     title: 'Search Colleges, Courses and Scholarships in Nepal',
     description:
       'Find colleges, universities, schools, degree programs, scholarships and admission information across Nepal.',
-    url: '',
+    url: SITE_URL,
     siteName: 'CollegePaila',
     images: [
       {
-        url: '',
+        url: '/images/og-collegepaila.png',
         width: 1200,
         height: 630,
         alt: 'CollegePaila — Find the college that fits the life you want'
@@ -80,10 +80,10 @@ export const metadata = {
     title: 'Education Directory for Nepal',
     description:
       'Search colleges, courses, scholarships and education opportunities across Nepal with CollegePaila.',
-    images: ['']
+    images: ['/images/og-collegepaila.png']
   },
   icons: {
-    icon: ''
+    icon: '/faviconnew.png'
   }
 }
 
@@ -93,22 +93,22 @@ export default function RootLayout({ children }) {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': '',
+        '@id': `${SITE_URL}/#organization`,
         name: 'CollegePaila',
-        url: '',
+        url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: ''
+          url: `${SITE_URL}/images/collegepailalogo.png`
         },
         description:
           'Explore colleges, courses, scholarships and education opportunities across Nepal.'
       },
       {
         '@type': 'WebSite',
-        '@id': '',
+        '@id': `${SITE_URL}/#website`,
         name: 'CollegePaila',
-        url: '',
-        publisher: { '@id': '' },
+        url: SITE_URL,
+        publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: 'en'
       }
     ]

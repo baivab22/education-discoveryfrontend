@@ -5,6 +5,6 @@ export default function robots() {
             allow: '/',
             disallow: ['/api/'],
         },
-        sitemap: 'https://kuncollege.com/sitemap.xml',
+        sitemap: 'https://www.collegepaila.com/sitemap.xml',
     }
 }

@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
       openGraph: {
         title: title,
         description: description,
-        url: `https://kuncollege.com/events/${slug}`,
+        url: `https://www.collegepaila.com/events/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'article',
         siteName: 'CollegePaila'
@@ -93,7 +93,7 @@ export default async function EventPage({ params }) {
     name: event.title,
     description:
       stripHtml(event.description || event.content || '').trim() || undefined,
-    url: `https://kuncollege.com/events/${slug}`,
+    url: `https://www.collegepaila.com/events/${slug}`,
     image: event.image ? [event.image] : undefined,
     startDate: getValidDate(host.start_date),
     endDate: getValidDate(host.end_date),

@@ -39,12 +39,12 @@ export const metadata = {
     title: 'CollegePaila: Colleges, Courses & Scholarships in Nepal',
     description:
       'Search colleges, universities and schools across Nepal. Compare degree programs, explore admission notices and find scholarships by study level, subject and location.',
-    url: 'https://kuncollege.com',
+    url: 'https://www.collegepaila.com',
     type: 'website',
     siteName: 'CollegePaila',
     images: [
       {
-        url: 'https://kuncollege.com/images/og-collegepaila.png',
+        url: 'https://www.collegepaila.com/images/og-collegepaila.png',
         width: 1200,
         height: 630,
         alt: 'CollegePaila — Find the college that fits the life you want'
@@ -56,7 +56,7 @@ export const metadata = {
     title: 'Colleges, Courses & Scholarships in Nepal',
     description:
       'Compare colleges and courses in Nepal, explore admissions and find scholarships by study level and subject.',
-    images: ['https://kuncollege.com/images/og-collegepaila.png']
+    images: ['https://www.collegepaila.com/images/og-collegepaila.png']
   }
 }
 

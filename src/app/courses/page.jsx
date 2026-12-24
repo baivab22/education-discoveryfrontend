@@ -24,7 +24,7 @@ export default async function CoursesPage() {
       '@type': 'ListItem',
       position: index + 1,
       name: course.title,
-      url: `https://kuncollege.com/degree/single-subject/${encodeURIComponent(
+      url: `https://www.collegepaila.com/degree/single-subject/${encodeURIComponent(
         String(course.slug)
       )}`
     }))

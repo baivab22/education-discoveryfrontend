@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
       openGraph: {
         title: title,
         description: description,
-        url: `https://kuncollege.com/news/${slug}`,
+        url: `https://www.collegepaila.com/news/${slug}`,
         images: ogImage ? [{ url: ogImage }] : [],
         type: 'article',
         siteName: 'CollegePaila'
@@ -60,7 +60,7 @@ export default async function NewsPage({ params }) {
         '@type': 'NewsArticle',
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `https://kuncollege.com/news/${slug}`
+          '@id': `https://www.collegepaila.com/news/${slug}`
         },
         headline: news.title,
         description: stripHtml(news.description || '').trim() || undefined,
@@ -68,7 +68,7 @@ export default async function NewsPage({ params }) {
         datePublished: news.createdAt || undefined,
         dateModified: news.updatedAt || news.createdAt || undefined,
         author: { '@type': 'Organization', name: 'CollegePaila' },
-        publisher: { '@id': 'https://kuncollege.com/#organization' }
+        publisher: { '@id': 'https://www.collegepaila.com/#organization' }
       }
     : null
 

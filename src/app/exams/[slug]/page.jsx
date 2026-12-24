@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
         description: exam.description
           ? exam.description.replace(/<[^>]+>/g, '').substring(0, 160)
           : '',
-        url: `https://kuncollege.com/exams/${slug}`,
+        url: `https://www.collegepaila.com/exams/${slug}`,
         type: 'article',
         siteName: 'CollegePaila',
       },

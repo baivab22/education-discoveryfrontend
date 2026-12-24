@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }) {
     openGraph: {
       title: `Compare ${names}`,
       description: description.substring(0, 160),
-      url: `https://kuncollege.com/colleges/compare?slugs=${slugs.join(',')}`,
+      url: `https://www.collegepaila.com/colleges/compare?slugs=${slugs.join(',')}`,
       type: 'website',
       siteName: 'CollegePaila'
     }
