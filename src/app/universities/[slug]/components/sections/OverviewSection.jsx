@@ -5,7 +5,7 @@ import HTMLRenderer from '@/ui/HTMLRenderer'
 import he from 'he'
 
 const OverviewSection = ({ university }) => {
-  const [isExpanded, setIsExpanded] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(true)
   const fullDescription = university?.description || ''
   const words = fullDescription.trim().split(/\s+/).filter(Boolean)
   const shouldTruncate = words.length > 54
