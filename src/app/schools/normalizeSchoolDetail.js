@@ -12,9 +12,22 @@ export default function normalizeSchoolDetail(item) {
         ? item.contacts
         : []
 
+  // Normalize program shapes so ProgramSection can render.
+  const collegePrograms = Array.isArray(item.collegePrograms)
+    ? item.collegePrograms
+    : []
+  const collegeCourses =
+    item.collegeCourses?.length > 0 ? item.collegeCourses : collegePrograms
+
+  // Some responses use `programs` (mapped from schoolBoardStreamPrograms).
+  const programs = Array.isArray(item.programs) ? item.programs : []
+
   return {
     ...item,
     collegeAddress: item.address ?? item.collegeAddress ?? {},
     collegeContacts: contacts,
+    collegePrograms,
+    collegeCourses,
+    programs,
   }
 }

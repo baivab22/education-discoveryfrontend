@@ -49,7 +49,10 @@ const SchoolOverview = ({ college }) => {
         {
           name: 'Programs',
           id: 'programs',
-          visible: (college?.collegeCourses || []).length > 0,
+          visible:
+            (college?.collegeCourses || []).length > 0 ||
+            (college?.collegePrograms || []).length > 0 ||
+            (college?.programs || []).length > 0,
           ref: programsRef,
           component: <ProgramSection college={college} />
         },

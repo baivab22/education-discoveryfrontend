@@ -21,7 +21,7 @@ import {
 // can stay visible.
 export const primaryNav = [
   { href: '/colleges', label: 'Colleges', icon: Building2 },
-  { href: '/courses', label: 'Courses', icon: BookOpen },
+  { href: '/schools', label: 'Schools', icon: School },
   { href: '/degree', label: 'Degrees', icon: GraduationCap },
   { href: '/materials', label: 'Study Materials', icon: LibraryBig }
 ]
@@ -30,7 +30,7 @@ export const megaGroups = [
   {
     title: 'Explore',
     links: [
-      { href: '/schools', label: 'Schools & +2', icon: School },
+      { href: '/courses', label: 'Courses', icon: BookOpen },
       { href: '/universities', label: 'Universities', icon: Building2 },
       { href: '/programs', label: 'Programs', icon: LibraryBig },
       { href: '/admission', label: 'Admissions', icon: Compass },

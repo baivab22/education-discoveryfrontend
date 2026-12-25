@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation'
 import {
   ArrowUpRight,
   Bookmark,
-  BookOpen,
   GraduationCap,
   Home,
   Menu,
+  School,
   Search,
   X
 } from 'lucide-react'
@@ -28,7 +28,7 @@ const quickLinks = [
 const bottomNav = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/colleges', label: 'Colleges', icon: GraduationCap },
-  { href: '/courses', label: 'Courses', icon: BookOpen },
+  { href: '/schools', label: 'Schools', icon: School },
   { href: '/wishlist', label: 'Saved', icon: Bookmark }
 ]
 

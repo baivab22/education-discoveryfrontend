@@ -18,13 +18,13 @@ export async function getSchools(page = 1, sort = 'ASC') {
     const data = await response.json()
 
     return {
-      schools: data.items.map((school) => ({
+      schools: (data.items || []).map((school) => ({
         name: school.name,
         description: school.description,
         googleMapUrl: school.google_map_url,
         instituteType: school.institute_type,
         slug: school.slug,
-        collegeId: college.id
+        collegeId: school.id
       })),
       pagination: data.pagination || {
         currentPage: page,
@@ -35,9 +35,9 @@ export async function getSchools(page = 1, sort = 'ASC') {
       }
     }
   } catch (error) {
-    console.error('Failed to fetch colleges:', error)
+    console.error('Failed to fetch schools:', error)
     return {
-      colleges: [],
+      schools: [],
       pagination: {
         currentPage: 1,
         totalPages: 1,
