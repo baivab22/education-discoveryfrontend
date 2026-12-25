@@ -522,7 +522,7 @@ const SchoolFinder = () => {
             />
           )}
 
-          {pagination.totalPages > 1 && (
+          {pagination.totalPages > 1 && !isLoading && (
             <div className='mt-14 flex justify-center border-t border-line pt-8'>
               <Pagination
                 currentPage={pagination.currentPage}
