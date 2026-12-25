@@ -1,5 +1,4 @@
-import services from '@/app/apiService'
-import normalizeSchoolDetail from '../normalizeSchoolDetail'
+import { getSchoolBySlug } from '../actions'
 import SchoolContent from './Content'
 import { stripHtml } from '@/lib/string.utils'
 import { notFound } from 'next/navigation'
@@ -7,8 +6,8 @@ import { notFound } from 'next/navigation'
 export async function generateMetadata({ params }) {
   const { slug } = await params
   try {
-    const data = await services.school.getBySlug(slug)
-    const school = data.item
+    const decodedSlug = decodeURIComponent(slug)
+    const school = await getSchoolBySlug(decodedSlug)
 
     if (!school) return { title: 'School' }
 
@@ -47,8 +46,8 @@ export default async function SchoolPage({ params }) {
   const { slug } = await params
   let school = null
   try {
-    const data = await services.school.getBySlug(slug)
-    school = normalizeSchoolDetail(data.item)
+    const decodedSlug = decodeURIComponent(slug)
+    school = await getSchoolBySlug(decodedSlug)
   } catch (error) {
     console.error('Error fetching school:', error)
   }

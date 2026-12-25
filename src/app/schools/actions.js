@@ -107,30 +107,61 @@ export async function searchSchools(query, page = 1) {
 }
 
 export async function getSchoolBySlug(slug) {
-  try {
+  const directResponse = await fetch(
+    `${process.env.baseUrl}/school/${encodeURIComponent(slug)}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      cache: 'no-store'
+    }
+  )
 
-    const response = await fetch(
-      `${process.env.baseUrl}/school/${slug}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        cache: 'no-store'
-      }
+  if (directResponse.ok) {
+    const data = await directResponse.json()
+    const school = data?.item ?? data
+    if (school?.id || school?.name) return normalizeSchoolDetail(school)
+  }
+
+  console.warn(
+    `School detail lookup failed for "${slug}" (HTTP ${directResponse.status}); falling back to the school index.`
+  )
+
+  const indexUrl = new URL(`${process.env.baseUrl}/school`)
+  indexUrl.searchParams.set('limit', '100')
+  indexUrl.searchParams.set('page', '1')
+
+  const indexResponse = await fetch(indexUrl, { cache: 'no-store' })
+  if (!indexResponse.ok) {
+    throw new Error(
+      `Failed to fetch school index (HTTP ${indexResponse.status}) while looking up "${slug}".`
     )
+  }
 
+  const indexData = await indexResponse.json()
+  const schools = indexData.items || []
+  const school = schools.find((item) => item.slug === slug)
+  if (school) return normalizeSchoolDetail(school)
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch School Details')
+  const totalPages = Number(indexData.pagination?.totalPages) || 1
+  for (let page = 2; page <= totalPages; page += 1) {
+    const pageUrl = new URL(indexUrl)
+    pageUrl.searchParams.set('page', String(page))
+
+    const pageResponse = await fetch(pageUrl, { cache: 'no-store' })
+    if (!pageResponse.ok) {
+      throw new Error(
+        `Failed to fetch school index page ${page} (HTTP ${pageResponse.status}) while looking up "${slug}".`
+      )
     }
 
-    const data = await response.json()
-    return normalizeSchoolDetail(data.item)
-  } catch (error) {
-    console.error('Error fetching  school details:', error)
-    throw error
+    const pageData = await pageResponse.json()
+    const match = pageData.items?.find((item) => item.slug === slug)
+    if (match) return normalizeSchoolDetail(match)
   }
+
+  return null
 }
 
 export async function getSchoolAffiliations(searchQuery = '') {
