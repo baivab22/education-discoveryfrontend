@@ -26,6 +26,9 @@ const CollegeCard = ({
   universityName: universityNameProp,
   logo: logoProp,
   degrees: degreesProp,
+  description: descriptionProp,
+  universities: universitiesProp,
+  metaDescription: metaDescriptionProp,
   isVerified: isVerifiedProp,
   compact = false,
   wishlistCollegeIds,
@@ -52,9 +55,26 @@ const CollegeCard = ({
     logoProp ??
     collegeProp?.college_logo ??
     collegeProp?.logo ??
-    '/images/collegepaila-mark.png'
+    ''
   const degrees = degreesProp ?? collegeProp?.degrees ?? []
+  const universities =
+    universitiesProp ??
+    collegeProp?.universities ??
+    (collegeProp?.university ? [collegeProp.university] : [])
+  const description =
+    descriptionProp ??
+    collegeProp?.description ??
+    collegeProp?.meta_description ??
+    metaDescriptionProp ??
+    ''
   const isVerified = isVerifiedProp ?? collegeProp?.is_verified
+  const initials = (name || 'College')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase()
 
   const addressObj = collegeProp?.collegeAddress || collegeProp?.address
   const location =
@@ -173,13 +193,21 @@ const CollegeCard = ({
           compact ? 'aspect-[16/6]' : 'aspect-[16/10]'
         }`}
       >
-        <Image
-          src={collegeImage || '/images/cover-placeholder.svg'}
-          alt={name || 'College'}
-          fill
-          sizes='(max-width: 767px) 100vw, (max-width: 1280px) 40vw, 32vw'
-          className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
-        />
+        {collegeImage ? (
+          <Image
+            src={collegeImage}
+            alt={`${name || 'College'} campus`}
+            fill
+            sizes='(max-width: 767px) 100vw, (max-width: 1280px) 40vw, 32vw'
+            className='object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]'
+          />
+        ) : (
+          <div className='flex h-full w-full items-center justify-center bg-gradient-to-br from-sand to-card'>
+            <span className='flex h-20 w-20 items-center justify-center rounded-2xl border border-brand/20 bg-card text-2xl font-bold text-brand shadow-card'>
+              {initials}
+            </span>
+          </div>
+        )}
         <div className='absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent' />
 
         <div className='pointer-events-none absolute left-4 top-4 z-10 flex flex-wrap gap-2'>
@@ -223,8 +251,14 @@ const CollegeCard = ({
             compact ? '-bottom-4 left-4 h-10 w-10' : '-bottom-6 left-5 h-14 w-14 p-2'
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} alt='' className='h-full w-full object-contain' />
+          {logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logo} alt={`${name} logo`} className='h-full w-full object-contain' />
+          ) : (
+            <span className='flex h-full w-full items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand'>
+              {initials}
+            </span>
+          )}
         </span>
       </div>
 
@@ -254,24 +288,49 @@ const CollegeCard = ({
           </h3>
 
           <div className={compact ? 'mt-2 space-y-1.5' : 'mt-3 space-y-2'}>
-            {universityName && (
-              <p className='flex items-center gap-2 text-[13px] font-medium text-ink/70'>
-                <Building2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-                <span className='truncate'>{universityName}</span>
-              </p>
-            )}
+            {universities.length > 0
+              ? universities.map((university) => (
+                  <p
+                    key={university.id || university.slug || university.fullname}
+                    className='flex items-start gap-2 text-[13px] font-medium text-ink/70'
+                  >
+                    <Building2 className='mt-0.5 h-4 w-4 shrink-0 text-brand' aria-hidden />
+                    <span>
+                      {university.fullname || university.name || universityName}
+                      {(university.qs_ranking != null || university.the_ranking != null) && (
+                        <span className='ml-1 text-muted-foreground'>
+                          {university.qs_ranking != null ? `QS ${university.qs_ranking}` : ''}
+                          {university.qs_ranking != null && university.the_ranking != null ? ' / ' : ''}
+                          {university.the_ranking != null ? `THE ${university.the_ranking}` : ''}
+                        </span>
+                      )}
+                    </span>
+                  </p>
+                ))
+              : universityName && (
+                  <p className='flex items-center gap-2 text-[13px] font-medium text-ink/70'>
+                    <Building2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+                    <span>{universityName}</span>
+                  </p>
+                )}
             {location && (
               <p className='flex items-center gap-2 text-[13px] text-muted-foreground'>
                 <MapPin className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-                <span className='truncate'>{location}</span>
+                <span>{location}</span>
               </p>
             )}
           </div>
 
+          {!compact && description ? (
+            <p className='mt-4 line-clamp-5 text-[13px] leading-6 text-muted-foreground'>
+              {description}
+            </p>
+          ) : null}
+
           {!compact && degrees?.length > 0 && (
             <div className='mt-4'>
               <div className='flex flex-wrap gap-1.5'>
-                {degrees.slice(0, 3).map((prog) => {
+                {degrees.map((prog) => {
                   const abbreviation =
                     prog.short_name ||
                     prog.shortName ||
@@ -281,6 +340,8 @@ const CollegeCard = ({
                     <Link
                       key={prog.id || abbreviation}
                       href={`/degree/${prog.slug || ''}`}
+                      title={prog.title}
+                      aria-label={prog.title}
                       className='relative z-10 max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75 transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand'
                     >
                       {abbreviation}
@@ -288,17 +349,14 @@ const CollegeCard = ({
                   ) : (
                     <span
                       key={prog.id || abbreviation}
+                      title={prog.title}
+                      aria-label={prog.title}
                       className='max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75'
                     >
                       {abbreviation}
                     </span>
                   )
                 })}
-                {degrees.length > 3 && (
-                  <span className='inline-flex items-center px-1 text-[11.5px] font-medium text-muted-foreground'>
-                    +{degrees.length - 3}
-                  </span>
-                )}
               </div>
             </div>
           )}

@@ -2,6 +2,7 @@ import { getCollegeBySlug } from '../actions'
 import CollegeContent from './Content'
 import { stripHtml } from '@/lib/string.utils'
 import { notFound } from 'next/navigation'
+import CollegeJsonLd from '@/components/seo/CollegeJsonLd'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
@@ -11,29 +12,34 @@ export async function generateMetadata({ params }) {
     if (!college) return { title: 'College' }
 
     const title = college.name
-    const description = (
-      stripHtml(college.description || '').trim() ||
-      `Explore programs, admission information, location and contact details for ${title} in Nepal.`
-    ).substring(0, 160)
+    const city = college.collegeAddress?.city || college.address?.city || 'Nepal'
+    const description = (college.meta_description || college.metaDescription)
+      ? (college.meta_description || college.metaDescription)
+      : (
+          stripHtml(college.description || '').trim() ||
+          `Explore programs, admissions and campus information for ${title} in ${city}.`
+        ).substring(0, 160)
     const ogImage = college.featured_img
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://collegekhoj.com').replace(/\/$/, '')
+    const canonicalUrl = `${siteUrl}/colleges/${slug}`
 
     return {
-      title: `${title}`,
+      title: `${title} | Courses, Fees & Admissions in ${city}`,
       description: description,
-      alternates: { canonical: `/colleges/${slug}` },
+      alternates: { canonical: canonicalUrl },
       openGraph: {
-        title: title,
+        title: `${title} | Courses, Fees & Admissions in ${city}`,
         description: description,
-        url: `https://www.collegepaila.com/colleges/${slug}`,
-        images: ogImage ? [{ url: ogImage }] : [],
+        url: canonicalUrl,
+        ...(ogImage ? { images: [{ url: ogImage }] } : {}),
         type: 'website',
         siteName: 'CollegePaila'
       },
       twitter: {
         card: 'summary_large_image',
-        title: title,
+        title: `${title} | Courses, Fees & Admissions in ${city}`,
         description: description,
-        images: ogImage ? [ogImage] : []
+        ...(ogImage ? { images: [ogImage] } : {})
       }
     }
   } catch (error) {
@@ -76,11 +82,17 @@ export default async function CollegePage({ params, searchParams }) {
     notFound()
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://collegekhoj.com').replace(/\/$/, '')
+  const canonicalUrl = `${siteUrl}/colleges/${college.slug}`
+
   return (
-    <CollegeContent
-      college={college}
-      fromCollegeRankings={fromCollegeRankings}
-      collegeRankingDegreeSlug={collegeRankingDegreeSlug}
-    />
+    <>
+      <CollegeJsonLd college={college} canonicalUrl={canonicalUrl} />
+      <CollegeContent
+        college={college}
+        fromCollegeRankings={fromCollegeRankings}
+        collegeRankingDegreeSlug={collegeRankingDegreeSlug}
+      />
+    </>
   )
 }

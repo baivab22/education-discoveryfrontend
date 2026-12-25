@@ -214,10 +214,13 @@ const fetchCollegesFromAPI = async (page = 1, filters = {}, q = '') => {
           location: (() => {
             const city = college.address?.city || ''
             const district = college.address?.district || ''
-            const parts = [city, district].filter(Boolean)
+            const street = college.address?.street || college.collegeAddress?.street || ''
+            const parts = [street, city, district].filter(Boolean)
             return parts.length > 0 ? parts.join(', ') : null
           })(),
           description: college.description || 'No description available.',
+          metaDescription: college.meta_description,
+          universities: college.universities || [],
           googleMapUrl: college.google_map_url,
           instituteType: college.institute_type || 'Unknown',
           slug: college.slug,
@@ -314,6 +317,29 @@ const toDistrictOption = (d) => {
   return { id: String(d.id), name: d.name }
 }
 
+const mapInitialCollege = (college) => {
+  const address = college.collegeAddress || college.address || {}
+  const location = [address.street, address.city, address.district]
+    .filter(Boolean)
+    .join(', ')
+
+  return {
+    name: college.name,
+    location,
+    description: college.description || college.meta_description || '',
+    metaDescription: college.meta_description,
+    googleMapUrl: college.google_map_url,
+    instituteType: college.institute_type,
+    slug: college.slug,
+    collegeId: college.id,
+    collegeImage: college.featured_img,
+    logo: college.college_logo,
+    universities: college.universities || [],
+    degrees: college.degrees || [],
+    is_verified: college.is_verified
+  }
+}
+
 const fetchAffiliationsFromAPI = async (searchQuery = '') => {
   try {
     const queryParams = new URLSearchParams()
@@ -342,7 +368,7 @@ const fetchAffiliationsFromAPI = async (searchQuery = '') => {
   }
 }
 
-const Body = () => {
+const Body = ({ initialColleges = [], initialPagination = null }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
@@ -358,13 +384,15 @@ const Body = () => {
     searchParams.get('university_ids')?.split(',').filter(Boolean) || []
   const initialType = searchParams.get('type')?.split(',').filter(Boolean) || []
 
-  const [colleges, setColleges] = useState([])
+  const [colleges, setColleges] = useState(() =>
+    initialColleges.map(mapInitialCollege)
+  )
   const [pagination, setPagination] = useState({
-    totalPages: 1,
-    currentPage: initialPage,
-    totalCount: 0
+    totalPages: initialPagination?.totalPages || 1,
+    currentPage: initialPagination?.currentPage || initialPage,
+    totalCount: initialPagination?.totalCount || initialColleges.length
   })
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [searchQuery, setSearchQuery] = useState(initialSearch)
   const [isSearching, setIsSearching] = useState(false)
   const filterFetchRef = useRef(false)
@@ -913,6 +941,9 @@ const Body = () => {
                   universityName={college.universityName}
                   logo={college.logo}
                   degrees={college.degrees}
+                  universities={college.universities}
+                  description={college.description}
+                  metaDescription={college.metaDescription}
                   isVerified={college.is_verified}
                   wishlistCollegeIds={wishlistCollegeIds}
                   onWishlistUpdate={setWishlistCollegeIds}

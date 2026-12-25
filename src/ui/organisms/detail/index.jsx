@@ -85,6 +85,14 @@ export function DetailHero({
   imageClassName,
   children
 }) {
+  const initials = (name || 'College')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase()
+
   return (
     <section className='u-container w-full pb-5 pt-4 md:pb-7 md:pt-5'>
       {backHref || backLabel ? (
@@ -97,16 +105,20 @@ export function DetailHero({
           imageClassName
         )}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={image || defaultFallbackImage}
-          alt={imageAlt || name || ''}
-          className='h-full w-full object-cover'
-          onError={(event) => {
-            if (event.currentTarget.src.endsWith(defaultFallbackImage)) return
-            event.currentTarget.src = defaultFallbackImage
-          }}
-        />
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={imageAlt || name || ''}
+            className='h-full w-full object-cover'
+          />
+        ) : (
+          <div className='flex h-full w-full items-center justify-center bg-gradient-to-br from-brand/35 via-ink to-ink'>
+            <span className='flex h-24 w-24 items-center justify-center rounded-3xl border border-white/20 bg-white/10 text-3xl font-bold text-white'>
+              {initials}
+            </span>
+          </div>
+        )}
         <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent' />
         <p className='absolute bottom-5 left-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 sm:bottom-7 sm:left-8'>
           {eyebrow}
@@ -124,7 +136,11 @@ export function DetailHero({
                 className='h-full w-full object-contain'
               />
             </div>
-          ) : null}
+          ) : (
+            <div className='grid h-[64px] w-[64px] shrink-0 place-items-center rounded-xl border border-brand/20 bg-brand/10 text-lg font-bold text-brand sm:h-20 sm:w-20 sm:text-xl'>
+              {initials}
+            </div>
+          )}
 
           <div className='min-w-0'>
             <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
