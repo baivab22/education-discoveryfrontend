@@ -47,7 +47,7 @@ export const getScholarshipBySlug = async (slug) => {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
     if (!response.ok) {
@@ -68,7 +68,7 @@ export async function checkIfScholarshipApplied(scholarshipId) {
       `${process.env.baseUrl}/scholarship-application/check/${scholarshipId}`,
       {
         method: 'GET',
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
     if (!response.ok) {

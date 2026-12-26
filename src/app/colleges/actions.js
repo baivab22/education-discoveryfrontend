@@ -2,6 +2,7 @@
 
 import { authFetch } from "../utils/authFetch"
 
+const REVALIDATE = 300
 
 export async function getColleges(page = 1, filters = {}) {
   try {
@@ -31,7 +32,7 @@ export async function getColleges(page = 1, filters = {}) {
     const url = `${process.env.baseUrl}/college?${queryParams.toString()}`
 
     const response = await fetch(url, {
-      cache: 'no-store'
+      next: { revalidate: REVALIDATE }
     })
 
     if (!response.ok) {
@@ -76,7 +77,7 @@ export async function searchColleges(query) {
     const response = await fetch(
       `${process.env.baseUrl}/college?page=1&limit=1000&q=${query}`,
       {
-        cache: 'no-store'
+        next: { revalidate: 120 }
       }
     )
 
@@ -139,7 +140,7 @@ export async function getCollegeBySlug(slug) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: REVALIDATE }
       }
     )
 
@@ -171,7 +172,7 @@ export async function getPrograms(searchQuery = '') {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -202,7 +203,7 @@ export async function getUniversity(searchQuery = '') {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -223,7 +224,7 @@ export async function getCollegesBySlugs(slugs = []) {
       fetch(`${process.env.baseUrl}/college/${encodeURIComponent(slug)}`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }).then((res) => {
         if (!res.ok) return null
         return res.json().then((d) => d.item || null)

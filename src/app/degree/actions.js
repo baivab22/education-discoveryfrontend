@@ -39,7 +39,7 @@ export const getPrograms = async (searchQuery = '') => {
     const response = await fetch(url, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
     if (!response.ok) throw new Error('Failed to fetch programs')
     const data = await response.json()
@@ -58,7 +58,7 @@ export const getDiscipline = async (searchQuery = '') => {
     const response = await fetch(url, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
     if (!response.ok) throw new Error('Failed to fetch disciplines')
     const data = await response.json()
@@ -89,7 +89,7 @@ export const getDegreeBySlug = async (slug) => {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     }
   )
 
@@ -107,7 +107,7 @@ export const getDegreeBySlug = async (slug) => {
   indexUrl.searchParams.set('limit', '100')
   indexUrl.searchParams.set('page', '1')
 
-  const indexResponse = await fetch(indexUrl, { cache: 'no-store' })
+  const indexResponse = await fetch(indexUrl, { next: { revalidate: 300 } })
   if (!indexResponse.ok) {
     throw new Error(
       `Failed to fetch degree index (HTTP ${indexResponse.status}) while looking up "${slug}".`
@@ -124,7 +124,7 @@ export const getDegreeBySlug = async (slug) => {
     const pageUrl = new URL(indexUrl)
     pageUrl.searchParams.set('page', String(page))
 
-    const pageResponse = await fetch(pageUrl, { cache: 'no-store' })
+    const pageResponse = await fetch(pageUrl, { next: { revalidate: 300 } })
     if (!pageResponse.ok) {
       throw new Error(
         `Failed to fetch degree index page ${page} (HTTP ${pageResponse.status}) while looking up "${slug}".`
@@ -147,7 +147,7 @@ export const getDisciplineBySlug = async (slug) => {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
     if (!response.ok) {
@@ -169,7 +169,7 @@ export const getCourseBySlug = async (slug) => {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
     if (!response.ok) {

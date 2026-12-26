@@ -7,7 +7,7 @@ export async function getSiteConfig(params = {}) {
         console.log('Fetching config from URL:', url)
 
         const response = await fetch(url, {
-            cache: 'no-store'
+            next: { revalidate: 300 }
         })
 
         if (!response.ok) {
@@ -74,7 +74,7 @@ export async function deleteSiteConfig(type) {
 export async function getConfigByType(type) {
     try {
         const response = await fetch(`${process.env.baseUrl}/config/${type}`, {
-            cache: 'no-store'
+            next: { revalidate: 300 }
         })
 
         if (!response.ok) {

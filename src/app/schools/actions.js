@@ -7,7 +7,7 @@ export async function getSchools(page = 1, sort = 'ASC') {
     const response = await fetch(
       `${process.env.baseUrl}/school?page=${page}&sort=${sort}&limit=24`,
       {
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -54,7 +54,7 @@ export async function searchSchools(query, page = 1) {
     const response = await fetch(
       `${process.env.baseUrl}/school/search?q=${encodeURIComponent(query)}&page=${page}&limit=24`,
       {
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -114,7 +114,7 @@ export async function getSchoolBySlug(slug) {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     }
   )
 
@@ -132,7 +132,7 @@ export async function getSchoolBySlug(slug) {
   indexUrl.searchParams.set('limit', '100')
   indexUrl.searchParams.set('page', '1')
 
-  const indexResponse = await fetch(indexUrl, { cache: 'no-store' })
+  const indexResponse = await fetch(indexUrl, { next: { revalidate: 300 } })
   if (!indexResponse.ok) {
     throw new Error(
       `Failed to fetch school index (HTTP ${indexResponse.status}) while looking up "${slug}".`
@@ -149,7 +149,7 @@ export async function getSchoolBySlug(slug) {
     const pageUrl = new URL(indexUrl)
     pageUrl.searchParams.set('page', String(page))
 
-    const pageResponse = await fetch(pageUrl, { cache: 'no-store' })
+    const pageResponse = await fetch(pageUrl, { next: { revalidate: 300 } })
     if (!pageResponse.ok) {
       throw new Error(
         `Failed to fetch school index page ${page} (HTTP ${pageResponse.status}) while looking up "${slug}".`
@@ -174,7 +174,7 @@ export async function getSchoolAffiliations(searchQuery = '') {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {

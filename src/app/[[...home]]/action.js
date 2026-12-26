@@ -1,5 +1,7 @@
 'use server'
 
+const REVALIDATE = 300
+
 export async function getItems(title) {
   try {
     const response = await fetch(
@@ -9,7 +11,7 @@ export async function getItems(title) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: REVALIDATE }
       }
     )
 
@@ -32,7 +34,7 @@ export async function getFeaturedCollege() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: REVALIDATE }
       }
     )
 
@@ -52,7 +54,7 @@ export async function getBanner(page = 1, limit = 999) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: REVALIDATE }
       }
     )
 
@@ -76,7 +78,7 @@ export async function getEvents() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: REVALIDATE }
       }
     )
 

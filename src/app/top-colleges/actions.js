@@ -1,13 +1,14 @@
 'use server'
 
 const BASE_URL = process.env.baseUrl
+const REVALIDATE = 300
 
 export async function getAllRankings() {
   try {
     const response = await fetch(`${BASE_URL}/college-ranking?limit=100`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store'
+      next: { revalidate: REVALIDATE }
     })
     
     if (!response.ok) throw new Error('Failed to fetch rankings')

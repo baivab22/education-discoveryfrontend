@@ -20,7 +20,10 @@ const Colleges = () => {
     queryKey: ['home-page-featured-colleges'],
     queryFn: async () => {
       return await fetchFeaturedColleges()
-    }
+    },
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    refetchOnMount: false
   })
 
   return (

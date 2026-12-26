@@ -60,6 +60,8 @@ export const metadata = {
   }
 }
 
+export const revalidate = 300
+
 const Page = async ({ params }) => {
   const { home } = await params
   if (home?.length) notFound()
@@ -72,7 +74,7 @@ const Page = async ({ params }) => {
       {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 

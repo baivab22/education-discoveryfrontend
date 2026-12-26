@@ -20,7 +20,7 @@ export async function getPrograms(page = 1, filters = {}) {
         const url = `${process.env.baseUrl}/program?${queryParams.toString()}`
 
         const response = await fetch(url, {
-            cache: 'no-store'
+            next: { revalidate: 300 }
         })
 
         if (!response.ok) {
@@ -57,7 +57,7 @@ export async function getProgramBySlug(slug) {
             {
                 method: 'GET',
                 headers: { 'Content-Type': 'application/json' },
-                cache: 'no-store'
+                next: { revalidate: 300 }
             }
         )
         if (!response.ok) {
@@ -75,7 +75,7 @@ export async function getProgramBySlug(slug) {
 export async function getUniversities(query = '') {
     try {
         const url = `${process.env.baseUrl}/university?q=${encodeURIComponent(query)}`
-        const response = await fetch(url, { cache: 'no-store' })
+        const response = await fetch(url, { next: { revalidate: 300 } })
         if (!response.ok) throw new Error('Failed to fetch universities')
         const data = await response.json()
         return data.items || []
@@ -88,7 +88,7 @@ export async function getUniversities(query = '') {
 export async function getLevels(query = '') {
     try {
         const url = `${process.env.baseUrl}/level?q=${encodeURIComponent(query)}`
-        const response = await fetch(url, { cache: 'no-store' })
+        const response = await fetch(url, { next: { revalidate: 300 } })
         if (!response.ok) throw new Error('Failed to fetch levels')
         const data = await response.json()
         return data.items || []

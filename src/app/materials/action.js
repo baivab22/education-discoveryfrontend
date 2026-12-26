@@ -41,7 +41,7 @@ export async function getMaterials(
     const response = await fetch(url, {
       method: 'GET',
       headers: await getAuthHeaders(),
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -84,7 +84,7 @@ const fetchBrowseData = async (path) => {
   const response = await fetch(`${process.env.baseUrl}/materials/${path}`, {
     method: 'GET',
     headers: await getAuthHeaders(),
-    cache: 'no-store'
+    next: { revalidate: 300 }
   })
 
   if (!response.ok) throw new Error(`Failed to fetch ${path}`)
@@ -121,7 +121,7 @@ export async function getMaterialBrowseSitemap() {
     const response = await fetch(`${process.env.baseUrl}/materials/sitemap`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) return []
@@ -142,7 +142,7 @@ export async function getMaterialCategories() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -175,7 +175,7 @@ export async function getMaterialHierarchy(isPremium = null) {
         'Content-Type': 'application/json',
         ...(token && { Authorization: `Bearer ${token}` })
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
     if (!response.ok) throw new Error('Failed to fetch hierarchy')
     const result = await response.json()
@@ -203,7 +203,7 @@ export async function getMaterialsBySubject(subjectId, isPremium = null) {
         'Content-Type': 'application/json',
         ...(token && { Authorization: `Bearer ${token}` })
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
     if (!response.ok) throw new Error('Failed to fetch materials')
     const result = await response.json()

@@ -25,7 +25,7 @@ export const metadata = {
 async function getInitialColleges() {
   try {
     const response = await fetch(`${process.env.baseUrl}/college?page=1&limit=24`, {
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
     if (!response.ok) return { items: [], pagination: { currentPage: 1, totalPages: 1, totalCount: 0 } }
     const data = await response.json()
@@ -37,6 +37,8 @@ async function getInitialColleges() {
     return { items: [], pagination: { currentPage: 1, totalPages: 1, totalCount: 0 } }
   }
 }
+
+export const revalidate = 300
 
 const Page = async () => {
   const { items, pagination } = await getInitialColleges()

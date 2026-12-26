@@ -19,7 +19,7 @@ const Sponsors = () => {
             headers: {
               'Content-Type': 'application/json'
             },
-            cache: 'no-store'
+            next: { revalidate: 300 }
           }
         )
 

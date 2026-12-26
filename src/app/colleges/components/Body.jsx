@@ -506,8 +506,13 @@ const Body = ({ initialColleges = [], initialPagination = null }) => {
     setSelectedTypes(t)
   }, [searchParams])
 
-  // Scroll top on URL change
+  // Scroll top on URL change (skip initial mount)
+  const didMountRef = useRef(false)
   useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true
+      return
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [searchParams])
 
@@ -528,25 +533,40 @@ const Body = ({ initialColleges = [], initialPagination = null }) => {
   }, [searchQuery, initialSearch, debouncedCollegeSearch])
 
   // Main Data Fetch
+  const hasInitialDataRef = useRef(initialColleges.length > 0)
   useEffect(() => {
     if (filterFetchRef.current) {
       filterFetchRef.current = false
       return
     }
 
-    const fetchData = async () => {
-      const q = searchParams.get('q') || ''
-      const pg = parseInt(searchParams.get('page')) || 1
-      const filters = {
-        degree_ids:
-          searchParams.get('degree_ids')?.split(',').filter(Boolean) || [],
-        districts:
-          searchParams.get('districts')?.split(',').filter(Boolean) || [],
-        university_ids:
-          searchParams.get('university_ids')?.split(',').filter(Boolean) || [],
-        type: searchParams.get('type')?.split(',').filter(Boolean) || []
-      }
+    const q = searchParams.get('q') || ''
+    const pg = parseInt(searchParams.get('page')) || 1
+    const filters = {
+      degree_ids:
+        searchParams.get('degree_ids')?.split(',').filter(Boolean) || [],
+      districts:
+        searchParams.get('districts')?.split(',').filter(Boolean) || [],
+      university_ids:
+        searchParams.get('university_ids')?.split(',').filter(Boolean) || [],
+      type: searchParams.get('type')?.split(',').filter(Boolean) || []
+    }
+    const hasFilters =
+      q ||
+      pg !== 1 ||
+      filters.degree_ids.length > 0 ||
+      filters.districts.length > 0 ||
+      filters.university_ids.length > 0 ||
+      filters.type.length > 0
 
+    // Skip duplicate initial fetch when server already provided default page data.
+    if (hasInitialDataRef.current && !hasFilters) {
+      hasInitialDataRef.current = false
+      return
+    }
+    hasInitialDataRef.current = false
+
+    const fetchData = async () => {
       setIsLoading(true)
       if (q) {
         setIsSearching(true)

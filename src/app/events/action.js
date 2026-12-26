@@ -10,7 +10,7 @@ export async function getEvents(page = 1) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -33,7 +33,7 @@ export async function getThisWeekEvents() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -56,7 +56,7 @@ export async function getNextWeekEvents() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -79,7 +79,7 @@ export async function getEventBySlug(slug) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
     if (!response.ok) {
@@ -103,7 +103,7 @@ export async function getRelatedEvents() {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
@@ -128,7 +128,7 @@ export async function getUnexpiredEvents() {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -160,7 +160,7 @@ export const fetchEvents = async (page = 1, collegeId = '', categoryId = '') => 
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -189,7 +189,7 @@ export const searchEvent = async (query, collegeId = '', categoryId = '') => {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -227,7 +227,7 @@ export const fetchThisWeekEvents = async (collegeId = '') => {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -252,7 +252,7 @@ export const fetchNextWeekEvents = async (collegeId = '') => {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {

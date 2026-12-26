@@ -35,6 +35,9 @@ const nextConfig = {
       }
     ]
   },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'lodash', 'date-fns']
+  },
   redirects: async () => [
     {
       source: '/:universitySlug/programs/:programSlug',

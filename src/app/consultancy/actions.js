@@ -102,7 +102,7 @@ export async function checkIfConsultancyApplied(consultancyId) {
       `${process.env.baseUrl}/consultancy-application/check/${consultancyId}`,
       {
         method: 'GET',
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 

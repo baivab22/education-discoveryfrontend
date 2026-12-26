@@ -41,7 +41,7 @@ export async function fetchPublicSkillCourses({ q = '', page = 1, limit = 20, pr
         const headers = await getAuthHeaders()
 
         const response = await fetch(`${API_URL}?${queryParams}`, {
-            cache: 'no-store',
+            next: { revalidate: 300 },
             headers
         })
 
@@ -61,7 +61,7 @@ export async function fetchSkillCourseBySlug(slug) {
     try {
         const headers = await getAuthHeaders()
         const response = await fetch(`${API_URL}/slug/${slug}`, {
-            cache: 'no-store',
+            next: { revalidate: 300 },
             headers
         })
 

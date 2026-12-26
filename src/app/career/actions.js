@@ -47,7 +47,7 @@ export async function getCareer(slug) {
           'Content-Type': 'application/json'
         },
         // Optional: Add cache configuration
-        cache: 'no-store' // or 'no-store' for fresh data
+        next: { revalidate: 300 } // or 'no-store' for fresh data
       }
     )
 

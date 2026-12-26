@@ -1,4 +1,6 @@
 // apiService.js
+const DEFAULT_REVALIDATE = 120
+
 class ApiService {
   constructor(endpoint) {
     this.baseUrl = `${process.env.baseUrl}/${endpoint}`
@@ -22,11 +24,11 @@ class ApiService {
     return queryString ? `${baseUrl}?${queryString}` : baseUrl
   }
 
-  async getAll(params = {}) {
+  async getAll(params = {}, options = {}) {
     try {
       const url = this.buildUrl(this.baseUrl, params)
       const response = await fetch(url, {
-        cache: 'no-store'
+        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
       })
 
       if (!response.ok) {
@@ -40,11 +42,11 @@ class ApiService {
     }
   }
 
-  async getById(id, params = {}) {
+  async getById(id, params = {}, options = {}) {
     try {
       const url = this.buildUrl(`${this.baseUrl}/${id}`, params)
       const response = await fetch(url, {
-        cache: 'no-store'
+        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
       })
       return await response.json()
     } catch (error) {
@@ -52,11 +54,11 @@ class ApiService {
     }
   }
 
-  async getBySlug(slug, params = {}) {
+  async getBySlug(slug, params = {}, options = {}) {
     try {
       const url = this.buildUrl(`${this.baseUrl}/${slug}`, params)
       const response = await fetch(url, {
-        cache: 'no-store'
+        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
       })
 
       if (!response.ok) {

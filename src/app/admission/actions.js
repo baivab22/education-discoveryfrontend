@@ -11,7 +11,7 @@ export async function getAdmission(search = '', page = 1, course = '') {
       headers: {
         'Content-Type': 'application/json'
       },
-      cache: 'no-store'
+      next: { revalidate: 300 }
     })
 
     if (!response.ok) {
@@ -51,7 +51,7 @@ export async function getAdmissionDetail(id) {
         headers: {
           'Content-Type': 'application/json'
         },
-        cache: 'no-store'
+        next: { revalidate: 300 }
       }
     )
 
