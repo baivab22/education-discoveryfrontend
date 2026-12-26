@@ -397,6 +397,7 @@ const Body = ({ initialColleges = [], initialPagination = null }) => {
   const [isSearching, setIsSearching] = useState(false)
   const filterFetchRef = useRef(false)
   const [openFilterKey, setOpenFilterKey] = useState(null)
+  const loadedFilterOptionsRef = useRef(new Set())
 
   // Filter Input States (for search within filters)
   const [filterSearchInputs, setFilterSearchInputs] = useState({
@@ -423,26 +424,42 @@ const Body = ({ initialColleges = [], initialPagination = null }) => {
   const user = useSelector((state) => state.user.data)
   const [wishlistCollegeIds, setWishlistCollegeIds] = useState(new Set())
 
-  // Initial Fetch for Categories/Filters
-  useEffect(() => {
-    const initFilters = async () => {
+  const loadFilterOptions = useCallback(async (filterKey) => {
+    if (
+      loadedFilterOptionsRef.current.has(filterKey) ||
+      filterKey === 'instituteType'
+    ) {
+      return
+    }
+
+    loadedFilterOptionsRef.current.add(filterKey)
+
+    if (filterKey === 'degree') {
       setIsDegreesLoading(true)
-      setIsDistrictsLoading(true)
-      setIsAffiliationsLoading(true)
-      const [degs, dists, affs] = await Promise.all([
-        fetchDegreesFromAPI(),
-        fetchDistrictsFromAPI(),
-        fetchAffiliationsFromAPI()
-      ])
-      setDegrees(degs.map((d) => ({ id: String(d.id), name: d.title })))
-      setDistricts(dists.map(toDistrictOption))
-      setAffiliations(affs.map((a) => ({ id: String(a.id), name: a.fullname })))
+      const data = await fetchDegreesFromAPI()
+      setDegrees(data.map((degree) => ({ id: String(degree.id), name: degree.title })))
       setIsDegreesLoading(false)
+    } else if (filterKey === 'district') {
+      setIsDistrictsLoading(true)
+      const data = await fetchDistrictsFromAPI()
+      setDistricts(data.map(toDistrictOption))
       setIsDistrictsLoading(false)
+    } else if (filterKey === 'affiliation') {
+      setIsAffiliationsLoading(true)
+      const data = await fetchAffiliationsFromAPI()
+      setAffiliations(data.map((university) => ({
+        id: String(university.id),
+        name: university.fullname
+      })))
       setIsAffiliationsLoading(false)
     }
-    initFilters()
   }, [])
+
+  const handleFilterToggle = (filterKey) => {
+    const shouldOpen = openFilterKey !== filterKey
+    setOpenFilterKey(shouldOpen ? filterKey : null)
+    if (shouldOpen) loadFilterOptions(filterKey)
+  }
 
   // URL Sync Helper
   const updateURL = useCallback(
@@ -780,11 +797,7 @@ const Body = ({ initialColleges = [], initialPagination = null }) => {
         {...group}
         onSearchChange={handleFilterSearchChange}
         isOpen={openFilterKey === group.inputField}
-        onToggle={() =>
-          setOpenFilterKey((current) =>
-            current === group.inputField ? null : group.inputField
-          )
-        }
+        onToggle={() => handleFilterToggle(group.inputField)}
       />
     ))
 

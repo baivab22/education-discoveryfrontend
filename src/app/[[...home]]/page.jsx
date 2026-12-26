@@ -29,6 +29,57 @@ const Footer = dynamic(() => import('@/components/Frontpage/Footer'))
 
 const topBannerPositions = [1, 2, 3]
 
+async function HomeBanners() {
+  try {
+    const data = await publicFetch(
+      `${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`,
+      { revalidate: 1800 }
+    )
+    return <BannerLayout banners={data.items || []} positions={topBannerPositions} />
+  } catch (error) {
+    console.error('Error fetching banners:', error)
+    return null
+  }
+}
+
+async function HomeFeaturedColleges() {
+  try {
+    const data = await publicFetch(
+      `${process.env.baseUrl}/college?limit=8&page=1&isFeatured=true`,
+      { revalidate: 1800 }
+    )
+    return <Colleges colleges={data.items || []} />
+  } catch (error) {
+    console.error('Error fetching featured colleges:', error)
+    return <Colleges colleges={[]} />
+  }
+}
+
+const BannerFallback = () => (
+  <div className='u-container grid grid-cols-1 gap-3 py-2 sm:grid-cols-2 md:gap-4 lg:grid-cols-3' aria-hidden='true'>
+    {[0, 1, 2].map((item) => (
+      <div
+        key={item}
+        className='aspect-[4/1.2] animate-pulse rounded-2xl bg-sand'
+      />
+    ))}
+  </div>
+)
+
+const FeaturedCollegesFallback = () => (
+  <section className='u-container mb-6 mt-3 md:mb-8 md:mt-4' aria-hidden='true'>
+    <div className='mb-3 h-6 w-40 animate-pulse rounded bg-sand' />
+    <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+      {[0, 1, 2, 3].map((item) => (
+        <div
+          key={item}
+          className='h-64 animate-pulse rounded-[1.5rem] border border-line bg-card'
+        />
+      ))}
+    </div>
+  </section>
+)
+
 export const metadata = {
   title: 'Colleges, Courses & Scholarships in Nepal',
   alternates: {
@@ -67,40 +118,18 @@ const Page = async ({ params }) => {
   const { home } = await params
   if (home?.length) notFound()
 
-  let banners = []
-  let featuredColleges = []
-
-  // Fetch independent above-the-fold data in parallel (single round trip).
-  const [bannerResult, collegeResult] = await Promise.allSettled([
-    publicFetch(`${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`, {
-      revalidate: 1800
-    }),
-    publicFetch(
-      `${process.env.baseUrl}/college?limit=8&page=1&isFeatured=true`,
-      { revalidate: 1800 }
-    )
-  ])
-
-  if (bannerResult.status === 'fulfilled') {
-    banners = bannerResult.value.items || []
-  } else {
-    console.error('Error fetching banners:', bannerResult.reason)
-  }
-
-  if (collegeResult.status === 'fulfilled') {
-    featuredColleges = collegeResult.value.items || []
-  } else {
-    console.error('Error fetching featured colleges:', collegeResult.reason)
-  }
-
   return (
     <div className='min-h-screen bg-background text-foreground'>
       <Header />
       <Navbar />
-      <BannerLayout banners={banners} positions={topBannerPositions} />
+      <Suspense fallback={<BannerFallback />}>
+        <HomeBanners />
+      </Suspense>
 
       <main id='main' className='min-w-0'>
-        <Colleges colleges={featuredColleges} />
+        <Suspense fallback={<FeaturedCollegesFallback />}>
+          <HomeFeaturedColleges />
+        </Suspense>
         <TrustStrip />
 
         <ScrollReveal as='section' className='section'>

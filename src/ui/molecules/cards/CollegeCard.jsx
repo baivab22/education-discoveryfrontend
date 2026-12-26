@@ -432,10 +432,13 @@ const CollegeCard = ({
         >
           <Link
             href={slug ? `/colleges/${slug}` : '/colleges'}
-            className={`relative z-10 inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand/8 px-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${compact ? 'min-h-8 text-xs' : 'min-h-10 rounded-xl text-[13px]'}`}
+            className={`relative z-10 inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand/8 font-semibold text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${compact ? 'min-h-8 px-2.5 text-[11px]' : 'min-h-10 rounded-xl px-3 text-[13px]'}`}
           >
             View college
-            <ArrowUpRight className='h-4 w-4' aria-hidden />
+            <ArrowUpRight
+              className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'}
+              aria-hidden
+            />
           </Link>
           <Link
             href={slug ? `/colleges/apply/${slug}` : '/colleges'}
