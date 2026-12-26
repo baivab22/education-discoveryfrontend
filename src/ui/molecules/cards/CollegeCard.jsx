@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Building2,
+  GraduationCap,
   Heart,
   MapPin
 } from 'lucide-react'
@@ -26,9 +27,10 @@ const CollegeCard = ({
   universityName: universityNameProp,
   logo: logoProp,
   degrees: degreesProp,
-  description: descriptionProp,
   universities: universitiesProp,
-  metaDescription: metaDescriptionProp,
+  programs: programsProp,
+  collegePrograms: collegeProgramsProp,
+  programmes: programmesProp,
   isVerified: isVerifiedProp,
   compact = false,
   wishlistCollegeIds,
@@ -51,22 +53,53 @@ const CollegeCard = ({
     universityNameProp ??
     collegeProp?.university?.fullname ??
     collegeProp?.university?.name
-  const logo =
-    logoProp ??
-    collegeProp?.college_logo ??
-    collegeProp?.logo ??
-    ''
+  const logo = logoProp ?? collegeProp?.college_logo ?? collegeProp?.logo ?? ''
   const degrees = degreesProp ?? collegeProp?.degrees ?? []
   const universities =
     universitiesProp ??
     collegeProp?.universities ??
     (collegeProp?.university ? [collegeProp.university] : [])
-  const description =
-    descriptionProp ??
-    collegeProp?.description ??
-    collegeProp?.meta_description ??
-    metaDescriptionProp ??
-    ''
+  const rawPrograms =
+    programsProp ??
+    collegeProgramsProp ??
+    programmesProp ??
+    collegeProp?.collegePrograms ??
+    collegeProp?.collegeCourses ??
+    collegeProp?.programs ??
+    collegeProp?.programmes ??
+    []
+  const programs = (Array.isArray(rawPrograms) ? rawPrograms : [])
+    .map((item) => {
+      const program = item?.program || item
+      return {
+        id: item?.id || program?.id,
+        title:
+          program?.title || program?.name || item?.title || item?.name || '',
+        slug: program?.slug || item?.slug
+      }
+    })
+    .filter((program) => program.title)
+    .filter(
+      (program, index, all) =>
+        all.findIndex((candidate) =>
+          candidate.slug
+            ? candidate.slug === program.slug
+            : candidate.title === program.title
+        ) === index
+    )
+  const offeredPrograms =
+    programs.length > 0
+      ? programs
+      : (Array.isArray(degrees) ? degrees : []).map((degree) => ({
+          id: degree.id,
+          title:
+            degree.title ||
+            degree.name ||
+            degree.short_name ||
+            degree.shortName ||
+            '',
+          slug: degree.slug
+        }))
   const isVerified = isVerifiedProp ?? collegeProp?.is_verified
   const initials = (name || 'College')
     .split(/\s+/)
@@ -190,7 +223,7 @@ const CollegeCard = ({
     >
       <div
         className={`relative w-full overflow-hidden bg-sand ${
-          compact ? 'aspect-[16/6]' : 'aspect-[16/10]'
+          compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
         }`}
       >
         {collegeImage ? (
@@ -214,12 +247,6 @@ const CollegeCard = ({
           <span className='inline-flex min-h-7 items-center rounded-full border border-white bg-white px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink shadow-sm'>
             {instituteType || 'College'}
           </span>
-          {isVerified && (
-            <span className='inline-flex min-h-7 items-center gap-1 rounded-full border border-brand bg-brand px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm'>
-              <BadgeCheck className='h-3 w-3' aria-hidden />
-              Verified
-            </span>
-          )}
         </div>
 
         {canSave && (
@@ -248,12 +275,18 @@ const CollegeCard = ({
 
         <span
           className={`pointer-events-none absolute z-10 flex items-center justify-center rounded-xl border border-line bg-card p-1.5 shadow-card ${
-            compact ? '-bottom-4 left-4 h-10 w-10' : '-bottom-6 left-5 h-14 w-14 p-2'
+            compact
+              ? '-bottom-4 left-4 h-10 w-10'
+              : '-bottom-6 left-5 h-14 w-14 p-2'
           }`}
         >
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt={`${name} logo`} className='h-full w-full object-contain' />
+            <img
+              src={logo}
+              alt={`${name} logo`}
+              className='h-full w-full object-contain'
+            />
           ) : (
             <span className='flex h-full w-full items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand'>
               {initials}
@@ -270,93 +303,123 @@ const CollegeCard = ({
 
       <div
         className={`flex min-w-0 flex-1 flex-col ${
-          compact ? 'p-3 pt-6' : 'p-5 pt-9 sm:p-6 sm:pt-10'
+          compact ? 'p-4 pt-7' : 'p-5 pt-8 sm:p-6 sm:pt-9'
         }`}
       >
         <div className='min-w-0 flex-1'>
-          <h3
-            className={`font-display font-semibold leading-snug tracking-[-0.02em] text-ink ${
-              compact ? 'text-base' : 'text-xl md:text-[1.3rem]'
-            }`}
-          >
-            <Link
-              href={slug ? `/colleges/${slug}` : '/colleges'}
-              className={`relative z-10 ${compact ? 'line-clamp-1' : 'line-clamp-2'} transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+          {/* College name + verified badge */}
+          <div className='flex items-start gap-1.5'>
+            <h3
+              className={`min-w-0 flex-1 font-display font-semibold leading-snug tracking-[-0.02em] text-ink ${
+                compact ? 'text-base' : 'text-xl md:text-[1.3rem]'
+              }`}
             >
-              {name}
-            </Link>
-          </h3>
-
-          <div className={compact ? 'mt-2 space-y-1.5' : 'mt-3 space-y-2'}>
-            {universities.length > 0
-              ? universities.map((university) => (
-                  <p
-                    key={university.id || university.slug || university.fullname}
-                    className='flex items-start gap-2 text-[13px] font-medium text-ink/70'
-                  >
-                    <Building2 className='mt-0.5 h-4 w-4 shrink-0 text-brand' aria-hidden />
-                    <span>
-                      {university.fullname || university.name || universityName}
-                      {(university.qs_ranking != null || university.the_ranking != null) && (
-                        <span className='ml-1 text-muted-foreground'>
-                          {university.qs_ranking != null ? `QS ${university.qs_ranking}` : ''}
-                          {university.qs_ranking != null && university.the_ranking != null ? ' / ' : ''}
-                          {university.the_ranking != null ? `THE ${university.the_ranking}` : ''}
-                        </span>
-                      )}
-                    </span>
-                  </p>
-                ))
-              : universityName && (
-                  <p className='flex items-center gap-2 text-[13px] font-medium text-ink/70'>
-                    <Building2 className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-                    <span>{universityName}</span>
-                  </p>
-                )}
-            {location && (
-              <p className='flex items-center gap-2 text-[13px] text-muted-foreground'>
-                <MapPin className='h-4 w-4 shrink-0 text-brand' aria-hidden />
-                <span>{location}</span>
-              </p>
+              <Link
+                href={slug ? `/colleges/${slug}` : '/colleges'}
+                className={`relative z-10 ${compact ? 'line-clamp-1' : 'line-clamp-2'} transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+              >
+                {name}
+              </Link>
+            </h3>
+            {isVerified && (
+              <BadgeCheck
+                className='mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 fill-brand/15 text-brand'
+                aria-label='Verified institution'
+                role='img'
+              />
             )}
           </div>
 
-          {!compact && description ? (
-            <p className='mt-4 line-clamp-5 text-[13px] leading-6 text-muted-foreground'>
-              {description}
+          {/* Location */}
+          {location && (
+            <p
+              className={`flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground ${
+                compact ? 'mt-1.5' : 'mt-2'
+              }`}
+            >
+              <MapPin className='h-4 w-4 shrink-0 text-brand' aria-hidden />
+              <span className='line-clamp-1'>{location}</span>
             </p>
-          ) : null}
+          )}
 
-          {!compact && degrees?.length > 0 && (
-            <div className='mt-4'>
-              <div className='flex flex-wrap gap-1.5'>
-                {degrees.map((prog) => {
-                  const abbreviation =
-                    prog.short_name ||
-                    prog.shortName ||
-                    prog.title?.match(/\(([^)]+)\)/)?.[1] ||
-                    prog.title
-                  return prog.slug ? (
-                    <Link
-                      key={prog.id || abbreviation}
-                      href={`/degree/${prog.slug || ''}`}
-                      title={prog.title}
-                      aria-label={prog.title}
-                      className='relative z-10 max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75 transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand'
-                    >
-                      {abbreviation}
-                    </Link>
-                  ) : (
-                    <span
-                      key={prog.id || abbreviation}
-                      title={prog.title}
-                      aria-label={prog.title}
-                      className='max-w-[150px] truncate rounded-lg border border-line bg-sand/70 px-2.5 py-1 text-[11.5px] font-semibold text-ink/75'
-                    >
-                      {abbreviation}
+          {/* Affiliated university */}
+          {(universities.length > 0 || universityName) && (
+            <div className={`space-y-1.5 ${compact ? 'mt-1.5' : 'mt-2'}`}>
+              {universities.length > 0 ? (
+                universities.map((university) => (
+                  <p
+                    key={
+                      university.id || university.slug || university.fullname
+                    }
+                    className='flex items-start gap-1.5 text-[12.5px] font-medium text-ink/70'
+                  >
+                    <Building2
+                      className='mt-0.5 h-4 w-4 shrink-0 text-brand'
+                      aria-hidden
+                    />
+                    <span className='line-clamp-1'>
+                      {university.fullname || university.name || universityName}
                     </span>
+                  </p>
+                ))
+              ) : (
+                <p className='flex items-center gap-1.5 text-[12.5px] font-medium text-ink/70'>
+                  <Building2
+                    className='h-4 w-4 shrink-0 text-brand'
+                    aria-hidden
+                  />
+                  <span className='line-clamp-1'>{universityName}</span>
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Programs offered */}
+          {offeredPrograms.length > 0 && (
+            <div className={compact ? 'mt-3.5' : 'mt-5'}>
+              <div className='mb-2.5 flex items-center justify-between gap-3'>
+                <p className='flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink/55'>
+                  <GraduationCap
+                    className='h-3.5 w-3.5 text-brand'
+                    aria-hidden
+                  />
+                  Programs offered
+                </p>
+                <span className='shrink-0 rounded-full bg-sand px-2 py-0.5 text-[10.5px] font-bold text-ink/60'>
+                  {offeredPrograms.length}
+                </span>
+              </div>
+              <div className='flex flex-wrap gap-1.5'>
+                {offeredPrograms.slice(0, compact ? 3 : 4).map((program) => {
+                  const programHref = program.slug
+                    ? `/programs/${program.slug}`
+                    : null
+                  const ProgramLabel = programHref ? Link : 'span'
+                  return (
+                    <ProgramLabel
+                      key={program.id || program.slug || program.title}
+                      {...(programHref ? { href: programHref } : {})}
+                      className='group/program relative z-10 inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-sand/60 px-2.5 py-1.5 text-[11.5px] font-semibold leading-none text-ink/75 transition-colors hover:border-brand/40 hover:bg-brand/[0.06] hover:text-brand'
+                      title={program.title}
+                    >
+                      <span className='line-clamp-1'>{program.title}</span>
+                      {programHref && (
+                        <ArrowUpRight
+                          className='h-3 w-3 shrink-0 opacity-45 transition-transform group-hover/program:-translate-y-0.5 group-hover/program:translate-x-0.5 group-hover/program:opacity-100'
+                          aria-hidden
+                        />
+                      )}
+                    </ProgramLabel>
                   )
                 })}
+                {offeredPrograms.length > (compact ? 3 : 4) && (
+                  <Link
+                    href={slug ? `/colleges/${slug}#programs` : '/colleges'}
+                    className='relative z-10 inline-flex items-center rounded-full border border-dashed border-line px-2.5 py-1.5 text-[11.5px] font-bold leading-none text-brand transition-colors hover:border-brand/50 hover:text-brand/75'
+                  >
+                    +{offeredPrograms.length - (compact ? 3 : 4)} more
+                  </Link>
+                )}
               </div>
             </div>
           )}
