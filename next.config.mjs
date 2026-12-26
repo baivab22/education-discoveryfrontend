@@ -24,10 +24,12 @@ const nextConfig = {
     mediaUrl: apiBaseUrl ? `${apiBaseUrl}/uploads` : '',
     version: versionPrefix
   },
+  poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true
   },
   images: {
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: 'https',
@@ -36,7 +38,13 @@ const nextConfig = {
     ]
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'lodash', 'date-fns']
+    optimizePackageImports: [
+      'lucide-react',
+      'react-icons',
+      'lodash',
+      'date-fns',
+      'framer-motion'
+    ]
   },
   redirects: async () => [
     {

@@ -1,8 +1,9 @@
 'use server'
 
+import { publicFetch } from '@/lib/publicFetch'
 import { authFetch } from "../utils/authFetch"
 
-const REVALIDATE = 300
+const REVALIDATE = 1800
 
 export async function getColleges(page = 1, filters = {}) {
   try {
@@ -31,15 +32,7 @@ export async function getColleges(page = 1, filters = {}) {
     // Log the final URL for debugging
     const url = `${process.env.baseUrl}/college?${queryParams.toString()}`
 
-    const response = await fetch(url, {
-      next: { revalidate: REVALIDATE }
-    })
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
-    }
-
-    const data = await response.json()
+    const data = await publicFetch(url, { revalidate: REVALIDATE })
 
     return {
       colleges: data.items.map((college) => ({
@@ -133,22 +126,9 @@ export async function searchColleges(query) {
 
 export async function getCollegeBySlug(slug) {
   try {
-    const response = await fetch(
-      `${process.env.baseUrl}/college/${slug}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        next: { revalidate: REVALIDATE }
-      }
-    )
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch College Details')
-    }
-
-    const data = await response.json()
+    const data = await publicFetch(`${process.env.baseUrl}/college/${slug}`, {
+      revalidate: REVALIDATE
+    })
     return data.item
   } catch (error) {
     console.error('Error fetching college details:', error)

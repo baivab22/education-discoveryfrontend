@@ -9,6 +9,24 @@ import { removeUser } from '../../app/utils/userSlice'
 import { clearAuthCookie } from '../../app/utils/authCookies'
 import ConfirmationDialog from '@/ui/molecules/ConfirmationDialog'
 
+// Profile data is shared across the whole site and rarely changes. Cache it
+// briefly so navigating between pages doesn't re-request /users/profile.
+const profileCache = new Map()
+const PROFILE_TTL = 5 * 60 * 1000
+
+const fetchProfileCached = async (key) => {
+  const cached = profileCache.get(key)
+  if (cached && Date.now() - cached.at < PROFILE_TTL) return cached.value
+  const promise = authFetch(`${process.env.baseUrl}/users/profile`)
+    .then((response) => response.json())
+    .catch((error) => {
+      profileCache.delete(key)
+      throw error
+    })
+  profileCache.set(key, { at: Date.now(), value: promise })
+  return promise
+}
+
 export default function UserDropdown() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -26,11 +44,11 @@ export default function UserDropdown() {
     const hasUser = user !== null && user !== undefined
     setIsLoggedIn(!!(token || hasUser))
 
-    if ((token || hasUser) && (user?.id || profile?.id)) {
+    const cacheKey = user?.id || token
+    if ((token || hasUser) && cacheKey) {
       const fetchLatestProfile = async () => {
         try {
-          const response = await authFetch(`${process.env.baseUrl}/users/profile`)
-          const data = await response.json()
+          const data = await fetchProfileCached(cacheKey)
           if (data?.user) setProfile(data.user)
         } catch (error) {
           console.error('Error fetching latest profile:', error)

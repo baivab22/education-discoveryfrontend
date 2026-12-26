@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
@@ -12,7 +13,8 @@ import {
   Search,
   Sparkles
 } from 'lucide-react'
-import SearchBox from './SearchBox'
+// Loaded only when the user opens the search modal (keeps initial page JS small).
+const SearchBox = dynamic(() => import('./SearchBox'), { ssr: false })
 import Usericon from './Usericon'
 import {
   isNavActive,

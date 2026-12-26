@@ -42,7 +42,9 @@ const appStore = configureStore({
     })
 })
 
-// Create a persistor object
-export const persistor = persistStore(appStore)
+// Start persistence only in the browser. On the server, rehydration is a no-op
+// and must never hold up SSR rendering.
+export const persistor =
+  typeof window !== 'undefined' ? persistStore(appStore) : null
 
 export default appStore

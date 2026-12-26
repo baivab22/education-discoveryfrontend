@@ -1,5 +1,4 @@
 import { DM_Sans, Bricolage_Grotesque } from 'next/font/google'
-import Script from 'next/script'
 import './globals.css'
 import { Toaster } from '@/ui/shadcn/toaster'
 import ReduxProvider from '../ui/molecules/ReduxProvider'
@@ -9,13 +8,15 @@ import StickyBottomAd from '@/components/Frontpage/StickyBottomAd'
 import ScrollMotionProvider from '@/components/motion/ScrollMotionProvider'
 
 const SITE_URL = 'https://www.collegepaila.com'
-const GA_MEASUREMENT_ID = ''
+const API_ORIGIN = (
+  process.env.NEXT_APP_API_BASE_URL || 'https://api.abhushangallery.com'
+).replace(/\/+$/, '')
 
+// Variable font = one woff2 file instead of five static weight files.
 const dmSans = DM_Sans({
   variable: '--font-dm-sans',
   subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800']
+  display: 'swap'
 })
 
 const bricolage = Bricolage_Grotesque({
@@ -116,6 +117,10 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang='en'>
+      <head>
+        <link rel='preconnect' href={API_ORIGIN} crossOrigin='anonymous' />
+        <link rel='dns-prefetch' href={API_ORIGIN} />
+      </head>
       <body
         className={`${dmSans.variable} ${bricolage.variable} font-sans antialiased`}
         suppressHydrationWarning
@@ -140,23 +145,6 @@ export default function RootLayout({ children }) {
             <StickyBottomAd />
           </ReactQueryContainer>
         </ReduxProvider>
-        {GA_MEASUREMENT_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy='afterInteractive'
-            />
-            <Script id='google-analytics' strategy='afterInteractive'>
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-
-                gtag('config', '${GA_MEASUREMENT_ID}');
-              `}
-            </Script>
-          </>
-        )}
       </body>
     </html>
   )

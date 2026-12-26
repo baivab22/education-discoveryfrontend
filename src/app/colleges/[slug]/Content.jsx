@@ -11,6 +11,7 @@ import { DetailPage } from '@/ui/organisms/detail'
 
 const CollegeContent = ({
   college,
+  relatedItems = [],
   fromCollegeRankings = false,
   collegeRankingDegreeSlug = null
 }) => {
@@ -51,7 +52,7 @@ const CollegeContent = ({
       <CollegeOverview college={college} />
 
       <div ref={relatedRef}>
-        <RelatedColleges college={college} />
+        <RelatedColleges college={college} items={relatedItems} />
       </div>
 
       {/* Share Section - Hidden when related colleges are visible */}

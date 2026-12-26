@@ -3,6 +3,7 @@ import Footer from '../../components/Frontpage/Footer'
 import Header from '../../components/Frontpage/Header'
 import Navbar from '../../components/Frontpage/Navbar'
 import Body from './components/Body'
+import { publicFetch } from '@/lib/publicFetch'
 import { serializeStructuredData } from '@/lib/structuredData'
 
 export const metadata = {
@@ -24,11 +25,10 @@ export const metadata = {
 
 async function getInitialColleges() {
   try {
-    const response = await fetch(`${process.env.baseUrl}/college?page=1&limit=24`, {
-      next: { revalidate: 300 }
-    })
-    if (!response.ok) return { items: [], pagination: { currentPage: 1, totalPages: 1, totalCount: 0 } }
-    const data = await response.json()
+    const data = await publicFetch(
+      `${process.env.baseUrl}/college?page=1&limit=24`,
+      { revalidate: 1800 }
+    )
     return {
       items: data.items || [],
       pagination: data.pagination || { currentPage: 1, totalPages: 1, totalCount: data.items?.length || 0 }

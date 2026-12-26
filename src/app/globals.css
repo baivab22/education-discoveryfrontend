@@ -530,15 +530,14 @@
     animation: fade-up var(--dur-slow) var(--ease-out-soft) both;
   }
 
-  /* Scroll reveals are opted in at runtime, so content is visible without JS. */
+  /* Scroll reveals are opted in explicitly via [data-reveal], so content is
+     visible without JS. Avoid blur filters: they force expensive repaints. */
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    filter: blur(5px);
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 760ms var(--ease-out-soft) var(--reveal-delay, 0ms),
-      transform 760ms var(--ease-out-soft) var(--reveal-delay, 0ms),
-      filter 760ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+      opacity 260ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+      transform 260ms var(--ease-out-soft) var(--reveal-delay, 0ms);
   }
 
   .reveal.reveal-left {
@@ -556,7 +555,6 @@
   .reveal.is-revealed {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

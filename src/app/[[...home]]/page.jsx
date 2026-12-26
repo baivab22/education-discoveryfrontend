@@ -8,6 +8,7 @@ import Navbar from '@/components/Frontpage/Navbar'
 import ScrollReveal from '@/components/Frontpage/ScrollReveal'
 import TrustStrip from '@/components/Frontpage/TrustStrip'
 import ScrollToTop from '@/ui/molecules/common/ScrollToTop'
+import { publicFetch } from '@/lib/publicFetch'
 import { notFound } from 'next/navigation'
 
 const ExploreLevels = dynamic(
@@ -67,23 +68,29 @@ const Page = async ({ params }) => {
   if (home?.length) notFound()
 
   let banners = []
+  let featuredColleges = []
 
-  try {
-    const response = await fetch(
-      `${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`,
-      {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        next: { revalidate: 300 }
-      }
+  // Fetch independent above-the-fold data in parallel (single round trip).
+  const [bannerResult, collegeResult] = await Promise.allSettled([
+    publicFetch(`${process.env.baseUrl}/banner?type=FRONT_PAGE&limit=10`, {
+      revalidate: 1800
+    }),
+    publicFetch(
+      `${process.env.baseUrl}/college?limit=8&page=1&isFeatured=true`,
+      { revalidate: 1800 }
     )
+  ])
 
-    if (response.ok) {
-      const data = await response.json()
-      banners = data.items || []
-    }
-  } catch (error) {
-    console.error('Error fetching banners:', error)
+  if (bannerResult.status === 'fulfilled') {
+    banners = bannerResult.value.items || []
+  } else {
+    console.error('Error fetching banners:', bannerResult.reason)
+  }
+
+  if (collegeResult.status === 'fulfilled') {
+    featuredColleges = collegeResult.value.items || []
+  } else {
+    console.error('Error fetching featured colleges:', collegeResult.reason)
   }
 
   return (
@@ -93,7 +100,7 @@ const Page = async ({ params }) => {
       <BannerLayout banners={banners} positions={topBannerPositions} />
 
       <main id='main' className='min-w-0'>
-        <Colleges />
+        <Colleges colleges={featuredColleges} />
         <TrustStrip />
 
         <ScrollReveal as='section' className='section'>

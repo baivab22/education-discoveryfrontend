@@ -1,5 +1,7 @@
 // apiService.js
-const DEFAULT_REVALIDATE = 120
+import { publicFetch } from '@/lib/publicFetch'
+
+const DEFAULT_REVALIDATE = 900
 
 class ApiService {
   constructor(endpoint) {
@@ -27,15 +29,9 @@ class ApiService {
   async getAll(params = {}, options = {}) {
     try {
       const url = this.buildUrl(this.baseUrl, params)
-      const response = await fetch(url, {
-        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
+      return await publicFetch(url, {
+        revalidate: options.revalidate ?? DEFAULT_REVALIDATE
       })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      return await response.json()
     } catch (error) {
       console.error('API error:', error)
       throw new Error(`Failed to fetch ${this.baseUrl}`)
@@ -45,10 +41,9 @@ class ApiService {
   async getById(id, params = {}, options = {}) {
     try {
       const url = this.buildUrl(`${this.baseUrl}/${id}`, params)
-      const response = await fetch(url, {
-        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
+      return await publicFetch(url, {
+        revalidate: options.revalidate ?? DEFAULT_REVALIDATE
       })
-      return await response.json()
     } catch (error) {
       throw new Error(`Failed to fetch item with id ${id}`)
     }
@@ -57,15 +52,9 @@ class ApiService {
   async getBySlug(slug, params = {}, options = {}) {
     try {
       const url = this.buildUrl(`${this.baseUrl}/${slug}`, params)
-      const response = await fetch(url, {
-        next: { revalidate: options.revalidate ?? DEFAULT_REVALIDATE }
+      return await publicFetch(url, {
+        revalidate: options.revalidate ?? DEFAULT_REVALIDATE
       })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      return await response.json()
     } catch (error) {
       console.error('API error:', error)
       throw new Error(`Failed to fetch item with slug ${slug}`)

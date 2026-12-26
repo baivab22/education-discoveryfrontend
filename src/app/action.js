@@ -1,6 +1,7 @@
 'use server'
 
 import { buildQueryString } from '@/lib/queryString'
+import { publicFetch } from '@/lib/publicFetch'
 import services from './apiService'
 
 // const cookieStore = await
@@ -222,13 +223,11 @@ export async function getColleges(
     query ? `?${query}` : ''
   }`
 
-  const response = await fetch(url, {
-    next: { revalidate: PUBLIC_REVALIDATE }
-  })
-  if (!response.ok) {
+  try {
+    return await publicFetch(url, { revalidate: PUBLIC_REVALIDATE })
+  } catch {
     return { items: [], pagination: { totalCount: 0 } }
   }
-  return await response.json()
 }
 
 export async function getFilteredPinFeatColleges(

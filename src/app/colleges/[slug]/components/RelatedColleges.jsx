@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -9,58 +9,25 @@ import {
   ChevronRight,
   MapPin
 } from 'lucide-react'
-import Loader from '@/ui/molecules/Loading'
 
-const RelatedColleges = ({ college }) => {
-  const [colleges, setColleges] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
+const RelatedColleges = ({ college, items = [] }) => {
   const scrollContainerRef = useRef(null)
 
-  useEffect(() => {
-    const getRelatedColleges = async () => {
-      try {
-        const response = await fetch(
-          `${process.env.baseUrl}/college?page=1&limit=24`,
-          {
-            method: 'GET',
-            headers: { 'Content-Type': 'application/json' },
-            cache: 'no-store'
-          }
-        )
-
-        if (!response.ok) throw new Error('Failed to load colleges')
-
-        const data = await response.json()
-        const items = (data.items || []).map((item) => {
-          const address = item.collegeAddress || item.address || {}
-          return {
-            id: item.id || item._id,
-            name: item.name,
-            location: [address.city, address.district]
-              .filter(Boolean)
-              .join(', '),
-            slug: item.slug,
-            image: item.featured_img || item.image,
-            logo: item.college_logo,
-            verified: item.is_verified
-          }
-        })
-
-        setColleges(
-          items.filter(
-            (item) => item.id !== college?.id && item.id !== college?._id
-          )
-        )
-      } catch (error) {
-        console.error('Error fetching colleges:', error)
-        setColleges([])
-      } finally {
-        setIsLoading(false)
+  // Server-provided cached items: no client-side fetch waterfall on detail pages.
+  const colleges = items
+    .map((item) => {
+      const address = item.collegeAddress || item.address || {}
+      return {
+        id: item.id || item._id,
+        name: item.name,
+        location: [address.city, address.district].filter(Boolean).join(', '),
+        slug: item.slug,
+        image: item.featured_img || item.image,
+        logo: item.college_logo,
+        verified: item.is_verified
       }
-    }
-
-    getRelatedColleges()
-  }, [college?.id, college?._id])
+    })
+    .filter((item) => item.id !== college?.id && item.id !== college?._id)
 
   const scroll = (direction) => {
     if (!scrollContainerRef.current) return
@@ -73,7 +40,7 @@ const RelatedColleges = ({ college }) => {
     })
   }
 
-  if (!isLoading && colleges.length === 0) return null
+  if (colleges.length === 0) return null
 
   return (
     <section className='border-y border-line bg-sand py-10 md:py-14'>
@@ -109,12 +76,7 @@ const RelatedColleges = ({ college }) => {
           </div>
         </div>
 
-        {isLoading ? (
-          <div className='flex min-h-48 items-center justify-center border border-line bg-card'>
-            <Loader fullPage={false} />
-          </div>
-        ) : (
-          <div
+        <div
             ref={scrollContainerRef}
             className='no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:gap-4'
           >
@@ -176,8 +138,7 @@ const RelatedColleges = ({ college }) => {
                 </Link>
               </article>
             ))}
-          </div>
-        )}
+        </div>
       </div>
     </section>
   )

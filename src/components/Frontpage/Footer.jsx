@@ -30,6 +30,22 @@ const columns = [
   { title: 'Company', links: footerCompany }
 ]
 
+// Site config rarely changes: fetch it once per browser session instead of
+// firing two server-action requests on every page load/navigation.
+let footerConfigPromise = null
+const getCachedFooterConfig = () => {
+  if (!footerConfigPromise) {
+    footerConfigPromise = getSiteConfig({
+      types:
+        'social_facebook,social_instagram,social_linkedin,social_twitter,contact_phone,contact_email,contact_address'
+    }).catch((error) => {
+      footerConfigPromise = null
+      throw error
+    })
+  }
+  return footerConfigPromise
+}
+
 const Footer = () => {
   const [socialLinks, setSocialLinks] = useState({})
   const [contactInfo, setContactInfo] = useState({
@@ -39,42 +55,25 @@ const Footer = () => {
   })
 
   useEffect(() => {
-    const fetchConfigs = async () => {
-      try {
-        const socialRes = await getSiteConfig({
-          types:
-            'social_facebook,social_instagram,social_linkedin,social_twitter'
+    let active = true
+    getCachedFooterConfig()
+      .then((res) => {
+        if (!active || !Array.isArray(res?.items)) return
+        const links = {}
+        const info = { phone: '', email: '', address: '' }
+        res.items.forEach((item) => {
+          if (item.type?.startsWith('social_')) links[item.type] = item.value
+          if (item.type === 'contact_phone') info.phone = item.value
+          if (item.type === 'contact_email') info.email = item.value
+          if (item.type === 'contact_address') info.address = item.value
         })
-        if (socialRes?.items && Array.isArray(socialRes.items)) {
-          const links = {}
-          socialRes.items.forEach((item) => {
-            links[item.type] = item.value
-          })
-          setSocialLinks(links)
-        }
-      } catch (e) {
-        console.error('Footer: Error fetching social links:', e)
-      }
-
-      try {
-        const contactRes = await getSiteConfig({
-          types: 'contact_phone,contact_email,contact_address'
-        })
-        if (contactRes?.items) {
-          const info = { phone: '', email: '', address: '' }
-          contactRes.items.forEach((item) => {
-            if (item.type === 'contact_phone') info.phone = item.value
-            if (item.type === 'contact_email') info.email = item.value
-            if (item.type === 'contact_address') info.address = item.value
-          })
-          setContactInfo(info)
-        }
-      } catch (e) {
-        console.error('Footer: Error fetching contact info:', e)
-      }
+        setSocialLinks(links)
+        setContactInfo(info)
+      })
+      .catch((e) => console.error('Footer: Error fetching site config:', e))
+    return () => {
+      active = false
     }
-
-    fetchConfigs()
   }, [])
 
   const socials = [

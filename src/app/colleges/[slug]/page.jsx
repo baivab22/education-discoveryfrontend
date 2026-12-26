@@ -1,4 +1,5 @@
 import { getCollegeBySlug } from '../actions'
+import { publicFetch } from '@/lib/publicFetch'
 import CollegeContent from './Content'
 import { stripHtml } from '@/lib/string.utils'
 import { notFound } from 'next/navigation'
@@ -71,17 +72,29 @@ export default async function CollegePage({ params, searchParams }) {
   const collegeRankingDegreeSlug =
     qs.from === 'college-ranking-detail' ? parseRankingDegreeSlug(qs) : null
 
-  let college = null
-  try {
-    college = await getCollegeBySlug(slug)
-  } catch (error) {
-    console.error('Error fetching college:', error)
+  // Fetch the college and the related-colleges strip in parallel on the
+  // server (cached), instead of triggering an uncached client fetch waterfall.
+  const [collegeResult, relatedResult] = await Promise.allSettled([
+    getCollegeBySlug(slug),
+    publicFetch(`${process.env.baseUrl}/college?page=1&limit=24`, {
+      revalidate: 1800
+    })
+  ])
+
+  const college =
+    collegeResult.status === 'fulfilled' ? collegeResult.value : null
+  if (collegeResult.status === 'rejected') {
+    console.error('Error fetching college:', collegeResult.reason)
   }
 
   if (!college) {
     notFound()
   }
 
+  const relatedItems =
+    relatedResult.status === 'fulfilled'
+      ? relatedResult.value.items || []
+      : []
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://collegekhoj.com').replace(/\/$/, '')
   const canonicalUrl = `${siteUrl}/colleges/${college.slug}`
 
@@ -90,6 +103,7 @@ export default async function CollegePage({ params, searchParams }) {
       <CollegeJsonLd college={college} canonicalUrl={canonicalUrl} />
       <CollegeContent
         college={college}
+        relatedItems={relatedItems}
         fromCollegeRankings={fromCollegeRankings}
         collegeRankingDegreeSlug={collegeRankingDegreeSlug}
       />
