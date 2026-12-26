@@ -223,7 +223,7 @@ const CollegeCard = ({
     >
       <div
         className={`relative w-full overflow-hidden bg-sand ${
-          compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
+          compact ? 'aspect-[16/9]' : 'aspect-[16/10]'
         }`}
       >
         {collegeImage ? (
@@ -303,7 +303,7 @@ const CollegeCard = ({
 
       <div
         className={`flex min-w-0 flex-1 flex-col ${
-          compact ? 'p-4 pt-7' : 'p-5 pt-8 sm:p-6 sm:pt-9'
+          compact ? 'p-3.5 pt-6' : 'p-4 pt-7 sm:p-5 sm:pt-8'
         }`}
       >
         <div className='min-w-0 flex-1'>
@@ -376,8 +376,8 @@ const CollegeCard = ({
 
           {/* Programs offered */}
           {offeredPrograms.length > 0 && (
-            <div className={compact ? 'mt-3.5' : 'mt-5'}>
-              <div className='mb-2.5 flex items-center justify-between gap-3'>
+            <div className={compact ? 'mt-3' : 'mt-4'}>
+              <div className='mb-2 flex items-center justify-between gap-3'>
                 <p className='flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink/55'>
                   <GraduationCap
                     className='h-3.5 w-3.5 text-brand'
@@ -427,7 +427,7 @@ const CollegeCard = ({
 
         <div
           className={`flex items-center gap-2 border-t border-line ${
-            compact ? 'mt-2 pt-2' : 'mt-5 pt-4'
+            compact ? 'mt-2.5 pt-2.5' : 'mt-4 pt-3'
           }`}
         >
           <Link

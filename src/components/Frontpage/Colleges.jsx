@@ -36,7 +36,7 @@ const Colleges = () => {
           <div className='h-12 w-12 animate-spin rounded-full border-b-2 border-brand'></div>
         </div>
       ) : (
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
           {(featuredColleges ?? [])?.map((college, index) => {
             // Get university name from various possible paths
             const universityName =
